@@ -119,3 +119,37 @@ remain in assembly spans (98.333711%). The conservative
 assembly upper bound including mixed spans is 99.431526%.
 Cumulative linear extrapolation gives approximately 296 hours for the
 standalone scope. Whole-goal attribution and ETA remain outstanding.
+
+## 2026-12-01T10:25:39+00:00 attribution audit
+
+Run `python tools/code_attribution.py work/ci-build/RDH.EXE` after exact source
+acceptance. This replaces the earlier all-mixed-spans method for future rate
+comparisons. The report measures conservative code-bearing byte bounds.
+Instruction-level classification remains incomplete. Embedded data and
+alignment in assembly and pinned objects stay in the denominator.
+
+Excluding 45 declared C data bytes leaves
+194,159 standalone bytes. At least
+2,487 bytes come from the compiler. Patch
+replacement bytes account for at most 648 bytes.
+The inline-containing C remainder has 56
+unattributed bytes. The ESP auxiliary emits no instructions. Counting patch
+bytes and that remainder conservatively gives a standalone assembly upper
+bound of 98.719091%.
+
+Pinned engine and library CODE sections add
+321,945 bytes of unknown instruction
+origin. The whole scope totals 516,104 bytes and has
+an assembly upper bound of 99.518120%.
+
+Reauditing commit 4595959 at 09:54:53 UTC with the same method gives
+1,993 compiler bytes and
+99.613838% whole-scope assembly as
+an upper bound. The gain is 494 bytes over
+1846 seconds. Linear extrapolation gives roughly
+533 hours for the remaining whole-scope upper bound. This assumes the
+observed rate also applies to pinned objects and harder routines. Irreducible
+assembly and the eventual completion date remain uncertain.
+
+Accounting checks passed and a wrong executable was rejected. This audit
+changes measurement precision and scope, with no additional C restoration.

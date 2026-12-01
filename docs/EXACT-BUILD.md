@@ -69,3 +69,18 @@ video and audio drivers and `-noconsole`. The subprocess call waits for its
 runner to terminate, including killing and waiting on timeout. Serialize runs
 and confirm that this checkout's runner has exited before another launch.
 The default CI command continues to use the bundled runner.
+
+## Assembly attribution
+
+After exact acceptance of current sources, run:
+
+```powershell
+python tools/code_attribution.py work/ci-build/RDH.EXE
+```
+
+The report excludes declared C data and counts patch replacement bytes
+conservatively. Inline-containing C spans and pinned object code remain
+unattributed beyond known patches. The whole-program percentage is an upper
+bound that includes the pinned objects. Assembly spans may contain data and
+alignment. The report checks image identity. Fresh source acceptance still
+requires the build command above.

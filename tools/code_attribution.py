@@ -1,0 +1,88 @@
+"""Report conservative assembly attribution for verified code-bearing spans."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+
+from link_enginera import MODULES
+from rdh import ROOT, TARGET
+from verify_control import CODE, C_CODE_PATCHES, C_PADDING_SYMBOLS
+
+
+def report(executable):
+    if sha256(executable.read_bytes()).hexdigest() != TARGET:
+        raise ValueError("Expected the pinned, exactly rebuilt RDH.EXE")
+
+    assembly = 0
+    compiler = 0
+    patched = 0
+    inline_uncertain = 0
+    data = 0
+    rows = []
+    for name, address, size, _ in CODE:
+        source = ROOT / "src" / f"{name}.c"
+        if not source.exists():
+            assembly += size
+            continue
+        text = source.read_text(encoding="utf-8")
+        padding = sum(C_PADDING_SYMBOLS.get(name, {}).values())
+        # This registered span is a string and alignment, entirely data.
+        if name == "code_start":
+            data += size
+            continue
+        data += padding
+        code_size = size - padding
+        replacement_bytes = sum(len(patch[1]) for patch in C_CODE_PATCHES.get(name, ()))
+        # Counting entire replacements also covers overlaps and encoding-only
+        # changes conservatively, without attributing them to generated C.
+        replacement_bytes = min(code_size, replacement_bytes)
+        pragmas = re.findall(r"#pragma\s+aux\s+[^;]*;", text)
+        instruction_body = any("=" in pragma and '"' in pragma for pragma in pragmas)
+        if re.search(r"\b(?:__asm|_asm)\b", text):
+            instruction_body = True
+        uncertain = code_size - replacement_bytes if instruction_body else 0
+        generated = code_size - replacement_bytes - uncertain
+        compiler += generated
+        patched += replacement_bytes
+        inline_uncertain += uncertain
+        rows.append({
+            "span": name,
+            "compiler_bytes_lower_bound": generated,
+            "patch_bytes_upper_bound": replacement_bytes,
+            "inline_containing_bytes_unattributed": uncertain,
+        })
+
+    manifest = json.loads((ROOT / "tools/data/library-layout.json").read_text())
+    external = sum(module.size for module in MODULES)
+    external += sum(section["size"] for library in manifest.values()
+                    for section in library["sections"])
+    standalone = assembly + compiler + patched + inline_uncertain
+    whole = standalone + external
+    authored_upper = assembly + patched + inline_uncertain
+    return {
+        "executable_sha256": TARGET,
+        "scope": "Registered code-bearing spans, including embedded data and alignment except declared C data",
+        "declared_c_data_bytes_excluded": data,
+        "standalone_code_bearing_bytes": standalone,
+        "assembly_source_bytes_upper_bound": assembly,
+        "compiler_bytes_lower_bound": compiler,
+        "patch_bytes_upper_bound": patched,
+        "inline_containing_bytes_unattributed": inline_uncertain,
+        "standalone_assembly_percent_upper_bound": 100 * authored_upper / standalone,
+        "pinned_object_code_bytes_unattributed": external,
+        "whole_code_bearing_bytes": whole,
+        "whole_assembly_percent_upper_bound": 100 * (authored_upper + external) / whole,
+        "c_spans": rows,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("executable", type=Path)
+    args = parser.parse_args()
+    print(json.dumps(report(args.executable), indent=2))
+
+
+if __name__ == "__main__":
+    main()
