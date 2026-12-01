@@ -547,3 +547,34 @@ Assembly upper bound including inline, patches and unattributed objects is
 98.062600%. Cumulative rate extrapolation from the
 09:54:53 UTC baseline projects approximately 124 hours remaining, assuming
 the observed rate continues through harder code and pinned objects.
+
+## 2026-12-01T12:09:59.012937+00:00 non-positional playback
+
+Restored the 600-byte non-positional playback routine and three diagnostic
+wrappers totaling 71 bytes. All 28 LE fixups match. The remaining 1,664-byte
+positional routine now has its own xyz_sound assembly span. One alignment NOP
+remains separate. The full current-source executable passed under windowless
+DOSBox Staging: 833,363 bytes and pinned SHA-256. The checkout's runner exited;
+gameplay smoke was skipped. Other checkouts' DOSBox processes were left alone.
+
+Playback preserves the signed pitch endpoints, 32-bit absolute difference
+before narrowing, random pitch, VOC/WAV loop and 3D branches, and volatile
+lock updates. The real unsigned-long callback parameter is essential to the
+Watcom allocation. Empty EAX/EDX ABI identities emit no instructions. Ordinary
+C implements the absolute value; no inline assembly was added.
+
+The accepted compiler body is 608 bytes. Guarded adjustments restore the
+frame, replace its 104-byte pitch block with the original 96-byte block,
+update seven crossing branches, and move three loop-index accesses to the
+original stack slot. Four moved operands include two relative random calls.
+Three regressions preserve target/frame/relative identities, reject altered
+or unmapped inputs, and verify the branch contraction. Attribution assigns
+448 playback bytes to the compiler and conservatively counts all 152 bytes
+of replacements as authored. The wrappers add 71 compiler bytes without
+patches, for 519 compiler bytes gained in this checkpoint.
+
+Whole-scope compiler lower bound is 10,518 of 516,104 bytes.
+Assembly upper bound, including inline, patches and unattributed objects, is
+97.962039%. Cumulative rate extrapolation from the
+09:54:53 UTC baseline projects approximately 134 hours remaining, assuming
+the observed rate continues through harder code and pinned objects.

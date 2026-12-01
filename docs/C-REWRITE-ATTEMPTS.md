@@ -264,3 +264,27 @@ executable qualifies. Ten divscale14 inline bytes remain: both __int64 and
 long long probes are rejected by pinned Watcom 10.5. A future attempt should
 isolate the temporary distance lifetime before changing the accepted frame
 or adding wider patches. Full probes are under work/sound-control-probe/.
+
+## Non-positional playback at 0x2be3c — resolved with guarded pitch allocation
+
+The first C draft with /4r /s /or /of+ /5r /otexan /zp1 /bt=dos emitted
+565 bytes against 600. Its initial short subtraction was also semantically
+wrong for endpoints more than 32,767 apart: the difference must be computed
+and made absolute in 32 bits before narrowing. Correcting that expression
+emitted 566 bytes. The upstream FX header's unsigned-long callback type then
+changed allocation substantially; signed-int callback declarations are not
+interchangeable for exact Watcom output despite identical physical width.
+
+C abs/labs intrinsics, upstream inline klabs, local-name/type variants,
+qualifiers, argument-order variants and ABI constraints were measured. The
+accepted C-only body uses empty EDX endpoint/EAX difference identities and
+emits 608 bytes. A guarded frame adjustment, 104-to-96-byte pitch replacement,
+seven crossing branches and three stack-slot changes qualify all 600 bytes
+and 25 fixups. Two pitch-array operands and two random-call operands follow
+explicit remaps. No inline instructions were retained. Attribution credits
+448 compiler bytes and counts 152 replacement bytes conservatively.
+
+A future retry should reproduce the saved 32-bit pitch-start value before
+the absolute difference and division without perturbing the loop-index slot.
+The actual unsigned-long callback signature must remain. Full evidence is
+under work/play-sound-probe/; the complete production executable qualifies.
