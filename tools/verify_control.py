@@ -657,28 +657,56 @@ CODE = (
         (0x152c1, 3, 0xbfaf7), (0x152c9, 3, 0xcf65c), (0x152d8, 3, 0x8c34c),
         (0x152e0, 3, 0xdc0), (0x152f9, 3, 0xbfb3f), (0x15301, 3, 0xbf560),
     )}),
-    ("game_view", 0x15318, 2396, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
-                                 for site, obj, target in (
+    ("update_sector_z", 0x15318, 341, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
         (0x15376, 3, 0x217fce), (0x1538f, 3, 0x20a066), (0x15394, 3, 0x1be568),
-        (0x1539e, 3, 0x20a068), (0x1540e, 3, 0x217fcc), (0x1549c, 3, 0x1bd566),
-        (0x154ca, 3, 0x191368), (0x154e0, 3, 0x1bd566), (0x155d0, 3, 0x1be56e),
-        (0x155dc, 3, 0x1be56c), (0x155e5, 3, 0x1be56c), (0x155f2, 3, 0x1be568),
-        (0x155f8, 3, 0x1be568), (0x1560f, 3, 0x1bd566), (0x15622, 3, 0x1bd566),
-        (0x156bb, 3, 0x9524), (0x156c2, 3, 0x9524), (0x156c8, 3, 0x9524),
-        (0x156e1, 3, 0x9524), (0x156f9, 3, 0x9524), (0x15709, 3, 0x216f7c),
-        (0x1570f, 3, 0x9528), (0x15717, 3, 0x9524), (0x15728, 3, 0x216f7c),
-        (0x1573b, 3, 0x9524), (0x15740, 3, 0x216f7c), (0x1574e, 3, 0x9528),
+        (0x1539e, 3, 0x20a068), (0x1540e, 3, 0x217fcc),
+    )}),
+    ("update_sector_z_padding", 0x1546d, 3, {}),
+    ("view", 0x15470, 771, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x1549c, 3, 0x1bd566), (0x154ca, 3, 0x191368), (0x154e0, 3, 0x1bd566),
+        (0x155d0, 3, 0x1be56e), (0x155dc, 3, 0x1be56c), (0x155e5, 3, 0x1be56c),
+        (0x155f2, 3, 0x1be568), (0x155f8, 3, 0x1be568), (0x1560f, 3, 0x1bd566),
+        (0x15622, 3, 0x1bd566), (0x156bb, 3, 0x9524), (0x156c2, 3, 0x9524),
+        (0x156c8, 3, 0x9524), (0x156e1, 3, 0x9524), (0x156f9, 3, 0x9524),
+        (0x15709, 3, 0x216f7c), (0x1570f, 3, 0x9528), (0x15717, 3, 0x9524),
+        (0x15728, 3, 0x216f7c), (0x1573b, 3, 0x9524), (0x15740, 3, 0x216f7c),
+        (0x1574e, 3, 0x9528),
+    )}),
+    ("view_padding", 0x15773, 1, {}),
+    ("draw_background", 0x15774, 133, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
         (0x15780, 3, 0xc0049), (0x15789, 3, 0xbffab), (0x15792, 3, 0xbfb4b),
         (0x1579b, 3, 0xbffe3), (0x157ad, 3, 0x216f84), (0x157b7, 3, 0xbffe3),
         (0x157c9, 3, 0x216f84), (0x157d3, 3, 0xbfb4f), (0x157e5, 3, 0x216f84),
-        (0x15800, 3, 0xdcc), (0x15818, 3, 0xde8), (0x1583a, 3, 0xcf65c),
-        (0x15841, 3, 0xe00), (0x15859, 3, 0x8be10), (0x15862, 3, 0xe28),
-        (0x15876, 3, 0xbfaf4), (0x15883, 3, 0xbf575), (0x158cf, 3, 0xbfb03),
-        (0x158e1, 3, 0x215c9c), (0x158e8, 3, 0xbfaf7), (0x158f8, 3, 0x8c104),
-        (0x15920, 3, 0xe44), (0x15940, 3, 0x216f6c), (0x15a99, 3, 0x191380),
-        (0x15b15, 3, 0x2044f), (0x15b35, 3, 0x2044b), (0x15b62, 3, 0x191378),
+    )}),
+    ("draw_background_padding", 0x157f9, 3, {}),
+    ("sector_effect_150_draw", 0x157fc, 21, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x15800, 3, 0xdcc),
+    )}),
+    ("sector_effect_150_draw_padding", 0x15811, 3, {}),
+    ("sector_effect_150", 0x15814, 19, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x15818, 3, 0xde8),
+    )}),
+    ("sector_effect_150_padding", 0x15827, 1, {}),
+    ("display_rooms", 0x15828, 1074, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x1583a, 3, 0xcf65c), (0x15841, 3, 0xe00), (0x15859, 3, 0x8be10),
+        (0x15862, 3, 0xe28), (0x15876, 3, 0xbfaf4), (0x15883, 3, 0xbf575),
+        (0x158cf, 3, 0xbfb03), (0x158e1, 3, 0x215c9c), (0x158e8, 3, 0xbfaf7),
+        (0x158f8, 3, 0x8c104), (0x15920, 3, 0xe44), (0x15940, 3, 0x216f6c),
+        (0x15a99, 3, 0x191380), (0x15b15, 3, 0x2044f), (0x15b35, 3, 0x2044b),
+        (0x15b62, 3, 0x191378),
+    )}),
+    ("display_rooms_padding", 0x15c5a, 2, {}),
+    ("locate_the_locator", 0x15c5c, 22, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
         (0x15c60, 3, 0xe64),
     )}),
+    ("locate_the_locator_padding", 0x15c72, 2, {}),
     ("game_spawn", 0x15C74, 2764, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                   for site, obj, target in (
         (0x15ca4, 3, 0xe84), (0x15cd1, 3, 0x2045b), (0x15cda, 3, 0x2045f),
@@ -4596,6 +4624,71 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "update_sector_z": {
+        "get_zs_of_slope_": (1, 0x3dfb5),
+        "inside_": (1, 0x2b442),
+        "_numsectors": (3, 0x217fce),
+        "_sectors": (3, 0x20a068),
+        "_walls": (3, 0x1be568),
+    },
+    "view": {
+        "_sintable": (3, 0x1bd568),
+        "_sprites": (3, 0x191368),
+        "update_sector_z_": (1, 0x5318),
+        "hitscan_": (1, 0x314ef),
+        "_walls": (3, 0x1be568),
+        "get_angle_": (1, 0x2b4fc),
+        "_camera_distance": (3, 0x9524),
+        "_totalclock": (3, 0x216f7c),
+        "_camera_clock": (3, 0x9528),
+    },
+    "draw_background": {
+        "flush_perms_": (1, 0x37f72),
+        "_ready_to_send": (3, 0xc0049),
+        "_record_state": (3, 0xbffab),
+        "_coop": (3, 0xbfb4b),
+        "_multimode": (3, 0xbffe3),
+        "_screen_height": (3, 0x216f84),
+        "_screen_size": (3, 0xbfb4f),
+        "draw_background_content_": (1, 0x1676c),
+    },
+    "sector_effect_150_draw": {
+        "_sector_effect_150_draw_notice": (3, 0xdcc),
+        "print_notice_": (1, 0x4130c),
+    },
+    "sector_effect_150": {
+        "_sector_effect_150_notice": (3, 0xde8),
+        "print_notice_": (1, 0x4130c),
+    },
+    "display_rooms": {
+        "_numplayers": (3, 0xcf65c),
+        "_invalid_player_notice": (3, 0xe00),
+        "print_notice_": (1, 0x4130c),
+        "_players": (3, 0x8be10),
+        "_null_player_notice": (3, 0xe28),
+        "_overhead_on": (3, 0xbfaf4),
+        "_show_help": (3, 0xbf575),
+        "_const_visibility": (3, 0xbfb03),
+        "_visibility": (3, 0x215c9c),
+        "_pause_on": (3, 0xbfaf7),
+        "_invalid_sector_notice": (3, 0xe44),
+        "do_interpolations_": (1, 0x13e7c),
+        "_yxaspect": (3, 0x216f6c),
+        "set_aspect_": (1, 0x37d5d),
+        "_sprites": (3, 0x191368),
+        "view_": (1, 0x5470),
+        "_hit_states": (3, 0x20438),
+        "get_zs_of_slope_": (1, 0x3dfb5),
+        "draw_rooms_": (1, 0x236b2),
+        "animate_sprites_": (1, 0x675c),
+        "draw_masks_": (1, 0x2b895),
+        "restore_interpolations_": (1, 0x13ef0),
+    },
+    "locate_the_locator": {
+        "_locate_the_locator_notice": (3, 0xe64),
+        "print_notice_": (1, 0x4130c),
+    },
+
     "next_counter": {
         "_totalclock": (3, 0x216f7c),
     },
@@ -6320,6 +6413,14 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "update_sector_z": ("/of+", "/5r", "/otexan", "/zp1"),
+    "view": ("/of+", "/5r", "/otexan", "/zp1"),
+    "draw_background": ("/of+", "/5r", "/otexan", "/zp1"),
+    "sector_effect_150_draw": ("/of+", "/5r", "/otexan", "/zp1"),
+    "sector_effect_150": ("/of+", "/5r", "/otexan", "/zp1"),
+    "display_rooms": ("/of+", "/5r", "/otexan", "/zp1"),
+    "locate_the_locator": ("/of+", "/5r", "/otexan", "/zp1"),
+
     "next_counter": ("/of+", "/5r", "/otexan", "/zp1"),
     "start_game_timer": ("/of+", "/5r", "/otexan", "/zp1"),
     "stop_game_timer": ("/of+", "/5r", "/otexan", "/zp1"),
@@ -6525,6 +6626,25 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Retain the original chase-camera stack-slot permutation.
+    "view": (
+        (bytes.fromhex("8955dc"), bytes.fromhex("8955d0")),
+        (bytes.fromhex("894dd8"), bytes.fromhex("894ddc")),
+        (bytes.fromhex("81ea003200008955d0"), bytes.fromhex("81ea003200008955d4")),
+        (bytes.fromhex("8955d46689420c"), bytes.fromhex("8955d86689420c")),
+        (bytes.fromhex("8b45dc8b19"), bytes.fromhex("8b45d08b19")),
+        (bytes.fromhex("8b55d0"), bytes.fromhex("8b55d4")),
+        (bytes.fromhex("8b5dd850"), bytes.fromhex("8b5ddc50")),
+        (bytes.fromhex("8b45dc56"), bytes.fromhex("8b45d056")),
+        (bytes.fromhex("8b55dc8b45c8"), bytes.fromhex("8b55d08b45c8")),
+        (bytes.fromhex("8b55dc"), bytes.fromhex("8b55d0")),
+        (bytes.fromhex("01c68b45d0"), bytes.fromhex("01c68b45d4")),
+        (bytes.fromhex("8b55d8"), bytes.fromhex("8b55dc")),
+        (bytes.fromhex("8b5dd8"), bytes.fromhex("8b5ddc")),
+        (bytes.fromhex("8b45dc"), bytes.fromhex("8b45d0")),
+        (bytes.fromhex("8b55d48b45f4"), bytes.fromhex("8b55d88b45f4")),
+    ),
+
     # Preserve the original frame-counter print argument scheduling.
     "tics": ((bytes.fromhex("8d45e46a01b9ebffffff"),
               bytes.fromhex("b9ebffffff6a018d45e4")),),

@@ -99,6 +99,35 @@ def report(executable):
                 raise ValueError("Multiplayer copy inline attribution no longer matches")
             inline_bytes = len(instructions)
             instruction_body = False
+        if name in ("view", "display_rooms", "draw_background") and instruction_body:
+            if name == "view":
+                expected_bodies = ["imul edx", "shrd eax,edx,16",
+                                   "imul edx", "shrd eax,edx,28",
+                                   "mov edx,eax", "sar edx,16", "shl eax,16", "idiv ebx",
+                                   "test eax,eax", "jns abs_done", "neg eax", "abs_done:"]
+                helper_calls = {"mulscale16": 4, "mulscale28": 3,
+                                "divscale16": 3, "camera_abs": 11}
+                sequences = (("f7ea0facd010", 3), ("f7ea0facd01c", 2),
+                             ("89c2c1fa10c1e010f7fb", 1), ("85c07902f7d8", 10))
+            elif name == "display_rooms":
+                expected_bodies = ["imul edx", "shrd eax,edx,16"]
+                helper_calls = {"mulscale16": 7}
+                sequences = (("f7ea0facd010", 6),)
+            else:
+                expected_bodies = ["imul edx", "idiv ecx"]
+                helper_calls = {"scale_background": 4}
+                sequences = (("f7eaf7f9", 3),)
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            start = image.file_offset(address)
+            if (bodies != expected_bodies
+                    or any(len(re.findall(r"\b" + helper + r"\s*\(", text)) != count
+                           for helper, count in helper_calls.items())
+                    or any(blob[start:start + size].count(bytes.fromhex(sequence)) != count
+                           for sequence, count in sequences)):
+                raise ValueError(f"View inline attribution no longer matches {name}")
+            inline_bytes = sum(len(bytes.fromhex(sequence)) * count
+                               for sequence, count in sequences)
+            instruction_body = False
         uncertain = code_size - replacement_bytes if instruction_body else 0
         generated = code_size - replacement_bytes - uncertain - inline_bytes
         verified_inline += inline_bytes

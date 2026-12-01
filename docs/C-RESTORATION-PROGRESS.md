@@ -1028,3 +1028,42 @@ patches and unattributed pinned objects, is 94.063212%.
 Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
 gives approximately 78 hours remaining if maintained through harder
 routines and pinned objects. The full goal remains active.
+
+## 2026-12-01T14:44:58.493513+00:00 sector lookup, chase camera and room display
+
+Replaced the 2,396-byte game_view block with seven C routines covering 2,381
+bytes and all 55 LE sites; 15 bytes remain explicit alignment spans. The
+NBlood game3.c/PRAGMAS.H adaptation preserves slope-aware sector lookup,
+neighbor-wall and reverse-sector searches, chase-camera hit tests and wall
+sliding, distance recovery, player interpolation, camera takeover, ceiling/
+floor/horizon clipping, visibility/aspect setup and the draw sequence. Deer
+keeps its background-content call and three diagnostic-only entry points.
+
+get_zs_of_slope requires a full-width sector parameter: short introduces
+extra truncations and changes allocation throughout update_sector_z. Room
+display uses the measured 1,571-byte player and 71-byte hit-state records.
+Floor/ceiling fields are offsets 19/23 in the latter. Empty EDI/EDX identities
+retain the duplicated maximum expression and final smoothing assignment;
+these emit no instructions. The complete 1,074-byte display body matches
+without byte patches.
+
+The chase camera has exact instructions except fifteen stack displacement
+bytes. Alternate declaration orders, int/long types, a positive-sector outer
+branch and empty parameter/local register identities fail to recover the
+original slot permutation. Fifteen ordered, unique instruction guards retain
+those operand values, conservatively accounting 67 replacement bytes. No
+relocation or inline instruction overlaps a guard. Ordinary C absolute-value
+expressions give 811 versus 771 bytes; the reference pragma helpers recover
+the original body. Verified inline attribution is 100 camera bytes, 36 room
+interpolation bytes and 12 background scaling bytes. These 148 bytes remain
+in the assembly upper bound; compiler gain is 2,166 bytes.
+
+The full windowless DOSBox Staging build verifies the original 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler process exited
+and gameplay smoke was skipped. Compiler lower bound is now 32,806 of
+516,104 bytes. Whole-scope assembly upper bound, including inline, guarded
+patches and unattributed pinned objects, is 93.643529%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+gives approximately 76 hours remaining if maintained through harder
+routines and pinned objects. The full goal remains active.

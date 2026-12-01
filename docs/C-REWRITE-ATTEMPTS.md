@@ -573,3 +573,33 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   overlaps the guard. The other 32 display functions match directly.
 - Full executable SHA/fixup gate and 20 regressions pass. Evidence:
   work/text-probe/ and work/display-probe/. Total compiler gain 3,560 bytes.
+
+## 2026-12-01 sector lookup and camera/view
+
+- Watcom 10.5 /of+ /5r /otexan /zp1: get_zs_of_slope's first argument
+  must be int/long, not short. This restores all 341 update_sector_z bytes
+  from an initial 365-byte candidate. Preserve the reference do/while wall
+  traversal, including its original zero-wall behavior.
+- Hit-state floorz/ceilingz are at 19/23 with a 71-byte stride. In room
+  display, a direct min(max(ratio,0),65536) gives 1,072 versus 1,074 bytes.
+  An empty fog-in-CX identity perturbs later interpolation allocation. An
+  inner maximum-in-EDI identity fixes the compare but forces a redundant
+  true-arm assignment; wrapping the result in an EDX identity retains it.
+  Use an explicit ternary whose comparison alone binds EDI and whose true
+  arm repeats the ordinary maximum expression; bind the final result EDX.
+  The complete 1,074-byte body then matches without patches.
+- C macro absolute values produce an 811-byte chase camera. Original
+  PRAGMAS.H abs/mulscale/divscale helpers give 771 bytes, differing only in
+  fifteen EBP-relative slot operands. int/long substitutions do not help.
+  Moving the sprite declaration, reordering long/short declarations and
+  moving nz initialization perturb other slots/code. An outer positive-sector
+  branch gives 769 bytes and changes hit-wall scheduling. Empty identities
+  for vx, vz, both, nz, sprite pointer and nz+sprite pointer give 762-777 bytes
+  and fail. Retain the original negative-sector early return candidate.
+- Fifteen ordered unique guards cover 67 bytes and change only fifteen
+  displacement bytes. No OMF fixup or inline kernel overlaps them. Inline
+  accounting verifies ten abs kernels, three mulscale16, two mulscale28 and
+  one merged divscale16 in view (100 bytes); six mulscale16 in display_rooms
+  (36); three scale kernels in draw_background (12). Compiler gain 2,166.
+- Full executable SHA/fixup gate and 20 regressions pass. Evidence:
+  work/view-probe/. Remaining stack-slot and inline reductions stay open.
