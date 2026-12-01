@@ -88,7 +88,7 @@ CODE = (
         0x10DB2: (7, 16, 3, 0xBF918), 0x10DBC: (7, 0, 3, 0x278),
     }),
     ("read_save_names_padding", 0x10DED, 3, {}),
-    ("read_setup", 0x10E08, 1860, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+    ("read_setup", 0x10E08, 1859, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                   for site, obj, target in (
         (0x10e17, 1, 0x10), (0x10e1c, 3, 0x94a0), (0x10e30, 3, 0x94a0),
         (0x10e35, 3, 0x5d8), (0x10e57, 3, 0xc0058), (0x10e5d, 3, 0xc0054),
@@ -168,6 +168,7 @@ CODE = (
         (0x11506, 3, 0xc0050), (0x11510, 3, 0xc0050), (0x1151b, 3, 0x9520),
         (0x1152e, 3, 0xc0050), (0x11539, 3, 0x9520),
     )}),
+    ("read_setup_padding", 0x1154B, 1, {}),
     ("write_setup", 0x1154C, 805, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                    for site, obj, target in (
         (0x11556, 3, 0x9520), (0x11564, 3, 0x660), (0x11569, 3, 0x668),
@@ -4074,6 +4075,136 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "read_setup": {
+        "_data_624": (3, 0x624),
+        "_data_bfa74": (3, 0xBFA74),
+        "_data_658": (3, 0x658),
+        "_data_bfb2f": (3, 0xBFB2F),
+        "_data_660": (3, 0x660),
+        "_data_bf9f4": (3, 0xBF9F4),
+        "_data_678": (3, 0x678),
+        "_data_bffcb": (3, 0xBFFCB),
+        "_data_684": (3, 0x684),
+        "_data_bfb2b": (3, 0xBFB2B),
+        "_data_68c": (3, 0x68C),
+        "_data_bfb33": (3, 0xBFB33),
+        "_data_694": (3, 0x694),
+        "_data_c0080": (3, 0xC0080),
+        "_data_6a0": (3, 0x6A0),
+        "_data_c0064": (3, 0xC0064),
+        "_data_6ac": (3, 0x6AC),
+        "_data_c0070": (3, 0xC0070),
+        "_data_6bc": (3, 0x6BC),
+        "_data_bffb3": (3, 0xBFFB3),
+        "_data_6c8": (3, 0x6C8),
+        "_data_bfb4f": (3, 0xBFB4F),
+        "_data_6d4": (3, 0x6D4),
+        "_data_bfb53": (3, 0xBFB53),
+        "_data_6e0": (3, 0x6E0),
+        "_data_6e4": (3, 0x6E4),
+        "_data_bfb57": (3, 0xBFB57),
+        "_data_700": (3, 0x700),
+        "_data_c00b8": (3, 0xC00B8),
+        "_data_71c": (3, 0x71C),
+        "_data_c00b4": (3, 0xC00B4),
+        "_data_734": (3, 0x734),
+        "_data_c00a0": (3, 0xC00A0),
+        "_data_740": (3, 0x740),
+        "_data_c00a4": (3, 0xC00A4),
+        "_data_74c": (3, 0x74C),
+        "_data_c0058": (3, 0xC0058),
+        "_data_758": (3, 0x758),
+        "_data_c0054": (3, 0xC0054),
+        "_data_764": (3, 0x764),
+        "_data_c005c": (3, 0xC005C),
+        "_data_770": (3, 0x770),
+        "_data_c0060": (3, 0xC0060),
+        "_data_77c": (3, 0x77C),
+        "_data_c00a8": (3, 0xC00A8),
+        "_data_78c": (3, 0x78C),
+        "_data_c00ac": (3, 0xC00AC),
+        "_data_798": (3, 0x798),
+        "_data_c00b0": (3, 0xC00B0),
+        "_data_7a4": (3, 0x7A4),
+        "_data_c0068": (3, 0xC0068),
+        "_data_7ac": (3, 0x7AC),
+        "_data_c0074": (3, 0xC0074),
+        "_data_7b4": (3, 0x7B4),
+        "_data_bfffb": (3, 0xBFFFB),
+        "_data_838": (3, 0x838),
+        "_data_c006c": (3, 0xC006C),
+        "_data_844": (3, 0x844),
+        "_data_8c36a": (3, 0x8C36A),
+        "_data_850": (3, 0x850),
+        "_data_7c0": (3, 0x7C0),
+        "_data_c0084": (3, 0xC0084),
+        "_data_7d0": (3, 0x7D0),
+        "_data_c0088": (3, 0xC0088),
+        "_data_7dc": (3, 0x7DC),
+        "_data_c008c": (3, 0xC008C),
+        "_data_7f0": (3, 0x7F0),
+        "_data_c0090": (3, 0xC0090),
+        "_data_7fc": (3, 0x7FC),
+        "_data_c0094": (3, 0xC0094),
+        "_data_80c": (3, 0x80C),
+        "_data_c009c": (3, 0xC009C),
+        "_data_818": (3, 0x818),
+        "_data_c007c": (3, 0xC007C),
+        "_data_828": (3, 0x828),
+        "_sound": (3, 0xC0058),
+        "_music": (3, 0xC0054),
+        "_voice": (3, 0xC005C),
+        "_ambience": (3, 0xC0060),
+        "_effects_volume": (3, 0xC00A0),
+        "_music_volume": (3, 0xC00A4),
+        "_reverse_stereo": (3, 0xC007C),
+        "_initial_aim": (3, 0x8C36A),
+        "_settings": (3, 0xBF9F4),
+        "file_exists_": (1, 0x4DEFC),
+        "load_script_": (1, 0x4B1EC),
+        "get_string_": (1, 0x4BA40),
+        "find_option_": (1, 0x4A7E0),
+        "copy_option_": (1, 0x4A6FA),
+        "append_extension_": (1, 0x4E403),
+        "get_number_": (1, 0x4BBF8),
+        "format_key_": (1, 0x4D8CC),
+        "clear_mappings_": (1, 0x4CBC0),
+        "read_keys_": (1, 0x47C),
+        "setup_mouse_": (1, 0x584),
+        "setup_joystick_": (1, 0xA58),
+        "setup_gamepad_": (1, 0x84C),
+        "_setup_path": (3, 0x94A0),
+        "_script_handle": (3, 0xC0050),
+        "_config_source": (3, 0x278),
+        "_controls": (3, 0x450),
+        "_comm_setup": (3, 0x618),
+        "_screen_setup": (3, 0x668),
+        "_sound_setup": (3, 0x728),
+        "_misc_setup": (3, 0x6F0),
+        "_controller_type": (3, 0xC0078),
+        "_setup_read": (3, 0x9520),
+        "_missing_setup_message": (3, 0x5D8),
+        "_map_path": (3, 0x95B8),
+        "_chat_macros": (3, 0xBF788),
+        "_player_name": (3, 0xBFFFF),
+        "_argument_vector": (3, 0xABC8),
+        "_name_option": (3, 0x630),
+        "_map_option": (3, 0x638),
+        "_map_extension": (3, 0x63C),
+        "_map_message": (3, 0x644),
+        "_choice_format": (3, 0x70C),
+        "_text_buffer": (3, 0x8BCC0),
+        "_data_bfb3b": (3, 0xBFB3B),
+        "_data_6f8": (3, 0x6F8),
+        "SET_FORMAT_CONTEXT": (1, 0x4AB32),
+        "SET_INDEX_CONTEXT": (1, 0x4D849),
+        "_setup_error": (1, 0x4A77C),
+        "_print_message": (1, 0x4AC04),
+        "_execution_count": (3, 0xBFB37),
+        "_weapon_order": (3, 0xBFB5B),
+        "_reader_macro_template": (1, 0x10),
+        "_reader_dispatch_table": (1, 0xDF0),
+    },
     "write_setup": {
         "_setup_read": (3, 0x9520),
         "_script_handle": (3, 0xc0050),
@@ -4558,6 +4689,7 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "read_setup": ("/of+", "/5r", "/otexan", "/zp1"),
     "write_setup": ("/of+", "/5r", "/otexan", "/zp1"),
     "cache_display": ("/of+", "/5r", "/otexan"),
     "read_save_names": ("/of+", "/5r", "/otexan"),
@@ -4615,6 +4747,14 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    "read_setup": (
+        # Keep the name-option index in EDX and load argv through EAX.
+        # The equivalent compiler sequence is one byte shorter; the enclosing
+        # short branch and all later OMF sites follow the restored length.
+        (bytes.fromhex("74 23 68 2b 02 00 00 8b 15 00 00 00 00 b9 00 00 00 00 bb 0d 00 00 00 8b 54 82 04"),
+         bytes.fromhex("74 24 68 2b 02 00 00 89 c2 a1 00 00 00 00 b9 00 00 00 00 bb 0d 00 00 00 8b 54 90 04"),
+         {9: 10, 14: 15}),
+    ),
     # Reproduce the original masked aim-byte argument and loop initialization.
     # Every moved external operand, including the relative call, is remapped.
     "write_setup": (
@@ -6340,6 +6480,55 @@ def apply_c_code_patches(name, code, omf_fixups):
     return code, omf_fixups
 
 
+def split_read_setup_data(code, omf_fixups, externals, sections, publics):
+    """Bind the reader's compiler-generated template and table to pinned data.
+
+    The name-option patch adds one byte before every switch target. OMF table
+    addends refer to the unpatched section; validate their final placements
+    against the same dispatch data emitted by data_spans().
+    """
+    segment = next(index for index, section in enumerate(sections)
+                   if section and section["cls"] == "CODE")
+    if publics != [(segment, 40, "read_setup_")]:
+        raise ValueError("Unexpected setup reader function placement")
+    if code[:16] != b"RedneckMacro# \0\x90":
+        raise ValueError("Unexpected setup reader macro template")
+    table = next(row for row in data_spans() if row[0] == "device_dispatch_table")
+    expected_targets = struct.unpack("<6I", table[2])
+    table_fixups = [fix for fix in omf_fixups if fix.offset < 40]
+    if [fix.offset for fix in table_fixups] != list(range(16, 40, 4)):
+        raise ValueError("Unexpected setup reader table fixup sites")
+    for fix, expected in zip(table_fixups, expected_targets):
+        if (fix.target != (0, segment) or fix.relative or fix.location != 9
+                or fix.width != 4):
+            raise ValueError("Unexpected setup reader table fixup kind")
+        raw = struct.unpack_from("<I", code, fix.offset)[0] + fix.displacement
+        # 0xe08 is the function's LE object offset; 40 is its OMF origin.
+        if 0xE08 + raw - 40 + 1 != expected:
+            raise ValueError("Unexpected setup reader table target")
+    code = bytearray(code)
+    externals = list(externals)
+    bindings = {0: "_reader_macro_template", 16: "_reader_dispatch_table"}
+    adjusted = []
+    local_sites = []
+    for fix in omf_fixups:
+        if fix.offset < 40:
+            continue
+        if fix.target[0] == 0:
+            raw = struct.unpack_from("<I", code, fix.offset)[0] + fix.displacement
+            if (fix.target != (0, segment) or fix.relative or fix.location != 9
+                    or fix.width != 4 or raw not in bindings):
+                raise ValueError("Unexpected setup reader local data reference")
+            local_sites.append((fix.offset, raw))
+            externals.append(bindings[raw])
+            struct.pack_into("<I", code, fix.offset, 0)
+            fix = replace(fix, target=(2, len(externals) - 1), displacement=0)
+        adjusted.append(replace(fix, offset=fix.offset - 40))
+    if local_sites != [(55, 0), (1813, 16)]:
+        raise ValueError("Unexpected setup reader local data sites")
+    return bytes(code[40:]), adjusted, externals
+
+
 def verify(image, nasm, output, generated_fixups=None, *, collect=None,
            c_compiler=DEFAULT_C_COMPILER, c_runner=DEFAULT_C_RUNNER, dosbox=DEFAULT_DOSBOX):
     output.mkdir(parents=True, exist_ok=True)
@@ -6359,6 +6548,9 @@ def verify(image, nasm, output, generated_fixups=None, *, collect=None,
             code, omf_fixups, padding = split_c_padding(
                 name, code, omf_fixups, sections, publics)
             code, omf_fixups = apply_c_code_patches(name, code, omf_fixups)
+            if name == "read_setup":
+                code, omf_fixups, externals = split_read_setup_data(
+                    code, omf_fixups, externals, sections, publics)
             payload = link_c_span(name, address, code, omf_fixups, externals, fixups)
             payload += padding
         else:

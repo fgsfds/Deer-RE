@@ -427,3 +427,36 @@ Whole-program assembly upper bound remains
 unattributed objects. Cumulative rate extrapolation is now approximately
 179 hours, including this compiler/binder investigation time and
 assuming the same rate applies to harder code and pinned objects.
+
+## 2026-12-01T11:30:16.157114+00:00 setup reader
+
+Restored CONFIG_ReadSetup in C using the NBlood/Redneck-Rampage-RE
+reference and Deer-specific offsets, settings, command-line overrides and
+controller cases. All 1,859 instruction bytes and 230 LE fixups match.
+The final one-byte NOP remains a separate alignment span.
+
+Watcom /of+ /5r /otexan /zp1 reproduces defaults scheduling when the script
+loader's register-preservation contract is declared accurately. A guarded
+27-to-28-byte name-option adjustment keeps the index in EDX and argv in
+EAX, restores its enclosing short branch, and remaps two absolute operands.
+The script, audio and control reads, weapon-choice defaults and loop,
+map-extension scan and complete switch otherwise come from the compiler.
+
+The generated 16-byte macro template and six-entry table are checked before
+being bound to the existing data spans. The table targets account for the
+one-byte instruction adjustment; unexpected target sites, kinds, placements
+or local references are rejected. Four regression tests cover valid binding,
+data mutations, internal-reference mutations and operand remapping.
+
+The current-source production build passed under windowless DOSBox Staging:
+833,363 bytes, SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298.
+The compiler process exited; gameplay smoke was skipped as requested.
+Attribution adds 1,831 compiler-origin bytes and conservatively counts all
+28 replacement bytes as authored instructions. No inline assembly was added.
+
+Whole scope remains 516,104 bytes; compiler lower bound is
+7,826 bytes. Assembly upper bound, including inline,
+patches and unattributed objects, is 98.483639%.
+From the 09:54:53 UTC baseline, cumulative elapsed-time extrapolation projects
+about 139 hours remaining, assuming the observed rate continues through harder
+code and pinned objects. This is a rate projection, not a completion promise.
