@@ -1865,3 +1865,25 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   Evidence: work/player-move-probe/process_player_input.c/.pkl, original.bin/.lst,
   qualification.log, qualified-process_player_input.pkl,
   negative-guard-probes.log, negative-inline-probes.log and acceptance.log.
+
+## Trophy recording, score files and rankings: qualified C
+
+- Restore ten routines, 2,093 bytes / 134 LE sites, from the original Deer
+  instructions using /4r /s /or /of+ /5r /otexan /zp1. Six match directly;
+  four retain 18 guarded instruction regions totaling 351 output bytes
+  (maximum 77), with no operand copies/folds. Credit 1,742 compiler bytes.
+- Direct sprite indexing retains absolute sprite-field relocation identities.
+  A cached sprite pointer lost those references; reject it rather than hiding
+  that mismatch. Read/write ABI clobbers include EAX/EBX/EDX. The record-copy
+  helper writes only four score bytes plus three initials, but ranking slots
+  and stack temporaries retain the original 15-byte structure size.
+- Preserve unsigned high-score comparisons, the 91-byte persistence block,
+  existing error paths, the 20-hit limit, per-tile eligibility and arithmetic,
+  score counters and notices. Keep species names tied to tile IDs.
+- Keep 10 alignment bytes separate and remaining trophy_render.asm at 0x53e37;
+  all 7,044 aggregate bytes and LE identities remain contiguous/registered.
+  Mutated/duplicate guard preimages reject (36 probes). Full original size,
+  SHA-256 and relocation acceptance passes, as do all 42 regressions.
+  Compiler exited; gameplay smoke skipped. Evidence: work/trophy-probe/
+  original.bin/.lst, qualification.log, negative-guard-probes.log,
+  integrated-spans.pkl, remaining.bin, acceptance.log and attribution.json.
