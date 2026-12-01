@@ -232,3 +232,25 @@ code_629c5 emitted 148 bytes and lacked the expected relocation at 0x629cd.
 These trials do not justify changing their accepted flags. Next isolate the
 specific frame or allocation difference for each routine before widening
 compiler options again.
+
+## Setup reader controller dispatch at 0x114ee
+
+The upstream CONFIG_ReadSetup structure matches the startup/defaults, chat
+macros, overrides, settings and controller dispatch seen in Deer. The pinned
+six-entry table maps controller values 1 through 6 to mouse-only,
+joystick-only, mouse-plus-joystick, gamepad, joystick-only and joystick-only.
+The corresponding target offsets are 0x14f9, 0x150f, 0x1505, 0x152d,
+0x150f and 0x150f in LE object 1.
+
+An isolated switch with /4r /s /or /of+ /5r /otexan /bt=dos emits 116 bytes,
+including a 24-byte CODE-prefix table. Its internal OMF fixups exposed a binder
+error: the addend was applied twice while the placed CODE origin was omitted.
+The binder now uses the placed origin once and rejects other unbound segments.
+The complete fragment and its six table targets qualify with the repaired
+binder at a test placement.
+
+The production reader still uses assembly. Next compile its complete C body
+and bind the generated table separately at the original 0x10df0 location,
+guarding each slot target and the jump operand. The isolated fragment does
+not establish a full-reader byte match. Preserve source and layout evidence
+under ignored work/read-setup-probe/.

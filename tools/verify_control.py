@@ -6249,8 +6249,10 @@ def link_c_span(name, address, payload, omf_fixups, externals, expected_fixups):
                 raise ValueError(f"Unbound C external {symbol} in {name}")
             target_object, target_offset = bindings[externals[index]]
         elif fix.target[0] == 0:
+            if fix.target[1] != fix.segment:
+                raise ValueError(f"Unsupported C target segment in {name}")
             target_object = source_object
-            target_offset = addend
+            target_offset = address - OBJECTS[source_object - 1].base
         else:
             raise ValueError(f"Unsupported C relocation target in {name}")
 

@@ -408,3 +408,22 @@ bound including inline, patches and unattributed objects is
 98.838412%. Baseline gain is 4002 bytes.
 Cumulative elapsed-time extrapolation projects about 167 hours,
 assuming the observed rate continues through harder code and pinned objects.
+
+## 2026-12-01T11:18:57+00:00 setup-reader groundwork
+
+Corrected internal CODE fixup placement in the C binder. Absolute references
+now include the placed segment origin exactly once, and relative references
+resolve against the actual code placement. Other target segments require
+explicit support. Three regressions cover absolute placement, relative
+resolution without a loader fixup, and rejection of an unsupported segment.
+The six-entry controller dispatch probe qualifies with this binder.
+
+The current full executable passed under windowless DOSBox Staging and its
+runner exited. No production routine moved to C in this checkpoint. The full
+setup reader remains assembly pending separate switch-table placement.
+
+Whole-program assembly upper bound remains
+98.838412%, including inline, patches and
+unattributed objects. Cumulative rate extrapolation is now approximately
+179 hours, including this compiler/binder investigation time and
+assuming the same rate applies to harder code and pinned objects.
