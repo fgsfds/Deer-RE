@@ -1598,3 +1598,37 @@ Source and disassembly probes remain under work/level-helpers-probe/.
 - Evidence: work/runtime-execute-probe/qualify_parser.py,
   parser-normalized.pkl, qualified-parser.pkl, qualify-parser.log,
   parser-negative-probes.txt, parser-acceptance.log and parser-attribution.json.
+
+## 2026-12-01 main actor movement qualification
+
+- Watcom 10.5 /of+ /5r /otexan /zp1; resume the complete Deer-adapted
+  gamedef2.c draft. Freeze 0x1d43c/3,240 bytes/170 LE sites. The initial
+  int-return move_sprite draft still emits 3,272 bytes and two separate
+  sector trace calls; preserve the original single shared trace tail with
+  explicit C sector offset/tag variables and goto. The shared candidate
+  emits 3,205 and qualifies with 1,322 guarded bytes, maximum 133.
+- Bounded classification lifetime probe: short identity with parm DI,
+  result DI emits 3,220 and qualifies with 1,217 guarded bytes. Parm EDI,
+  result DI emits 3,223 and requires 1,224. Keep DI/DI, modify exact [],
+  nomemory; there are no instructions. This retains the actual 16-bit
+  badguy result and never treats upper EAX garbage as a boolean value.
+  The earlier full-register boolean warning remains applicable.
+- Forty-six guards retain complete original instructions and every OMF
+  operand explicitly. One copied absolute external operand restores a
+  compiler-eliminated load, preserving full identity/addend; no operands
+  are folded. A small final guard becomes ambiguous after an earlier
+  replacement. Extend it through one preceding complete instruction;
+  uniqueness must hold sequentially after earlier replacements as well
+  as against the original compiler payload. Final maximum remains 133.
+- Remove the unused inline abs declaration and prove that CODE/fixups/
+  externals remain identical. The remaining two sign kernels are eight
+  bytes each, and two CL multiply/shift kernels are five bytes each.
+  Verify all quoted bodies, calls and sequences: 26 inline bytes. The
+  classification identity's exact empty pragma is independently checked.
+  Credit 1,997 compiler bytes; all 1,217 guarded bytes remain assembly
+  attribution. Span addresses/size/LE inventory do not change.
+- All 3,240 bytes and 170 LE sites qualify. Full size/SHA/LE acceptance,
+  all 42 regressions and 92 changed/duplicate guard-preimage probes pass.
+  Compiler exited; gameplay smoke skipped. Evidence:
+  work/actor-move-final/move_class_di.c/.pkl, qualified-move_class_di.pkl,
+  qualification-move_class_di.log, negative-probes.txt and acceptance.log.

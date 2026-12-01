@@ -2167,3 +2167,48 @@ at 75% consumed / 25% remaining; the user's pause threshold was not reached.
 Evidence: work/runtime-execute-probe/parser-normalized.pkl,
 qualified-parser.pkl, qualify-parser.log, parser-negative-probes.txt,
 parser-acceptance.log and parser-attribution.json.
+
+## 2026-12-01T22:06:59.380924+00:00 actor movement
+
+Restored move_actor at 0x1d43c in C, preserving all 3,240 bytes and 170 LE
+sites. The active NBlood gamedef2.c reference remains pinned revision
+4109fb04260eaaddf9ccfcd5ef42bcd355b5f353. Deer-specific flag steering,
+jump/wind-up timing, predictive facing, position updates, dead-actor shading,
+vertical clamps, player friction, movement cadence, water/boat speed rules
+and wall/sector collision recovery follow the original instructions.
+Both collision paths share the original sector trace/floor-store tail.
+
+The unhinted shared-tail source emits 3,205 versus 3,240 original bytes and
+qualifies with 1,322 guarded bytes. A zero-instruction short identity keeps
+actor classification in DI: parm DI/value DI gives 3,220 and 1,217 guarded
+bytes; parm EDI/value DI gives 3,223 and 1,224 guarded bytes. Retain the
+short DI form. badguy returns AX only; its upper EAX bits are not a boolean
+result. The source and attribution check the identity's exact empty ABI.
+Removing the unused absolute-value helper leaves CODE/fixups/externals
+unchanged and avoids claiming an unused inline kernel.
+
+Forty-six unique complete-instruction guards cover register choices,
+frame slots, equivalent address arithmetic and load scheduling. Maximum
+133 bytes. One absolute operand is copied from an identical retained
+input operand to restore an original load removed by compiler CSE;
+no operands are folded. All 92 changed/duplicate preimage probes reject.
+The two sign and two variable-shift multiply helpers contain 26 verified
+inline bytes; quoted bodies, source call counts and emitted sequences
+are checked independently. Compiler-origin credit: 1,997 bytes.
+
+The full windowless DOSBox Staging build verifies 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 42 regressions pass. The compiler exited;
+gameplay smoke was skipped. Compiler lower bound is now
+108,506 of 514,324 code-bearing bytes;
+whole assembly upper bound including inline, guards and unattributed
+pinned objects is 78.903182%.
+
+Cumulative measured-rate projection from the actual 09:54:53 UTC /
+1,993-byte baseline is approximately 46 hours remaining if sustained through
+harder routines and pinned objects. Previous checkpoint: 21:57:04.780145
+UTC / 106,509 compiler bytes / approximately 47 hours. Weekly usage was
+checked at 76% consumed / 24% remaining, outside the user's pause range.
+The goal remains active. Evidence: work/actor-move-final/move_class_di.c/.pkl,
+qualified-move_class_di.pkl, qualification-move_class_di.log,
+negative-probes.txt, acceptance.log and attribution.json.

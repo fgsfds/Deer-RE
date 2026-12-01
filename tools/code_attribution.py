@@ -409,6 +409,24 @@ def report(executable):
                 raise ValueError("Runtime interpreter inline attribution no longer matches")
             inline_bytes = sum(len(sequence) * count for sequence, count in sequences)
             instruction_body = False
+        if name == "move_actor" and instruction_body:
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            start = image.file_offset(address)
+            sequences = ((bytes.fromhex("01db19c039d81400"), 2),
+                         (bytes.fromhex("f7ea0fadd0"), 2))
+            identity = (r"#pragma\s+aux\s+classification\s*=\s*parm\s+nomemory\s*"
+                        r"\[di\]\s*value\s*\[di\]\s*modify\s+exact\s*\[\s*\]\s*;")
+            if (bodies != ["add ebx,ebx", "sbb eax,eax", "cmp eax,ebx", "adc al,0",
+                           "imul edx", "shrd eax,edx,cl"]
+                    or not re.search(identity, text)
+                    or len(re.findall(r"\bclassification\s*\(", text)) != 2
+                    or any(len(re.findall(r"\b" + helper + r"\s*\(", text)) != 3
+                           for helper in ("actor_sign", "mulscale"))
+                    or any(blob[start:start + size].count(sequence) != count
+                           for sequence, count in sequences)):
+                raise ValueError("Actor movement inline attribution no longer matches")
+            inline_bytes = sum(len(sequence) * count for sequence, count in sequences)
+            instruction_body = False
         uncertain = code_size - replacement_bytes if instruction_body else 0
         generated = code_size - replacement_bytes - uncertain - inline_bytes
         verified_inline += inline_bytes
