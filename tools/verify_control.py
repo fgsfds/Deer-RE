@@ -764,7 +764,7 @@ CODE = (
         (0x1666f, 3, 0x19136c), (0x166e2, 3, 0xbfb4b), (0x166f0, 3, 0xbffe3),
     )}),
     ("spawn_padding", 0x16734, 12, {}),
-    ("animate_sprites", 0x16740, 2176, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+    ("animate_sprites", 0x16740, 2164, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                        for site, obj, target in (
         (0x16740, 1, 0x6bba), (0x16744, 1, 0x6be6), (0x16748, 1, 0x6be6),
         (0x1674c, 1, 0x6c25), (0x16750, 1, 0x6cf1), (0x16754, 1, 0x6c6d),
@@ -791,6 +791,7 @@ CODE = (
         (0x16f44, 3, 0x1fe570), (0x16f4b, 3, 0x1fe578), (0x16f51, 3, 0x216f78),
         (0x16f73, 3, 0x20447), (0x16f83, 3, 0x20a080), (0x16f9e, 3, 0x216f78),
     )}),
+    ("animate_sprites_padding", 0x16fb4, 12, {}),
     ("game_startup", 0x16FC0, 1724, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                    for site, obj, target in (
         (0x16fc4, 3, 0xebc), (0x16ffd, 3, 0xbfb33), (0x17003, 3, 0xbf570),
@@ -4631,6 +4632,29 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "animate_sprites": {
+        '_sprites': (3, 1643368),
+        '_hit_states': (3, 132152),
+        '_sectors': (3, 2138216),
+        '_actor_scripts': (3, 533120),
+        '_players': (3, 572944),
+        '_view_player': (3, 783714),
+        '_temp_sprites': (3, 2090344),
+        '_sprite_sort_count': (3, 2191224),
+        '_shaded_sector': (3, 813136),
+        '_tilesizx': (3, 1560296),
+        '_display_mirror': (3, 786500),
+        '_numsectors': (3, 2195406),
+        '_shadows': (3, 785199),
+        '_animation_trace': (3, 3744),
+        '_source_name': (3, 3764),
+        'animation_notice_': (1, 267272),
+        'hunt_notice_': (1, 303696),
+        'get_angle_': (1, 177404),
+        'badguy_': (1, 18452),
+        'debug_copy_': (1, 321963),
+    },
+
     "egs": {
         "insert_sprite_": (1, 0x30d50),
         "_sprite_limit_error": (3, 0xe84),
@@ -6456,6 +6480,7 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "animate_sprites": ("/of+", "/5r", "/otexan", "/zp1"),
     "egs": ("/of+", "/5r", "/otexan", "/zp1"),
     "wall_switch_check": ("/of+", "/5r", "/otexan", "/zp1"),
     "spawn": ("/of+", "/5r", "/otexan", "/zp1"),
@@ -6673,6 +6698,56 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Original stack slots; each guard changes one EBP displacement.
+    "animate_sprites": (
+        (bytes.fromhex("8955d4"), bytes.fromhex("8955c8")),
+        (bytes.fromhex("66895de0"), bytes.fromhex("66895dec")),
+        (bytes.fromhex("894dc4"), bytes.fromhex("894dd0")),
+        (bytes.fromhex("8945dc0f"), bytes.fromhex("8945d40f")),
+        (bytes.fromhex("c28b55dc"), bytes.fromhex("c28b55d4")),
+        (bytes.fromhex("0066895dec"), bytes.fromhex("0066895de0")),
+        (bytes.fromhex("8b5dc4"), bytes.fromhex("8b5dd0")),
+        (bytes.fromhex("668945e4"), bytes.fromhex("668945e8")),
+        (bytes.fromhex("e88b45e2"), bytes.fromhex("e88b45e6")),
+        (bytes.fromhex("8b45c4"), bytes.fromhex("8b45d0")),
+        (bytes.fromhex("8b5de2"), bytes.fromhex("8b5de6")),
+        (bytes.fromhex("8b4de2"), bytes.fromhex("8b4de6")),
+        (bytes.fromhex("668945f4"), bytes.fromhex("668945e4")),
+        (bytes.fromhex("8945d0"), bytes.fromhex("8945c4")),
+        (bytes.fromhex("5e8b45d4"), bytes.fromhex("5e8b45c8")),
+        (bytes.fromhex("168b45f2"), bytes.fromhex("168b45e2")),
+        (bytes.fromhex("85000000008b471ac1f8108945dc"), bytes.fromhex("85000000008b471ac1f8108945d4"), {1: 1}),
+        (bytes.fromhex("d48b55dc"), bytes.fromhex("d48b55d4")),
+        (bytes.fromhex("d48b45de"), bytes.fromhex("d48b45ea")),
+        (bytes.fromhex("8b55de"), bytes.fromhex("8b55ea")),
+        (bytes.fromhex("0100008b45d4"), bytes.fromhex("0100008b45c8")),
+        (bytes.fromhex("c88b570429c28b072b45cce8000000008b571a98c1fa108945dc"), bytes.fromhex("c88b570429c28b072b45cce8000000008b571a98c1fa108945d4"), {12: 12}),
+        (bytes.fromhex("d48d82800c00002b45dc"), bytes.fromhex("d48d82800c00002b45d4")),
+        (bytes.fromhex("008b45d4"), bytes.fromhex("008b45c8")),
+        (bytes.fromhex("c745dcaa000000"), bytes.fromhex("c745d4aa000000")),
+        (bytes.fromhex("f77ddc"), bytes.fromhex("f77dd4")),
+        (bytes.fromhex("8945dc8b"), bytes.fromhex("8945d48b")),
+        (bytes.fromhex("8b55dc"), bytes.fromhex("8b55d4")),
+        (bytes.fromhex("8b45de"), bytes.fromhex("8b45ea")),
+        (bytes.fromhex("8b45d4"), bytes.fromhex("8b45c8")),
+        (bytes.fromhex("8945dc"), bytes.fromhex("8945d4")),
+        (bytes.fromhex("2b45dc"), bytes.fromhex("2b45d4")),
+        (bytes.fromhex("8b55d0"), bytes.fromhex("8b55c4")),
+        (bytes.fromhex("8955e8"), bytes.fromhex("8955f4")),
+        (bytes.fromhex("8b4de8"), bytes.fromhex("8b4df4")),
+        (bytes.fromhex("da8b45e2"), bytes.fromhex("da8b45e6")),
+        (bytes.fromhex("008b45e2"), bytes.fromhex("008b45e6")),
+        (bytes.fromhex("8b5df4"), bytes.fromhex("8b5de4")),
+        (bytes.fromhex("318b45f2"), bytes.fromhex("318b45e2")),
+        (bytes.fromhex("8b45f2"), bytes.fromhex("8b45e2")),
+        (bytes.fromhex("8945c8"), bytes.fromhex("8945dc")),
+        (bytes.fromhex("dc8b55c8"), bytes.fromhex("dc8b55dc")),
+        (bytes.fromhex("8b55c8"), bytes.fromhex("8b55dc")),
+        (bytes.fromhex("038b45e2"), bytes.fromhex("038b45e6")),
+        (bytes.fromhex("66ff45ec"), bytes.fromhex("66ff45e0")),
+        (bytes.fromhex("e08b45ea"), bytes.fromhex("e08b45de")),
+    ),
+
     # Keep the original source-index copy before the independent tile spill.
     "spawn": ((bytes.fromhex("668955ec89c6"),
                bytes.fromhex("89c6668955ec")),),

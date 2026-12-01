@@ -35,7 +35,18 @@ def report(executable):
             data += size
             continue
         data += padding
-        code_size = size - padding
+        embedded_data = 0
+        if name == "animate_sprites":
+            # Watcom places its seven-way switch table before the function.
+            table = b"".join(target.to_bytes(4, "little") for target in
+                             (0x6bba, 0x6be6, 0x6be6, 0x6c25,
+                              0x6cf1, 0x6c6d, 0x6cbf))
+            start = image.file_offset(address)
+            if blob[start:start + len(table)] != table:
+                raise ValueError("Sprite animation dispatch data no longer matches")
+            embedded_data = len(table)
+            data += embedded_data
+        code_size = size - padding - embedded_data
         replacement_bytes = sum(len(patch[1]) for patch in C_CODE_PATCHES.get(name, ()))
         # Counting entire replacements also covers overlaps and encoding-only
         # changes conservatively, without attributing them to generated C.
@@ -99,7 +110,7 @@ def report(executable):
                 raise ValueError("Multiplayer copy inline attribution no longer matches")
             inline_bytes = len(instructions)
             instruction_body = False
-        if name in ("view", "display_rooms", "draw_background") and instruction_body:
+        if name in ("view", "display_rooms", "draw_background", "animate_sprites") and instruction_body:
             if name == "view":
                 expected_bodies = ["imul edx", "shrd eax,edx,16",
                                    "imul edx", "shrd eax,edx,28",
@@ -113,6 +124,11 @@ def report(executable):
                 expected_bodies = ["imul edx", "shrd eax,edx,16"]
                 helper_calls = {"mulscale16": 7}
                 sequences = (("f7ea0facd010", 6),)
+            elif name == "animate_sprites":
+                expected_bodies = ["imul edx", "shrd eax,edx,16",
+                                   "test eax,eax", "jns abs_done", "neg eax", "abs_done:"]
+                helper_calls = {"mulscale16": 7, "animation_abs": 5}
+                sequences = (("f7ea0facd010", 6), ("85c07902f7d8", 4))
             else:
                 expected_bodies = ["imul edx", "idiv ecx"]
                 helper_calls = {"scale_background": 4}

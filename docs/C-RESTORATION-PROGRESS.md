@@ -1105,3 +1105,42 @@ patches and unattributed pinned objects, is 93.113985%.
 Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
 gives approximately 75 hours remaining if maintained through harder
 routines and pinned objects. The full goal remains active.
+
+## 2026-12-01T15:26:47.694938+00:00 sprite animation
+
+Replaced the animate_sprites assembly unit with C adapted from NBlood
+Redneck-Rampage-RE game5.c. The 2,164-byte unit contains 2,136 instruction
+bytes and a compiler-generated 28-byte switch table; its 72 LE sites match.
+Twelve trailing padding bytes remain in their own registered assembly span.
+The function preserves Deer-specific hunting notices, shading, player/actor
+interpolation, directional frames, scripted animation, shadow copies and
+mirror-floor suppression. The reference's additional gameplay is omitted
+according to the original Deer instructions.
+
+Watcom 10.5 /of+ /5r /otexan /zp1 with the measured 44/71/40/1,571-byte
+sprite/hit-state/sector/player layouts reproduces the body. Keeping the
+hunting direction in a separate short local recovers six missing bytes and
+the original register allocation. Moving bg before the other locals reduces
+stack-slot differences to 46 operand bytes. Ordered unique instruction guards
+retain these original offsets; their 207 replacement bytes are counted
+conservatively. Two guards include unchanged call operands with explicit
+identity relocation maps. No guard overlaps an inline helper. Declaration
+orders, scoped locals, int/long substitutions, register identities and alternate
+angle expressions were probed; remaining stack-slot reductions stay open.
+
+Six fixed-point multiply kernels and four absolute-value kernels contribute
+60 verified inline bytes. Ordinary C controls the remaining instructions;
+compiler gain is 1,869 bytes. The coverage report checks the seven dispatch
+targets and excludes their 28 data bytes, reducing the whole code-bearing
+denominator from 516,104 to 516,076. Compiler lower bound is now
+37,408 bytes; whole-scope assembly upper bound, including inline,
+guards and unattributed pinned objects, is
+92.751455%.
+
+The full windowless DOSBox Staging build verifies the original 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped. Cumulative measured-rate projection from the
+actual 09:54:53 UTC baseline gives approximately 75 hours remaining
+if maintained through harder routines and pinned objects. The full goal
+remains active. Probe evidence: work/animation-probe/.

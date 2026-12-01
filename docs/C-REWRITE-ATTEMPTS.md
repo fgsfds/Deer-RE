@@ -632,3 +632,26 @@ Source and disassembly probes remain under work/level-helpers-probe/.
 - Full production SHA/fixup gate and 20 regressions pass. Three routines,
   2,739 bytes, 141 LE sites, 2,733 compiler bytes, zero inline instructions.
   Evidence: work/spawn-probe/.
+
+## 2026-12-01 sprite animation
+
+- NBlood game5.c is the active template; retain only Deer-observed paths.
+  Watcom 10.5 /of+ /5r /otexan /zp1. Initial 2,144 versus 2,164 bytes:
+  the notice helper has two arguments, with ECX holding the hoisted loop
+  counter. The first sign test is cstat bit 32768, not sprite Z. The shadow
+  filter compares ceiling/floor slopes, not tile numbers.
+- Reusing k for the hunting direction yields 2,158 bytes. A separate short
+  daang recovers the original register allocation and all 2,164 bytes.
+  Scoped/global locals and declaration-order probes leave only stack-slot
+  permutations. Keeping bg first gives 46 differing displacement bytes.
+  int/long substitutions and renamed locals are identical; int get_angle,
+  register identities, volatile angle and expression/cast variants worsen
+  output. No identities are retained in production.
+- Retain 46 ordered unique operand guards, 207 conservative replacement
+  bytes; two call operands keep explicit identity OMF maps. All changes are
+  EBP displacements. No guard overlaps the six multiply/four absolute-value
+  inline kernels (60 bytes). Seven compiler-generated dispatch words are
+  separately checked and excluded from instruction attribution.
+- Complete production SHA/fixup gate and 20 regressions pass. Unit has
+  2,136 instruction bytes, 28 table bytes, 72 LE sites, 1,869 compiler bytes;
+  12 trailing padding bytes remain separate. Evidence: work/animation-probe/.
