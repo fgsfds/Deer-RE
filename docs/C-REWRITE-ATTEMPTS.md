@@ -1025,3 +1025,28 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   48 table bytes, 28 LE sites, 24 inline bytes, 17 guarded bytes and 864
   compiler bytes. Four original hunting bodies remain. Evidence:
   work/hunt-audio-probe/qualified-step.pkl and step-attribution.json.
+
+## 2026-12-01 sound loader and key-sequence qualification
+
+- Watcom 10.5 /of+ /5r /otexan /zp1. Pointer-initialization identities and
+  conservative output clobbers alone retain 599/597 versus 596 bytes.
+  Assigning count before list in each case gives 596 with the AX number
+  identity. The remaining differences are list/index allocation and which
+  18-count case uses a direct stack store. Register hints do not change it;
+  volatile count stores give 588 and are not retained.
+- Updating list as list_si(list)+1 recovers all 596 bytes directly, including
+  both switch tables. The no-clobber ESI identity is sufficient. Keep the
+  accurate EAX-only log-wrapper contract. No volatile count or guard needed.
+- The key handler's initial draft is 349 versus 331 including its table.
+  Fixed BH/CH zero-value stores and EDX step updates recover 329: all body
+  logic matches, but the switch uses EDX directly rather than copying to
+  EAX. An EAX selector identity with no clobber recovers all 331 bytes.
+  A conservative EAX output clobber changes one comparison operand and is
+  not retained. Raw action callees confirm their advertised preservation.
+- The inventory name randomize_hunt_population is historical; the accepted
+  source explicitly identifies the hidden key-sequence/action behavior.
+  Sound-99 accounting deliberately reads sound_sizes[98], as in the binary.
+- Full image SHA/LE gate and 20 regressions pass: 867 instruction bytes,
+  60 dispatch data bytes, 80 LE sites, no new guards or inline instructions.
+  Two original hunting bodies remain. Evidence:
+  work/hunt-audio-probe/qualified-loader-keys.pkl and loader-keys-attribution.json.

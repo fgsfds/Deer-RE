@@ -4613,7 +4613,8 @@ CODE = (
         0x52775: (7, 16, 3, 776969),
         0x5277f: (7, 16, 3, 573704),
     }),
-    ('animal_call_sound_layout', 0x52797, 37, {
+    ('animal_call_sound_layout', 0x52797, 1, {}),
+    ('configure_hunt_level', 0x52798, 596, {
         0x52798: (7, 16, 1, 272344),
         0x5279c: (7, 16, 1, 272359),
         0x527a0: (7, 16, 1, 272373),
@@ -4623,8 +4624,6 @@ CODE = (
         0x527b0: (7, 16, 1, 272596),
         0x527b4: (7, 16, 1, 272652),
         0x527b8: (7, 16, 1, 272704),
-    }),
-    ('configure_hunt_level', 0x527bc, 560, {
         0x527d4: (7, 16, 1, 272280),
         0x527de: (7, 0, 3, 41576),
         0x527ef: (7, 0, 3, 41610),
@@ -4785,15 +4784,14 @@ CODE = (
         0x5316a: (7, 0, 3, 41724),
         0x53170: (7, 0, 3, 41720),
     }),
-    ('set_hunt_request_layout', 0x5317a, 26, {
+    ('set_hunt_request_layout', 0x5317a, 2, {}),
+    ('randomize_hunt_population', 0x5317c, 331, {
         0x5317c: (7, 16, 1, 274867),
         0x53180: (7, 16, 1, 274903),
         0x53184: (7, 16, 1, 274939),
         0x53188: (7, 16, 1, 274975),
         0x5318c: (7, 16, 1, 275011),
         0x53190: (7, 16, 1, 275043),
-    }),
-    ('randomize_hunt_population', 0x53194, 307, {
         0x5319c: (7, 0, 3, 41712),
         0x531af: (7, 16, 1, 274812),
         0x531b5: (7, 16, 3, 2223087),
@@ -6003,6 +6001,31 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'configure_hunt_level': {
+        '_sound_list0': (3, 41576),
+        '_sound_list1': (3, 41610),
+        '_sound_list2': (3, 41646),
+        '_sound_list3': (3, 41682),
+        '_notice_text': (3, 16904),
+        'print_notice_': (1, 267020),
+        '_sounds': (3, 776648),
+        'load_sound_': (1, 112320),
+        '_sound_sizes': (3, 127824),
+        '_myconnectindex': (3, 849502),
+        '_trace1': (3, 16948),
+        'trace_player_index_': (1, 267272),
+        '_players': (3, 572944),
+        '_log_text': (3, 16968),
+        'print_notice_pair_': (1, 267088),
+    },
+    'randomize_hunt_population': {
+        '_hunt_key_step': (3, 41712),
+        '_keys': (3, 2223056),
+        '_hunt_pause': (3, 41716),
+        'secret_action1_': (1, 293568),
+        'secret_action2_': (1, 21028),
+    },
+
     'player_step_sound': {
         'get_hunt_pause_': (1, 275948),
         '_trace1': (3, 16708),
@@ -8812,6 +8835,9 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'configure_hunt_level': ("/of+", "/5r", "/otexan", "/zp1"),
+    'randomize_hunt_population': ("/of+", "/5r", "/otexan", "/zp1"),
+
     'player_step_sound': ("/of+", "/5r", "/otexan", "/zp1"),
 
     'animal_call_sound': ("/of+", "/5r", "/otexan", "/zp1"),

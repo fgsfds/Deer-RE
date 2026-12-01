@@ -1586,3 +1586,36 @@ gives approximately 68 hours remaining if maintained through harder
 routines and pinned objects. Previous checkpoint: 58,534 compiler bytes at
 18:14:37 UTC, approximately 67 hours. The full goal remains active.
 Evidence: work/hunt-audio-probe/qualified-step.pkl and step-attribution.json.
+
+## 2026-12-01T18:35:38.177232+00:00 hunting sound loading and key sequence
+
+Restored configure_hunt_level (560 instruction bytes plus 36 dispatch-table
+bytes) and the key-sequence handler (legacy inventory name
+randomize_hunt_population; 307 instruction bytes plus 24 table bytes)
+directly in C. All 80 LE sites match. No new guards or inline instructions.
+Sound loading retains list selection, validation, unloaded-sound checks,
+player-mode sounds, common sounds and byte-total logging, including the
+original sound-99 accounting of sound_sizes[98]. The key sequence retains
+all byte resets, stage updates, pause toggle and action calls.
+
+List-count assignments before pointer assignments, an AX short-load identity,
+and an ESI identity on the pointer update recover the loader exactly. Zero-byte
+BH/CH stores, EDX step updates and the EAX selector recover the key handler.
+All identities preserve values and emit no instructions. Compiler gain is
+867 bytes; 60 table bytes are verified separately and excluded from coverage.
+The hunting unit now has 24 of 26 bodies in C. Sprite initialization and key
+input remain: 2,176 instruction bytes plus 113 layout/table bytes.
+
+The complete windowless DOSBox Staging build verifies the original 833,363
+bytes, SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped. Compiler lower bound is now
+60,265 of 515,928 code-bearing bytes, excluding 221 declared C data
+bytes. Whole-scope assembly upper bound, including inline, guards and
+unattributed pinned objects, is 88.319107%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+gives approximately 68 hours remaining if maintained through harder
+routines and pinned objects. Previous checkpoint: 59,398 compiler bytes at
+18:26:48 UTC, approximately 68 hours. The full goal remains active.
+Evidence: work/hunt-audio-probe/qualified-loader-keys.pkl and
+loader-keys-attribution.json.

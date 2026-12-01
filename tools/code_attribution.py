@@ -75,6 +75,18 @@ def report(executable):
                 raise ValueError("Player step dispatch data no longer matches")
             embedded_data = len(table)
             data += embedded_data
+        if name in ("configure_hunt_level", "randomize_hunt_population"):
+            # Compiler-generated dispatch data precedes each restored body.
+            targets = ((0x427d8, 0x427e7, 0x427f5, 0x42804, 0x42899,
+                        0x428d4, 0x428d4, 0x4290c, 0x42940)
+                       if name == "configure_hunt_level" else
+                       (0x431b3, 0x431d7, 0x431fb, 0x4321f, 0x43243, 0x43263))
+            table = b"".join(target.to_bytes(4, "little") for target in targets)
+            start = image.file_offset(address)
+            if blob[start:start + len(table)] != table:
+                raise ValueError(f"Hunt loader/key dispatch data no longer matches {name}")
+            embedded_data = len(table)
+            data += embedded_data
         code_size = size - padding - embedded_data
         replacement_bytes = sum(len(patch[1]) for patch in C_CODE_PATCHES.get(name, ()))
         # Counting entire replacements also covers overlaps and encoding-only
