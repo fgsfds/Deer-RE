@@ -523,3 +523,28 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   register identities or inline instructions. Split 36 alignment bytes and
   retain the remaining 3,791-byte engine_bridge at 0x2f930. Full executable
   SHA/fixup gate and 20 regressions pass. Evidence: work/bridge-probe/.
+
+## 2026-12-01 DPMI and multiplayer transport
+
+- Watcom 10.5 /of+ /5r /otexan /zp1: MMULTI.C CRC, connection setup,
+  packet send/retransmit/receive and timeout helpers all compile byte-exact
+  on the first probe after applying Deer addresses and debug-copy metadata.
+  The last double-packet copy uses capacity 576, not the common flags value 4.
+- DPMI register union is 28 bytes, segment structure 12 bytes, memory-info
+  structure 48 bytes. Direct __segment casts retain low pointer bits and
+  are wrong for FP_SEG. Casting through a far pointer does not fix that.
+  Consulted original Watcom i86.h: unsigned short FP_SEG(void __far *),
+  with empty pragma aux = parm caller [eax dx] value [dx], supplies the
+  correct compiler-generated DS reads and exact instruction scheduling.
+  All nine DPMI routines qualify with no inline instruction bodies.
+- Function-address bindings in dpmiInit are object 1 offsets 0x5012c,
+  0x4fe60 and 0x51292, not those values minus 0x10000. The network delimiter
+  initializer at 0x1fdf0 also belongs to object 1: matching raw operands
+  alone misses this; complete relocation qualification catches it.
+- Generic multifunction intrinsic memcpy emits 130 versus 103 bytes with
+  different register setup and REPNE copy templates. The reference's
+  two-byte REP MOVSD pragma gives all 103 bytes exactly. Account those two
+  inline bytes separately; no byte patches. Total 27 bodies / 3,745 bytes /
+  183 LE sites, with 3,743 compiler bytes and 46 retained padding bytes.
+- Full production executable SHA/fixup gate and 20 regressions pass.
+  Evidence: work/multi-probe/.

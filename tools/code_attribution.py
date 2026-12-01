@@ -89,6 +89,16 @@ def report(executable):
                 raise ValueError("Viewport inline attribution no longer matches")
             inline_bytes = 3 * len(instructions)
             instruction_body = False
+        if name == "generic_multi_function" and instruction_body:
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            start = image.file_offset(address)
+            instructions = bytes.fromhex("f3a5")
+            if (bodies != ["rep movsd"]
+                    or len(re.findall(r"\bcopy_words\s*\(", text)) != 2
+                    or blob[start:start + size].count(instructions) != 1):
+                raise ValueError("Multiplayer copy inline attribution no longer matches")
+            inline_bytes = len(instructions)
+            instruction_body = False
         uncertain = code_size - replacement_bytes if instruction_body else 0
         generated = code_size - replacement_bytes - uncertain - inline_bytes
         verified_inline += inline_bytes

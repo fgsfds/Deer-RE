@@ -955,3 +955,39 @@ and unattributed pinned objects, is 95.478237%.
 Cumulative measured rate from the actual 09:54:53 UTC baseline projects about
 98 hours remaining, assuming it continues through harder routines and
 pinned objects. The full goal remains active.
+
+## 2026-12-01T14:19:26.527033+00:00 DPMI and multiplayer transport
+
+Replaced the remaining engine_bridge instruction bodies with 27 registered
+C routines: nine DPMI helpers (1,166 bytes), four empty CD-ROM entry points
+(28 bytes), and fourteen multiplayer/CRC routines (2,551 bytes). Preserved
+all 183 LE sites and the remaining 46 bytes of alignment/object data.
+The network implementation adapts enginera/MMULTI.C from the active NBlood
+reference, retaining its Build Engine license and attribution. The DPMI
+implementation adapts dpmi.c with its original GPL attribution.
+
+CRC generation and reverse traversal, command-line driver setup, connection
+lists, packet deduplication, circular backup storage, retransmission, timeout
+tracking, CRC/counter checking and two-part receive buffering compile exactly.
+Debug-copy/fill filenames, lines and capacities match the pinned executable.
+DPMI allocation/free, interrupt simulation, lock/unlock bookkeeping, memory
+query/startup and temporary-buffer helpers retain original register layouts.
+The original Watcom FP_SEG ABI declaration makes segment extraction entirely
+compiler generated. Function-address fixups preserve object 1 targets
+0x5012c/0x4fe60/0x51292; the network delimiters also reside in object 1.
+
+All bodies are exact without byte patches. The generic multiplayer copy keeps
+one two-byte REP MOVSD helper: intrinsic memcpy emits a different template
+and prefix. Attribution verifies this unique instruction sequence and counts
+only the other 101 bytes of that routine as compiler generated. Combined
+compiler gain is 3,743 bytes; verified inline total is now 46 bytes.
+
+The full windowless DOSBox Staging gate verifies the original 833,363-byte
+executable, SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and all loader fixups. All 20 regressions pass. This checkout's compiler
+process exited; gameplay smoke was skipped. Compiler lower bound is now
+27,080 of 516,104 bytes. Whole-scope assembly upper bound, including inline,
+patches and unattributed pinned objects, is 94.752996%.
+Cumulative measured rate from the actual 09:54:53 UTC baseline projects about
+86 hours remaining if maintained through harder routines and pinned
+objects. The full goal remains active.
