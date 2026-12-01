@@ -82,11 +82,12 @@ CODE = (
         (0x10D15, 0xB0AC),
     )}),
     ("setup_joystick_padding", 0x10D2A, 2, {}),
-    ("read_save_names", 0x10D2C, 196, {
+    ("read_save_names", 0x10D2C, 193, {
         0x10D3A: (7, 0, 3, 0x5C8), 0x10D46: (7, 0, 3, 0x278),
         0x10D5A: (7, 0, 3, 0x5D4), 0x10D5F: (7, 0, 3, 0x5C8),
         0x10DB2: (7, 16, 3, 0xBF918), 0x10DBC: (7, 0, 3, 0x278),
     }),
+    ("read_save_names_padding", 0x10DED, 3, {}),
     ("read_setup", 0x10E08, 1860, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                   for site, obj, target in (
         (0x10e17, 1, 0x10), (0x10e1c, 3, 0x94a0), (0x10e30, 3, 0x94a0),
@@ -4071,6 +4072,16 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "read_save_names": {
+        "_save_filename": (3, 0x5C8),
+        "_read_binary": (3, 0x5D4),
+        "_source_file": (3, 0x278),
+        "_save_names": (3, 0xBF918),
+        "DEBUG_LINE": (1, 0x4AB32),
+        "file_open_": (1, 0x4DB41),
+        "file_close_": (1, 0x4DBF5),
+        "read_data_": (1, 0x2160A),
+    },
     "setup_mouse": {
         "_source_file": (3, 0x278),
         "_controls": (3, 0x450),
@@ -4472,6 +4483,7 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "read_save_names": ("/of+", "/5r", "/otexan"),
     "setup_mouse": ("/of+", "/5r", "/otexan"),
     "setup_joystick": ("/of+", "/5r", "/otexan"),
     "setup_gamepad": ("/of+", "/5r", "/otexan"),
@@ -4526,6 +4538,11 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Zero the independent counter before loading the filename pointer.
+    # MOV preserves flags, so both orders establish identical flags and values.
+    "read_save_names": (
+        (bytes.fromhex("bf0000000031d2"), bytes.fromhex("31d2bf00000000"), {1: 3}),
+    ),
     "setup_mouse": (
         (bytes.fromhex("68560100008d8544ffffff31d2"),
          bytes.fromhex("685601000031d28d8544ffffff")),

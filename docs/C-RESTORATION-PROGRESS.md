@@ -337,3 +337,25 @@ assuming the observed rate continues through harder code and pinned objects.
 
 Reference:
 https://github.com/NBlood/Redneck-Rampage-RE/blob/main/CONFIG.C
+
+## 2026-12-01T11:03:17+00:00
+
+Save-name loading now uses C for the complete 193-byte instruction span.
+The short slot counter, 22-byte destination stride, 19-byte name reads,
+debug lines, failed-open handling and incompatible-version exit are preserved.
+An instruction-free identity retains the filename pointer in EDI. One guarded
+entry reorder moves independent EDX zeroing ahead of pointer loading and
+remaps the pointer operand from offset 1 to 3. The three alignment bytes remain
+assembly. No inline instructions were introduced.
+
+Full executable acceptance passed through windowless DOSBox Staging and its
+runner exited. Focused checks verify relocation frame/target preservation and
+reject changed or duplicated patch sites. Attribution counts 186 compiler
+bytes and conservatively assigns seven bytes to the guarded replacement.
+
+Whole scope remains 516,104 bytes and compiler-origin
+lower-bound bytes total 5,118. Assembly upper
+bound including inline, patches and unknown pinned objects is
+99.008339%. Comparable baseline gain is
+3125 bytes; cumulative elapsed-time extrapolation projects approximately
+186 hours, assuming the same rate through harder code and pinned objects.
