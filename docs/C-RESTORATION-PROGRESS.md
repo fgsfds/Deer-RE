@@ -2422,3 +2422,50 @@ Evidence: work/map-sector-probe/original.bin/.lst, direct-compile.log,
 qualification.log, integrated-spans.pkl, negative-inline-probes.log,
 acceptance.log and attribution.json. The unintegrated overhead-map candidate
 and complete-instruction qualification are retained for further research.
+
+
+## 2026-12-01T22:57:19.383799+00:00 C overhead map renderer
+
+Replace draw_overhead_map.asm at 0x27a60 with a C adaptation of the pinned
+NBlood/Redneck-Rampage-RE menus3.c and PRAGMAS.H. Preserve Deer's extra
+status-1 marker loop, including the original reuse of its tile value as a
+sprite-array index. Preserve red/white wall lines, floor-sprite outlines,
+connected-player markers, scroll/co-op behavior, motorcycle/boat tiles,
+fixed-point transforms, palette/shade/flags and clipped drawing bounds.
+
+The 4,070-byte raw C candidate uses a small struct to retain persistent map
+coordinates and 32-bit promoted drawing arguments. The fully typed declaration
+matches the unprototyped-call experiment's CODE/fixups/externals exactly.
+Register/stack choices, load widths, branch encodings and scheduling require
+92 unique complete-instruction guards, totaling 3,130 output bytes, maximum
+143. There are no copied or folded operands. Qualification preserves all
+4,191 original bytes and 121 LE sites. All 184 changed/duplicate-preimage
+probes reject. The one-byte adjacent alignment remains separate assembly.
+
+Keep fixed-point kernels explicit because the pinned compiler lacks a native
+64-bit integer type: ten five-byte mulscale, six six-byte mulscale16,
+eighteen 18-byte dmulscale16 and one six-byte klabs instance total 416 inline
+bytes. Verify quoted bodies, source calls and executable sequences; all four
+changed-body probes reject. Count all guard output plus all inline bytes
+conservatively, including any overlap. Compiler credit is only 645 bytes.
+The entire former map_sector logic range is now sourced from 50 C bodies;
+its 142 original layout bytes remain in standalone assembly.
+
+The full windowless DOSBox Staging gate verifies the 833,363-byte executable,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298
+and original relocations. All 42 regressions pass. Compiler exited; gameplay
+smoke was skipped. Compiler lower bound: 118,832 of
+514,324 code-bearing bytes. Whole assembly upper bound
+including guards, inline and unattributed pinned objects: 76.895498%.
+Standalone assembly upper bound: 38.230264%.
+Verified inline instructions total 1,748 bytes.
+
+Cumulative measured-rate projection from the actual 09:54:53 UTC /
+1,993-byte baseline is approximately 44 hours remaining if sustained through
+harder routines and pinned objects. Previous checkpoint: 22:44:28.385400 UTC /
+118,187 compiler bytes / approximately 44 hours. Weekly allowance was checked
+at 80% consumed / 20% remaining, outside the pause range. Goal remains active.
+Evidence: work/map-sector-probe/qualification-overhead_struct_coords_promoted.log,
+overhead_struct_coords_promoted.c/.pkl, overhead-final/draw_overhead_map.c/.pkl,
+qualified.pkl, negative-guard-probes.log, negative-inline-probes.log,
+acceptance.log and attribution.json. Further work can reduce the layout guards.

@@ -1740,3 +1740,45 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   qualification.log, overhead-qualification.log, qualified-draw_overhead_map.pkl,
   original.bin/.lst, per-function .c/.pkl and linked binaries,
   integrated-spans.pkl, negative-inline-probes.log and acceptance.log.
+
+
+## 2026-12-01 C overhead-map layout qualification
+
+- Continue the frozen 0x27a60/4,191/121 LE renderer. Watcom 10.5 /of+
+  /5r /otexan /zp1. Local renaming does not affect CODE, but declaration
+  order does: nextp first yields 4,154 versus the baseline 4,108 bytes;
+  moving it after the sprite pointer yields 4,157; a long nextp yields
+  4,093. Keeping nextp in the added loop's block yields 4,091. Changing
+  long to int or using K&R/register parameters does not solve the layout.
+  Dead address-taking expressions for parameters/vectors have no effect.
+- The drawing calls use promoted 32-bit arguments. Correct the candidate's
+  rotatesprite declaration to twelve long values; it matches the untyped
+  experiment exactly. Angle/flag narrowing in the original probe added
+  unwanted extensions and altered the register graph. The promoted scalar
+  candidate emits 4,057 bytes but still requires 3,462 guarded output bytes.
+- Compare grouped persistent coordinates and vectors without adding inline
+  code or fake data. A three-long coordinate struct plus promoted drawing
+  arguments emits 4,070 bytes and reduces complete-instruction guards to
+  3,130 bytes, from 3,404 in the prior baseline. Other groupings and local
+  layouts do not improve this measured bound. Integrate this qualified
+  candidate as an intermediate C restoration; leave further guard reduction
+  within the active goal rather than claiming a pure-C renderer.
+- All 92 guards are unique against both raw compiler input and sequential
+  replacement state. Every region follows complete instruction boundaries;
+  maximum output is 143 bytes. All relocation identities/addends are retained,
+  with no operand copies/folds. All 4,191 bytes / 121 LE sites qualify.
+  Every changed and duplicate guard preimage rejects: 184 negative probes.
+- There are 416 inline bytes: mulscale 10x5, mulscale16 6x6,
+  dmulscale16 18x18 and klabs 1x6. Verify the quoted instruction bodies,
+  source call counts and executable kernels independently. Four changed
+  body probes reject. Conservative compiler credit is 645 bytes after
+  subtracting all guard and inline bytes, including overlaps.
+- Replace draw_overhead_map.asm with C; keep its one-byte layout entry.
+  Complete original size/SHA/LE acceptance and all 42 regressions pass.
+  The compiler exited; gameplay smoke skipped. Evidence:
+  work/map-sector-probe/qualification-overhead_struct_coords_promoted.log,
+  overhead_struct_coords_promoted.c/.pkl, overhead-final/draw_overhead_map.c/.pkl,
+  qualified.pkl, negative-guard-probes.log, negative-inline-probes.log,
+  acceptance.log and attribution.json. Next: reduce persistent-value
+  register/stack layout differences, or restore remaining player/hunt units
+  while retaining this candidate and measured guard baseline.

@@ -188,6 +188,25 @@ def report(executable):
                 raise ValueError(f"Sector helper inline attribution no longer matches {name}")
             inline_bytes = len(sequence) * count
             instruction_body = False
+        if name == "draw_overhead_map" and instruction_body:
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            expected_bodies = ["imul edx", "shrd eax,edx,cl", "imul edx", "shrd eax,edx,16",
+                               "imul edx", "mov ebx,eax", "mov eax,esi", "mov esi,edx",
+                               "imul edi", "add eax,ebx", "adc edx,esi", "shrd eax,edx,16",
+                               "test eax,eax", "jns abs_done", "neg eax", "abs_done:"]
+            kernels = (("mulscale", "f7ea0fadd0", 10),
+                       ("mulscale16", "f7ea0facd010", 6),
+                       ("dmulscale16", "f7ea89c389f089d6f7ef01d811f20facd010", 18),
+                       ("klabs", "85c07902f7d8", 1))
+            start = image.file_offset(address)
+            if (bodies != expected_bodies
+                    or any(len(re.findall(r"\b" + helper + r"\s*\(", text)) != count + 1
+                           or blob[start:start + size].count(bytes.fromhex(sequence)) != count
+                           for helper, sequence, count in kernels)):
+                raise ValueError("Overhead map inline attribution no longer matches")
+            inline_bytes = sum(len(bytes.fromhex(sequence)) * count
+                               for _, sequence, count in kernels)
+            instruction_body = False
         if name == "load_scripts" and instruction_body:
             expected_bodies = [
                 "rep stosd", "cmp ecx,4", "jae clear_dwords", "test cl,1",
