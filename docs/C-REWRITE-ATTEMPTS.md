@@ -548,3 +548,28 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   183 LE sites, with 3,743 compiler bytes and 46 retained padding bytes.
 - Full production executable SHA/fixup gate and 20 regressions pass.
   Evidence: work/multi-probe/.
+
+## 2026-12-01 text, timer and display routines
+
+- Watcom 10.5 /of+ /5r /otexan /zp1: keep gametext and gametext2 in
+  one compilation unit. All 635 bytes match, including the shared epilogue
+  and one compiler-generated alignment byte. Splitting loses cross-function
+  return sharing. Plain-char rotate_sprite shade parameters reproduce text
+  zero extension; signed-char parameters add sign-extension instructions.
+- A returned clock post-increment gives 24 bytes; a void callback with an
+  ordinary clock gives 13. Declaring the clock volatile restores exactly
+  18 bytes, including the original otherwise-unused read. All ten text/timer
+  functions qualify directly with no patches or inline instructions.
+- Display/quote layouts require cursectnum 0x29a and fta/ftq 0x2e4/0x2e6.
+  Inventory returns short, not char: char narrows the return and gives 63
+  versus 66 bytes. Display wrappers retain signed-char shades. Preserve
+  __cdecl in the formatter pragma; otherwise its symbol/ABI changes.
+- tics is exact except three independent print-argument setup instructions.
+  /4r, /5r, /ot, /otexan, /oi, /otan and /otex retain the mismatch; /3r
+  and /os also perturb division code. An empty comma-expression memory
+  barrier has no effect. An empty EAX pointer identity perturbs division
+  allocation and still fails to reorder the print setup. Keep a unique
+  ten-byte guard: 8d45e46a01b9ebffffff -> b9ebffffff6a018d45e4. No fixup
+  overlaps the guard. The other 32 display functions match directly.
+- Full executable SHA/fixup gate and 20 regressions pass. Evidence:
+  work/text-probe/ and work/display-probe/. Total compiler gain 3,560 bytes.

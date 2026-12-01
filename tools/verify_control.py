@@ -206,18 +206,51 @@ CODE = (
         (0x1185e, 3, 0xc0050),
     )}),
     ("write_setup_padding", 0x11871, 15, {}),
-    ("ui_text", 0x11880, 1700, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
-                              for site, obj, target in (
-        (0x11884, 3, 0x216f7c), (0x1188a, 3, 0x216f7c), (0x118a5, 1, 0x1880),
-        (0x118b1, 3, 0x9694), (0x118cb, 3, 0x9694), (0x118de, 3, 0x9694),
+    ("next_counter", 0x11880, 18, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x11884, 3, 0x216f7c), (0x1188a, 3, 0x216f7c),
+    )}),
+    ("next_counter_padding", 0x11892, 2, {}),
+    ("start_game_timer", 0x11894, 46, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x118a5, 1, 0x1880), (0x118b1, 3, 0x9694),
+    )}),
+    ("start_game_timer_padding", 0x118c2, 2, {}),
+    ("stop_game_timer", 0x118c4, 42, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x118cb, 3, 0x9694), (0x118de, 3, 0x9694),
+    )}),
+    ("stop_game_timer_padding", 0x118ee, 2, {}),
+    ("draw_text_pair", 0x118f0, 635, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
         (0x11954, 3, 0x17cee6), (0x119b6, 3, 0x216f84), (0x119bd, 3, 0x216f88),
         (0x11a06, 3, 0x17cee6), (0x11a8c, 3, 0x17cee6), (0x11b04, 3, 0x216f84),
         (0x11b0b, 3, 0x216f88), (0x11b53, 3, 0x17cee6),
-        (0x11bcc, 3, 0x17cee8), (0x11c13, 3, 0x216f84), (0x11c1a, 3, 0x216f88),
-        (0x11c67, 3, 0x17cee6), (0x11ce0, 3, 0x17cee8), (0x11d4b, 3, 0x216f88),
-        (0x11d51, 3, 0x216f84), (0x11db6, 3, 0x17cee6), (0x11e11, 3, 0x216f84),
-        (0x11e18, 3, 0x216f88), (0x11e99, 3, 0x216f84), (0x11ea0, 3, 0x216f88),
     )}),
+    ("draw_text_pair_padding", 0x11b6b, 1, {}),
+    ("draw_text_fixed_digits", 0x11b6c, 277, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x11bcc, 3, 0x17cee8), (0x11c13, 3, 0x216f84), (0x11c1a, 3, 0x216f88),
+        (0x11c67, 3, 0x17cee6),
+    )}),
+    ("draw_text_fixed_digits_padding", 0x11c81, 3, {}),
+    ("draw_text_through_selected_glyph", 0x11c84, 342, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x11ce0, 3, 0x17cee8), (0x11d4b, 3, 0x216f88), (0x11d51, 3, 0x216f84),
+        (0x11db6, 3, 0x17cee6),
+    )}),
+    ("draw_text_through_selected_glyph_padding", 0x11dda, 2, {}),
+    ("draw_small_uppercase_text", 0x11ddc, 134, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x11e11, 3, 0x216f84), (0x11e18, 3, 0x216f88),
+    )}),
+    ("draw_small_uppercase_text_padding", 0x11e62, 2, {}),
+    ("draw_small_uppercase_text_with_flags", 0x11e64, 138, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x11e99, 3, 0x216f84), (0x11ea0, 3, 0x216f88),
+    )}),
+    ("draw_small_uppercase_text_with_flags_padding", 0x11eee, 2, {}),
+    ("draw_decimal_text", 0x11ef0, 52, {}),
     ("game_packets", 0x11F24, 4056, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                    for site, obj, target in (
         (0x11f32, 3, 0xc0049), (0x11f3d, 3, 0x216f7c), (0x11f46, 3, 0x216f7c),
@@ -431,37 +464,180 @@ CODE = (
         (0x1472a, 3, 0x860), (0x14739, 3, 0x93c4), (0x14742, 3, 0xb28),
         (0x14770, 3, 0xbccbc),
     )}),
-    ("game_display", 0x14780, 1960, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
-                                    for site, obj, target in (
-        (0x14784, 3, 0xb38), (0x1484b, 3, 0x68fd0), (0x14895, 3, 0x68fd0),
-        (0x148b0, 3, 0xb58), (0x148c4, 3, 0xb78), (0x148d8, 3, 0xb94),
-        (0x148ec, 3, 0xbb4), (0x14900, 3, 0xbcc), (0x14914, 3, 0xbe4),
+    ("check_fta_sounds", 0x14780, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14784, 3, 0xb38),
+    )}),
+    ("check_fta_sounds_padding", 0x14791, 3, {}),
+    ("inventory", 0x14794, 66, {}),
+    ("inventory_padding", 0x147d6, 10, {}),
+    ("actorfella", 0x147e0, 52, {}),
+    ("badguy", 0x14814, 82, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x1484b, 3, 0x68fd0),
+    )}),
+    ("badguy_padding", 0x14866, 2, {}),
+    ("badguypic", 0x14868, 67, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14895, 3, 0x68fd0),
+    )}),
+    ("badguypic_padding", 0x148ab, 1, {}),
+    ("show_motorcycle", 0x148ac, 19, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x148b0, 3, 0xb58),
+    )}),
+    ("show_motorcycle_padding", 0x148bf, 1, {}),
+    ("on_motorcycle", 0x148c0, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x148c4, 3, 0xb78),
+    )}),
+    ("on_motorcycle_padding", 0x148d1, 3, {}),
+    ("off_motorcycle", 0x148d4, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x148d8, 3, 0xb94),
+    )}),
+    ("off_motorcycle_padding", 0x148e5, 3, {}),
+    ("show_boat", 0x148e8, 19, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x148ec, 3, 0xbb4),
+    )}),
+    ("show_boat_padding", 0x148fb, 1, {}),
+    ("on_boat", 0x148fc, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14900, 3, 0xbcc),
+    )}),
+    ("on_boat_padding", 0x1490d, 3, {}),
+    ("off_boat", 0x14910, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14914, 3, 0xbe4),
+    )}),
+    ("off_boat_padding", 0x14921, 3, {}),
+    ("myos", 0x14924, 157, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
         (0x14947, 3, 0xbf560), (0x14956, 3, 0x8c0a8), (0x14966, 3, 0x215c84),
         (0x1496d, 3, 0x215c8c), (0x14974, 3, 0x20a085), (0x1497b, 3, 0x215c88),
-        (0x14984, 3, 0x215c90), (0x149dc, 3, 0x215c84), (0x149e3, 3, 0x215c8c),
-        (0x149ea, 3, 0x215c88), (0x149f4, 3, 0x215c90), (0x14a44, 3, 0x215c84),
-        (0x14a4b, 3, 0x215c8c), (0x14a52, 3, 0x215c88), (0x14a5c, 3, 0x215c90),
+        (0x14984, 3, 0x215c90),
+    )}),
+    ("myos_padding", 0x149c1, 3, {}),
+    ("myospal", 0x149c4, 103, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x149dc, 3, 0x215c84), (0x149e3, 3, 0x215c8c), (0x149ea, 3, 0x215c88),
+        (0x149f4, 3, 0x215c90),
+    )}),
+    ("myospal_padding", 0x14a2b, 1, {}),
+    ("myospalsb", 0x14a2c, 103, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14a44, 3, 0x215c84), (0x14a4b, 3, 0x215c8c), (0x14a52, 3, 0x215c88),
+        (0x14a5c, 3, 0x215c90),
+    )}),
+    ("myospalsb_padding", 0x14a93, 1, {}),
+    ("rdmyospal", 0x14a94, 103, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
         (0x14aac, 3, 0x215c84), (0x14ab3, 3, 0x215c8c), (0x14aba, 3, 0x215c88),
-        (0x14ac4, 3, 0x215c90), (0x14b14, 3, 0x215c84), (0x14b1b, 3, 0x215c8c),
-        (0x14b22, 3, 0x215c88), (0x14b2c, 3, 0x215c90), (0x14b7c, 3, 0x215c84),
-        (0x14b83, 3, 0x215c8c), (0x14b8a, 3, 0x215c88), (0x14b94, 3, 0x215c90),
-        (0x14bd0, 3, 0xbfc), (0x14be4, 3, 0xc14), (0x14bf8, 3, 0xc30),
-        (0x14c0c, 3, 0xc4c), (0x14c20, 3, 0xc6c), (0x14c34, 3, 0xc8c),
-        (0x14c48, 3, 0xcac), (0x14c5c, 3, 0xccc), (0x14c70, 3, 0xce8),
-        (0x14c84, 3, 0xd08), (0x14ca0, 3, 0x216f7c), (0x14ca5, 3, 0x9698),
-        (0x14cac, 3, 0xc1040), (0x14cb3, 3, 0xd20), (0x14cc2, 3, 0x9698),
-        (0x14cc9, 3, 0xc1040), (0x14cdf, 3, 0xd28), (0x14d01, 3, 0x215c88),
-        (0x14d06, 3, 0x215c90), (0x14d10, 3, 0x9698), (0x14d17, 3, 0xc1040),
-        (0x14d1c, 3, 0x9698), (0x14d25, 3, 0x9698), (0x14d38, 3, 0xd2c),
+        (0x14ac4, 3, 0x215c90),
+    )}),
+    ("rdmyospal_padding", 0x14afb, 1, {}),
+    ("rd2myospal", 0x14afc, 103, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14b14, 3, 0x215c84), (0x14b1b, 3, 0x215c8c), (0x14b22, 3, 0x215c88),
+        (0x14b2c, 3, 0x215c90),
+    )}),
+    ("rd2myospal_padding", 0x14b63, 1, {}),
+    ("rd3myospal", 0x14b64, 103, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14b7c, 3, 0x215c84), (0x14b83, 3, 0x215c8c), (0x14b8a, 3, 0x215c88),
+        (0x14b94, 3, 0x215c90),
+    )}),
+    ("rd3myospal_padding", 0x14bcb, 1, {}),
+    ("invennum", 0x14bcc, 19, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14bd0, 3, 0xbfc),
+    )}),
+    ("invennum_padding", 0x14bdf, 1, {}),
+    ("weaponnum", 0x14be0, 19, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14be4, 3, 0xc14),
+    )}),
+    ("weaponnum_padding", 0x14bf3, 1, {}),
+    ("weaponnum999", 0x14bf4, 19, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14bf8, 3, 0xc30),
+    )}),
+    ("weaponnum999_padding", 0x14c07, 1, {}),
+    ("weapon_amounts", 0x14c08, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14c0c, 3, 0xc4c),
+    )}),
+    ("weapon_amounts_padding", 0x14c19, 3, {}),
+    ("digitalnumber", 0x14c1c, 19, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14c20, 3, 0xc6c),
+    )}),
+    ("digitalnumber_padding", 0x14c2f, 1, {}),
+    ("displayinventory", 0x14c30, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14c34, 3, 0xc8c),
+    )}),
+    ("displayinventory_padding", 0x14c41, 3, {}),
+    ("displayfragbar", 0x14c44, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14c48, 3, 0xcac),
+    )}),
+    ("displayfragbar_padding", 0x14c55, 3, {}),
+    ("weaponbar", 0x14c58, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14c5c, 3, 0xccc),
+    )}),
+    ("weaponbar_padding", 0x14c69, 3, {}),
+    ("coolgaugetext", 0x14c6c, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14c70, 3, 0xce8),
+    )}),
+    ("coolgaugetext_padding", 0x14c7d, 3, {}),
+    ("gutmeter", 0x14c80, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14c84, 3, 0xd08),
+    )}),
+    ("gutmeter_padding", 0x14c91, 3, {}),
+    ("tics", 0x14c94, 158, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14ca0, 3, 0x216f7c), (0x14ca5, 3, 0x9698), (0x14cac, 3, 0xc1040),
+        (0x14cb3, 3, 0xd20), (0x14cc2, 3, 0x9698), (0x14cc9, 3, 0xc1040),
+        (0x14cdf, 3, 0xd28), (0x14d01, 3, 0x215c88), (0x14d06, 3, 0x215c90),
+        (0x14d10, 3, 0x9698), (0x14d17, 3, 0xc1040), (0x14d1c, 3, 0x9698),
+        (0x14d25, 3, 0x9698),
+    )}),
+    ("tics_padding", 0x14d32, 2, {}),
+    ("coords", 0x14d34, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14d38, 3, 0xd2c),
+    )}),
+    ("coords_padding", 0x14d45, 3, {}),
+    ("draw_quotes", 0x14d48, 287, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
         (0x14d51, 3, 0xbf564), (0x14d5a, 3, 0xbfb4f), (0x14d74, 3, 0xbd9b0),
         (0x14d82, 3, 0xbf564), (0x14d8d, 3, 0xc003a), (0x14d93, 3, 0xc003b),
         (0x14d98, 3, 0xbf560), (0x14da8, 3, 0x8c0f4), (0x14db8, 3, 0xbfb4b),
         (0x14dc5, 3, 0xbfb4f), (0x14dd2, 3, 0xbffe3), (0x14de0, 3, 0xcf658),
         (0x14df7, 3, 0xcf540), (0x14e30, 3, 0xbf560), (0x14e3f, 3, 0x8c0f4),
-        (0x14e4d, 3, 0x92040), (0x14e70, 3, 0xbfb33), (0x14ec0, 3, 0xc003a),
-        (0x14ec6, 3, 0xc003b), (0x14ed8, 3, 0xd44), (0x14ef1, 3, 0xd64),
-        (0x14ef7, 3, 0xc0043),
+        (0x14e4d, 3, 0x92040),
     )}),
+    ("draw_quotes_padding", 0x14e67, 1, {}),
+    ("set_player_quote", 0x14e68, 106, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14e70, 3, 0xbfb33), (0x14ec0, 3, 0xc003a), (0x14ec6, 3, 0xc003b),
+    )}),
+    ("set_player_quote_padding", 0x14ed2, 2, {}),
+    ("showtwoscreens", 0x14ed4, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14ed8, 3, 0xd44),
+    )}),
+    ("showtwoscreens_padding", 0x14ee5, 3, {}),
+    ("binscreen", 0x14ee8, 61, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x14ef1, 3, 0xd64), (0x14ef7, 3, 0xc0043),
+    )}),
+    ("binscreen_padding", 0x14f25, 3, {}),
     ("game_exit", 0x14F28, 1008, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                  for site, obj, target in (
         (0x14f32, 3, 0xd70), (0x14f46, 3, 0xcf65c), (0x14f55, 3, 0x8c37d),
@@ -4420,6 +4596,225 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "next_counter": {
+        "_totalclock": (3, 0x216f7c),
+    },
+    "start_game_timer": {
+        "next_counter_": (1, 0x1880),
+        "register_timer_": (1, 0x4e698),
+        "_timer_handle": (3, 0x9694),
+        "start_timer_": (1, 0x4e850),
+    },
+    "stop_game_timer": {
+        "_timer_handle": (3, 0x9694),
+        "remove_timer_": (1, 0x4e7e0),
+        "stop_timer_": (1, 0x4e630),
+    },
+    "draw_text_pair": {
+        "_tile_width": (3, 0x17cee8),
+        "_screen_height": (3, 0x216f84),
+        "_screen_width": (3, 0x216f88),
+        "rotate_sprite_": (1, 0x37f83),
+    },
+    "draw_text_fixed_digits": {
+        "_tile_width": (3, 0x17cee8),
+        "_screen_height": (3, 0x216f84),
+        "_screen_width": (3, 0x216f88),
+        "rotate_sprite_": (1, 0x37f83),
+    },
+    "draw_text_through_selected_glyph": {
+        "_tile_width": (3, 0x17cee8),
+        "_screen_width": (3, 0x216f88),
+        "_screen_height": (3, 0x216f84),
+        "rotate_sprite_": (1, 0x37f83),
+    },
+    "draw_small_uppercase_text": {
+        "upper_character_": (1, 0x4e8c3),
+        "_screen_height": (3, 0x216f84),
+        "_screen_width": (3, 0x216f88),
+        "rotate_sprite_": (1, 0x37f83),
+    },
+    "draw_small_uppercase_text_with_flags": {
+        "upper_character_": (1, 0x4e8c3),
+        "_screen_height": (3, 0x216f84),
+        "_screen_width": (3, 0x216f88),
+        "rotate_sprite_": (1, 0x37f83),
+    },
+    "draw_decimal_text": {
+        "long_to_string_": (1, 0x4e940),
+        "draw_text_": (1, 0x18f0),
+    },
+    "check_fta_sounds": {
+        "_check_fta_sounds_notice": (3, 0xb38),
+        "print_notice_": (1, 0x4130c),
+    },
+    "inventory": {
+    },
+    "actorfella": {
+    },
+    "badguy": {
+        "_actor_type": (3, 0x68fd0),
+    },
+    "badguypic": {
+        "_actor_type": (3, 0x68fd0),
+    },
+    "show_motorcycle": {
+        "_show_motorcycle_notice": (3, 0xb58),
+        "print_notice_": (1, 0x4130c),
+    },
+    "on_motorcycle": {
+        "_on_motorcycle_notice": (3, 0xb78),
+        "print_notice_": (1, 0x4130c),
+    },
+    "off_motorcycle": {
+        "_off_motorcycle_notice": (3, 0xb94),
+        "print_notice_": (1, 0x4130c),
+    },
+    "show_boat": {
+        "_show_boat_notice": (3, 0xbb4),
+        "print_notice_": (1, 0x4130c),
+    },
+    "on_boat": {
+        "_on_boat_notice": (3, 0xbcc),
+        "print_notice_": (1, 0x4130c),
+    },
+    "off_boat": {
+        "_off_boat_notice": (3, 0xbe4),
+        "print_notice_": (1, 0x4130c),
+    },
+    "myos": {
+        "_view_player": (3, 0xbf562),
+        "_players": (3, 0x8be10),
+        "_window_y2": (3, 0x215c84),
+        "_window_x2": (3, 0x215c8c),
+        "_sectors": (3, 0x20a068),
+        "_window_y1": (3, 0x215c88),
+        "_window_x1": (3, 0x215c90),
+        "rotate_sprite_": (1, 0x37f83),
+    },
+    "myospal": {
+        "_window_y2": (3, 0x215c84),
+        "_window_x2": (3, 0x215c8c),
+        "_window_y1": (3, 0x215c88),
+        "_window_x1": (3, 0x215c90),
+        "rotate_sprite_": (1, 0x37f83),
+    },
+    "myospalsb": {
+        "_window_y2": (3, 0x215c84),
+        "_window_x2": (3, 0x215c8c),
+        "_window_y1": (3, 0x215c88),
+        "_window_x1": (3, 0x215c90),
+        "rotate_sprite_": (1, 0x37f83),
+    },
+    "rdmyospal": {
+        "_window_y2": (3, 0x215c84),
+        "_window_x2": (3, 0x215c8c),
+        "_window_y1": (3, 0x215c88),
+        "_window_x1": (3, 0x215c90),
+        "rotate_sprite_": (1, 0x37f83),
+    },
+    "rd2myospal": {
+        "_window_y2": (3, 0x215c84),
+        "_window_x2": (3, 0x215c8c),
+        "_window_y1": (3, 0x215c88),
+        "_window_x1": (3, 0x215c90),
+        "rotate_sprite_": (1, 0x37f83),
+    },
+    "rd3myospal": {
+        "_window_y2": (3, 0x215c84),
+        "_window_x2": (3, 0x215c8c),
+        "_window_y1": (3, 0x215c88),
+        "_window_x1": (3, 0x215c90),
+        "rotate_sprite_": (1, 0x37f83),
+    },
+    "invennum": {
+        "_invennum_notice": (3, 0xbfc),
+        "print_notice_": (1, 0x4130c),
+    },
+    "weaponnum": {
+        "_weaponnum_notice": (3, 0xc14),
+        "print_notice_": (1, 0x4130c),
+    },
+    "weaponnum999": {
+        "_weaponnum999_notice": (3, 0xc30),
+        "print_notice_": (1, 0x4130c),
+    },
+    "weapon_amounts": {
+        "_weapon_amounts_notice": (3, 0xc4c),
+        "print_notice_": (1, 0x4130c),
+    },
+    "digitalnumber": {
+        "_digitalnumber_notice": (3, 0xc6c),
+        "print_notice_": (1, 0x4130c),
+    },
+    "displayinventory": {
+        "_displayinventory_notice": (3, 0xc8c),
+        "print_notice_": (1, 0x4130c),
+    },
+    "displayfragbar": {
+        "_displayfragbar_notice": (3, 0xcac),
+        "print_notice_": (1, 0x4130c),
+    },
+    "weaponbar": {
+        "_weaponbar_notice": (3, 0xccc),
+        "print_notice_": (1, 0x4130c),
+    },
+    "coolgaugetext": {
+        "_coolgaugetext_notice": (3, 0xce8),
+        "print_notice_": (1, 0x4130c),
+    },
+    "gutmeter": {
+        "_gutmeter_notice": (3, 0xd08),
+        "print_notice_": (1, 0x4130c),
+    },
+    "tics": {
+        "_totalclock": (3, 0x216f7c),
+        "_frame_count": (3, 0x9698),
+        "_frame_values": (3, 0xc1040),
+        "_game_source_name": (3, 0xd20),
+        "DEBUG_LINE": (1, 0x4d849),
+        "_tics_format": (3, 0xd28),
+        "_format_text": (1, 0x4d8cc),
+        "_window_y1": (3, 0x215c88),
+        "_window_x1": (3, 0x215c90),
+        "print_text_": (1, 0x36e99),
+    },
+    "coords": {
+        "_coords_notice": (3, 0xd2c),
+        "print_notice_": (1, 0x4130c),
+    },
+    "draw_quotes": {
+        "_user_quote_time": (3, 0xbf564),
+        "_screen_size": (3, 0xbfb4f),
+        "_user_quote": (3, 0xbd9b0),
+        "draw_text_": (1, 0x18f0),
+        "_pub": (3, 0xc003a),
+        "_pus": (3, 0xc003b),
+        "_view_player": (3, 0xbf562),
+        "_players": (3, 0x8be10),
+        "_coop": (3, 0xbfb4b),
+        "_multimode": (3, 0xbffe3),
+        "_connecthead": (3, 0xcf658),
+        "_connectpoint2": (3, 0xcf540),
+        "_quote_text": (3, 0x92040),
+    },
+    "set_player_quote": {
+        "_fta_on": (3, 0xbfb33),
+        "_pub": (3, 0xc003a),
+        "_pus": (3, 0xc003b),
+    },
+    "showtwoscreens": {
+        "_showtwoscreens_notice": (3, 0xd44),
+        "print_notice_": (1, 0x4130c),
+    },
+    "binscreen": {
+        "_text_screen_file": (3, 0xd64),
+        "_load_from_group_only": (3, 0xc0043),
+        "open_game_file_": (1, 0x210bf),
+        "read_game_file_": (1, 0x21201),
+        "close_game_file_": (1, 0x213c4),
+    },
+
     "dpmi_find_dos_memory": {
         "_dpmi_source_name": (3, 0x3a8c),
         "debug_fill_": (1, 0x4bf59),
@@ -5925,6 +6320,49 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "next_counter": ("/of+", "/5r", "/otexan", "/zp1"),
+    "start_game_timer": ("/of+", "/5r", "/otexan", "/zp1"),
+    "stop_game_timer": ("/of+", "/5r", "/otexan", "/zp1"),
+    "draw_text_pair": ("/of+", "/5r", "/otexan", "/zp1"),
+    "draw_text_fixed_digits": ("/of+", "/5r", "/otexan", "/zp1"),
+    "draw_text_through_selected_glyph": ("/of+", "/5r", "/otexan", "/zp1"),
+    "draw_small_uppercase_text": ("/of+", "/5r", "/otexan", "/zp1"),
+    "draw_small_uppercase_text_with_flags": ("/of+", "/5r", "/otexan", "/zp1"),
+    "draw_decimal_text": ("/of+", "/5r", "/otexan", "/zp1"),
+    "check_fta_sounds": ("/of+", "/5r", "/otexan", "/zp1"),
+    "inventory": ("/of+", "/5r", "/otexan", "/zp1"),
+    "actorfella": ("/of+", "/5r", "/otexan", "/zp1"),
+    "badguy": ("/of+", "/5r", "/otexan", "/zp1"),
+    "badguypic": ("/of+", "/5r", "/otexan", "/zp1"),
+    "show_motorcycle": ("/of+", "/5r", "/otexan", "/zp1"),
+    "on_motorcycle": ("/of+", "/5r", "/otexan", "/zp1"),
+    "off_motorcycle": ("/of+", "/5r", "/otexan", "/zp1"),
+    "show_boat": ("/of+", "/5r", "/otexan", "/zp1"),
+    "on_boat": ("/of+", "/5r", "/otexan", "/zp1"),
+    "off_boat": ("/of+", "/5r", "/otexan", "/zp1"),
+    "myos": ("/of+", "/5r", "/otexan", "/zp1"),
+    "myospal": ("/of+", "/5r", "/otexan", "/zp1"),
+    "myospalsb": ("/of+", "/5r", "/otexan", "/zp1"),
+    "rdmyospal": ("/of+", "/5r", "/otexan", "/zp1"),
+    "rd2myospal": ("/of+", "/5r", "/otexan", "/zp1"),
+    "rd3myospal": ("/of+", "/5r", "/otexan", "/zp1"),
+    "invennum": ("/of+", "/5r", "/otexan", "/zp1"),
+    "weaponnum": ("/of+", "/5r", "/otexan", "/zp1"),
+    "weaponnum999": ("/of+", "/5r", "/otexan", "/zp1"),
+    "weapon_amounts": ("/of+", "/5r", "/otexan", "/zp1"),
+    "digitalnumber": ("/of+", "/5r", "/otexan", "/zp1"),
+    "displayinventory": ("/of+", "/5r", "/otexan", "/zp1"),
+    "displayfragbar": ("/of+", "/5r", "/otexan", "/zp1"),
+    "weaponbar": ("/of+", "/5r", "/otexan", "/zp1"),
+    "coolgaugetext": ("/of+", "/5r", "/otexan", "/zp1"),
+    "gutmeter": ("/of+", "/5r", "/otexan", "/zp1"),
+    "tics": ("/of+", "/5r", "/otexan", "/zp1"),
+    "coords": ("/of+", "/5r", "/otexan", "/zp1"),
+    "draw_quotes": ("/of+", "/5r", "/otexan", "/zp1"),
+    "set_player_quote": ("/of+", "/5r", "/otexan", "/zp1"),
+    "showtwoscreens": ("/of+", "/5r", "/otexan", "/zp1"),
+    "binscreen": ("/of+", "/5r", "/otexan", "/zp1"),
+
     "dpmi_find_dos_memory": ("/of+", "/5r", "/otexan", "/zp1"),
     "dpmi_real_malloc": ("/of+", "/5r", "/otexan", "/zp1"),
     "dpmi_real_free": ("/of+", "/5r", "/otexan", "/zp1"),
@@ -6087,6 +6525,10 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Preserve the original frame-counter print argument scheduling.
+    "tics": ((bytes.fromhex("8d45e46a01b9ebffffff"),
+              bytes.fromhex("b9ebffffff6a018d45e4")),),
+
     # Keep four aligned byte clears and both sixteen-dword clear kernels.
     "clear_fifo": (
         (bytes.fromhex("30c08915000000005788c4d1e9f266ab11c9f2aa5f"),

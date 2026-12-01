@@ -991,3 +991,40 @@ patches and unattributed pinned objects, is 94.752996%.
 Cumulative measured rate from the actual 09:54:53 UTC baseline projects about
 86 hours remaining if maintained through harder routines and pinned
 objects. The full goal remains active.
+
+## 2026-12-01T14:30:31.379472+00:00 timers, text rendering and game display
+
+Replaced ui_text and game_display with 42 registered C compilation units
+covering 43 functions and 3,570 bytes. All 108 LE sites are preserved.
+The ten timer/text functions contribute 1,684 direct compiler bytes; two
+text functions stay together so Watcom preserves their shared return block
+and intervening alignment. Volatile totalclock reproduces the timer callback
+load/increment. Font ranges, digit spacing, apostrophe substitution, centering,
+selected-glyph stopping, in-place uppercase conversion and decimal formatting
+match Deer exactly. Text rendering uses unsigned shade arguments, as measured.
+
+The 33 display routines contribute 1,886 bytes: inventory/actor predicates,
+six sprite-display wrappers, frame-rate display, user/player quotes and text
+screen loading, plus Deer's diagnostic-only entry points. The latter preserve
+their notices and stack cleanup rather than importing unused reference HUD
+behavior. Measured player fields are cursectnum 0x29a, fta 0x2e4 and ftq
+0x2e6 with a 1,571-byte stride. Sprite wrappers use signed shades and the
+original scale values, palette selection and window clipping.
+
+Only tics needs a ten-byte guarded reorder of the buffer LEA, font-size PUSH
+and background-color MOV. CPU/optimizer variants, an empty memory barrier
+and an empty EAX pointer identity do not recover the original order. The
+replacement overlaps no fixups, is uniquely guarded, and remains entirely
+in the assembly upper bound. No inline instructions were added. Combined
+compiler gain is 3,560 bytes. The 90 bytes outside C units remain explicit
+alignment/object-padding spans. Reference: NBlood game1.c and game2.c.
+
+The full windowless DOSBox Staging build verifies the original 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler process exited
+and gameplay smoke was skipped. Compiler lower bound is now 30,640 of
+516,104 bytes. Whole-scope assembly upper bound, including inline, guarded
+patches and unattributed pinned objects, is 94.063212%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+gives approximately 78 hours remaining if maintained through harder
+routines and pinned objects. The full goal remains active.
