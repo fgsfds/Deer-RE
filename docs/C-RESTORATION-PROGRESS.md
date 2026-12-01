@@ -649,3 +649,36 @@ patches and unattributed objects, is 97.518136%.
 Cumulative rate extrapolation from the 09:54:53 UTC baseline projects about
 129 hours remaining if the observed rate continues through harder code and
 pinned objects.
+
+## 2026-12-01T12:54:13.125356+00:00 player resets and sprite cache
+
+Restored six routines totaling 2,361 instruction bytes and 46 LE fixups:
+player-stat initialization, weapon and inventory resets, sprite tile caching,
+the Deer backdrop diagnostic and its empty common-sprite cache hook. Compared
+premap.c and DUKE3D.H in NBlood/Redneck-Rampage-RE, preserving their attribution
+and license notices. Deer retains its 1,571-byte packed player stride, seventeen
+weapon slots, measured settings offsets, field initialization order and reduced
+four-case sprite cache. In particular, the stat reset retains Deer's unconditional
+weapon selection and cleared kickback, rather than the upstream conditional.
+
+Weapons (241 bytes), inventory (491), backdrop (17) and empty cache (7) compile
+exactly without patches. The stat reset contributes 1,233 compiler bytes with
+six guarded register/scheduling replacements totaling 115 bytes. Their maps
+preserve six absolute operand identities across the reordered stores and loads.
+Three empty ABI identities select AH, BL and ECX without emitting instructions.
+The sprite cache contributes 252 compiler bytes; its empty mask identity avoids
+a redundant move, leaving one five-byte independent shift/address scheduling
+swap. No inline instructions were added. Fourteen alignment bytes remain
+separate assembly. Remaining pre-stat and player setup routines are registered
+as their own 917- and 1,008-byte assembly spans.
+
+The production executable passes the full windowless DOSBox Staging gate:
+833,363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including every LE relocation. The checkout's runner exited and gameplay smoke
+was skipped. All 20 regressions pass. Compiler gain is 2,241 bytes; the total
+lower bound is 15,050 of 516,104 code-bearing bytes. Assembly upper bound,
+including the unchanged 44 verified inline bytes, patches and unattributed
+objects, is 97.083921%. Extrapolating cumulative gain since the actual
+09:54:53 UTC baseline gives about 115 hours remaining, assuming the measured
+rate continues through harder routines and pinned objects.

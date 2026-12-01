@@ -2633,7 +2633,7 @@ CODE = (
         (0x2c9d3, 3, 0x1699e8), (0x2c9e4, 3, 0x169e68), (0x2ca10, 3, 0x1699e8),
     )}),
     ("cache_needed_tiles_padding", 0x2CA5D, 3, {}),
-    ("player_level_setup", 0x2CA60, 4300, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+    ("reset_player_stats", 0x2ca60, 1348, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                   for site, obj, target in (
         (0x2ca73, 3, 0x8be10), (0x2cbed, 3, 0xbf575), (0x2cbf9, 3, 0xbf574),
         (0x2cc05, 3, 0xbffe3), (0x2cc16, 3, 0xbfb4b), (0x2cc4c, 3, 0xc003b),
@@ -2642,11 +2642,23 @@ CODE = (
         (0x2cf2d, 3, 0x99cc), (0x2cf3a, 3, 0xcf65c), (0x2cf51, 3, 0x9e24),
         (0x2cf58, 3, 0xcf65c), (0x2cf66, 3, 0xbffd7), (0x2cf6f, 3, 0xbf540),
         (0x2cf77, 3, 0xbf542), (0x2cf7d, 3, 0xbf546), (0x2cf88, 3, 0xbf540),
-        (0x2cf8f, 3, 0xbf542), (0x2cf96, 3, 0xbf546), (0x2cfb9, 3, 0x8be10),
+        (0x2cf8f, 3, 0xbf542), (0x2cf96, 3, 0xbf546),
+    )}),
+    ("reset_weapons", 0x2cfa4, 241, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2cfb9, 3, 0x8be10),
+    )}),
+    ("reset_weapons_padding", 0x2d095, 3, {}),
+    ("reset_inventory", 0x2d098, 491, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
         (0x2d0a7, 3, 0x8be10), (0x2d109, 3, 0xbf32c), (0x2d11f, 3, 0xbffe3),
         (0x2d131, 3, 0xbfb4b), (0x2d218, 3, 0xcf65c), (0x2d22e, 3, 0xbffd7),
         (0x2d243, 3, 0xbffd7), (0x2d24d, 3, 0xbf542), (0x2d253, 3, 0xbf546),
         (0x2d268, 3, 0xbf542), (0x2d26f, 3, 0xbf546), (0x2d276, 3, 0xbf540),
+    )}),
+    ("reset_inventory_padding", 0x2d283, 1, {}),
+    ("reset_pre_stats", 0x2d284, 917, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
         (0x2d291, 3, 0x9370), (0x2d2a8, 3, 0xbf56a), (0x2d2b0, 3, 0x8be10),
         (0x2d2c6, 3, 0x8b280), (0x2d34b, 3, 0xbfb03), (0x2d358, 3, 0xcf65e),
         (0x2d369, 3, 0x9370), (0x2d378, 3, 0xbf562), (0x2d37e, 3, 0x216f68),
@@ -2661,30 +2673,45 @@ CODE = (
         (0x2d5b3, 3, 0xbffd7), (0x2d5bd, 3, 0xbf540), (0x2d5ca, 3, 0xbf540),
         (0x2d5d2, 3, 0xbffd7), (0x2d5dc, 3, 0xbf542), (0x2d5e2, 3, 0xbf546),
         (0x2d5f7, 3, 0xbf540), (0x2d5fe, 3, 0xbf542), (0x2d605, 3, 0xbf546),
-        (0x2d60c, 3, 0x9370), (0x2d620, 3, 0x3430), (0x2d64b, 3, 0x191376),
-        (0x2d688, 3, 0x169e68), (0x2d69d, 3, 0x1699e8), (0x2d6b9, 3, 0x169e68),
-        (0x2d6ce, 3, 0x1699e8), (0x2d6e1, 3, 0x169e68), (0x2d6f6, 3, 0x1699e8),
-        (0x2d709, 3, 0x169e68), (0x2d71e, 3, 0x1699e8), (0x2d74c, 3, 0xbf560),
-        (0x2d762, 3, 0x8be10), (0x2d77a, 3, 0x1694e8), (0x2d797, 3, 0x93c2),
-        (0x2d7a8, 3, 0x93c4), (0x2d7b8, 3, 0x93ca), (0x2d813, 3, 0x169568),
-        (0x2d85c, 3, 0x172e68), (0x2d8a9, 3, 0xc6850), (0x2d8c2, 3, 0xc5fb0),
-        (0x2d8ca, 3, 0xc5f30), (0x2d8e3, 3, 0xc67d0), (0x2d8eb, 3, 0xc66d0),
-        (0x2d8f3, 3, 0xc6750), (0x2d912, 3, 0xc5f28), (0x2d919, 3, 0xc5f2a),
-        (0x2d920, 3, 0xc66c8), (0x2d927, 3, 0xc5f2e), (0x2d92e, 3, 0xc5f2c),
-        (0x2d935, 3, 0xc6c58), (0x2d93c, 3, 0xbf53e), (0x2d943, 3, 0xbf53c),
-        (0x2d94a, 3, 0x93ca), (0x2d959, 3, 0xc3094), (0x2d95f, 3, 0x93b8),
-        (0x2d965, 3, 0x93bc), (0x2d96b, 3, 0x93c6), (0x2d976, 3, 0x93c0),
-        (0x2d97d, 3, 0x93c2), (0x2d984, 3, 0x93c8), (0x2d990, 3, 0x191379),
-        (0x2d99c, 3, 0xcf65c), (0x2d9b0, 3, 0x191379), (0x2d9c5, 3, 0x191392),
-        (0x2d9cc, 3, 0x191390), (0x2d9d4, 3, 0x191379), (0x2d9f0, 3, 0x21805c),
-        (0x2da04, 3, 0x191382), (0x2da1e, 3, 0x217fcc), (0x2da28, 3, 0xbf55c),
-        (0x2da35, 3, 0x1be568), (0x2da41, 3, 0xbf56e), (0x2da4a, 3, 0x3450),
-        (0x2da54, 3, 0xbf56c), (0x2da64, 3, 0x9b2b2), (0x2da6b, 3, 0x9b2b0),
-        (0x2da79, 3, 0x217fcc), (0x2da82, 3, 0xbf55c), (0x2da98, 3, 0x20036),
-        (0x2daa5, 3, 0x20a068), (0x2daac, 3, 0x20a06a), (0x2dac2, 3, 0x1be578),
-        (0x2daca, 3, 0x1be57a), (0x2dad6, 3, 0xbf55c), (0x2dae3, 3, 0xbf53e),
-        (0x2daeb, 3, 0xbffb3), (0x2daf3, 3, 0x209d68), (0x2db08, 3, 0x215c9c),
-        (0x2db10, 3, 0x1816e8), (0x2db16, 3, 0x17cee8),
+        (0x2d60c, 3, 0x9370),
+    )}),
+    ("reset_pre_stats_padding", 0x2d619, 3, {}),
+    ("setup_backdrop", 0x2d61c, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2d620, 3, 0x3430),
+    )}),
+    ("setup_backdrop_padding", 0x2d62d, 3, {}),
+    ("cache_sprite_tiles", 0x2d630, 257, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2d64b, 3, 0x191376), (0x2d688, 3, 0x169e68), (0x2d69d, 3, 0x1699e8),
+        (0x2d6b9, 3, 0x169e68), (0x2d6ce, 3, 0x1699e8), (0x2d6e1, 3, 0x169e68),
+        (0x2d6f6, 3, 0x1699e8), (0x2d709, 3, 0x169e68), (0x2d71e, 3, 0x1699e8),
+    )}),
+    ("cache_sprite_tiles_padding", 0x2d731, 3, {}),
+    ("cache_good_sprites", 0x2d734, 7, {}),
+    ("cache_good_sprites_padding", 0x2d73b, 1, {}),
+    ("player_level_setup", 0x2d73c, 1008, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2d74c, 3, 0xbf560), (0x2d762, 3, 0x8be10), (0x2d77a, 3, 0x1694e8),
+        (0x2d797, 3, 0x93c2), (0x2d7a8, 3, 0x93c4), (0x2d7b8, 3, 0x93ca),
+        (0x2d813, 3, 0x169568), (0x2d85c, 3, 0x172e68), (0x2d8a9, 3, 0xc6850),
+        (0x2d8c2, 3, 0xc5fb0), (0x2d8ca, 3, 0xc5f30), (0x2d8e3, 3, 0xc67d0),
+        (0x2d8eb, 3, 0xc66d0), (0x2d8f3, 3, 0xc6750), (0x2d912, 3, 0xc5f28),
+        (0x2d919, 3, 0xc5f2a), (0x2d920, 3, 0xc66c8), (0x2d927, 3, 0xc5f2e),
+        (0x2d92e, 3, 0xc5f2c), (0x2d935, 3, 0xc6c58), (0x2d93c, 3, 0xbf53e),
+        (0x2d943, 3, 0xbf53c), (0x2d94a, 3, 0x93ca), (0x2d959, 3, 0xc3094),
+        (0x2d95f, 3, 0x93b8), (0x2d965, 3, 0x93bc), (0x2d96b, 3, 0x93c6),
+        (0x2d976, 3, 0x93c0), (0x2d97d, 3, 0x93c2), (0x2d984, 3, 0x93c8),
+        (0x2d990, 3, 0x191379), (0x2d99c, 3, 0xcf65c), (0x2d9b0, 3, 0x191379),
+        (0x2d9c5, 3, 0x191392), (0x2d9cc, 3, 0x191390), (0x2d9d4, 3, 0x191379),
+        (0x2d9f0, 3, 0x21805c), (0x2da04, 3, 0x191382), (0x2da1e, 3, 0x217fcc),
+        (0x2da28, 3, 0xbf55c), (0x2da35, 3, 0x1be568), (0x2da41, 3, 0xbf56e),
+        (0x2da4a, 3, 0x3450), (0x2da54, 3, 0xbf56c), (0x2da64, 3, 0x9b2b2),
+        (0x2da6b, 3, 0x9b2b0), (0x2da79, 3, 0x217fcc), (0x2da82, 3, 0xbf55c),
+        (0x2da98, 3, 0x20036), (0x2daa5, 3, 0x20a068), (0x2daac, 3, 0x20a06a),
+        (0x2dac2, 3, 0x1be578), (0x2daca, 3, 0x1be57a), (0x2dad6, 3, 0xbf55c),
+        (0x2dae3, 3, 0xbf53e), (0x2daeb, 3, 0xbffb3), (0x2daf3, 3, 0x209d68),
+        (0x2db08, 3, 0x215c9c), (0x2db10, 3, 0x1816e8), (0x2db16, 3, 0x17cee8),
     )}),
     ("level_entry", 0x2DB2C, 6068, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                    for site, obj, target in (
@@ -4193,6 +4220,47 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "reset_player_stats": {
+        "_players": (3, 572944),
+        "_settings": (3, 784884),
+        "_byte_bf575": (3, 783733),
+        "_byte_bf574": (3, 783732),
+        "_palette": (3, 2137448),
+        "_pus": (3, 786491),
+        "_fricxv": (3, 783256),
+        "_fricyv": (3, 783252),
+        "setpal_": (1, 103744),
+        "_wupass": (3, 39372),
+        "_numplayers": (3, 849500),
+        "_cdromtime": (3, 40484),
+        "_ufospawn": (3, 783680),
+        "_ufocnt": (3, 783682),
+        "_hulkspawn": (3, 783686),
+    },
+    "reset_weapons": {
+        "_players": (3, 572944),
+    },
+    "reset_inventory": {
+        "_players": (3, 572944),
+        "_max_armour_amount": (3, 783148),
+        "_settings": (3, 784884),
+        "_numplayers": (3, 849500),
+        "_ufocnt": (3, 783682),
+        "_hulkspawn": (3, 783686),
+        "_ufospawn": (3, 783680),
+    },
+    "setup_backdrop": {
+        "_message": (3, 13360),
+        "print_notice_": (1, 267020),
+    },
+    "cache_sprite_tiles": {
+        "_sprites": (3, 1643368),
+        "_tile_offsets": (3, 1482344),
+        "_needed_tiles": (3, 1481192),
+    },
+    "cache_good_sprites": {
+    },
+
     "do_torch": {
         "_message": (3, 0x339C),
         "print_notice_": (1, 0x4130C),
@@ -5055,6 +5123,13 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "reset_player_stats": ("/of+", "/5r", "/otexan", "/zp1"),
+    "reset_weapons": ("/of+", "/5r", "/otexan", "/zp1"),
+    "reset_inventory": ("/of+", "/5r", "/otexan", "/zp1"),
+    "setup_backdrop": ("/of+", "/5r", "/otexan", "/zp1"),
+    "cache_sprite_tiles": ("/of+", "/5r", "/otexan", "/zp1"),
+    "cache_good_sprites": ("/of+", "/5r", "/otexan", "/zp1"),
+
     "do_torch": ("/of+", "/5r", "/otexan", "/zp1"),
     "do_jail_door": ("/of+", "/5r", "/otexan", "/zp1"),
     "move_mine_cart": ("/of+", "/5r", "/otexan", "/zp1"),
@@ -5144,6 +5219,26 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Preserve original player-reset allocation and tile-mask scheduling.
+    "reset_player_stats": (
+        (bytes.fromhex("88a2420500008b1def05000088a2410500008825000000008b8a2002000088a271050000882500000000898a24020000"),
+         bytes.fromhex("889a42050000889a41050000882500000000889a710500008825000000008b82200200008b1def050000898224020000"), {8: 38, 20: 14, 38: 26}),
+        (bytes.fromhex("c6825305000000c7826d05000000000000b401668b9a22050000882500000000"),
+         bytes.fromhex("b701c6825305000000883d00000000668b9a22050000c7826d05000000000000"), {13: 28, 28: 11}),
+        (bytes.fromhex("b900020000"),
+         bytes.fromhex("bb00020000")),
+        (bytes.fromhex("29c189d066898a9c020000"),
+         bytes.fromhex("29c389d066899a9c020000")),
+        (bytes.fromhex("31c966c782f30500000000"),
+         bytes.fromhex("66c782f3050000000031c9")),
+        (bytes.fromhex("31c9890d00000000"),
+         bytes.fromhex("31f6893500000000"), {4: 4}),
+    ),
+    "cache_sprite_tiles": (
+        (bytes.fromhex("d2e3c1fa03"),
+         bytes.fromhex("c1fa03d2e3")),
+    ),
+
     # Restore viewport allocation and the cache clear alignment template.
     "resize_view": (
         (bytes.fromhex("31f689355b010000"),

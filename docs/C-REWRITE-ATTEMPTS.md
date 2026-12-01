@@ -331,3 +331,25 @@ compiler clear. A guarded 15-to-63-byte clear-template replacement preserves
 the original 1,152-byte operation and has no internal relocations. All three
 routine fixups remain unchanged. Full-image acceptance qualifies both spans.
 Source and disassembly probes remain under work/level-helpers-probe/.
+
+## 2026-12-01 player resets and reduced sprite caching
+
+- Watcom 10.5 `/of+ /5r /otexan /zp1`: premap.c resetweapons and
+  resetinventory adapt directly to Deer's measured packed player/settings
+  fields. First probes match all 241/491 bytes and their 1/12 LE operands.
+- Stat reset: explicit scalar stores initially emit 1,408 bytes instead of
+  1,348, using immediate zero byte/dword stores. Chained assignments introduce
+  aliased reloads. Empty AH/BL/ECX identities with zero-valued C locals restore
+  the original size without inline instructions. Six guarded replacements
+  (115 bytes) retain original scheduling, register allocation and all six
+  operands within changed regions. Remaining 1,233 bytes are compiler output.
+  Scratch: `work/player-reset-probe/` (stats, locals, constraint and qualify
+  probes). Preserve Deer's measured current-weapon/kickback stores when
+  comparing with the upstream conditional weapon check.
+- Four-case sprite cache: ordinary bitwise C emits 259 bytes, with a redundant
+  final BL-to-CL copy and resulting exit-branch deltas. An empty BL mask
+  identity only on the last case restores 257 bytes and every original branch;
+  one five-byte shift/address scheduling swap qualifies the final code. Applying
+  the identity to every case needlessly changes all four scheduling sites.
+- Six routines qualify at 2,361 bytes / 46 LE sites. Full production executable
+  and fixups match the pinned hash; 20 regressions pass. No gameplay smoke.
