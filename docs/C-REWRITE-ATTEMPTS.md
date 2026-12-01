@@ -434,3 +434,20 @@ Source and disassembly probes remain under work/level-helpers-probe/.
 - Full production executable/fixup SHA gate and 20 regressions pass. Combined
   gain is 358 compiler bytes, 47 guarded bytes and no inline instructions.
   Evidence: `work/network-level-probe/`.
+
+## 2026-12-01 level tiles and loading screens
+
+- Watcom 10.5 `/of+ /5r /otexan /zp1`: cacheit initially emits 408 versus
+  426 bytes with macro-expanded tile arguments. An empty EAX-to-AX argument
+  identity gives 430 bytes, introducing CWDE before each call. Use AX-to-AX
+  instead: 426 bytes, with only EBX/EDX and EAX/EDX index choices differing.
+  Two empty integer identities bind overlay/floor indices to EBX and the
+  sector-list index to EAX. All 426 bytes / 30 LE sites then match, with no
+  patches or inline instructions. Preserve the duplicated wall guard and its
+  outer overlay-skipping behavior.
+- dofrontscreens adapts directly using measured player palette and settings
+  offsets, the Deer screen-drawing helper, five pinned messages and the 33-byte
+  level-name stride. Exact 447 bytes / 23 LE sites on the first probe, without
+  patches or inline instructions.
+- Full production executable/fixup SHA gate and 20 regressions pass; combined
+  gain 873 compiler bytes. Evidence: `work/level-cache-probe/`.
