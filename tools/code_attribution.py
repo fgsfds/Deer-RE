@@ -136,11 +136,29 @@ def report(executable):
                 raise ValueError("Command parser dispatch data no longer matches")
             embedded_data = len(table)
             data += embedded_data
+        if name == "script_execute":
+            # 145 opcode entries and five smaller switches are compiler data.
+            start = image.file_offset(address)
+            table = blob[start:start + 716]
+            patch = C_CODE_PATCHES[name][0]
+            raw = b"".join((int.from_bytes(table[offset:offset + 4], "little")
+                            - (address - 0x10000)).to_bytes(4, "little")
+                           for offset in range(0, 716, 4))
+            targets = [int.from_bytes(table[offset:offset + 4], "little")
+                       for offset in range(0, 716, 4)]
+            if (sha256(table).hexdigest()
+                    != "8732f8646d8910ad2e3d9586a238c1f31c0eaafc7b944637c918e350de8d8995"
+                    or any(not 0xe3e8 <= target < 0x13b2a for target in targets)
+                    or len(patch[0]) != 716 or patch[1] != raw
+                    or patch[2] != {offset: offset for offset in range(0, 716, 4)}):
+                raise ValueError("Runtime interpreter dispatch data no longer matches")
+            embedded_data = len(table)
+            data += embedded_data
         code_size = size - padding - embedded_data
         replacement_bytes = sum(len(patch[1]) for patch in C_CODE_PATCHES.get(name, ()))
         replacement_bytes += sum(len(old) * count
                                  for old, _, count in C_FRAME_SLOT_PATCHES.get(name, ()))
-        if name == "menus":
+        if name in ("menus", "script_execute"):
             # The separately verified first guard adjusts data, not instructions.
             replacement_bytes -= embedded_data
         # Counting entire replacements also covers overlaps and encoding-only
@@ -376,6 +394,20 @@ def report(executable):
                     or blob[start:start + size].count(instructions) != 2):
                 raise ValueError("Script execution absolute-value attribution no longer matches")
             inline_bytes = 2 * len(instructions)
+            instruction_body = False
+        if name == "script_execute" and instruction_body:
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            start = image.file_offset(address)
+            sequences = ((bytes.fromhex("85c07902f7d8"), 3),
+                         (bytes.fromhex("01db19c039d81400"), 2))
+            if (bodies != ["test eax,eax", "jns abs_done", "neg eax", "abs_done:",
+                           "add ebx,ebx", "sbb eax,eax", "cmp eax,ebx", "adc al,0"]
+                    or len(re.findall(r"\bklabs\s*\(", text)) != 4
+                    or len(re.findall(r"\bksgn\s*\(", text)) != 3
+                    or any(blob[start:start + size].count(sequence) != count
+                           for sequence, count in sequences)):
+                raise ValueError("Runtime interpreter inline attribution no longer matches")
+            inline_bytes = sum(len(sequence) * count for sequence, count in sequences)
             instruction_body = False
         uncertain = code_size - replacement_bytes if instruction_body else 0
         generated = code_size - replacement_bytes - uncertain - inline_bytes

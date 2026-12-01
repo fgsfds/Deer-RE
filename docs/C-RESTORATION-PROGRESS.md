@@ -2103,3 +2103,67 @@ and pinned objects. Previous checkpoint: 87,644 compiler bytes at
 21:01:00.816782 UTC, approximately 55 hours. Goal remains active.
 Evidence: work/runtime-execute-probe/execute_scripts.pkl, original.lst,
 acceptance.log and attribution.json.
+
+## 2026-12-01T21:57:04.780145+00:00 complete runtime opcode interpreter
+
+Restored script_execute in C at 0x1e11c: all 23,054 bytes and 1,592 LE
+sites match. The original parse entry remains 0x1e3e8, with 716 bytes of
+compiler dispatch data before it. The final two alignment bytes remain
+at 0x23b2a, followed by the already restored execute_scripts at 0x23b2c.
+The separate parse_if_else C span at 0x1e0e4 remains unchanged.
+
+The complete 131-handler interpreter is adapted from pinned NBlood
+gamedef2.c revision 4109fb04260eaaddf9ccfcd5ef42bcd355b5f353. It includes
+Deer's hunting callbacks, hit detection, facing/visibility calculation,
+sector hitag conditions, 0x623-byte player layout, no-op commands, removed
+actor cases, sound handling and debug locations. Upstream attribution
+and GPL notice remain. Removed 1,888 unused reference macros without
+changing emitted CODE, fixups or external symbols.
+
+Watcom emits an extra 56-byte conditional helper before the tables. A
+strict placement profile verifies its bytes, publics and five OMF fields,
+then removes it and rebases all 185 internal CODE operands exactly once.
+The six dispatch tables have 179 entries; their measured hash, target
+ranges and complete table operand map are verified independently before
+excluding them from instruction attribution.
+
+The qualified C uses 201 unique complete-instruction guards totaling
+4,007 bytes, plus the table placement guard. Seven absolute external
+operands are copied from retained OMF operands to preserve original loads
+removed by compiler common-subexpression elimination; six redundant
+compiled operands are folded only into identical retained identities.
+Copies preserve segment, frame, target, width, kind, displacement and
+encoded addend. The verifier rejects relative/internal copies, missing or
+ambiguous anchors, changed addends and colliding/outside output sites.
+Every overlapped field is explicitly mapped. All 404 changed/duplicate
+guard-preimage probes reject. The largest instruction guard is 486 bytes
+of equivalent player-respawn store ordering and register allocation;
+all affected instruction bytes are counted as assembly.
+
+Three absolute-value and two sign helpers contribute 34 verified inline
+bytes. All quoted helper bodies, call counts and emitted sequences match.
+Compiler-origin credit is 18,297 bytes, excluding both inline and the
+complete guarded instruction ranges. No stack-slot rewrite or pointer
+snapshot alias is used.
+
+The full windowless DOSBox Staging build verifies all 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 42 regressions pass. Removing an obsolete
+comment afterward was checked by recompiling production C and comparing
+its complete CODE/fixups/externals with the qualified input. Compiler
+processes exited; gameplay smoke was skipped.
+
+Compiler lower bound is now 106,509 of
+514,324 code-bearing bytes; declared C data excluded:
+1,825. Assembly upper bound, including inline,
+guards and unattributed pinned objects: 79.291458%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC / 1,993-byte
+baseline is approximately 47 hours remaining if sustained through
+harder routines and pinned objects. Previous completed checkpoint:
+21:11:55.105855 UTC / 88,212 compiler bytes / approximately 56 hours;
+the 21:42:33.829310 research checkpoint still had 88,212 bytes and projected
+approximately 58 hours. The full goal remains active. Weekly usage checked
+at 75% consumed / 25% remaining; the user's pause threshold was not reached.
+Evidence: work/runtime-execute-probe/parser-normalized.pkl,
+qualified-parser.pkl, qualify-parser.log, parser-negative-probes.txt,
+parser-acceptance.log and parser-attribution.json.

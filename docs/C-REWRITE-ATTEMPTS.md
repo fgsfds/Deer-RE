@@ -1552,3 +1552,49 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   Cumulative measured-rate ETA at this actual checkpoint is approximately
   58 hours, from the 09:54:53 UTC / 1,993-byte baseline. Previous
   completed checkpoint was 21:11:55.105855 UTC / 88,212 bytes, about 56 hours.
+
+## 2026-12-01 complete runtime interpreter qualification
+
+- Watcom 10.5 /of+ /5r /otexan /zp1; the unhinted complete Deer-adapted
+  runtime_parser_hitag source is the baseline. Removing 1,888 unused
+  macros produces runtime_parser_clean with identical CODE, fixups and
+  externals. Keep the actual algorithm and measured ABIs; neither volatile
+  pointer casts nor alternative aliases are needed in production.
+- The 56-byte standalone parseifelse emitted before six switch tables is
+  identical across these candidates. Verify its frozen SHA/publics/five
+  OMF fields, remove it and rebase all 185 internal CODE operands once.
+  Keep the already registered parse_if_else span at 0x1e0e4. Validate every
+  internal target: 179 case entries point into the body, six table operands
+  point to measured table bases. Reject changed frame, width, kind,
+  displacement, placement and out-of-range targets.
+- Extend guarded relocation mapping with explicit output copies of retained
+  absolute external operands. A copy preserves the complete input Fixup
+  identity and the encoded addend at both retained and copied output sites.
+  Reject relative calls, internal targets, missing/ambiguous/unmapped input
+  anchors, out-of-guard anchors/outputs and overlapping output operands.
+  Fixes beginning exactly at a guard boundary must be explicitly mapped.
+  Unit tests cover output placement, following-operand shifts, identity
+  preservation and malformed copy metadata; existing folds still require
+  identical input OMF identities/addends.
+- Match complete instructions within each opcode handler before balancing
+  operands. Do not expand a missing load into another handler's unrelated
+  load. A minimum eight-byte unique preimage avoids duplicate small guards
+  introduced by preceding replacements. Preserve all control displacements
+  after instruction sizes and register choices change.
+- The 716-byte compiler table guard maps all 179 operands explicitly and
+  retains original placement targets. Independently verify its original
+  hash/ranges/raw offsets before excluding it from assembly attribution.
+  Instruction guards: 201 / 4,007 bytes, maximum 486 for the player respawn
+  stores; seven copied load operands and six identical folded operands.
+  Differences retain register permutations, equivalent address arithmetic,
+  local frame placement, redundant loads and independent store scheduling.
+- All 23,054 bytes and 1,592 LE sites qualify; preserve final mov-eax,eax
+  alignment separately. Three six-byte abs and two eight-byte sign kernels
+  are checked independently: 34 inline bytes. Credit 18,297 compiler bytes.
+  Full exact size/SHA/LE acceptance and all 42 regressions pass, as do 404
+  changed/duplicate guard-preimage probes. An obsolete commented printf
+  example polluted the attribution pragma scanner; remove only that comment
+  and recompile to prove CODE/fixups/externals are unchanged.
+- Evidence: work/runtime-execute-probe/qualify_parser.py,
+  parser-normalized.pkl, qualified-parser.pkl, qualify-parser.log,
+  parser-negative-probes.txt, parser-acceptance.log and parser-attribution.json.
