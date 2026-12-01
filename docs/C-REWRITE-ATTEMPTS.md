@@ -414,3 +414,23 @@ Source and disassembly probes remain under work/level-helpers-probe/.
 - Six routines, 1,410 bytes / 57 LE sites: 1,325 compiler bytes, 85 patch bytes,
   no inline. Full production executable/fixup SHA gate and 20 regressions pass.
   Evidence: `work/entry-helpers-probe/`.
+
+## 2026-12-01 multiplayer wait and checksum
+
+- Watcom 10.5 `/of+ /5r /otexan /zp1`: send_packet modifies EAX/EBX/EDX,
+  preserving the connection iterator in ECX. Explicit entry-tested do loops
+  recover the original shapes; packed-player volatile reloads retain the
+  per-iteration comparison. Ready-byte volatility causes an extra read before
+  the memory increment; use an ordinary byte array and an empty memory barrier
+  after the increment instead. That barrier emits no instructions.
+- Wait C emits 201 bytes. Three unique guards retain the original inline abort
+  epilogue and two conditional exits to the shared 0x2d729 epilogue, qualifying
+  all 203 bytes / 17 LE sites. The scratch qualifier decodes and checks both
+  cross-span branch targets explicitly. Replacement attribution is 40 bytes.
+- Checksum: an empty ECX identity retains the initial clock read. The remaining
+  seven-byte guard encodes packet ID 9 as the original immediate memory store,
+  with its absolute operand moved explicitly. All 202 bytes / 17 LE sites
+  qualify. Relative send/get calls relink after the one-byte contraction.
+- Full production executable/fixup SHA gate and 20 regressions pass. Combined
+  gain is 358 compiler bytes, 47 guarded bytes and no inline instructions.
+  Evidence: `work/network-level-probe/`.

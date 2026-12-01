@@ -2782,21 +2782,26 @@ CODE = (
         (0x2e3d3, 3, 0xc101f), (0x2e3d9, 3, 0xc101e), (0x2e3df, 3, 0xc101d),
         (0x2e3e5, 3, 0xc071f), (0x2e3eb, 3, 0xc071e), (0x2e3f1, 3, 0xc071d),
     )}),
-    ("level_network_wait", 0x2e5ec, 408, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+    ("wait_for_everybody", 0x2e5ec, 203, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                   for site, obj, target in (
         (0x2e5f5, 3, 0xcf65c), (0x2e606, 3, 0xcf656), (0x2e60c, 3, 0xc6c5a),
         (0x2e615, 3, 0x8ba80), (0x2e61e, 3, 0xcf65c), (0x2e62f, 3, 0x8ba80),
         (0x2e63d, 3, 0xcf53e), (0x2e649, 3, 0xcf65c), (0x2e652, 3, 0x7f390),
         (0x2e658, 3, 0x21ebd1), (0x2e661, 3, 0xc6c5a), (0x2e674, 3, 0xcf656),
         (0x2e681, 3, 0xcf65c), (0x2e68a, 3, 0x7f390), (0x2e690, 3, 0x7f390),
-        (0x2e699, 3, 0xcf53e), (0x2e6ae, 3, 0x21ebd1), (0x2e6c6, 3, 0x216f7c),
-        (0x2e6cc, 3, 0xa6ab0), (0x2e6d5, 3, 0xa6ab1), (0x2e6e5, 3, 0xa6ab2),
-        (0x2e6f5, 3, 0xa6ab3), (0x2e705, 3, 0xa6ab4), (0x2e70a, 3, 0xcf65c),
-        (0x2e716, 3, 0xcf540), (0x2e71e, 3, 0xcf656), (0x2e726, 3, 0xcf53e),
-        (0x2e733, 3, 0xa6ab0), (0x2e743, 3, 0xbd6f4), (0x2e749, 3, 0xbd6f4),
-        (0x2e751, 3, 0x216f7c), (0x2e75e, 3, 0x216f7c), (0x2e767, 3, 0xbd6f4),
-        (0x2e773, 3, 0xbd6f4),
+        (0x2e699, 3, 0xcf53e), (0x2e6ae, 3, 0x21ebd1),
     )}),
+    ("wait_for_everybody_padding", 0x2e6b7, 1, {}),
+    ("network_checksum", 0x2e6b8, 202, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2e6c6, 3, 0x216f7c), (0x2e6cc, 3, 0xa6ab0), (0x2e6d5, 3, 0xa6ab1),
+        (0x2e6e5, 3, 0xa6ab2), (0x2e6f5, 3, 0xa6ab3), (0x2e705, 3, 0xa6ab4),
+        (0x2e70a, 3, 0xcf65c), (0x2e716, 3, 0xcf540), (0x2e71e, 3, 0xcf656),
+        (0x2e726, 3, 0xcf53e), (0x2e733, 3, 0xa6ab0), (0x2e743, 3, 0xbd6f4),
+        (0x2e749, 3, 0xbd6f4), (0x2e751, 3, 0x216f7c), (0x2e75e, 3, 0x216f7c),
+        (0x2e767, 3, 0xbd6f4), (0x2e773, 3, 0xbd6f4),
+    )}),
+    ("network_checksum_padding", 0x2e782, 2, {}),
     ("get_sound", 0x2e784, 19, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                   for site, obj, target in (
         (0x2e788, 3, 0x34d8),
@@ -4254,6 +4259,30 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "wait_for_everybody": {
+        "_numplayers": (3, 849500),
+        "_packed_head": (3, 849494),
+        "_waitabort": (3, 814170),
+        "_packbuf": (3, 572032),
+        "_packed_player": (3, 849500),
+        "send_packet_": (1, 131248),
+        "_packed_next": (3, 849214),
+        "_player_ready": (3, 521104),
+        "_escape_pressed": (3, 2223057),
+        "get_packets_": (1, 8112),
+    },
+    "network_checksum": {
+        "_totalclock": (3, 2191228),
+        "_tempbuf": (3, 682672),
+        "_packed_player": (3, 849500),
+        "_connectpoint2": (3, 849216),
+        "_packed_head": (3, 849494),
+        "_packed_next": (3, 849214),
+        "send_packet_": (1, 131248),
+        "_checksume": (3, 775924),
+        "get_packets_": (1, 8112),
+    },
+
     "new_game": {
         "_ready2send": (3, 786505),
         "wait_for_everybody_": (1, 124396),
@@ -5302,6 +5331,9 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "wait_for_everybody": ("/of+", "/5r", "/otexan", "/zp1"),
+    "network_checksum": ("/of+", "/5r", "/otexan", "/zp1"),
+
     "new_game": ("/of+", "/5r", "/otexan", "/zp1"),
     "generate_sprite_remaps": ("/of+", "/5r", "/otexan", "/zp1"),
     "clear_frags": ("/of+", "/5r", "/otexan", "/zp1"),
@@ -5409,6 +5441,20 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Retain the shared wait epilogue and checksum packet opcode encoding.
+    "wait_for_everybody": (
+        (bytes.fromhex("0f8cad000000"),
+         bytes.fromhex("0f8c29f1ffff")),
+        (bytes.fromhex("7409c6050000000001eb45"),
+         bytes.fromhex("740fc60500000000018d65f45a595b5dc3"), {4: 4}),
+        (bytes.fromhex("7c0b803d000000000075b4ebbb8d65f45a595b5dc3"),
+         bytes.fromhex("0f8c7df0ffff803d000000000075aaebb7"), {4: 8}),
+    ),
+    "network_checksum": (
+        (bytes.fromhex("b409882500000000"),
+         bytes.fromhex("c6050000000009"), {4: 2}),
+    ),
+
     # Preserve the aligned frag clear and original timer-ready scheduling.
     "clear_frags": (
         (bytes.fromhex("30c05788c4d1e9f266ab11c9f2aa5f"),

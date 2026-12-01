@@ -780,3 +780,32 @@ bound, including inline, patches and unattributed objects, is
 96.570652%. Cumulative rate extrapolation from the actual
 09:54:53 UTC baseline gives about 109 hours remaining, assuming the measured
 rate continues through harder routines and pinned objects. Goal remains active.
+
+## 2026-12-01T13:27:05.426684+00:00 multiplayer wait and checksum
+
+Restored waitforeverybody and checksum from the premap.c reference, preserving
+Deer's packed signed connection reads, packet IDs 250/9, wrapping ready bytes,
+escape abort, retry timing and 31-bit checksum serialization. The two routines
+cover 405 instruction bytes / 34 LE sites, with three alignment bytes retained
+as separate assembly spans. Both exceptional wait returns retain the shared
+three-register epilogue at 0x2d729; the qualifier independently verifies both
+branch targets before the full build.
+
+Explicit entry-tested do loops retain the original loop shapes. A volatile
+packed player index prevents an invariant reload from moving outside the
+ready-byte loop. An empty memory barrier retains the increment before the
+escape test without emitting instructions; marking the ready-byte array itself
+volatile instead adds a redundant load. The checksum's empty ECX identity
+retains the initial clock read. No inline instructions are added. Three wait
+guards total 40 bytes; the checksum packet-opcode guard adds seven bytes with
+an explicit absolute-operand map. Compiler gain is 358 bytes.
+
+The full windowless DOSBox Staging build verifies 833,363 bytes and SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including the loader and every relocation. All 20 regressions pass. The
+checkout's runner exited and gameplay smoke was skipped. Whole-scope compiler
+lower bound is now 18,057 of 516,104 bytes. Assembly upper bound,
+including inline, patches and unattributed objects, is
+96.501287%. Cumulative rate extrapolation from the actual
+09:54:53 UTC baseline gives about 110 hours remaining if that rate continues
+through harder routines and pinned objects. The overall goal remains active.
