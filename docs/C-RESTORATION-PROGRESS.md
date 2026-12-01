@@ -259,3 +259,28 @@ observed rate also applies to harder and unattributed code.
 
 Reference:
 https://github.com/NBlood/Redneck-Rampage-RE/blob/main/CONFIG.C
+
+## 2026-12-01T10:48:52+00:00
+
+Configuration key loading now uses C for 263 instruction bytes without inline
+instructions or code patches. The reference CONFIG_ReadKeys supplies buffer
+sizes, iteration, conditional key lookup and mapping order. Deer-specific
+debug-aware buffer clearing preserves source-file and line arguments 298/299.
+Natural destination/value/length argument order reproduces scheduling while
+keeping the observed EAX/EDX/EBX and stack ABI. The action lookup declaration
+matches its existing C implementation. The trailing NOP remains assembly.
+
+All data relocations and helper calls match in the complete pinned executable.
+Exact acceptance passed under windowless DOSBox Staging after the final source
+edit, and the runner exited. Attribution confirms all 263 bytes are
+compiler-origin bytes.
+
+Whole scope remains 516,104 bytes, with at least
+3,132 compiler bytes. The whole-program assembly
+upper bound, including inline code, patches and unattributed pinned objects,
+is 99.393146%. Comparable baseline gain is
+1139 bytes; the elapsed-time projection is approximately 405 hours,
+assuming the same rate through harder code and pinned objects.
+
+Reference:
+https://github.com/NBlood/Redneck-Rampage-RE/blob/main/CONFIG.C

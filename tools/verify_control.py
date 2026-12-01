@@ -46,13 +46,14 @@ CODE = (
         (0x1046C, 0xBFB57),
     )}),
     ("config_defaults_padding", 0x10479, 3, {}),
-    ("read_keys", 0x1047C, 264, {
+    ("read_keys", 0x1047C, 263, {
         0x1048B: (7, 0, 3, 0x430), 0x10490: (7, 16, 3, 0xC0050),
         0x104A7: (7, 0, 3, 0x430), 0x104AC: (7, 16, 3, 0xC0050),
         0x104CB: (7, 0, 3, 0x278), 0x104E6: (7, 0, 3, 0x278),
         0x10508: (7, 0, 3, 0x430), 0x10510: (7, 16, 3, 0xC0050),
         0x1051D: (7, 0, 3, 0x430), 0x10523: (7, 16, 3, 0xC0050),
     }),
+    ("read_keys_padding", 0x10583, 1, {}),
     ("setup_mouse", 0x10584, 712, {site: (7, 0, 3, target) for site, target in (
         (0x10597, 0x278), (0x105A7, 0x440), (0x105BA, 0x278), (0x105DF, 0x450),
         (0x10607, 0x278), (0x10617, 0x45C), (0x1062A, 0x278), (0x1064F, 0x450),
@@ -4068,6 +4069,18 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "read_keys": {
+        "_script_handle": (3, 0xC0050),
+        "_key_definitions": (3, 0x430),
+        "_source_file": (3, 0x278),
+        "number_entries_": (1, 0x4B918),
+        "script_entry_": (1, 0x4B964),
+        "action_lookup_": (1, 0x328),
+        "clear_buffer_": (1, 0x4BF59),
+        "get_double_string_": (1, 0x4BAD8),
+        "key_scan_code_": (1, 0x4AE14),
+        "map_key_": (1, 0x4C9CC),
+    },
     "config_defaults": {
         "_sound": (3, 0xC0058),
         "_music": (3, 0xC0054),
@@ -4391,6 +4404,7 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "read_keys": ("/of+", "/5r", "/otexan"),
     "config_defaults": ("/of+", "/5r", "/otexan", "/zp1"),
     "do_interpolations": ("/of+", "/ol", "/ot"),
     "stop_interpolation": ("/of+", "/5r", "/otexan"),
