@@ -67,3 +67,20 @@ assembly source bytes. The conservative assembly upper bound is
 99.476839%. Cumulative extrapolation from the first checkpoint
 now gives about 248 hours for the standalone scope. The whole-goal
 estimate remains dependent on pinned-object instruction attribution.
+
+## 2026-12-01T11:13:52+01:00
+
+Interpolation registration now uses C for 83 instruction bytes. A guarded
+prologue patch swaps the independent EAX-to-EBX copy and count load into ECX,
+remapping the count operand's OMF relocation from offset 10 to 8.
+The patch adds no instructions. Full pinned executable verification passed
+through windowless DOSBox Staging and the runner exited. Focused guard checks
+reject changed or duplicate byte patterns and verify the fixup remap.
+
+The 194,204-byte standalone denominator contains 1,016 C bytes without
+detected inline declarations or patches, 1,986 mixed C bytes, and
+191,202 assembly source bytes (98.454203%).
+The conservative assembly upper bound stays 99.476839%,
+because the complete patched routine counts as mixed. Cumulative extrapolation
+using the assembly-free-C rate now gives approximately 310 hours for
+this standalone scope. Whole-goal attribution and estimation remain incomplete.

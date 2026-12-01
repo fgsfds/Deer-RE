@@ -1784,12 +1784,8 @@ CODE = (
         (0x23d28, 3, 0xc3372), (0x23d40, 3, 0x20449), (0x23d50, 3, 0x20449),
     )}),
     ("update_interpolations", 0x23D70, 52, {146807: (7, 0, 3, 37808), 146825: (7, 16, 3, 102464), 146837: (7, 16, 3, 94212)}),
-    ("actor_interpolation", 0x23da4, 580, {
-        0x23dac: (7, 0, 3, 37808),
-        0x23dca: (7, 16, 3, 102464),
-        0x23ddb: (7, 16, 3, 102464),
-        0x23de5: (7, 16, 3, 94204),
-        0x23deb: (7, 0, 3, 37808),
+    ("set_interpolation", 0x23DA4, 83, {146860: (7, 0, 3, 37808), 146890: (7, 16, 3, 102464), 146907: (7, 16, 3, 102464), 146917: (7, 16, 3, 94204), 146923: (7, 0, 3, 37808)}),
+    ("actor_interpolation", 0x23df7, 497, {
         0x23e05: (7, 0, 3, 37808),
         0x23e0e: (7, 0, 3, 37812),
         0x23e1b: (7, 0, 3, 37812),
@@ -4051,6 +4047,11 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "set_interpolation": {
+        "_interpolation_count": (3, 0x93B0),
+        "_interpolation_targets": (3, 0x19040),
+        "_interpolation_previous": (3, 0x17000),
+    },
     "update_interpolations": {
         "_interpolation_count": (3, 0x93B0),
         "_interpolation_targets": (3, 0x19040),
@@ -4336,6 +4337,7 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "set_interpolation": ("/of+", "/ol", "/ot"),
     "update_interpolations": ("/of+", "/ol", "/ot"),
     "code_23ffc": ("/of+", "/ot"),
     "code_24004": ("/of+", "/ot"),
@@ -4377,6 +4379,13 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # These compiler-generated operations are independent: the EAX-to-EBX copy
+    # neither reads nor changes ECX or memory. Restore their original order
+    # and move the count operand's fixup with its load.
+    "set_interpolation": (
+        (bytes.fromhex("5589e553515289c38b0d00000000"),
+         bytes.fromhex("5589e55351528b0d0000000089c3"), {10: 8}),
+    ),
     "get_inc_angle": (
         (bytes.fromhex("80e407"), bytes.fromhex("89c380e707")),
         (bytes.fromhex("0fbfd8"), bytes.fromhex("0fbfc3")),
