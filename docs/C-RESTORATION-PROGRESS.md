@@ -460,3 +460,29 @@ patches and unattributed objects, is 98.483639%.
 From the 09:54:53 UTC baseline, cumulative elapsed-time extrapolation projects
 about 139 hours remaining, assuming the observed rate continues through harder
 code and pinned objects. This is a rate projection, not a completion promise.
+
+## 2026-12-01T11:36:50.134259+00:00 audio initialization and hooks
+
+Restored sound startup/shutdown, music startup/shutdown, and audio allocation
+and free hooks from NBlood/Redneck-Rampage-RE SOUNDS.C. The six instruction
+spans total 601 bytes and preserve all 29 LE fixups; seven alignment bytes
+remain separate assembly spans. The remaining audio span starts at 0x2b6b0.
+No code patches or inline instructions were required.
+
+The original Sound Blaster configuration is passed by value as seven ints.
+Serial multiplayer initialization limits voices to four and selects the
+original mono/8-bit/8000-Hz arguments. Music initialization preserves MIDI
+configuration and error handling. Allocation returns -1 for failure and zero
+for success. Watcom /of+ /5r /otexan matches each complete span. Accurate
+EAX-only helper clobbers avoid extra ECX/EDX saves in shutdown functions;
+the variadic error helper retains its cdecl stack convention explicitly.
+
+The current-source complete build passed under windowless DOSBox Staging:
+833,363 bytes and the pinned SHA-256. The runner exited, and gameplay smoke
+was skipped as requested. Compiler attribution increases by 601 bytes to
+8,427 of 516,104 whole-scope bytes.
+The assembly upper bound, including inline, patches and unattributed objects,
+is 98.367190%. From the 09:54:53 UTC baseline,
+cumulative elapsed-time extrapolation projects approximately 134 hours
+remaining if the observed rate continues through harder code and pinned
+objects.

@@ -2429,18 +2429,36 @@ CODE = (
         (0x2b114, 3, 0x1bd566), (0x2b1a5, 3, 0xbf577), (0x2b37c, 3, 0xb8bee),
         (0x2b434, 3, 0x32cc),
     )}),
-    ("audio_level", 0x2B450, 9948, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+    ("sound_startup", 0x2B450, 285, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                   for site, obj, target in (
         (0x2b45d, 3, 0xc00b8), (0x2b488, 3, 0xc0084), (0x2b4a5, 3, 0x952c),
         (0x2b4af, 3, 0xcf65c), (0x2b4c2, 3, 0xc00a8), (0x2b4dd, 3, 0xc0068),
         (0x2b4e3, 3, 0xc00b0), (0x2b4e9, 3, 0xc00ac), (0x2b4f0, 3, 0xc00a8),
         (0x2b4f5, 3, 0xc00b8), (0x2b505, 3, 0xc00a0), (0x2b510, 3, 0xc007c),
-        (0x2b543, 1, 0x1c4ec), (0x2b575, 3, 0xc00b8), (0x2b5a9, 3, 0xc00b4),
-        (0x2b5b6, 3, 0x952c), (0x2b5c0, 3, 0xcf65c), (0x2b5c8, 3, 0xc0074),
-        (0x2b5ce, 3, 0xc00b8), (0x2b5d3, 3, 0xc0098), (0x2b5f5, 3, 0xc0084),
-        (0x2b604, 3, 0xc0074), (0x2b609, 3, 0xc00b4), (0x2b617, 3, 0xc00a4),
-        (0x2b623, 3, 0xb224), (0x2b645, 3, 0xc00b4), (0x2b64e, 3, 0x952c),
-        (0x2b658, 3, 0xcf65c), (0x2b669, 3, 0xb224), (0x2b6d0, 3, 0xc0058),
+        (0x2b543, 1, 0x1c4ec),
+    )}),
+    ("sound_startup_padding", 0x2B56D, 3, {}),
+    ("sound_shutdown", 0x2B570, 44, {0x2B575: (7, 16, 3, 0xC00B8)}),
+    ("music_startup", 0x2B59C, 163, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2b5a9, 3, 0xc00b4), (0x2b5b6, 3, 0x952c), (0x2b5c0, 3, 0xcf65c),
+        (0x2b5c8, 3, 0xc0074), (0x2b5ce, 3, 0xc00b8), (0x2b5d3, 3, 0xc0098),
+        (0x2b5f5, 3, 0xc0084), (0x2b604, 3, 0xc0074), (0x2b609, 3, 0xc00b4),
+        (0x2b617, 3, 0xc00a4), (0x2b623, 3, 0xb224),
+    )}),
+    ("music_startup_padding", 0x2B63F, 1, {}),
+    ("music_shutdown", 0x2B640, 63, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2b645, 3, 0xc00b4), (0x2b64e, 3, 0x952c), (0x2b658, 3, 0xcf65c),
+        (0x2b669, 3, 0xb224),
+    )}),
+    ("music_shutdown_padding", 0x2B67F, 1, {}),
+    ("audio_get_memory", 0x2B680, 32, {}),
+    ("audio_free_memory", 0x2B6A0, 14, {}),
+    ("audio_free_memory_padding", 0x2B6AE, 2, {}),
+    ("audio_level", 0x2B6B0, 9340, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2b6d0, 3, 0xc0058),
         (0x2b6e0, 3, 0xc00b8), (0x2b707, 3, 0xc0043), (0x2b70c, 3, 0x67478),
         (0x2b71d, 3, 0x32f0), (0x2b74c, 3, 0x1f350), (0x2b752, 3, 0xbd9cc),
         (0x2b758, 3, 0xbd9c8), (0x2b76e, 3, 0xbd9c8), (0x2b793, 3, 0x330c),
@@ -4075,6 +4093,63 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "sound_startup": {
+        "_fx_device": (3, 0xC00B8),
+        "_blaster_config": (3, 0xC0084),
+        "fx_setup_blaster_": (1, 0x4EE20),
+        "_serial_game": (3, 0x952C),
+        "_player_count": (3, 0xCF65C),
+        "_voices": (3, 0xC00A8),
+        "_mix_rate": (3, 0xC0068),
+        "_bits": (3, 0xC00B0),
+        "_channels": (3, 0xC00AC),
+        "fx_init_": (1, 0x4EEF0),
+        "_fx_volume": (3, 0xC00A0),
+        "fx_set_volume_": (1, 0x4F0E8),
+        "_reverse_stereo": (3, 0xC007C),
+        "fx_get_reverse_": (1, 0x4F1AC),
+        "fx_set_reverse_": (1, 0x4F1A4),
+        "fx_error_string_": (1, 0x4EB14),
+        "_setup_error": (1, 0x4A77C),
+        "sound_callback_": (1, 0x1C4EC),
+        "fx_set_callback_": (1, 0x4F080),
+    },
+    "sound_shutdown": {
+        "_fx_device": (3, 0xC00B8),
+        "fx_shutdown_": (1, 0x4EFE8),
+        "fx_error_string_": (1, 0x4EB14),
+        "_setup_error": (1, 0x4A77C),
+    },
+    "music_startup": {
+        "_music_device": (3, 0xC00B4),
+        "_serial_game": (3, 0x952C),
+        "_player_count": (3, 0xCF65C),
+        "_midi_port": (3, 0xC0074),
+        "_fx_device": (3, 0xC00B8),
+        "_blaster_config": (3, 0xC0084),
+        "fx_setup_blaster_": (1, 0x4EE20),
+        "music_init_": (1, 0x50BA5),
+        "_music_volume": (3, 0xC00A4),
+        "music_set_volume_": (1, 0x50D1C),
+        "_music_error": (3, 0xB224),
+        "music_error_string_": (1, 0x50B03),
+        "_setup_error": (1, 0x4A77C),
+    },
+    "music_shutdown": {
+        "_music_device": (3, 0xC00B4),
+        "_serial_game": (3, 0x952C),
+        "_player_count": (3, 0xCF65C),
+        "music_shutdown_impl_": (1, 0x50C9B),
+        "_music_error": (3, 0xB224),
+        "music_error_string_": (1, 0x50B03),
+        "_setup_error": (1, 0x4A77C),
+    },
+    "audio_get_memory": {
+        "safe_malloc_": (1, 0x4AAC4),
+    },
+    "audio_free_memory": {
+        "safe_free_": (1, 0x4AB14),
+    },
     "read_setup": {
         "_data_624": (3, 0x624),
         "_data_bfa74": (3, 0xBFA74),
@@ -4689,6 +4764,12 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "sound_startup": ("/of+", "/5r", "/otexan"),
+    "sound_shutdown": ("/of+", "/5r", "/otexan"),
+    "music_startup": ("/of+", "/5r", "/otexan"),
+    "music_shutdown": ("/of+", "/5r", "/otexan"),
+    "audio_get_memory": ("/of+", "/5r", "/otexan"),
+    "audio_free_memory": ("/of+", "/5r", "/otexan"),
     "read_setup": ("/of+", "/5r", "/otexan", "/zp1"),
     "write_setup": ("/of+", "/5r", "/otexan", "/zp1"),
     "cache_display": ("/of+", "/5r", "/otexan"),
