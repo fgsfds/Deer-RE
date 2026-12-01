@@ -933,3 +933,25 @@ patches and unattributed objects, is 95.784377%.
 Cumulative rate extrapolation from the actual 09:54:53 UTC baseline gives about
 101 hours remaining if that rate continues through harder routines and
 pinned objects. The overall goal remains active.
+
+## 2026-12-01T14:08:52.440950+00:00 noise, fog and animation library
+
+Adapted two noise helpers, fog palette remapping and eleven animation routines
+from NBlood/Redneck-Rampage-RE noise.c, fog.c and ANIMLIB.C. All 1,580
+instruction bytes compile exactly with Watcom 10.5 /of+ /5r /otexan /zp1,
+without byte patches or inline instructions. The packed animation state,
+page/header layouts, debug-copy metadata, palette conversion, frame replay
+and run/skip/dump decoder retain Deer's original behavior and relocations.
+Signed RGB helper parameters reproduce the original fog sign-extension.
+The 36 bytes of alignment remain explicit assembly spans; engine_bridge
+now starts at 0x2f930 and retains 3,791 bytes.
+
+The full windowless DOSBox Staging gate verifies the original 833,363-byte
+executable and SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including all loader fixups. All 20 regressions pass; this checkout's runner
+exited and gameplay smoke was skipped. Compiler lower bound is now 23,337
+of 516,104 bytes. Whole-scope assembly upper bound, including inline, patches
+and unattributed pinned objects, is 95.478237%.
+Cumulative measured rate from the actual 09:54:53 UTC baseline projects about
+98 hours remaining, assuming it continues through harder routines and
+pinned objects. The full goal remains active.

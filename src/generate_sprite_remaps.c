@@ -23,7 +23,7 @@ void close_game_file(int);
 #pragma aux close_game_file parm [eax] modify exact [eax]
 void game_exit(const char *);
 #pragma aux game_exit parm [eax] modify exact [eax]
-void make_lookup(int,char *,char,char,char,char);
+void make_lookup(int,char *,signed char,signed char,signed char,char);
 #pragma aux make_lookup modify exact [eax ebx ecx edx]
 void generate_sprite_remaps(void)
 {

@@ -508,3 +508,18 @@ Source and disassembly probes remain under work/level-helpers-probe/.
 - Exact 1,369 bytes / 88 LE sites; all compiler generated, no patches or inline.
   Full production executable/fixup SHA gate and 20 regressions pass.
   Evidence: `work/player-spawn-probe/`.
+
+## 2026-12-01 noise, fog and animation library
+
+- Watcom 10.5 /of+ /5r /otexan /zp1: noise.c helpers and eleven ANIMLIB.C
+  routines match directly after applying measured Deer layouts and ABI.
+  Keep the packed 128-byte file header, six-byte page descriptors and
+  animation-state offsets; preserve debug-copy lines 0x58/0x5a/0xf4/0x100.
+- Fog initially emits 325 versus 331 bytes with plain-char RGB parameters.
+  Watcom treats plain char as unsigned: signed char parameters reproduce
+  the original dword loads and arithmetic shifts. Correct the same helper
+  declaration in generate_sprite_remaps; existing constant colors are exact.
+- All fourteen bodies total 1,580 compiler bytes, with no byte patches,
+  register identities or inline instructions. Split 36 alignment bytes and
+  retain the remaining 3,791-byte engine_bridge at 0x2f930. Full executable
+  SHA/fixup gate and 20 regressions pass. Evidence: work/bridge-probe/.
