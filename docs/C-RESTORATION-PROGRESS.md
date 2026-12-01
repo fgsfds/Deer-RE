@@ -1929,3 +1929,56 @@ harder routines and pinned objects. Previous checkpoint: 73,200 compiler
 bytes at 20:17:41 UTC, approximately 65 hours remaining. The full goal
 remains active. Evidence: work/input-timer-probe/timer_context_pragmas.pkl,
 extraction.pkl, acceptance.log and attribution.json.
+
+## 2026-12-01T20:40:56.876164+00:00 complete packet receiver restoration
+
+Restored the complete 3,915-byte packet receiver in get_packets.c using
+NBlood game1.c from pinned revision
+4109fb04260eaaddf9ccfcd5ef42bcd355b5f353. All 215 LE sites and targets match.
+The C retains master/slave/peer deltas and FIFO expansion, sync bytes,
+quote copy/debug location, new-game and user-map settings, player names,
+weapon preferences, readiness and quit messages. Deer-disabled audio is
+omitted and case 7 remains a no-op. Existing adjacent padding is retained.
+
+The preceding 140-byte quit-wait C context is verified and discarded,
+including all 12 prefix OMF operands. Its identical restore at offset 129
+keeps both short early-return branches aimed at the existing 0x11fa5
+epilogue after placement. The real quit_wait implementation remains its
+separately registered C span. No context code enters the receiver image.
+
+Fifty-four strictly counted frame-instruction patterns cover 106 instances,
+334 bytes. Their displacement-only changes are applied simultaneously so
+slot permutations cannot cascade. The verifier retains each opcode,
+register, immediate and instruction width, rejects missing/additional
+instances and forbids overlap with another rewrite or OMF operand. All
+334 complete instruction bytes count as assembly. Twenty-eight further
+guards cover 732 bytes of register choices, independent setup/store order,
+local branch encodings and one redundant sync-head load. Its duplicate
+OMF operand is folded only after complete identity/addend verification.
+
+Seven 61-byte byte-copy expansions contribute 427 verified inline bytes.
+Quoted bodies, helper-call count and complete image occurrences are checked.
+The conservative accounting counts complete frame/guard instructions and
+inline expansions even where these overlap; compiler credit is only 2,422
+bytes. This is a lower bound, not a claim that every C statement compiles
+without a retained encoding adjustment.
+
+The full windowless DOSBox Staging build verifies all 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 30 regressions pass. Six new tests cover
+simultaneous slot swaps, expected counts, opcode/register/immediate/size
+integrity, overlap rejection, context removal and shared return identities.
+All 108 missing/extra frame probes and 56 changed/duplicated instruction
+guard probes reject. Source inventory is unambiguous. The compiler exited;
+gameplay smoke was skipped.
+
+Compiler lower bound is now 79,396 of
+515,768 code-bearing bytes; declared C data stays at 381 bytes.
+Whole-scope assembly upper bound, including inline, guards and unattributed
+pinned objects, is 84.606257%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+is approximately 61 hours remaining if sustained through
+harder routines and pinned objects. Previous checkpoint: 76,974 compiler
+bytes at 20:27:46 UTC, approximately 62 hours remaining. The full goal
+remains active. Evidence: work/receiver-final-probe/qualified-receiver_frames.pkl,
+frame-patches.pkl, negative-probes.txt, acceptance.log and attribution.json.

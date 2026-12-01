@@ -6613,6 +6613,46 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "get_packets": {
+        'DEBUG_LINE': (1, 305970),
+        '_board_filename': (3, 38328),
+        '_connect_next': (3, 849216),
+        '_connecthead': (3, 849496),
+        '_fake_move_fifo_plc': (3, 775948),
+        '_input_fifo': (3, 638640),
+        '_local_player': (3, 849502),
+        '_move_fifo_end': (3, 422968),
+        '_move_fifo_plc': (3, 773440),
+        '_move_fifo_send_plc': (3, 783248),
+        '_moves_per_packet': (3, 37794),
+        '_numplayers': (3, 849500),
+        '_other_min_lag': (3, 773276),
+        '_packet_buffer': (3, 572032),
+        '_packet_length_warning': (3, 2204),
+        '_player_quit': (3, 439248),
+        '_player_ready': (3, 521104),
+        '_printf': (1, 306180),
+        '_pub': (3, 786490),
+        '_pus': (3, 786491),
+        '_quit_message': (3, 2252),
+        '_quote_time': (3, 783716),
+        '_received_quote': (3, 786640),
+        '_source_name': (3, 2144),
+        '_sync_head': (3, 114752),
+        '_sync_total_tail': (3, 773308),
+        '_sync_values': (3, 110656),
+        '_ud': (3, 783728),
+        '_user_quote': (3, 776624),
+        '_version_error': (3, 2152),
+        'debug_copy_': (1, 304890),
+        'enter_level_': (1, 126184),
+        'game_exit_': (1, 20264),
+        'get_packet_': (1, 132136),
+        'new_game_': (1, 121644),
+        'reset_inventory_': (1, 118936),
+        'reset_weapons_': (1, 118692),
+    },
+
     "game_input_timer": {
         '_avgavel': (3, 775968),
         '_avgbits': (3, 775952),
@@ -9893,6 +9933,7 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "get_packets": ("/of+", "/5r", "/otexan", "/zp1"),
     "game_input_timer": ("/of+", "/5r", "/otexan", "/zp1"),
     "menus": ("/of+", "/5r", "/otexan", "/zp1"),
     'draw_menu_options': ("/of+", "/5r", "/otexan", "/zp1"),
@@ -10249,7 +10290,127 @@ C_COMPILE_OPTIONS = {
     "code_5bf59": ("/of+", "/os"),
     "code_5e9ab": ("/of+", "/os"),
 }
+C_FRAME_SLOT_PATCHES = {
+    "get_packets": (
+        (bytes.fromhex("8d45e8"), bytes.fromhex("8d45e4"), 1),
+        (bytes.fromhex("668945e4"), bytes.fromhex("668945e8"), 1),
+        (bytes.fromhex("8b45e6"), bytes.fromhex("8b45e2"), 23),
+        (bytes.fromhex("894dac"), bytes.fromhex("894dc0"), 1),
+        (bytes.fromhex("895dc0"), bytes.fromhex("895db8"), 1),
+        (bytes.fromhex("8955b4"), bytes.fromhex("8955b0"), 1),
+        (bytes.fromhex("8b5db4"), bytes.fromhex("8b5db0"), 1),
+        (bytes.fromhex("8945d0"), bytes.fromhex("8945c4"), 1),
+        (bytes.fromhex("897db4"), bytes.fromhex("897db0"), 1),
+        (bytes.fromhex("8b45d0"), bytes.fromhex("8b45c4"), 7),
+        (bytes.fromhex("8b5dd0"), bytes.fromhex("8b5dc4"), 1),
+        (bytes.fromhex("8b5dc0"), bytes.fromhex("8b5db8"), 2),
+        (bytes.fromhex("8b75ac"), bytes.fromhex("8b75c0"), 1),
+        (bytes.fromhex("895db0"), bytes.fromhex("895dac"), 1),
+        (bytes.fromhex("f645d001"), bytes.fromhex("f645c401"), 1),
+        (bytes.fromhex("8b5db0"), bytes.fromhex("8b5dac"), 1),
+        (bytes.fromhex("f645d002"), bytes.fromhex("f645c402"), 1),
+        (bytes.fromhex("8b4dc0"), bytes.fromhex("8b4db8"), 3),
+        (bytes.fromhex("f645d004"), bytes.fromhex("f645c404"), 1),
+        (bytes.fromhex("f645d008"), bytes.fromhex("f645c408"), 1),
+        (bytes.fromhex("0345c0"), bytes.fromhex("0345b8"), 4),
+        (bytes.fromhex("f645d010"), bytes.fromhex("f645c410"), 1),
+        (bytes.fromhex("f645d020"), bytes.fromhex("f645c420"), 1),
+        (bytes.fromhex("f645d040"), bytes.fromhex("f645c440"), 1),
+        (bytes.fromhex("f645d080"), bytes.fromhex("f645c480"), 1),
+        (bytes.fromhex("8b45e2"), bytes.fromhex("8b45e6"), 3),
+        (bytes.fromhex("8945c4"), bytes.fromhex("8945bc"), 1),
+        (bytes.fromhex("8b45c0"), bytes.fromhex("8b45b8"), 1),
+        (bytes.fromhex("8b4dc4"), bytes.fromhex("8b4dbc"), 1),
+        (bytes.fromhex("8945bc"), bytes.fromhex("8945d0"), 1),
+        (bytes.fromhex("8b7dc4"), bytes.fromhex("8b7dbc"), 1),
+        (bytes.fromhex("8b75bc"), bytes.fromhex("8b75d0"), 1),
+        (bytes.fromhex("8945b8"), bytes.fromhex("8945b4"), 1),
+        (bytes.fromhex("894dd4"), bytes.fromhex("894dc8"), 1),
+        (bytes.fromhex("8a5db8"), bytes.fromhex("8a5db4"), 1),
+        (bytes.fromhex("0345d4"), bytes.fromhex("0345c8"), 3),
+        (bytes.fromhex("f645b802"), bytes.fromhex("f645b402"), 1),
+        (bytes.fromhex("f645b804"), bytes.fromhex("f645b404"), 1),
+        (bytes.fromhex("8b4dd4"), bytes.fromhex("8b4dc8"), 3),
+        (bytes.fromhex("f645b808"), bytes.fromhex("f645b408"), 1),
+        (bytes.fromhex("f645b810"), bytes.fromhex("f645b410"), 1),
+        (bytes.fromhex("f645b820"), bytes.fromhex("f645b420"), 1),
+        (bytes.fromhex("8b75d4"), bytes.fromhex("8b75c8"), 2),
+        (bytes.fromhex("f645b840"), bytes.fromhex("f645b440"), 1),
+        (bytes.fromhex("8b7dd4"), bytes.fromhex("8b7dc8"), 1),
+        (bytes.fromhex("f645b880"), bytes.fromhex("f645b480"), 1),
+        (bytes.fromhex("8b45e8"), bytes.fromhex("8b45e4"), 1),
+        (bytes.fromhex("894dc8"), bytes.fromhex("894dd4"), 1),
+        (bytes.fromhex("8b55e6"), bytes.fromhex("8b55e2"), 8),
+        (bytes.fromhex("8b4dc8"), bytes.fromhex("8b4dd4"), 2),
+        (bytes.fromhex("0355c8"), bytes.fromhex("0355d4"), 4),
+        (bytes.fromhex("8b5dc8"), bytes.fromhex("8b5dd4"), 1),
+        (bytes.fromhex("8b7dc8"), bytes.fromhex("8b7dd4"), 1),
+        (bytes.fromhex("8b75e2"), bytes.fromhex("8b75e6"), 1),
+    ),
+}
+
+
 C_CODE_PATCHES = {
+    # Receiver: equivalent register/setup order and redundant sync-head read.
+    "get_packets": (
+        (bytes.fromhex("0f86d409000080fa11"),
+         bytes.fromhex("0f86cb09000080fa11"), {}, {}),
+        (bytes.fromhex("0f864d0b000080fafa"),
+         bytes.fromhex("0f86440b000080fafa"), {}, {}),
+        (bytes.fromhex("0f86de0e000080faff0f84e60e0000ebb6"),
+         bytes.fromhex("0f86d70e000080faff0f84df0e0000ebb6"), {}, {}),
+        (bytes.fromhex("0f866609000080fa100f84f70a0000eba2"),
+         bytes.fromhex("0f865e09000080fa100f84ee0a0000eba2"), {}, {}),
+        (bytes.fromhex("0f869d07000080fa060f82e50700000f86e5080000eb86"),
+         bytes.fromhex("0f869507000080fa060f82dd0700000f86dd080000eb86"), {}, {}),
+        (bytes.fromhex("0f84a5040000e974ffffff"),
+         bytes.fromhex("0f849d040000e974ffffff"), {}, {}),
+        (bytes.fromhex("745c8b15feffffff"),
+         bytes.fromhex("74548b15feffffff"), {4: 4}, {}),
+        (bytes.fromhex("7c4aa1feffffffc1f810"),
+         bytes.fromhex("7c42a1feffffffc1f810"), {3: 3}, {}),
+        (bytes.fromhex("74308b4dcc89d68b0495000000008b3c950000000025ff000000c1e6088a890000000047888c0600000000893c9500000000"),
+         bytes.fromhex("74288b5dcc8b04950000000089d725ff000000c1e7088a9b00000000889c0700000000ff049500000000"), {10: 8, 17: 38, 31: 24, 39: 31}, {46: 10}),
+        (bytes.fromhex("7db6ff45cceb978b15feffffff"),
+         bytes.fromhex("7dbeff45cceb9f8b15feffffff"), {9: 9}, {}),
+        (bytes.fromhex("e9d4faffff31c08b75e6a001000000"),
+         bytes.fromhex("e9dcfaffff31c08b75e2a001000000"), {11: 11}, {}),
+        (bytes.fromhex("8d1c85000000008bb300000000"),
+         bytes.fromhex("8d3485000000008bbe00000000"), {9: 9}, {}),
+        (bytes.fromhex("81e6ff00000089d701c68a87000000008bbb00000000424788860000000089bb00000000"),
+         bytes.fromhex("81e7ff00000089d301c78a83000000008887000000008bbe00000000474289be00000000"), {12: 12, 18: 24, 26: 18, 32: 32}, {}),
+        (bytes.fromhex("0f8d8ff8ffff8b45e2"),
+         bytes.fromhex("0f8d97f8ffff8b45e2"), {}, {}),
+        (bytes.fromhex("0f8dfff7ffffe96bffffff"),
+         bytes.fromhex("0f8d07f8ffffe96bffffff"), {}, {}),
+        (bytes.fromhex("e9a9f7ffff31c0a001000000"),
+         bytes.fromhex("e9b1f7ffff31c0a001000000"), {8: 8}, {}),
+        (bytes.fromhex("0fbfda89d8e80000000089d8e8000000008b1455feffffffc1fa1085d27de131db31d231c08a1d770a00008a157b0a0000a07f0a0000e800000000a1d7050000"),
+         bytes.fromhex("0fbff289f0e80000000089f0e8000000008b1455feffffffc1fa1085d27de131db31d231c08a1d770a00008a157b0a0000a07f0a0000e800000000a1d7050000"), {6: 6, 13: 13, 20: 20, 39: 39, 45: 45, 50: 50, 55: 55, 60: 60}, {}),
+        (bytes.fromhex("e9a3f6ffff803d010000006c"),
+         bytes.fromhex("e9abf6ffff803d010000006c"), {7: 7}, {}),
+        (bytes.fromhex("8d1c108aaa01000000"),
+         bytes.fromhex("8d34108aaa01000000"), {5: 5}, {}),
+        (bytes.fromhex("88830600000084ed"),
+         bytes.fromhex("88860600000084ed"), {2: 2}, {}),
+        (bytes.fromhex("e947f6ffffba01000000"),
+         bytes.fromhex("e94ff6ffffba01000000"), {}, {}),
+        (bytes.fromhex("8b5de2c1fb1039da0f8d2ff6ffff8b75e6"),
+         bytes.fromhex("8b75e6"), {}, {}),
+        (bytes.fromhex("6bf64431db83c0048a9a0000000042899c06e30500008b5de2c1fb1039da0f8d05f6ffffebd431c0a001000000"),
+         bytes.fromhex("39f20f8d37f6ffff8b7de2c1ff106bff4483c0040fb6b2000000004289b407e30500008b75e6c1fe1039f20f8d0ef6ffffebd531c0a001000000"), {10: 23, 18: 31, 41: 54}, {}),
+        (bytes.fromhex("0fbfda89d8e80000000089d8e8000000008b1455feffffffc1fa1085d27de131db31d231c08a1d770a00008a157b0a0000a07f0a0000e800000000b804000000"),
+         bytes.fromhex("0fbff289f0e80000000089f0e8000000008b1455feffffffc1fa1085d27de131db31d231c08a1d770a00008a157b0a0000a07f0a0000e800000000b804000000"), {6: 6, 13: 13, 20: 20, 39: 39, 45: 45, 50: 50, 55: 55}, {}),
+        (bytes.fromhex("e9adf4ffff31d28b45e2891500000000891500000000891500000000c1f810891500000000"),
+         bytes.fromhex("e9b6f4ffff31d28b45e2891500000000891500000000891500000000c1f810891500000000"), {12: 24, 18: 18, 24: 12, 33: 33}, {}),
+        (bytes.fromhex("8b1c85000000006bc00a81e3ff00000069dba0000000bf000000008b75c8b90a00000001df01c601c783f904730df6c1017401a4d1e9f366a5eb2bf7c7010000007402a449f7c702000000740566a583e90289cbc1e902f3a5f6c302740266a5f6c3017401a48b45e2c1f8108b348500000000"),
+         bytes.fromhex("8b3485000000006bc00a81e6ff00000069f6a0000000bf00000000b90a00000001f78b75d401c701c683f904730df6c1017401a4d1e9f366a5eb2bf7c7010000007402a449f7c702000000740566a583e90289cbc1e902f3a5f6c302740266a5f6c3017401a48b45e2c1f8108b348500000000"), {3: 3, 23: 23, 111: 111}, {}),
+        (bytes.fromhex("0f8422f1ffff8b45e2c1f8108d1485000000008bb200000000c1e00881e6ff00000001c68a87000000008886000000008bb2000000008d4f0146894de089b200000000ebb08b45e2c1f810"),
+         bytes.fromhex("0f842bf1ffff8b45e289fec1f81089f38d14850000000043c1e008895de08bba000000008b8a0000000081e7ff0000004101c78a8600000000898a00000000888700000000ebae8b45e2c1f810"), {21: 32, 38: 53, 44: 65, 50: 59, 63: 38}, {}),
+        (bytes.fromhex("e9d2f0ffffb800000000e800000000e9c3f0ffff"),
+         bytes.fromhex("e9d9f0ffffb800000000e800000000e9caf0ffff"), {6: 6, 11: 11}, {}),
+    ),
+
     # Menu dispatcher: table placement, equivalent register/frame scheduling,
     # and branch encodings after those narrowly guarded changes.
     "menus": (
@@ -12401,6 +12562,50 @@ def split_c_padding(name, code, omf_fixups, sections, publics):
     return bytes(code), omf_fixups, bytes(padding)
 
 
+def apply_c_frame_slots(name, code, omf_fixups):
+    """Rebind explicitly counted EBP stack operands simultaneously.
+
+    These complete instructions are counted as assembly. Matching all
+    preimages before changing any byte also permits swaps between slots.
+    No opcode, register, immediate, instruction size or OMF site may change.
+    """
+    edits = []
+    for old, new, count in C_FRAME_SLOT_PATCHES.get(name, ()):
+        displacement = None
+        if len(old) == 3 and old[0] in (0x03, 0x89, 0x8a, 0x8b, 0x8d):
+            if old[1] & 0xc7 == 0x45:
+                displacement = 2
+        elif len(old) == 4 and old[:3] == bytes.fromhex("668945"):
+            displacement = 3
+        elif len(old) == 4 and old[:2] == bytes.fromhex("f645"):
+            displacement = 2
+        if (displacement is None or len(new) != len(old) or count <= 0
+                or old[:displacement] != new[:displacement]
+                or old[displacement + 1:] != new[displacement + 1:]
+                or old[displacement] == new[displacement]
+                or min(old[displacement], new[displacement]) < 0x80):
+            raise ValueError(f"Invalid C frame-slot instruction in {name}")
+        sites = []
+        start = 0
+        while (offset := code.find(old, start)) >= 0:
+            sites.append(offset)
+            start = offset + 1
+        if len(sites) != count:
+            raise ValueError(f"C frame-slot instruction count differs in {name}")
+        for offset in sites:
+            end = offset + len(old)
+            if (any(offset < previous_end and end > previous_start
+                    for previous_start, previous_end, _ in edits)
+                    or any(offset < fix.offset + fix.width and end > fix.offset
+                           for fix in omf_fixups)):
+                raise ValueError(f"Overlapping C frame-slot instruction in {name}")
+            edits.append((offset, end, new))
+    result = bytearray(code)
+    for offset, end, new in edits:
+        result[offset:end] = new
+    return bytes(result)
+
+
 def apply_c_code_patches(name, code, omf_fixups):
     """Adjust compiler-equivalent instruction choices to the original encoding.
 
@@ -12445,6 +12650,50 @@ def apply_c_code_patches(name, code, omf_fixups):
         omf_fixups = adjusted
         code = code[:offset] + new + code[end:]
     return code, omf_fixups
+
+
+def split_packet_receiver_context(code, omf_fixups, externals, sections, publics):
+    """Remove preceding C context while preserving two short shared returns."""
+    prefix = 140
+    segment = next(index for index, section in enumerate(sections)
+                   if section and section["cls"] == "CODE")
+    if (publics != [(segment, 0, "quit_wait_"), (segment, prefix, "get_packets_")]
+            or len(code) != 4062
+            or sha256(code[:prefix]).hexdigest()
+               != "e1beec0c0133da78f2a6014dd166b4689e23699b7cc5a4863f549b2d4fdcd5e0"
+            or code[129:139] != bytes.fromhex("8d65ec5f5e5a595b5dc3")):
+        raise ValueError("Packet receiver optimizer context no longer matches")
+    expected = [(9, "_packet_buffer", False), (19, "_ready2send", False),
+                (25, "_totalclock", False), (34, "_totalclock", False),
+                (41, "get_packets_", True), (47, "_totalclock", False),
+                (55, "_escape_pressed", False), (64, "_connecthead", False),
+                (75, "_packet_buffer", False), (84, "_local_player", False),
+                (105, "send_packet_", True), (112, "_connect_next", False)]
+    actual = []
+    for fix in omf_fixups:
+        if fix.offset >= prefix:
+            continue
+        if (fix.segment != segment or fix.width != 4 or fix.location != 9
+                or fix.frame != (1, 2) or fix.target[0] != 2
+                or not 0 < fix.target[1] < len(externals) or fix.displacement):
+            raise ValueError("Unexpected packet receiver context relocation")
+        actual.append((fix.offset, externals[fix.target[1]], fix.relative))
+    if actual != expected:
+        raise ValueError("Packet receiver context relocation set no longer matches")
+    body = code[prefix:]
+    # Removing the prefix leaves target -11, exactly 0x11fa5 from 0x11fb0.
+    for offset, opcode in ((19, 0x7c), (43, 0x7e)):
+        if (body[offset] != opcode
+                or offset + 2 + struct.unpack_from("<b", body, offset + 1)[0] != -11):
+            raise ValueError("Packet receiver shared return no longer matches")
+    adjusted = []
+    for fix in omf_fixups:
+        if fix.offset < prefix:
+            continue
+        if fix.segment != segment or fix.target[0] != 2:
+            raise ValueError("Unexpected internal packet receiver relocation")
+        adjusted.append(replace(fix, offset=fix.offset - prefix))
+    return bytes(body), adjusted
 
 
 def split_input_timer_context(code, omf_fixups, externals, sections, publics):
@@ -12573,11 +12822,15 @@ def verify(image, nasm, output, generated_fixups=None, *, collect=None,
             if assembly.exists():
                 raise ValueError(f"Ambiguous C and assembly sources for {name}")
             code, omf_fixups, externals, sections, publics = c_payloads[name]
+            if name == "get_packets":
+                code, omf_fixups = split_packet_receiver_context(
+                    code, omf_fixups, externals, sections, publics)
             if name == "game_input_timer":
                 code, omf_fixups, externals = split_input_timer_context(
                     code, omf_fixups, externals, sections, publics)
             code, omf_fixups, padding = split_c_padding(
                 name, code, omf_fixups, sections, publics)
+            code = apply_c_frame_slots(name, code, omf_fixups)
             code, omf_fixups = apply_c_code_patches(name, code, omf_fixups)
             if name == "read_setup":
                 code, omf_fixups, externals = split_read_setup_data(

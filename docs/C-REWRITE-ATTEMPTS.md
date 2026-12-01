@@ -1354,3 +1354,42 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   Credit 3,774 compiler-origin bytes and retain all 101 inline bytes as
   assembly. Evidence: work/input-timer-probe/timer_context_pragmas.pkl,
   timer_plain.c, timer_copy.c, timer_prefix.c, extraction.pkl and attribution.json.
+
+## 2026-12-01 packet receiver frame and instruction qualification
+
+- Reused the complete packets_ud_debugabi.c draft under Watcom 10.5
+  /of+ /5r /otexan /zp1, with the safe four-register debug-line contract.
+  Its 140-byte preceding quit-wait context and 3,922-byte receiver preserve
+  the original shared short returns. Freeze the context hash, public
+  placements, all 12 prefix fixups and both exact return conditions/targets
+  before discarding it. Body references must remain external OMF targets.
+- Bounded frame probes: a two-short array or short/int union for other
+  leaves the full candidate at 4,062 bytes, moves other to -0x54 and restores
+  packet length to -0x18. Volatile other restores the first two original
+  frame slots but grows to 4,126, adding repeated loads; do not retain it.
+  Explicit final-sync counter/store order gives 4,065, an ESI slot hint
+  gives 4,075, and both give 4,078. None improves the final encoding.
+- The original nonvolatile draft follows the complete receiver algorithm.
+  A first guarded qualification needs 1,721 guarded bytes, mostly because
+  identical frame operands require long unique context. Instead capture
+  uniform complete frame-instruction preimages with exact occurrence counts.
+  Fifty-four patterns cover 106 instances/334 bytes. Match every preimage
+  before applying any changes, allowing slot swaps without cascading.
+  Each rule changes only a negative EBP displacement in a supported complete
+  instruction; opcode/register/immediate/width changes and overlaps reject.
+- After the explicit frame permutation, 28 remaining guards cover 732 bytes
+  (largest 115): register and independent setup/store choices, resulting
+  local branches and a redundant final sync-head read. The final guard maps
+  its removed duplicate operand to an identical retained OMF anchor. Compare
+  complete frame/class/target/addend identities; a matching target alone is
+  insufficient. Moved operands have explicit maps, including swaps across
+  locally matching instructions. The complete 3,915 bytes and 215 LE sites
+  qualify after the production transforms, without a whole-body replacement.
+- Seven 61-byte copy expansions remain inline. Credit only 2,422 compiler
+  bytes after counting all 334 frame bytes, 732 guard bytes and 427 inline
+  bytes conservatively, including any overlap. Future minimization can
+  target these known scheduling/frame choices rather than redrafting logic.
+- Full size/SHA/LE acceptance and all 30 regressions pass. All 108 frame
+  count and 56 instruction-guard negative probes reject. Evidence:
+  work/receiver-final-probe/full-row.pkl, frame-patches.pkl,
+  qualified-receiver_frames.pkl, negative-probes.txt and attribution.json.

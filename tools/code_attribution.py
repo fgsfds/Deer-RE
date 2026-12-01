@@ -7,7 +7,7 @@ import re
 
 from link_enginera import MODULES
 from rdh import Image, ROOT, TARGET
-from verify_control import CODE, C_CODE_PATCHES, C_PADDING_SYMBOLS
+from verify_control import CODE, C_CODE_PATCHES, C_FRAME_SLOT_PATCHES, C_PADDING_SYMBOLS
 
 
 def report(executable):
@@ -126,6 +126,8 @@ def report(executable):
             data += embedded_data
         code_size = size - padding - embedded_data
         replacement_bytes = sum(len(patch[1]) for patch in C_CODE_PATCHES.get(name, ()))
+        replacement_bytes += sum(len(old) * count
+                                 for old, _, count in C_FRAME_SLOT_PATCHES.get(name, ()))
         if name == "menus":
             # The separately verified first guard adjusts data, not instructions.
             replacement_bytes -= embedded_data
@@ -166,16 +168,17 @@ def report(executable):
             inline_bytes = sum(len(bytes.fromhex(sequence)) * count
                                for sequence, count in sequences)
             instruction_body = False
-        if name in ("playback", "do_move_things") and instruction_body:
+        if name in ("playback", "do_move_things", "get_packets") and instruction_body:
             expected_bodies = ['cmp ecx,4', 'jae copy_dwords', 'test cl,1', 'jz copy_words', 'movsb', 'copy_words:', 'shr ecx,1', 'rep movsw', 'jmp copy_done', 'copy_dwords:', 'test edi,1', 'jz copy_aligned_word', 'movsb', 'dec ecx', 'copy_aligned_word:', 'test edi,2', 'jz copy_aligned_dword', 'movsw', 'sub ecx,2', 'copy_aligned_dword:', 'mov ebx,ecx', 'shr ecx,2', 'rep movsd', 'test bl,2', 'jz copy_last_byte', 'movsw', 'copy_last_byte:', 'test bl,1', 'jz copy_done', 'movsb', 'copy_done:']
             instructions = bytes.fromhex("83f904730df6c1017401a4d1e9f366a5eb2bf7c7010000007402a449f7c702000000740566a583e90289cbc1e902f3a5f6c302740266a5f6c3017401a4")
             bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
             start = image.file_offset(address)
+            count = 7 if name == "get_packets" else 1
             if (bodies != expected_bodies
-                    or len(re.findall(r"\bcopy_bytes\s*\(", text)) != 2
-                    or blob[start:start + size].count(instructions) != 1):
+                    or len(re.findall(r"\bcopy_bytes\s*\(", text)) != count + 1
+                    or blob[start:start + size].count(instructions) != count):
                 raise ValueError(f"Inline copy attribution no longer matches {name}")
-            inline_bytes = len(instructions)
+            inline_bytes = count * len(instructions)
             instruction_body = False
         if name in ("furthest_angle", "furthest_can_see_point", "alter_angle") and instruction_body:
             expected_bodies = ["test eax,eax", "jns abs_done", "neg eax", "abs_done:"]
