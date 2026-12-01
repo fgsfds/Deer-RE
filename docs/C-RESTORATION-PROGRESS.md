@@ -1555,3 +1555,34 @@ gives approximately 67 hours remaining if maintained through harder
 routines and pinned objects. Previous checkpoint: 58,093 compiler bytes at
 18:05:35 UTC, approximately 67 hours. The full goal remains active.
 Evidence: work/hunt-audio-probe/qualified-second.pkl and second-attribution.json.
+
+## 2026-12-01T18:26:48.666333+00:00 player footstep handling
+
+Restored the complete 905-byte player_step_sound body and its three four-way
+dispatch tables (48 bytes) in C. All 28 LE sites match. The routine preserves
+the pause gate, player validation, special-sector and level-specific step
+sounds, and sector sprite traversal. It retains nearby footstep/rustle
+classification, the clip-distance and fixed-distance tests, the last-sprite
+deduplication, and feedback flags.
+
+Zero-byte register identities retain the original player aliases, short
+loads, boolean values and coordinate temporaries. The next-sprite index is
+explicitly held in its original stack slot. A unique 17-byte guard moves
+independent context setup before the next-index shift/store; two OMF data
+operands are mapped explicitly. It overlaps no inline kernel. Four original
+absolute-value kernels contribute 24 inline bytes. Compiler gain is 864
+bytes; all 48 table bytes are verified separately and excluded from coverage.
+Four original hunting bodies (3,043 bytes) and 173 layout/table bytes remain.
+
+The complete windowless DOSBox Staging build verifies the original 833,363
+bytes, SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped. Compiler lower bound is now
+59,398 of 515,988 code-bearing bytes, excluding 161 declared C data
+bytes. Whole-scope assembly upper bound, including inline, guards and
+unattributed pinned objects, is 88.488492%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+gives approximately 68 hours remaining if maintained through harder
+routines and pinned objects. Previous checkpoint: 58,534 compiler bytes at
+18:14:37 UTC, approximately 67 hours. The full goal remains active.
+Evidence: work/hunt-audio-probe/qualified-step.pkl and step-attribution.json.

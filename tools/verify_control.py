@@ -4559,7 +4559,8 @@ CODE = (
     }),
     ('is_rustle_sprite', 0x522b8, 30, {
     }),
-    ('is_rustle_sprite_layout', 0x522d6, 50, {
+    ('is_rustle_sprite_layout', 0x522d6, 2, {}),
+    ('player_step_sound', 0x522d8, 953, {
         0x522d8: (7, 16, 1, 271406),
         0x522dc: (7, 16, 1, 271426),
         0x522e0: (7, 16, 1, 271446),
@@ -4572,8 +4573,6 @@ CODE = (
         0x522fc: (7, 16, 1, 271668),
         0x52300: (7, 16, 1, 271685),
         0x52304: (7, 16, 1, 271702),
-    }),
-    ('player_step_sound', 0x52308, 905, {
         0x5232f: (7, 0, 3, 16708),
         0x5233a: (7, 16, 3, 572944),
         0x5233f: (7, 0, 3, 16736),
@@ -6004,6 +6003,26 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'player_step_sound': {
+        'get_hunt_pause_': (1, 275948),
+        '_trace1': (3, 16708),
+        'trace_player_index_': (1, 267272),
+        '_players': (3, 572944),
+        '_trace2': (3, 16736),
+        'trace_player_': (1, 267340),
+        '_sectors': (3, 2138216),
+        'step_ready_': (1, 293440),
+        '_level': (3, 786411),
+        'sprite_sound_': (1, 114860),
+        '_headspritesect': (3, 2193294),
+        '_nextspritesect': (3, 1617768),
+        '_sprites': (3, 1643368),
+        '_trace3': (3, 16764),
+        'trace_sprite_': (1, 267236),
+        '_last_step_sprite': (3, 41572),
+        'touch_feedback_': (1, 303696),
+    },
+
     'animal_call_sound': {
         '_trace1': (3, 16792),
         'trace_player_index_': (1, 267272),
@@ -8793,6 +8812,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'player_step_sound': ("/of+", "/5r", "/otexan", "/zp1"),
+
     'animal_call_sound': ("/of+", "/5r", "/otexan", "/zp1"),
     'limit_sprite_count': ("/of+", "/5r", "/otexan", "/zp1"),
 
@@ -9116,6 +9137,10 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Player footsteps: independent next-index/context setup, with moved operands.
+    "player_step_sound": ((bytes.fromhex("c1f81081c3000000008945ecba00000000"),
+                           bytes.fromhex("ba00000000c1f81081c3000000008945ec"), {5: 10, 13: 1}),),
+
     # Ambient poll: incoming EBX equals EDX; only the addition encoding differs.
     "ambient_loop_poll": ((bytes.fromhex("8d5a46"), bytes.fromhex("83c346")),
                           (bytes.fromhex("8d5a4b"), bytes.fromhex("83c34b"))),

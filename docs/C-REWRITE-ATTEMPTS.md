@@ -996,3 +996,32 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   441 instruction bytes, 16 dispatch data bytes, 24 LE sites, no new guards
   or inline instructions. Five hunting bodies remain for continued work.
   Evidence: work/hunt-audio-probe/qualified-second.pkl and second-attribution.json.
+
+## 2026-12-01 player footstep qualification
+
+- Watcom 10.5 /of+ /5r /otexan /zp1. The first explicit-switch draft is
+  951 versus 953 including 48 table bytes. Static classifier helpers remain
+  separate even with /oe=100 and give 1,020-1,026; do not retain them.
+- A BX player identity and DX sector-tag identity recover the main sound
+  dispatch allocations. Separate player aliases, with a conservative ECX
+  output clobber on the zero-byte identity, retain the ECX sprite-index
+  reads in the special-sector cases without extra moves.
+- Explicit default assignments plus an EAX boolean identity preserve both
+  classifier results. A volatile next index recovers the original stack
+  slot instead of occupying EDI through the loop. Moving sprite-address
+  assignment before the next-index load recovers the original address
+  calculation order. An ESI sector-index identity recovers the head read.
+- The rustle distance uses an EDX result identity and ESI Y-coordinate
+  identity to recover its four remaining register choices. The EDX output
+  clobber is conservative: the empty helper itself changes no instruction
+  or value. Four six-byte absolute-value kernels remain independently
+  verified inline assembly. No inline kernel is hidden in a guard.
+- One guarded 17-byte sequence moves MOV EDX,context ahead of an independent
+  SAR EAX, ADD EBX, and stack store. EDX is unused by the intervening
+  instructions; MOV changes no flags. The ADD remains the last flags writer.
+  Both data operands retain identity, with old-to-new offsets 5->10 and
+  13->1. The source/target pointers and saved next index remain unchanged.
+- Full image SHA/LE gate and 20 regressions pass: 905 instruction bytes,
+  48 table bytes, 28 LE sites, 24 inline bytes, 17 guarded bytes and 864
+  compiler bytes. Four original hunting bodies remain. Evidence:
+  work/hunt-audio-probe/qualified-step.pkl and step-attribution.json.
