@@ -1144,3 +1144,42 @@ gameplay smoke was skipped. Cumulative measured-rate projection from the
 actual 09:54:53 UTC baseline gives approximately 75 hours remaining
 if maintained through harder routines and pinned objects. The full goal
 remains active. Probe evidence: work/animation-probe/.
+
+## 2026-12-01T15:35:51.942102+00:00 startup, shutdown and intro
+
+Replaced the full game_startup assembly unit with thirteen C routines:
+cheats/nonshared keys, the three empty entry points, default settings, text
+screen writing, logo notice, shutdown, script-storage initialization, startup,
+multiplayer names/settings exchange, and the two-screen Deer intro. Their
+1,688 instruction bytes and 111 LE sites match directly; no byte patches or
+register identity helpers are needed. Thirteen explicit padding spans retain
+the original 36 bytes, including nonzero alignment instructions.
+
+The active reference is NBlood game7.c: startup, printstr, compilecons and
+getnames. Deer-specific stubs, trophy initialization, intro screens and fades
+follow the original instructions. Player records retain the measured 1,571-byte
+stride, aim-mode offset 0x55a and palette offset 0x56d. Multiplayer names,
+weapon preferences and aim mode preserve the original packet formats.
+
+The defaults routine retains its otherwise-unused argc/argv parameters:
+these permit the original EDX lifetime and avoid an extra save/restore pair.
+The readiness-clearing loop remains ordinary C. Watcom lowers it to __STOSB
+and hoists its ECX count of sixteen across earlier calls. CONTROL_Startup has
+three arguments and preserves ECX; treating that count as a fourth argument
+changes instruction order. Accurate declarations and the C loop reproduce
+the complete startup body without a patch.
+
+The text writer retains one three-byte REP STOSW helper; shutdown retains
+the two-byte BIOS video-mode interrupt. These five verified inline bytes
+remain in the assembly upper bound. Compiler gain is 1,683 bytes; compiler
+lower bound is now 39,091 of 516,076 code-bearing bytes. Whole-scope
+assembly upper bound, including inline, guards and unattributed pinned
+objects, is 92.425340%.
+
+The full windowless DOSBox Staging build verifies the original 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped. Cumulative measured-rate projection from the
+actual 09:54:53 UTC baseline gives approximately 73 hours remaining
+if maintained through harder routines and pinned objects. The full goal
+remains active. Probe evidence: work/startup-probe/.

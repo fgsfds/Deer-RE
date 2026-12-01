@@ -655,3 +655,27 @@ Source and disassembly probes remain under work/level-helpers-probe/.
 - Complete production SHA/fixup gate and 20 regressions pass. Unit has
   2,136 instruction bytes, 28 table bytes, 72 LE sites, 1,869 compiler bytes;
   12 trailing padding bytes remain separate. Evidence: work/animation-probe/.
+
+## 2026-12-01 startup unit
+
+- NBlood game7.c supplies printstr, compilecons, Startup and getnames.
+  Watcom 10.5 /of+ /5r /otexan /zp1 matches eleven of thirteen bodies on
+  the first probe. Deer-specific intro control flow matches all 586 bytes;
+  get_names matches 427 bytes with a 1,571-byte player stride, aim offset
+  0x55a, palette offset 0x56d, and seventeen-int weapon preference rows.
+- set_game_defaults initially gives 83 versus 81 bytes: retain the original
+  unused int argc/char **argv parameters so EDX is an argument register and
+  does not acquire an extra save/restore pair. player_skill is 0xbffe7;
+  m_player_skill is 0xbffd7. This recovers all bytes and nine LE sites.
+- Startup initially gives 295 versus 297 bytes with CONTROL count/order
+  differences. The 0x10 in ECX belongs to the later readiness memset, not
+  a fourth CONTROL_Startup argument. Use the original three arguments,
+  preserve ECX, and retain for(i=0;i<16;i++) player_ready[i]=0. Watcom emits
+  __STOSB and hoists its count; all 297 bytes and 23 LE sites match. An
+  invented two-argument clearing helper was discarded.
+- All thirteen bodies qualify directly: 1,688 instruction bytes, 111 LE
+  sites, no patches. The full-image gate caught zero-filled alignment that
+  must instead retain LEA/NOP/MOV encodings; preserve the original 36-byte
+  padding inventory. Complete production SHA/fixup gate and 20 regressions
+  pass. Inline is REP STOSW (3) plus BIOS INT 10h (2); compiler gain 1,683.
+  Evidence: work/startup-probe/.

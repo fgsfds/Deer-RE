@@ -56,6 +56,23 @@ def report(executable):
         if re.search(r"\b(?:__asm|_asm)\b", text):
             instruction_body = True
         inline_bytes = 0
+        if name in ("write_text_screen", "shutdown") and instruction_body:
+            if name == "write_text_screen":
+                expected_bodies = ["rep stosw"]
+                helper = "print_character"
+                instructions = bytes.fromhex("f366ab")
+            else:
+                expected_bodies = ["int 10h"]
+                helper = "set_video_mode"
+                instructions = bytes.fromhex("cd10")
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            start = image.file_offset(address)
+            if (bodies != expected_bodies
+                    or len(re.findall(r"\b" + helper + r"\s*\(", text)) != 2
+                    or blob[start:start + size].count(instructions) != 1):
+                raise ValueError(f"Startup inline attribution no longer matches {name}")
+            inline_bytes = len(instructions)
+            instruction_body = False
         if name == "do_interpolations" and instruction_body:
             bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
             start = image.file_offset(address)
