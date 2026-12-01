@@ -5654,6 +5654,33 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'wall_normal': {
+        '_context_text': (3, 16224),
+        'trace_wall_index_': (1, 267376),
+        '_walls': (3, 1828200),
+        'get_angle_': (1, 177404),
+    },
+    'random_spot': {
+        '_numsectors': (3, 2195406),
+        'game_random_': (1, 266208),
+        'inside_': (1, 177218),
+    },
+    'find_new_spot': {
+        '_trace1': (3, 16372),
+        'trace_sprite_index_': (1, 267192),
+        '_sprites': (3, 1643368),
+        '_trace2': (3, 16396),
+        'trace_sprite_': (1, 267236),
+        'random_spot_': (1, 268204),
+        '_trace3': (3, 16420),
+        'trace_sector_index_': (1, 267456),
+        '_trace4': (3, 16444),
+        '_sectors': (3, 2138216),
+        'trace_sector_': (1, 267500),
+        'set_sprite_': (1, 199533),
+        'engine_change_sector_': (1, 200953),
+    },
+
     'draw_player_debug': {
         '_myconnectindex': (3, 849502),
         '_source_name': (3, 15796),
@@ -8300,6 +8327,10 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'wall_normal': ("/of+", "/5r", "/otexan", "/zp1"),
+    'random_spot': ("/of+", "/5r", "/otexan", "/zp1"),
+    'find_new_spot': ("/of+", "/5r", "/otexan", "/zp1"),
+
     'draw_player_debug': ("/of+", "/5r", "/otexan", "/zp1"),
     'open_log': ("/of+", "/5r", "/otexan", "/zp1"),
     'close_log': ("/of+", "/5r", "/otexan", "/zp1"),
@@ -8596,6 +8627,18 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Collision helpers: frame-slot renaming and independent address setup.
+    'random_spot': (
+        (bytes.fromhex("8945e48955ec895de8"),
+         bytes.fromhex("8945ec8955e8895de4")),
+        (bytes.fromhex("8b45e489308b45ec89388b45e8"),
+         bytes.fromhex("8b45ec89308b45e889388b45e4")),
+    ),
+    'find_new_spot': (
+        (bytes.fromhex("8d5de801c1ba0000000089c8"),
+         bytes.fromhex("01c1ba0000000089c88d5de8"), {6: 3}),
+    ),
+
     # Debug display: third-row register-load order; data operands stay fixed.
     "draw_player_debug": ((bytes.fromhex("b9ebffffff6a01bb1f0000008b15000000006800000000a10000000083c218"),
                            bytes.fromhex("bb1f0000006a01b9ebffffff8b15000000006800000000a10000000083c218"),

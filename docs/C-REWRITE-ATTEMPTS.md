@@ -906,3 +906,31 @@ Source and disassembly probes remain under work/level-helpers-probe/.
 - Full image SHA/LE gate and 20 regressions pass for the integrated helpers.
   Remaining diagnostic bodies and padding are split and independently
   registered. No gameplay smoke. Evidence: work/diagnostics-probe/.
+
+## 2026-12-01 remaining collision helper qualification
+
+- Watcom 10.5 /of+ /5r /otexan /zp1. wall_normal matches all 85 bytes
+  directly when current X/Y are snapshotted, the index replaced by point2,
+  and next X then Y snapshotted before the call. Reversing next-coordinate
+  reads gives 83 bytes; pointer-based forms give 77-81. No guard needed.
+- random_spot initially gives 178 versus 182. Zero-byte ESI/EDI identities
+  on each random value plus one recover the two LEA/IMUL sequences. Declaring
+  py before px recovers every instruction except six frame-slot operands.
+  Argument permutations and alternate local orders do not recover the
+  original slot assignment. Retain two guards (9 and 13 bytes) that rename
+  all stores/loads of the three parameter slots consistently. The slots are
+  distinct and do not overlap the iteration counter. No fixup overlaps.
+  Only eleven masked RNG bits are used, so upper return bits are irrelevant.
+- find_new_spot with an EDI identity alone gives 352-356 versus 353 and
+  different sprite/sector allocations; a short result needs DI, not EDI.
+  An accurate zero-byte ECX identity on the initial sprite pointer instead
+  recovers the entire body except the position of LEA EBX,[EBP-0x18]. Its
+  frame-address calculation is independent of ADD ECX,EAX, MOV EDX,context,
+  and MOV EAX,ECX; LEA changes no flags. Retain the 12-byte guard and map
+  the context operand from offset 6 to 3. The original pointer comparisons
+  and sector-index Z argument remain untouched.
+- Full image SHA/LE gate and 20 regressions pass. Three bodies, 620 bytes,
+  16 LE sites, 34 conservatively guarded bytes and 586 compiler bytes.
+  No added inline instructions. All 24 former diagnostic bodies are now C;
+  57 padding bytes remain explicit assembly. Evidence:
+  work/diagnostics-probe/qualified-remaining.pkl and remaining-attribution.json.

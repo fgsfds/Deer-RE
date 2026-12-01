@@ -1461,3 +1461,35 @@ routines and pinned objects. Previous checkpoint: 53,227 compiler bytes at
 17:18:48 UTC, approximately 67 hours. The full goal remains active.
 Probe evidence: work/diagnostics-probe/attribution.json and the candidate
 sources/OMF snapshots in that directory.
+
+## 2026-12-01T17:52:34.782079+00:00 remaining collision helpers
+
+Restored wall_normal (85 bytes), random_spot (182) and find_new_spot (353)
+in C. All 620 body bytes and 16 LE sites match. The former game_diagnostics
+unit now has all 24 bodies represented in C; only its 57 original padding
+bytes remain assembly sources. The goal still includes other assembly
+units and pinned objects.
+
+Explicit endpoint snapshots recover wall_normal directly without guards or
+inline instructions. Accurate zero-byte register identities recover the
+random coordinate arithmetic and the relocation helper's sprite register.
+Two guards consistently rename three random_spot parameter stack slots
+(22 bytes, covering six changed operands). A 12-byte guard reorders an
+independent frame-address calculation and preserves the single moved OMF
+operand with an explicit map. Compiler gain is 586 bytes; there are no new
+inline instructions. Original pointer comparisons and the sector-index Z
+argument remain intact.
+
+The complete windowless DOSBox Staging build verifies the original 833,363
+bytes, SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped. Compiler lower bound is now
+55,557 of 516,076 code-bearing bytes. Whole-scope assembly upper bound,
+including inline, guards and unattributed pinned objects, is
+89.234725%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+gives approximately 68 hours remaining if maintained through harder
+routines and pinned objects. Previous checkpoint: 54,971 compiler bytes at
+17:44:02 UTC, approximately 68 hours. The full goal remains active.
+Evidence: work/diagnostics-probe/qualified-remaining.pkl and
+remaining-attribution.json.
