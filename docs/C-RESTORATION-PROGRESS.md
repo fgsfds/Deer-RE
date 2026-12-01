@@ -1684,3 +1684,36 @@ and pinned objects. Previous checkpoint: 60,991 compiler bytes at
 18:47:27 UTC, approximately 68 hours. The full goal remains active.
 Evidence: work/hunt-audio-probe/qualified-initialize.pkl and
 initialize-attribution.json.
+
+## 2026-12-01T19:16:51.349490+00:00 shutdown, text entry and overlays
+
+Restored all five bodies from game_exit in C: game_exit (370 bytes),
+read_text_entry (357), draw_typing_overlay (17), toggle_tics (14) and
+draw_screen_overlays (226). The 984 body bytes and all 48 LE sites match
+without code guards. The original 24 layout bytes remain separate assembly
+spans; the standalone inventory has no gaps or overlaps. Only the two-byte
+BIOS video interrupt remains inline, adding 982 compiler-origin bytes.
+
+The source actively adapts game2.c/game3.c from the local pinned NBlood
+Redneck-Rampage-RE checkout at 4109fb04260eaaddf9ccfcd5ef42bcd355b5f353,
+with upstream attribution and licensing retained. Deer-specific log calls,
+demo diagnostics, exit-message gates, CD shutdown order, keyboard handling,
+discarded clock phase and reduced overlays follow the original executable.
+The weapon-display call takes view_player in AX; it is not a no-argument
+hook. That corrected contract recovers the entire overlay directly in C.
+The map-view helper's final angle is short, matching its CX consumer.
+
+The complete windowless DOSBox Staging gate verifies all 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped.
+
+Compiler lower bound is 63,121 of 515,868
+code-bearing bytes, excluding 281 declared C data bytes. Whole-scope
+assembly upper bound, including inline, guards and unattributed pinned
+objects, is 87.764118%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+is approximately 69 hours remaining if sustained through harder routines
+and pinned objects. Previous checkpoint: 62,139 compiler bytes at
+19:04:39 UTC, approximately 69 hours. The full goal remains active.
+Evidence: work/exit-overlay-probe/qualified.pkl and attribution.json.

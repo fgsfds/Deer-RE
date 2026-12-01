@@ -158,7 +158,7 @@ def report(executable):
                 raise ValueError("Hunt initialization inline attribution no longer matches")
             inline_bytes = 30
             instruction_body = False
-        if name in ("write_text_screen", "shutdown", "main") and instruction_body:
+        if name in ("write_text_screen", "shutdown", "main", "game_exit") and instruction_body:
             if name == "write_text_screen":
                 expected_bodies = ["rep stosw"]
                 helper = "print_character"

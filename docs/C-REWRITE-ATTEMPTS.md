@@ -1118,3 +1118,35 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   Evidence: work/hunt-audio-probe/qualified-initialize.pkl,
   init_cstat_clobber.c, check-initialize-attribution.py and
   initialize-attribution.json.
+
+## 2026-12-01 shutdown/text/overlay unit qualification
+
+- Watcom 10.5 /of+ /5r /otexan /zp1. The pinned NBlood game2.c/game3.c
+  supplies gameexit, strget and displayrest control-flow templates. Keep
+  Deer's diagnostic hooks, exit text handling and reduced overlay paths.
+- Shutdown's first draft is 370 bytes but holds text in ECX. A conservative
+  EAX/EBX/ECX/EDX printf contract gives the original ESI lifetime at 372;
+  a volatile final error-text read recovers the exact 370-byte body.
+  An explicit ESI identity alone still changes saved registers and does
+  not qualify. The raw set_game_mode routine preserves ECX but clobbers
+  EAX/EBX/EDX; its accurate contract retains the exact body.
+- Text entry first gives 359 versus 357 bytes. A no-instruction SI identity
+  keeps x in the original register. The discarded clock phase uses a
+  no-instruction EAX input identity on totalclock<<4, retaining the full
+  volatile int read and shift. Keyboard state is volatile, which restores
+  the original final Enter-clear/return-value order. The keypad Enter index
+  is 104, not 156. All 357 bytes then match without patches.
+- Overlay first gives 221 versus 226 bytes. Pointer constraints and invented
+  call clobbers produce 223..230, not a qualification. The raw 0x29948
+  consumer is display_weapon(short), consuming AX. Supplying view_player
+  recovers all 226 bytes with ordinary C and no pointer identities.
+  Map-view and menu-text declarations conservatively allow all four caller
+  registers; map angle is short. No algorithm/register patch is needed.
+- Typing notice (17) and tick-rate toggle (14) match their initial C drafts.
+  Splitting five bodies and five layout spans retains all 1,008 registered
+  bytes, 48 LE sites, and all original entry addresses. The 24 layout bytes
+  are still counted as assembly; the only inline body is one int 10h (2).
+- Full size/SHA/LE gate and 20 regressions pass. Credit 982 compiler bytes,
+  zero guarded bytes and two inline bytes. Evidence:
+  work/exit-overlay-probe/qualified.pkl, exit_mode_abi.c,
+  text_keys_volatile.c, overlay_final_abi.c and attribution.json.
