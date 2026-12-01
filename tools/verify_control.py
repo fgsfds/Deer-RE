@@ -1783,10 +1783,8 @@ CODE = (
         (0x23c8b, 3, 0x8c11e), (0x23c92, 3, 0xc3372), (0x23cab, 3, 0xc3364),
         (0x23d28, 3, 0xc3372), (0x23d40, 3, 0x20449), (0x23d50, 3, 0x20449),
     )}),
-    ("actor_interpolation", 0x23d70, 632, {
-        0x23d77: (7, 0, 3, 37808),
-        0x23d89: (7, 16, 3, 102464),
-        0x23d95: (7, 16, 3, 94212),
+    ("update_interpolations", 0x23D70, 52, {146807: (7, 0, 3, 37808), 146825: (7, 16, 3, 102464), 146837: (7, 16, 3, 94212)}),
+    ("actor_interpolation", 0x23da4, 580, {
         0x23dac: (7, 0, 3, 37808),
         0x23dca: (7, 16, 3, 102464),
         0x23ddb: (7, 16, 3, 102464),
@@ -4053,6 +4051,11 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "update_interpolations": {
+        "_interpolation_count": (3, 0x93B0),
+        "_interpolation_targets": (3, 0x19040),
+        "_interpolation_previous": (3, 0x17000),
+    },
     "check_available_inventory": {"_inventory_notice": (3, 0x2914), "print_notice_": (1, 0x4130C)},
     "is_alt_token": {"_character_class": (3, 0x9150)},
     "is_special": {"_line_number": (3, 0xC3358)},
@@ -4333,6 +4336,7 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "update_interpolations": ("/of+", "/ol", "/ot"),
     "code_23ffc": ("/of+", "/ot"),
     "code_24004": ("/of+", "/ot"),
     "check_available_inventory": ("/of+", "/ot"),

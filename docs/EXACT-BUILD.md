@@ -52,3 +52,20 @@ also accepts `--compare $original` for a full byte comparison.
   libraries; see the included [DOSBox license](../tools/inputs/dosbox/COPYING.txt).
 - `nasm/` contains the Windows assembler also used by Fate-RE and its
   [BSD license](../tools/inputs/nasm/LICENSE).
+
+
+## Local DOSBox Staging runner
+
+For restoration work using a local DOSBox Staging installation, stage its
+complete Windows distribution under ignored `work/dosbox-staging/` and run:
+
+```powershell
+python tools/verify_ci_build.py --dosbox work/dosbox-staging/dosbox.exe
+```
+
+The runner override preserves pinned compiler and library input checks and the
+whole-executable size and SHA-256 acceptance gate. The compiler uses dummy SDL
+video and audio drivers and `-noconsole`. The subprocess call waits for its
+runner to terminate, including killing and waiting on timeout. Serialize runs
+and confirm that this checkout's runner has exited before another launch.
+The default CI command continues to use the bundled runner.

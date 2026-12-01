@@ -230,6 +230,7 @@ Watcom /4r /s /or /of+ /bt=dos emits 144 bytes against the original
 output. Separate and chained assignments also give identical output.
 The first mismatch is the prologue, where the target also saves ECX.
 The candidate uses EBX for the shared one constant and moves the screen-size
-load later. Next test volatile global declarations to constrain store
-scheduling before investigating register allocation. Production retains the
+load later. Volatile globals emit 140 bytes, use immediate stores for the volumes and
+screen size, and still omit the target's ECX and EDI saves. Next investigate
+explicit local lifetimes or register allocation with the original store order. Production retains the
 original assembly. The candidate is preserved in ignored scratch.

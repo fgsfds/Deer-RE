@@ -53,3 +53,17 @@ patches covers 964, mixed C covers 1,903, and assembly spans cover
 99.503615%. Cumulative linear extrapolation from 09:54:53 UTC
 gives about 242 hours for this standalone scope. Whole-goal estimation
 still needs pinned-object attribution.
+
+## 2026-12-01T11:10:05+01:00
+
+The interpolation update loop is now compiler-generated C, covering 52 bytes
+and three LE relocations. Watcom /of+ /ol /ot reproduces the original
+strength-reduced reverse loop and register allocation. Exact acceptance passed
+using the locally staged DOSBox Staging 0.83.1 runner, which exited cleanly.
+
+The fixed 194,204-byte denominator contains 1,016 C bytes without detected
+inline declarations or patches, 1,903 mixed C bytes, and 191,285
+assembly source bytes. The conservative assembly upper bound is
+99.476839%. Cumulative extrapolation from the first checkpoint
+now gives about 248 hours for the standalone scope. The whole-goal
+estimate remains dependent on pinned-object instruction attribution.

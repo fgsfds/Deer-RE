@@ -1,5 +1,5 @@
 bits 32
-org 0x23d70
+org 0x23da4
 
 %define SET_SPRITE 0x40b6d
 %define CHANGE_SPRITE_SECT 0x410f9
@@ -15,31 +15,6 @@ org 0x23d70
 %define KRAND 0x46fa0
 %define DELETE_SPRITE 0x40ecd
 %define GET_ANGLE 0x3b4fc
-
-update_interpolations:
-    push ebp
-    mov ebp, esp
-    push ebx
-    push edx
-    mov edx, dword [0x93b0]
-    dec edx
-    test edx, edx
-    jl short loc_23d9d
-    lea eax, [edx*4]
-loc_23d87:
-    mov ebx, dword [eax + 0x19040]
-    sub eax, 4
-    mov ebx, dword [ebx]
-    dec edx
-    mov dword [eax + 0x17004], ebx
-    test eax, eax
-    jge short loc_23d87
-loc_23d9d:
-    lea esp, [ebp - 8]
-    pop edx
-    pop ebx
-    pop ebp
-    ret
 
 set_interpolation:
     push ebp
