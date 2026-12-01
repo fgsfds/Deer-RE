@@ -98,3 +98,24 @@ assembly source bytes (98.436695%). Including mixed
 spans fully gives an assembly upper bound of 99.459331%.
 Cumulative extrapolation from the first checkpoint gives about 312 hours
 for this standalone scope. Whole-goal attribution and estimation remain open.
+
+## 2026-12-01T11:21:07+01:00
+
+Restored the inverse interpolation loop (54 bytes) and both sector-space
+predicates (73 bytes each). The predicates accept picture values 1022 and 1026
+and use the original shared palette byte. Their 40-byte sector layout is
+checked at compile time. Each predicate retains a guarded scale-LEA to SHL
+encoding patch; the following TEST overwrites the affected flags. Original
+alignment bytes stay in assembly. The full executable passed under windowless
+DOSBox Staging and its runner exited.
+
+A duplicated relocation outside its owning span was removed. A new verifier
+guard rejects out-of-span sites. Focused negative checks cover this rejection
+and changed or duplicate predicate patch patterns.
+
+Of 194,204 standalone bytes, 1,104 use C without detected inline
+declarations or patches, 2,132 use mixed C, and 190,968
+remain in assembly spans (98.333711%). The conservative
+assembly upper bound including mixed spans is 99.431526%.
+Cumulative linear extrapolation gives approximately 296 hours for the
+standalone scope. Whole-goal attribution and ETA remain outstanding.

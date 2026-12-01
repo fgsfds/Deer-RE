@@ -1785,34 +1785,45 @@ CODE = (
     )}),
     ("update_interpolations", 0x23D70, 52, {146807: (7, 0, 3, 37808), 146825: (7, 16, 3, 102464), 146837: (7, 16, 3, 94212)}),
     ("set_interpolation", 0x23DA4, 83, {146860: (7, 0, 3, 37808), 146890: (7, 16, 3, 102464), 146907: (7, 16, 3, 102464), 146917: (7, 16, 3, 94204), 146923: (7, 0, 3, 37808)}),
-    ("actor_interpolation", 0x23df7, 457, {
-        0x23e05: (7, 0, 3, 37808),
-        0x23e0e: (7, 0, 3, 37812),
-        0x23e1b: (7, 0, 3, 37812),
-        0x23e32: (7, 16, 3, 102464),
-        0x23e3d: (7, 16, 3, 94204),
-        0x23e43: (7, 16, 3, 94208),
-        0x23e49: (7, 16, 3, 86012),
-        0x23e52: (7, 16, 3, 86016),
-        0x23e58: (7, 16, 3, 102464),
-        0x23e5f: (7, 16, 3, 102464),
-        0x23e6d: (7, 0, 3, 37808),
-        0x23e8b: (7, 0, 3, 37808),
-        0x23ea2: (7, 16, 3, 102464),
-        0x23eaa: (7, 16, 3, 86016),
-        0x23eb4: (7, 16, 3, 94208),
-        0x23ece: (7, 16, 3, 94208),
-        0x23ed6: (7, 16, 3, 102464),
-        0x23ef8: (7, 0, 3, 37808),
-        0x23f0a: (7, 16, 3, 102464),
-        0x23f10: (7, 16, 3, 86016),
-        0x23f3d: (7, 16, 3, 2138228),
-        0x23f46: (7, 16, 3, 2138237),
-        0x23f50: (7, 16, 3, 2138232),
-        0x23f89: (7, 16, 3, 2138230),
-        0x23f92: (7, 16, 3, 2138237),
-        0x23f9c: (7, 16, 3, 2138240),
-        0x23fd8: (7, 0, 3, 10488)
+    ("actor_interpolation", 0x23df7, 249, {
+        0x23e05: (7, 0, 3, 0x93b0),
+        0x23e0e: (7, 0, 3, 0x93b4),
+        0x23e1b: (7, 0, 3, 0x93b4),
+        0x23e32: (7, 16, 3, 0x19040),
+        0x23e3d: (7, 16, 3, 0x16ffc),
+        0x23e43: (7, 16, 3, 0x17000),
+        0x23e49: (7, 16, 3, 0x14ffc),
+        0x23e52: (7, 16, 3, 0x15000),
+        0x23e58: (7, 16, 3, 0x19040),
+        0x23e5f: (7, 16, 3, 0x19040),
+        0x23e6d: (7, 0, 3, 0x93b0),
+        0x23e8b: (7, 0, 3, 0x93b0),
+        0x23ea2: (7, 16, 3, 0x19040),
+        0x23eaa: (7, 16, 3, 0x15000),
+        0x23eb4: (7, 16, 3, 0x17000),
+        0x23ece: (7, 16, 3, 0x17000),
+        0x23ed6: (7, 16, 3, 0x19040),
+    }),
+    ("restore_interpolations", 0x23ef0, 54, {
+        0x23ef8: (7, 0, 3, 0x93b0),
+        0x23f0a: (7, 16, 3, 0x19040),
+        0x23f10: (7, 16, 3, 0x15000),
+    }),
+    ("restore_interpolations_padding", 0x23f26, 2, {
+    }),
+    ("ceiling_space", 0x23f28, 73, {
+        0x23f3d: (7, 16, 3, 0x20a074),
+        0x23f46: (7, 16, 3, 0x20a07d),
+        0x23f50: (7, 16, 3, 0x20a078),
+    }),
+    ("ceiling_space_padding", 0x23f71, 3, {
+    }),
+    ("floor_space", 0x23f74, 73, {
+        0x23f89: (7, 16, 3, 0x20a076),
+        0x23f92: (7, 16, 3, 0x20a07d),
+        0x23f9c: (7, 16, 3, 0x20a080),
+    }),
+    ("floor_space_padding", 0x23fbd, 3, {
     }),
     ("add_ammo", 0x23fc0, 17, {147396: (7, 0, 3, 10464)}),
     ("add_ammo_padding", 0x23fd1, 3, {}),
@@ -4050,6 +4061,13 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "restore_interpolations": {
+        "_interpolation_count": (3, 0x93B0),
+        "_interpolation_targets": (3, 0x19040),
+        "_interpolation_saved": (3, 0x15000),
+    },
+    "ceiling_space": {"_sectors": (3, 0x20A060)},
+    "floor_space": {"_sectors": (3, 0x20A060)},
     "add_ammo": {"_add_ammo_notice": (3, 0x28E0), "print_notice_": (1, 0x4130C)},
     "add_weapon": {"_add_weapon_notice": (3, 0x28F8), "print_notice_": (1, 0x4130C)},
     "set_interpolation": {
@@ -4342,6 +4360,9 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "restore_interpolations": ("/of+", "/ol", "/ot"),
+    "ceiling_space": ("/of+", "/ol", "/ot", "/zp1"),
+    "floor_space": ("/of+", "/ol", "/ot", "/zp1"),
     "add_ammo": ("/of+", "/ot"),
     "add_weapon": ("/of+", "/ot"),
     "set_interpolation": ("/of+", "/ol", "/ot"),
@@ -4386,6 +4407,10 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # The following TEST overwrites flags, so the shorter original SHL
+    # preserves the observable result of the compiler-generated scale LEA.
+    "ceiling_space": ((bytes.fromhex("8d04c500000000"), bytes.fromhex("c1e003")),),
+    "floor_space": ((bytes.fromhex("8d04c500000000"), bytes.fromhex("c1e003")),),
     # These compiler-generated operations are independent: the EAX-to-EBX copy
     # neither reads nor changes ECX or memory. Restore their original order
     # and move the count operand's fixup with its load.
@@ -6066,6 +6091,8 @@ def verify(image, nasm, output, generated_fixups=None, *, collect=None,
                  if (ROOT / "src" / f"{name}.c").exists()]
     c_payloads = compile_c_spans(c_sources, c_compiler, c_runner, dosbox)
     for name, address, size, fixups in CODE:
+        if any(not address <= site < address + size for site in fixups):
+            raise ValueError(f"Relocation outside registered span {name}")
         source = ROOT / "src" / f"{name}.c"
         assembly = ROOT / "src" / f"{name}.asm"
         if source.exists():
