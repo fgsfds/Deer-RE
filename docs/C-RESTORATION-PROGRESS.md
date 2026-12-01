@@ -19,3 +19,23 @@ all three bytes. Whole executable verification passed with the original
 
 This is the first timestamped coverage checkpoint in this chat. A completion
 estimate needs subsequent measured checkpoints using the same denominator.
+
+## 2026-12-01T10:59:36+01:00
+
+Restored both lexer character helpers at 0x1a044 and 0x1a078, covering 112
+instruction bytes and three LE relocation sites. The original alignment bytes
+remain in assembly. Watcom /of+ /ot reproduces the original return layout.
+
+The same 194,204-byte standalone-span denominator now contains 191,370
+assembly source bytes, 1,903 mixed C bytes, and 931 C bytes without
+detected inline declarations or patches. The conservative assembly upper bound
+is 99.520607%.
+
+Since the first checkpoint, 112 bytes moved to C over 283 wall-clock
+seconds. Linear extrapolation gives about 135 hours for the remaining
+standalone-span upper bound at this observed rate. This estimate includes
+observation and integration time, has only two measurements, and excludes
+unmeasured pinned objects. Harder routines will change the rate. A whole-goal
+completion time remains undetermined until those objects are attributed.
+
+The whole executable again passed its pinned size and SHA-256 gate.

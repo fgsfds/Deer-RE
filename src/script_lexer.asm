@@ -1,5 +1,5 @@
 bits 32
-org 0x1a044
+org 0x1a0b5
 
 %define GET_Z_RANGE 0x46fb4
 %define BADGUY 0x14814
@@ -14,72 +14,11 @@ org 0x1a044
 %define TEXT_CURSOR 0xbd9c4
 %define CON_KEYWORDS 0x9730
 
-is_special:
-    push ebp
-    mov ebp, esp
-    push edx
-    cmp al, 0xa
-    jne short loc_1a05f
-    mov dx, word [LINE_NUMBER]
-    inc edx
-    mov al, 1
-    mov word [LINE_NUMBER], dx
-    jmp short loc_1a071
-loc_1a05f:
-    cmp al, 0x20
-    je short loc_1a067
-    cmp al, 0xd
-    jne short loc_1a06f
-loc_1a067:
-    mov al, 1
-    lea esp, [ebp - 4]
-    pop edx
-    pop ebp
-    ret
-loc_1a06f:
-    xor al, al
-loc_1a071:
-    lea esp, [ebp - 4]
-    pop edx
-    pop ebp
-    ret
-    nop
+%define is_special 0x1a044
 
-is_alt_token:
-    push ebp
-    mov ebp, esp
-    push edx
-    mov ah, al
-    xor edx, edx
-    inc ah
-    mov dl, ah
-    test byte [edx + 0x9150], 0xe0
-    jne short loc_1a0a9
-    cmp al, 0x7b
-    je short loc_1a0a9
-    cmp al, 0x7d
-    je short loc_1a0a9
-    cmp al, 0x2f
-    je short loc_1a0a9
-    cmp al, 0x2a
-    je short loc_1a0a9
-    cmp al, 0x2d
-    je short loc_1a0a9
-    cmp al, 0x5f
-    je short loc_1a0a9
-    cmp al, 0x2e
-    jne short loc_1a0ad
-loc_1a0a9:
-    mov al, 1
-    jmp short loc_1a0af
-loc_1a0ad:
-    xor al, al
-loc_1a0af:
-    lea esp, [ebp - 4]
-    pop edx
-    pop ebp
-    ret
-    lea eax, [byte eax + 0]
+%define is_alt_token 0x1a078
+
+    lea eax, [byte eax + 0] ; Alignment after is_alt_token.
 
 get_global_z:
     push ebp

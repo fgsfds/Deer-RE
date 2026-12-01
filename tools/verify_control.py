@@ -845,9 +845,11 @@ CODE = (
         (0x19fa6, 3, 0x1728), (0x19fc3, 3, 0x14a0), (0x19fd2, 3, 0x1758),
     )}),
     ("get_inc_angle", 0x19FF0, 84, {}),
-    ("script_lexer", 0x1A044, 2680, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+    ("is_special", 0x1A044, 51, {0x1A04F: (7, 16, 3, 0xC3358), 0x1A059: (7, 16, 3, 0xC3358)}),
+    ("lexer_special_padding", 0x1A077, 1, {}),
+    ("is_alt_token", 0x1A078, 61, {0x1A086: (7, 0, 3, 0x9150)}),
+    ("script_lexer", 0x1A0B5, 2567, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                     for site, obj, target in (
-        (0x1a04f, 3, 0xc3358), (0x1a059, 3, 0xc3358), (0x1a086, 3, 0x9150),
         (0x1a0d7, 3, 0x191368), (0x1a139, 3, 0x20438), (0x1a194, 3, 0x191374),
         (0x1a1a0, 3, 0x191368), (0x1a1c5, 3, 0x191379), (0x1a1dd, 3, 0x20447),
         (0x1a210, 3, 0x191376), (0x1a242, 3, 0x20447), (0x1a27d, 3, 0x191376),
@@ -3871,6 +3873,8 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "is_alt_token": {"_character_class": (3, 0x9150)},
+    "is_special": {"_line_number": (3, 0xC3358)},
     "code_5d849": {
         "_state_be64": (3, 0xBE64),
         "_state_be68": (3, 0xBE68),
@@ -4148,6 +4152,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "is_alt_token": ("/of+", "/ot"),
+    "is_special": ("/of+", "/ot"),
     "get_inc_angle": ("/of+",),
     "code_88da6": ("/of+",),
     "code_75f93": ("/of+",),
