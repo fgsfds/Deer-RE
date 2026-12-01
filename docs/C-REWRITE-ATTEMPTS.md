@@ -490,3 +490,21 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   147 compiler bytes, 314 retained replacement bytes, no inline instructions.
 - Full production executable/fixup SHA gate and 20 regressions pass.
   Evidence: `work/fifo-probe/`.
+
+## 2026-12-01 player-sprite reset
+
+- Watcom 10.5 `/of+ /5r /otexan /zp1`: adapt premap.c resetpspritevars with
+  player/status/sprite/origin/hit-state strides 1,571/116/44/16/71. The first
+  candidate has the correct 1,369-byte length and differs only around player
+  copying: the filename moves out of the loop and zero setup reorders.
+- debug_copy must clobber ECX in addition to EAX/EBX/EDX. The wrapper's existing
+  non-exact modify list allows its ECX argument register to change; describing
+  only three exact clobbers incorrectly treats ECX as preserved. Correcting
+  this gives an exact byte and relocation match without any other constraints.
+- All cooperative seventeen-weapon snapshots, aim state, debug-copy line 0x335,
+  spawn health/palette and position initialization qualify directly, including
+  every frame slot. Removing unused reference-only temporaries leaves output
+  unchanged in the final production build.
+- Exact 1,369 bytes / 88 LE sites; all compiler generated, no patches or inline.
+  Full production executable/fixup SHA gate and 20 regressions pass.
+  Evidence: `work/player-spawn-probe/`.

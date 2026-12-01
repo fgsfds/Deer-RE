@@ -902,3 +902,34 @@ Cumulative rate extrapolation from the actual 09:54:53 UTC baseline gives about
 106 hours remaining, assuming that rate continues through harder routines
 and pinned objects. Player-sprite reset remains a substantial adjacent target;
 the full goal stays active.
+
+## 2026-12-01T13:57:22.389207+00:00 player-sprite reset and cooperative snapshots
+
+Restored resetpspritevars at 0x2dca4: all 1,369 instruction bytes and 88 LE
+fixups compile exactly from C, with no patches or inline instructions. The
+premap.c adaptation uses measured 1,571-byte player, 116-byte status snapshot,
+44-byte sprite, 16-byte player origin and 71-byte hit-state records. Retains
+initial sprite insertion, aim-state save/restore, seventeen-slot cooperative
+inventory snapshots, player-zero reset and debug-checked copies, spawn origins,
+health preservation, palette cycling/user palettes, positions/angles/hit state,
+sector update and removal of surplus sprites. The original sixteen-player
+threshold and pinned diagnostic text are preserved. The trailing alignment
+span remains unchanged.
+
+The first candidate matches except for debug-copy scheduling. That wrapper
+modifies ECX as well as EAX/EBX/EDX; declaring the complete clobber set restores
+all 1,369 bytes, including the original 0x764-byte local allocation and every
+snapshot offset. No register identities or memory barriers are needed.
+Unused reference-only temporaries are omitted; the production build confirms
+that this does not change output. Explicit source filename and line 0x335
+retain the original debug-copy metadata.
+
+The full windowless DOSBox Staging build passes at 833,363 bytes and SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including every relocation. All 20 regressions pass. The checkout's runner
+exited; gameplay smoke was skipped. Whole-scope compiler lower bound is now
+21,757 of 516,104 bytes. Assembly upper bound, including inline,
+patches and unattributed objects, is 95.784377%.
+Cumulative rate extrapolation from the actual 09:54:53 UTC baseline gives about
+101 hours remaining if that rate continues through harder routines and
+pinned objects. The overall goal remains active.

@@ -4273,6 +4273,30 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "reset_player_sprites": {
+        "_players": (3, 572944),
+        "insert_game_sprite_": (1, 23668),
+        "_settings": (3, 784884),
+        "reset_player_stats_": (1, 117344),
+        "_source_name": (3, 13428),
+        "debug_copy_": (1, 321963),
+        "_headspritestat": (3, 2191244),
+        "_numplayersprites": (3, 786506),
+        "_which_palookup": (3, 39400),
+        "_connecthead": (3, 849496),
+        "_nextspritestat": (3, 1625960),
+        "_sprites": (3, 1643368),
+        "_too_many_sprites": (3, 13440),
+        "game_exit_": (1, 20264),
+        "_origins": (3, 572688),
+        "_max_player_health": (3, 783224),
+        "_user_palette": (3, 784248),
+        "_hitstates": (3, 132152),
+        "update_sector_": (1, 217103),
+        "_connectpoint2": (3, 849216),
+        "delete_sprite_": (1, 200397),
+    },
+
     "clear_fifo": {
         "_myminlag": (3, 102400),
         "_syncvaltail": (3, 773288),
@@ -5496,6 +5520,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "reset_player_sprites": ("/of+", "/5r", "/otexan", "/zp1"),
+
     "clear_fifo": ("/of+", "/5r", "/otexan", "/zp1"),
 
     "enter_level": ("/of+", "/5r", "/otexan", "/zp1"),
