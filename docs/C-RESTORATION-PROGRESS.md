@@ -742,3 +742,41 @@ Assembly upper bound, including inline, patches and unattributed objects, is
 09:54:53 UTC baseline gives about 113 hours remaining, assuming the observed
 rate continues through harder routines and pinned objects. The larger level
 entry span remains assembly and the overall goal is active.
+
+## 2026-12-01T13:20:52.315407+00:00 new-game and palette-remap helpers
+
+Restored six routines totaling 1,410 instruction bytes and 57 LE sites:
+new-game setup (373), palette-remap generation (816), frag clearing (123),
+timer reset (62), and Deer sound-cache notices (19/17). Compared premap.c in
+NBlood/Redneck-Rampage-RE and retained source/license attribution. New-game
+setup preserves the bonus choice, player defaults, settings and connection
+chain. Palette remaps retain file-error handling, five palettes, nine final
+black entries, signed lookup IDs, the RRRA extra lookup and every generated
+table/call. Both larger routines and both notices compile exactly without
+patches or inline instructions.
+
+Correct helper clobbers are essential: the file reader modifies EAX/EBX/EDX,
+while make_lookup modifies all four argument registers. With those conventions,
+an ordinary (nonvolatile) loop index recreates every original frame reference
+and all 816 bytes. The compact frag-table memset needs the existing aligned
+clear template (63 replacement bytes). Two timer guards (22 replacement bytes)
+move AH=1 back between totalclock and the final two clock stores; three affected
+late absolute operands retain explicit maps. An empty AH identity did not help
+and is absent from production. Total compiler gain is 1,325 bytes, with only
+85 guarded replacement bytes and no added inline instructions.
+
+Split the remaining assembly into player-sprite reset (1,369), network wait /
+checksum (408), and the remaining level-entry/cache path (2,868). Retained
+13 inter-routine alignment bytes separately, plus the existing object padding.
+Fixed-address aliases preserve calls across the split spans; the network slice
+ends before the next function's label.
+
+The complete production gate passes at 833,363 bytes and SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including every LE relocation. All 20 regressions pass. This checkout's
+windowless DOSBox Staging process exited; gameplay smoke was skipped.
+Compiler lower bound is 17,699 of 516,104 bytes. Assembly upper
+bound, including inline, patches and unattributed objects, is
+96.570652%. Cumulative rate extrapolation from the actual
+09:54:53 UTC baseline gives about 109 hours remaining, assuming the measured
+rate continues through harder routines and pinned objects. Goal remains active.

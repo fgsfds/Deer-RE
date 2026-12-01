@@ -392,3 +392,25 @@ Source and disassembly probes remain under work/level-helpers-probe/.
 - Full 1,005-byte routine and 60 LE sites qualify; 648 compiler bytes, no inline
   instructions. Production executable/fixup SHA gate and 20 regressions pass.
   Evidence: `work/level-init-probe/`.
+
+## 2026-12-01 new-game and palette remaps
+
+- Watcom 10.5 `/of+ /5r /otexan /zp1`: newgame from premap.c adapts directly
+  to measured player/settings fields: exact 373 bytes / 26 LE operands.
+- Palette-remap first probe uses a volatile loop index and overly narrow
+  helper clobbers, perturbing every table loop and removing repeated argument
+  setup. Use ordinary int j; read_game_file clobbers EAX/EBX/EDX, make_lookup
+  clobbers EAX/EBX/ECX/EDX. This reproduces all 816 bytes / 18 LE sites without
+  patches, inline instructions or explicit stack constraints.
+- Frag clear: original player frag loop is exact, intrinsic memset is shorter.
+  One guarded 15-to-63-byte clear expansion qualifies the complete 123 bytes.
+- Timer reset: AH=1 hoists before the seven zero stores. Empty AH identity has
+  no effect; remove it. A unique zero-prefix contraction and a final-store
+  expansion relocate that move with 22 replacement bytes and three explicit
+  operand maps. All 62 bytes / 8 LE sites qualify. Both sound notices are exact.
+- When splitting NASM spans, discard a next-function label preceding its first
+  instruction and export aliases for calls to routines moved into other spans.
+  Preserve the shared network exit at the existing 0x2d729 epilogue.
+- Six routines, 1,410 bytes / 57 LE sites: 1,325 compiler bytes, 85 patch bytes,
+  no inline. Full production executable/fixup SHA gate and 20 regressions pass.
+  Evidence: `work/entry-helpers-probe/`.
