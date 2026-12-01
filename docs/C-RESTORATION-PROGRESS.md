@@ -2212,3 +2212,60 @@ checked at 76% consumed / 24% remaining, outside the user's pause range.
 The goal remains active. Evidence: work/actor-move-final/move_class_di.c/.pkl,
 qualified-move_class_di.pkl, qualification-move_class_di.log,
 negative-probes.txt, acceptance.log and attribution.json.
+
+## 2026-12-01T22:19:05.510275+00:00 sprite and sector update helpers
+
+Restored twelve complete actor helper bodies, 2,980 bytes and 84 LE sites,
+from the active NBlood actors1.c reference at pinned revision
+4109fb04260eaaddf9ccfcd5ef42bcd355b5f353. The helpers preserve sprite
+collision/movement, velocity-driven placement, sprite queue insertion,
+three loot spawners, two debris spawners, sector interpolation setup/clear
+and moving-sector walls. The radius diagnostic retains Deer's original
+notice-only body and six-argument ABI, including ret 8.
+
+- actor_radius_notice: 0x24010, 19 bytes, 1 LE sites.
+- move_sprite_engine: 0x24024, 985 bytes, 36 LE sites.
+- move_sprite_velocity: 0x24400, 126 bytes, 3 LE sites.
+- insert_sprite_queue: 0x24480, 153 bytes, 11 LE sites.
+- spawn_money: 0x2451c, 125 bytes, 1 LE sites.
+- spawn_mail: 0x2459c, 125 bytes, 1 LE sites.
+- spawn_paper: 0x2461c, 125 bytes, 1 LE sites.
+- spawn_guts: 0x2469c, 400 bytes, 2 LE sites.
+- spawn_guts_directed: 0x2482c, 232 bytes, 1 LE sites.
+- set_sector_interpolation: 0x24914, 204 bytes, 9 LE sites.
+- clear_sector_interpolation: 0x249e0, 169 bytes, 9 LE sites.
+- move_sector_walls: 0x24a8c, 317 bytes, 9 LE sites.
+
+Eleven bodies match directly without guards. The moving-sector wall
+routine requires one 19-byte complete-instruction guard: two independent
+coordinate loads are scheduled in reverse order around a stack push and
+angle load. Both affected OMF operands are explicitly remapped. The
+rotation helper takes its first four arguments in EAX, EDX, ECX, EBX;
+its stack angle is a promoted 32-bit value. The full typed declaration
+produces identical CODE/fixups/externals to the verified legacy declaration.
+The other 298 code bytes of this routine compile directly.
+
+There are no inline instructions or new operand copies/folds. Compiler
+credit is 2,961 bytes; all 19 guarded bytes count as assembly. Preserve
+27 original alignment bytes in standalone layout spans. The remaining
+actor_updates assembly starts at 0x24bcc and retains 3,240 bytes and 139
+LE sites. All original 6,247 unit bytes and 223 LE sites remain registered,
+contiguous, with identical identities and no overlaps.
+
+The full windowless DOSBox Staging build verifies all 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 42 regressions pass; both changed/duplicate
+coordinate-guard preimages reject. The compiler exited; gameplay smoke
+was skipped. Compiler lower bound: 111,467 of
+514,324 code-bearing bytes. Whole assembly upper bound
+including inline, guards and unattributed pinned objects:
+78.327475%.
+
+Cumulative measured-rate projection from the actual 09:54:53 UTC /
+1,993-byte baseline is approximately 46 hours remaining if sustained through
+harder routines and pinned objects. Previous checkpoint: 22:06:59.380924
+UTC / 108,506 compiler bytes / approximately 46 hours. Weekly allowance
+was checked at 77% consumed / 23% remaining, outside the pause range.
+The goal remains active. Evidence: work/actor-update-probe/first-compile.log,
+walls-qualification.log, qualified-move_sector_walls.pkl,
+integrated-spans.pkl, negative-probes.txt, acceptance.log and attribution.json.

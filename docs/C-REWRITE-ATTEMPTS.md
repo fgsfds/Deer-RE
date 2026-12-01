@@ -1632,3 +1632,40 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   Compiler exited; gameplay smoke skipped. Evidence:
   work/actor-move-final/move_class_di.c/.pkl, qualified-move_class_di.pkl,
   qualification-move_class_di.log, negative-probes.txt and acceptance.log.
+
+## 2026-12-01 direct C sprite/sector actor helpers
+
+- Watcom 10.5 /of+ /5r /otexan /zp1; use the complete pinned actors1.c
+  bodies, selecting RRRA and leaving RANDCORRECT disabled. Freeze the
+  original NASM listing and all prologue/return boundaries before splitting.
+  Eleven direct matches: move_sprite_engine 0x24024/985,
+  move_sprite_velocity 0x24400/126, insert_sprite_queue 0x24480/153,
+  spawn_money 0x2451c/125, spawn_mail 0x2459c/125, spawn_paper 0x2461c/125,
+  spawn_guts 0x2469c/400, spawn_guts_directed 0x2482c/232,
+  set_sector_interpolation 0x24914/204,
+  clear_sector_interpolation 0x249e0/169 and the original radius notice
+  0x24010/19. Retain the six-argument register/stack convention of the
+  diagnostic-only radius helper; it returns with ret 8.
+- Sprite movement preserves char badguy classification, statnum-5/small
+  actor fast paths, clipping radii, rollback/stayput rules, random turn,
+  sector changes, vertical clamps and collision codes. Velocity placement
+  and queue reset/index/modulo behavior match directly. Both debris loops
+  retain RRRA's palette handling and actual random call order. No inline
+  instructions are needed for any of the twelve bodies.
+- move_sector_walls initially emits 312 versus 317 bytes. Correct the
+  rotation helper to parm EAX/EDX/ECX/EBX and a promoted 32-bit stack angle;
+  it becomes 317 with only the order of two independent loads differing.
+  A fully typed long/long-pointer declaration preserves CODE/fixups/
+  externals. One unique 19-byte guard preserves the original scheduling
+  and explicitly swaps the two OMF operand positions. Both mutated and
+  duplicate guard-preimage probes reject. Nine LE sites qualify.
+- Split the unit at real boundaries: all 2,980 C body bytes and 84 LE
+  sites qualify; preserve 27 separate alignment bytes. Remaining assembly
+  begins at move_cyclers 0x24bcc, 3,240 bytes / 139 LE sites. Define the
+  removed helper entry addresses for calls in the remaining assembly.
+  Check complete inventory continuity and retain all 6,247 bytes / 223 sites.
+- Credit 2,961 compiler bytes, 19 guard bytes and no inline bytes. Full
+  size/SHA/LE acceptance and all 42 regressions pass; compiler exited,
+  gameplay smoke skipped. Evidence: work/actor-update-probe/first-compile.log,
+  walls-qualification.log, integrated-spans.pkl and acceptance.log.
+  Next: the remaining actor movers and diagnostic entries in this unit.

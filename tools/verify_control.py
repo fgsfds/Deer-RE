@@ -3216,8 +3216,14 @@ CODE = (
     ("code_23ffc", 0x23FFC, 7, {}),
     ("actor_empty_padding", 0x24003, 1, {}),
     ("code_24004", 0x24004, 9, {}),
-    ("actor_updates", 0x2400D, 6247, {
+    ('actor_radius_notice_leading_layout', 0x2400d, 3, {
+    }),
+    ('actor_radius_notice', 0x24010, 19, {
         0x24014: (7, 0, 3, 10548),
+    }),
+    ('actor_radius_notice_layout', 0x24023, 1, {
+    }),
+    ('move_sprite_engine', 0x24024, 985, {
         0x2404c: (7, 16, 3, 1643368),
         0x2405a: (7, 16, 3, 1643394),
         0x24071: (7, 16, 3, 1643388),
@@ -3254,9 +3260,17 @@ CODE = (
         0x243c2: (7, 16, 3, 132175),
         0x243ca: (7, 16, 3, 132171),
         0x243d2: (7, 16, 3, 1643376),
+    }),
+    ('move_sprite_engine_layout', 0x243fd, 3, {
+    }),
+    ('move_sprite_velocity', 0x24400, 126, {
         0x2441d: (7, 16, 3, 1643368),
         0x2442f: (7, 16, 3, 1824102),
         0x24455: (7, 16, 3, 1824102),
+    }),
+    ('move_sprite_velocity_layout', 0x2447e, 2, {
+    }),
+    ('insert_sprite_queue', 0x24480, 153, {
         0x2448a: (7, 0, 3, 37744),
         0x24492: (7, 16, 3, 783720),
         0x2449e: (7, 16, 3, 569984),
@@ -3268,12 +3282,32 @@ CODE = (
         0x244eb: (7, 16, 3, 783722),
         0x24507: (7, 16, 3, 1643389),
         0x2450e: (7, 16, 3, 1643388),
+    }),
+    ('insert_sprite_queue_layout', 0x24519, 3, {
+    }),
+    ('spawn_money', 0x2451c, 125, {
         0x24587: (7, 16, 3, 1643380),
+    }),
+    ('spawn_money_layout', 0x24599, 3, {
+    }),
+    ('spawn_mail', 0x2459c, 125, {
         0x24607: (7, 16, 3, 1643380),
+    }),
+    ('spawn_mail_layout', 0x24619, 3, {
+    }),
+    ('spawn_paper', 0x2461c, 125, {
         0x24687: (7, 16, 3, 1643380),
+    }),
+    ('spawn_paper_layout', 0x24699, 3, {
+    }),
+    ('spawn_guts', 0x2469c, 400, {
         0x2476a: (7, 16, 3, 573702),
         0x24814: (7, 16, 3, 1643385),
+    }),
+    ('spawn_guts_directed', 0x2482c, 232, {
         0x248af: (7, 16, 3, 573702),
+    }),
+    ('set_sector_interpolation', 0x24914, 204, {
         0x24930: (7, 16, 3, 1643390),
         0x24943: (7, 16, 3, 2138214),
         0x2494a: (7, 16, 3, 2138216),
@@ -3283,6 +3317,8 @@ CODE = (
         0x24994: (7, 16, 3, 1828200),
         0x249ae: (7, 16, 3, 1828206),
         0x249b6: (7, 16, 3, 1828200),
+    }),
+    ('clear_sector_interpolation', 0x249e0, 169, {
         0x249fb: (7, 16, 3, 1643390),
         0x24a11: (7, 16, 3, 2138216),
         0x24a18: (7, 16, 3, 2138218),
@@ -3292,6 +3328,10 @@ CODE = (
         0x24a58: (7, 16, 3, 1828200),
         0x24a63: (7, 16, 3, 1828208),
         0x24a6e: (7, 16, 3, 1828200),
+    }),
+    ('clear_sector_interpolation_layout', 0x24a89, 3, {
+    }),
+    ('move_sector_walls', 0x24a8c, 317, {
         0x24aa9: (7, 16, 3, 1643368),
         0x24ac8: (7, 16, 3, 1824102),
         0x24af2: (7, 16, 3, 1824102),
@@ -3301,6 +3341,10 @@ CODE = (
         0x24b4f: (7, 16, 3, 2138218),
         0x24b77: (7, 16, 3, 756880),
         0x24b81: (7, 16, 3, 765072),
+    }),
+    ('move_sector_walls_layout', 0x24bc9, 3, {
+    }),
+    ('actor_updates', 0x24bcc, 3240, {
         0x24bde: (7, 16, 3, 2191254),
         0x24bf0: (7, 16, 3, 1643382),
         0x24c05: (7, 16, 3, 1643392),
@@ -3439,7 +3483,7 @@ CODE = (
         0x25837: (7, 16, 3, 2223057),
         0x25847: (7, 0, 3, 39316),
         0x2584f: (7, 0, 3, 39316),
-        0x2585f: (7, 0, 3, 39316)
+        0x2585f: (7, 0, 3, 39316),
     }),
     ('probe', 0x25874, 1462, {
         0x2588a: (7, 16, 3, 786552),
@@ -6630,6 +6674,85 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'actor_radius_notice': {
+        '_radius_notice': (3, 10548),
+        'print_notice_': (1, 267020),
+    },
+    'move_sprite_engine': {
+        '_hittype': (3, 132152),
+        '_sector': (3, 2138216),
+        '_sprite': (3, 1643368),
+        '_tilesizy': (3, 1578728),
+        'badguy_': (1, 18452),
+        'changespritesect_': (1, 200953),
+        'clipmove_': (1, 209139),
+        'krand_': (1, 225184),
+        'setsprite_': (1, 199533),
+    },
+    'move_sprite_velocity': {
+        '_sintable': (3, 1824104),
+        '_sprite': (3, 1643368),
+        'movesprite_': (1, 81956),
+    },
+    'insert_sprite_queue': {
+        '_sprite': (3, 1643368),
+        '_spriteq': (3, 569984),
+        '_spriteqamount': (3, 37744),
+        '_spriteqloc': (3, 783722),
+    },
+    'spawn_money': {
+        'EGS_': (1, 23668),
+        '_sprite': (3, 1643368),
+        'krand_': (1, 225184),
+    },
+    'spawn_mail': {
+        'EGS_': (1, 23668),
+        '_sprite': (3, 1643368),
+        'krand_': (1, 225184),
+    },
+    'spawn_paper': {
+        'EGS_': (1, 23668),
+        '_sprite': (3, 1643368),
+        'krand_': (1, 225184),
+    },
+    'spawn_guts': {
+        'EGS_': (1, 23668),
+        '_ps': (3, 572944),
+        '_sprite': (3, 1643368),
+        'badguy_': (1, 18452),
+        'getflorzofslope_': (1, 253644),
+        'krand_': (1, 225184),
+    },
+    'spawn_guts_directed': {
+        'EGS_': (1, 23668),
+        '_ps': (3, 572944),
+        'badguy_': (1, 18452),
+        'getflorzofslope_': (1, 253644),
+        'krand_': (1, 225184),
+    },
+    'set_sector_interpolation': {
+        '_sector': (3, 2138216),
+        '_sprite': (3, 1643368),
+        '_wall': (3, 1828200),
+        'setinterpolation_': (1, 81316),
+    },
+    'clear_sector_interpolation': {
+        '_sector': (3, 2138216),
+        '_sprite': (3, 1643368),
+        '_wall': (3, 1828200),
+        'stopinterpolation_': (1, 81400),
+    },
+    'move_sector_walls': {
+        '_hittype': (3, 132152),
+        '_msx': (3, 756880),
+        '_msy': (3, 765072),
+        '_sector': (3, 2138216),
+        '_sintable': (3, 1824104),
+        '_sprite': (3, 1643368),
+        'dragpoint_': (1, 208869),
+        'rotatepoint_': (1, 217305),
+    },
+
     "move_actor": {
         '_g_i': (3, 799604),
         '_g_p': (3, 799606),
@@ -10287,6 +10410,19 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'actor_radius_notice': ("/of+", "/5r", "/otexan", "/zp1"),
+    'move_sprite_engine': ("/of+", "/5r", "/otexan", "/zp1"),
+    'move_sprite_velocity': ("/of+", "/5r", "/otexan", "/zp1"),
+    'insert_sprite_queue': ("/of+", "/5r", "/otexan", "/zp1"),
+    'spawn_money': ("/of+", "/5r", "/otexan", "/zp1"),
+    'spawn_mail': ("/of+", "/5r", "/otexan", "/zp1"),
+    'spawn_paper': ("/of+", "/5r", "/otexan", "/zp1"),
+    'spawn_guts': ("/of+", "/5r", "/otexan", "/zp1"),
+    'spawn_guts_directed': ("/of+", "/5r", "/otexan", "/zp1"),
+    'set_sector_interpolation': ("/of+", "/5r", "/otexan", "/zp1"),
+    'clear_sector_interpolation': ("/of+", "/5r", "/otexan", "/zp1"),
+    'move_sector_walls': ("/of+", "/5r", "/otexan", "/zp1"),
+
     "move_actor": ("/of+", "/5r", "/otexan", "/zp1"),
     "script_execute": ("/of+", "/5r", "/otexan", "/zp1"),
     "execute_scripts": ("/of+", "/5r", "/otexan", "/zp1"),
@@ -10713,6 +10849,12 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # Independent coordinate loads around the original rotatepoint call.
+    "move_sector_walls": (
+        (bytes.fromhex("8b9f00000000508b45dc8b8f000000005031d2"),
+         bytes.fromhex("8b8f00000000508b45dc8b9f000000005031d2"), {2: 12, 12: 2}),
+    ),
+
     # Actor movement: register/frame choices and one restored common load.
     "move_actor": (
         (bytes.fromhex("7538a1000000008338107d2e8b00c1e004050002000025ff0700008b1c45feffffff8b1500000000c1fb108b4222c1fb05c1f81029d866894224f6c501"),
