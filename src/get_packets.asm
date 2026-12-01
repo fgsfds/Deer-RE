@@ -1,5 +1,5 @@
 bits 32
-org 0x11f24
+org 0x11fb0
 
 %define SEND_PACKET 0x300b0
 %define GET_PACKET 0x30428
@@ -31,65 +31,7 @@ org 0x11f24
 %define PACKET_LENGTH_WARNING 0x89c
 %define QUIT_MESSAGE 0x8cc
 
-allow_time_to_correct_errors_when_quitting:
-    push ebp
-    mov ebp, esp
-    push ebx
-    push ecx
-    push edx
-    push esi
-    push edi
-    xor ah, ah
-    xor esi, esi
-    mov byte [READY_TO_SEND], ah
-    mov edi, 1
-loc_11f3b:
-    mov ecx, dword [TOTAL_CLOCK]
-    add ecx, 4
-    cmp ecx, dword [TOTAL_CLOCK]
-    jle short loc_11f59
-loc_11f4c:
-    call get_packets
-    cmp ecx, dword [TOTAL_CLOCK]
-    jg short loc_11f4c
-loc_11f59:
-    cmp byte [ESCAPE_KEY_STATE], 0
-    jne short restore_registers
-    mov ecx, dword [CONNECT_HEAD_BEFORE]
-    mov dh, 0x7f
-    sar ecx, 0x10
-    mov byte [PACKET_BUFFER], dh
-    test ecx, ecx
-    jl short loc_11f9f
-loc_11f77:
-    mov eax, dword [LOCAL_PLAYER]
-    sar eax, 0x10
-    cmp ecx, eax
-    je short loc_11f91
-    mov edx, PACKET_BUFFER
-    mov ebx, edi
-    mov eax, ecx
-    call SEND_PACKET
-loc_11f91:
-    mov ecx, dword [nosplit ecx*2 + CONNECT_NEXT_BEFORE]
-    sar ecx, 0x10
-    test ecx, ecx
-    jge short loc_11f77
-loc_11f9f:
-    inc esi
-    cmp esi, 8
-    jl short loc_11f3b
-; Shared register restore used by the packet and timer routines.
-restore_registers:
-    lea esp, [ebp - 0x14]
-    pop edi
-    pop esi
-    pop edx
-    pop ecx
-    pop ebx
-    pop ebp
-    ret
-    nop
+%define restore_registers 0x11fa5
 
 get_packets:
     push ebp
@@ -1362,4 +1304,3 @@ receive_quit:
     mov eax, QUIT_MESSAGE
     call GAME_EXIT
     jmp near receive_next_packet
-    nop

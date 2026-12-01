@@ -1717,3 +1717,46 @@ is approximately 69 hours remaining if sustained through harder routines
 and pinned objects. Previous checkpoint: 62,139 compiler bytes at
 19:04:39 UTC, approximately 69 hours. The full goal remains active.
 Evidence: work/exit-overlay-probe/qualified.pkl and attribution.json.
+
+## 2026-12-01T19:34:08.698499+00:00 network synchronization and quit wait
+
+Restored check_sync (2,238 body bytes, 85 LE sites) directly in C from
+NBlood Redneck-Rampage-RE game1.c at the pinned local revision
+4109fb04260eaaddf9ccfcd5ef42bcd355b5f353. The checker retains queued-sample
+comparison, single-player status reset, missed-packet notices, all 26
+player diagnostics, original player layout and diagnostic source lines.
+It needs no code guards or inline instructions. The formatting wrapper at
+0x5d8cc saves and restores EBX/ECX/EDX/ESI/EDI; declaring its EAX-only
+clobber restores the original argument scheduling for every diagnostic row.
+
+Restored quit_wait (139 bytes, 10 LE sites) from the same active reference.
+It preserves eight four-tick polling windows, Escape cancellation and
+packet-127 sends to every remote connected peer. Zero-byte EDI/EAX ABI
+identities and a conservative packet-call EBX clobber retain the original
+register allocation. One 15-byte guard restores independent initialization
+order, with the ready flag's OMF operand moved explicitly. The shared
+restore entry at 0x11fa5 remains byte-identical and is still reached by the
+assembly packet receiver and input timer. Missing/duplicate guard probes
+reject unexpected inputs.
+
+The remaining 3,915-byte receiver now has its own assembly inventory entry.
+Its complete multi-case C draft is saved in scratch but remains unqualified;
+no bytes from that draft are credited. Packet layout retains 4,056 bytes and
+225 LE sites without gaps or overlaps. Two packet NOPs and the checker's
+two layout bytes remain separate assembly spans. This batch adds 2,362
+compiler-origin bytes, 15 guarded bytes and zero inline bytes.
+
+The full windowless DOSBox Staging build verifies all 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped.
+
+Compiler lower bound is 65,483 of 515,868
+code-bearing bytes, excluding 281 declared C data bytes. Whole-scope
+assembly upper bound, including inline, guards and unattributed pinned
+objects, is 87.306249%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+is approximately 68 hours remaining if sustained through harder routines
+and pinned objects. Previous checkpoint: 63,121 compiler bytes at
+19:16:51 UTC, approximately 69 hours. The full goal remains active.
+Evidence: work/packet-probe/qualified-network.pkl and network-attribution.json.

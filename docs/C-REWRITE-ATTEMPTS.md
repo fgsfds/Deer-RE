@@ -1150,3 +1150,45 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   zero guarded bytes and two inline bytes. Evidence:
   work/exit-overlay-probe/qualified.pkl, exit_mode_abi.c,
   text_keys_volatile.c, overlay_final_abi.c and attribution.json.
+
+## 2026-12-01 packet and synchronization restoration
+
+- Watcom 10.5 /of+ /5r /otexan /zp1. Preserve the shared register restore at
+  0x11fa5: it belongs to quit_wait and is reached by both get_packets and
+  sample_and_send_input. Do not replace the packet unit with a C function
+  that moves that entry, even if isolated source output otherwise matches.
+- The complete two-function receiver draft follows pinned NBlood game1.c,
+  removes Deer-disabled audio, retains the no-op case 7, and inserts the
+  original capacity-80 quote copy and packet-warning debug line. The first
+  candidate gives 4,020 versus 4,056 bytes. Conservatively allowing EAX to
+  be modified by the inline byte-copy helper gives 4,056 but still differs;
+  adding the missing debug line gives 4,058. The generic non-exact copy
+  pragma introduces a GS save and 4,081 bytes; it is not retained.
+- Using the packed upstream user_defs layout at 0xbf570 and explicit no-op
+  case 7 gives 4,061; a conservative full debug-wrapper clobber gives 4,062.
+  Renaming packet length, retaining an unused FILE pointer, changing int to
+  long, and equivalent char declarations do not improve it. Volatile l,
+  paired short locals, and volatile packet length give 4,082/4,118/4,068.
+  Register allocation, frame-slot layout and copy setup still differ. Keep
+  the 3,915-byte receiver in assembly. No broad replacement is accepted.
+- Standalone quit wait is 139 bytes but pools the packet pointer in EDI.
+  A zero-byte one_di identity selects the original constant instead; a
+  local_ax identity keeps the original index load. A conservative EBX
+  packet-call clobber retains ECX as the polling deadline. Explicit clock
+  identities change loop rotation or add copies and do not qualify.
+  One 15-byte initialization-order guard remains, moving its one OMF data
+  operand from relative offset 11 to 6. The store and zero/one setup are
+  independent; flags are subsequently overwritten before any use. The
+  10-byte shared restore at offset 0x81 is unchanged. Credit 124 C bytes.
+- check_sync's first complete C draft has the exact 2,238-byte length and
+  matching control/data flow, but diagnostic call preparation is reordered.
+  Long/const/routine-parameter/return-type and local-name probes do not help.
+  The actual sprintf wrapper at 0x5d8cc saves and restores all non-result
+  registers. Its EAX-only contract recovers every byte directly; retain
+  the conservative four-register debug-location and print-text contracts.
+  Credit all 2,238 bytes as compiler-origin, with no guards or inline.
+- Inventory and full image size/SHA/LE verification pass; 20 regressions
+  pass. Negative guard probes reject missing and duplicated bytes. The two
+  packet NOPs and two checker layout bytes remain separate assembly spans.
+  Evidence: work/packet-probe/qualified-network.pkl, wait_call_clobber.c,
+  sync_sprintf_abi.c, packets_ud_debugabi.c and network-attribution.json.
