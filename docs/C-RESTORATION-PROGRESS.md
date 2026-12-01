@@ -1183,3 +1183,36 @@ gameplay smoke was skipped. Cumulative measured-rate projection from the
 actual 09:54:53 UTC baseline gives approximately 73 hours remaining
 if maintained through harder routines and pinned objects. The full goal
 remains active. Probe evidence: work/startup-probe/.
+
+## 2026-12-01T15:45:38.818459+00:00 main loop and demo stubs
+
+Replaced game_main with five C routines: the full 1,711-byte main entry and
+four demo-notice stubs (19/17/17/17 bytes). All 140 LE sites match directly,
+without byte patches. Five explicit padding spans preserve eleven original
+alignment bytes. The active source template is NBlood game8.c, adapted to
+Deer's startup checks, debug wrappers, hunting callbacks, text banners,
+initialization, intro, game-loop restart paths, save-slot loading, level
+transitions, interpolation, screenshot handling and demo stubs.
+
+Ordinary C with the measured ABI declarations initially gives 1,708 bytes
+with differences in title positioning, player-mode allocation, interpolation
+and screenshot scheduling. Use volatile keyboard state, matching interrupt
+updates. This recovers the complete body apart from argc/argv allocation and
+a hoisted constant. An empty ESI identity on argv restores the original
+register lifetime, including the screenshot filename hoist. It emits no
+instructions. The final main body and all four stubs match without patches.
+
+The C strlen intrinsic generates the original string scan. The only authored
+inline sequence is the two-byte BIOS video-mode interrupt; it remains in the
+assembly upper bound. Compiler gain is 1,779 bytes. Compiler lower bound is
+now 40,870 of 516,076 code-bearing bytes; whole-scope assembly upper
+bound, including inline, guards and unattributed pinned objects, is
+92.080624%.
+
+The full windowless DOSBox Staging build verifies the original 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped. Cumulative measured-rate projection from the
+actual 09:54:53 UTC baseline gives approximately 71 hours remaining
+if maintained through harder routines and pinned objects. The full goal
+remains active. Probe evidence: work/main-probe/.

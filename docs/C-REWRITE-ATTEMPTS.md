@@ -679,3 +679,27 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   padding inventory. Complete production SHA/fixup gate and 20 regressions
   pass. Inline is REP STOSW (3) plus BIOS INT 10h (2); compiler gain 1,683.
   Evidence: work/startup-probe/.
+
+## 2026-12-01 main loop
+
+- NBlood game8.c is the main template. Watcom 10.5 /of+ /5r /otexan /zp1.
+  All four Deer demo stubs match immediately. The main body initially gives
+  1,708 versus 1,711 bytes, with title-position expression, player-mode
+  register, smoothing expression and screenshot scheduling differences.
+  Retain the reference todd/sixteen/trees assignment order for exact byte
+  initialization scheduling.
+- int/long locals and strlen return declarations do not improve output.
+  Full-width or unprototyped text-writer arguments give 1,710; combining
+  EOL/restart tests gives 1,681. Plain totalclock gives 1,679; making the old
+  clock volatile gives 1,714. Retain volatile totalclock and the original
+  min/max expression without extra volatility or expression guards.
+- Volatile keyboard state recovers 1,711 bytes and all central differences.
+  Use the real shared key_status array, Escape at 1 and F12 at 88. An empty
+  ESI identity on argv recovers the original argc spill/argv lifetime and
+  screenshot-filename hoist. All bytes and 136 main LE sites then match.
+  Adding an EDI constraint for the screenshot worsens allocation and is not
+  retained. No identity emits instructions and no byte patches are needed.
+- Complete production SHA/fixup gate and 20 regressions pass. Five routines,
+  1,781 instruction bytes, 140 LE sites, eleven retained padding bytes.
+  BIOS INT 10h contributes two inline bytes; compiler gain 1,779. The strlen
+  intrinsic is compiler-generated C. Evidence: work/main-probe/.
