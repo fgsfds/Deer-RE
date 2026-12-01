@@ -87,6 +87,17 @@ def report(executable):
                 raise ValueError(f"Hunt loader/key dispatch data no longer matches {name}")
             embedded_data = len(table)
             data += embedded_data
+        if name == "hunt_key_input":
+            # Three five-way compiler dispatch tables precede the input body.
+            table = b"".join(target.to_bytes(4, "little") for target in
+                             (0x43480, 0x43487, 0x43487, 0x4348e, 0x43495,
+                              0x434cc, 0x434d3, 0x434d3, 0x434da, 0x434e1,
+                              0x43518, 0x4351f, 0x4351f, 0x43526, 0x4352d))
+            start = image.file_offset(address)
+            if blob[start:start + len(table)] != table:
+                raise ValueError("Hunt key input dispatch data no longer matches")
+            embedded_data = len(table)
+            data += embedded_data
         code_size = size - padding - embedded_data
         replacement_bytes = sum(len(patch[1]) for patch in C_CODE_PATCHES.get(name, ()))
         # Counting entire replacements also covers overlaps and encoding-only

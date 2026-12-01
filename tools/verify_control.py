@@ -4820,7 +4820,8 @@ CODE = (
         0x532ae: (7, 0, 3, 41712),
         0x532bb: (7, 0, 3, 41712),
     }),
-    ('randomize_hunt_population_layout', 0x532c7, 61, {
+    ('randomize_hunt_population_layout', 0x532c7, 1, {}),
+    ('hunt_key_input', 0x532c8, 786, {
         0x532c8: (7, 16, 1, 275584),
         0x532cc: (7, 16, 1, 275591),
         0x532d0: (7, 16, 1, 275591),
@@ -4836,8 +4837,6 @@ CODE = (
         0x532f8: (7, 16, 1, 275743),
         0x532fc: (7, 16, 1, 275750),
         0x53300: (7, 16, 1, 275757),
-    }),
-    ('hunt_key_input', 0x53304, 726, {
         0x53318: (7, 16, 3, 2223157),
         0x53325: (7, 16, 3, 2223112),
         0x53332: (7, 16, 3, 2223110),
@@ -6001,6 +6000,40 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'hunt_key_input': {
+        'get_control_input_': (1, 316404),
+        '_keys': (3, 2223056),
+        'randomize_hunt_population_': (1, 274836),
+        '_hunt_request': (3, 41720),
+        '_input_blocked': (3, 785140),
+        '_menu_blocked': (3, 783733),
+        '_myconnectindex': (3, 849502),
+        '_players': (3, 572944),
+        'flush_keyboard_': (1, 324708),
+        'stop_all_sounds_': (1, 116304),
+        '_multimode': (3, 786403),
+        '_record_state': (3, 786347),
+        '_ready_to_send': (3, 786505),
+        '_requested_menu': (3, 41724),
+        'change_menu_': (1, 87896),
+        '_view_player': (3, 783714),
+        'hunt_action0_0_': (1, 288488),
+        'hunt_action0_1_': (1, 286568),
+        'hunt_action0_2_': (1, 284880),
+        'hunt_action0_3_': (1, 289456),
+        'hunt_action1_0_': (1, 288640),
+        'hunt_action1_1_': (1, 286752),
+        'hunt_action1_2_': (1, 285064),
+        'hunt_action1_3_': (1, 289596),
+        'hunt_action2_0_': (1, 288548),
+        'hunt_action2_1_': (1, 286668),
+        'hunt_action2_2_': (1, 284980),
+        'hunt_action2_3_': (1, 289508),
+        '_level': (3, 786411),
+        'select_hunt_weapon_': (1, 301248),
+        'hunt_player_sound_': (1, 269436),
+    },
+
     'configure_hunt_level': {
         '_sound_list0': (3, 41576),
         '_sound_list1': (3, 41610),
@@ -8835,6 +8868,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'hunt_key_input': ("/of+", "/5r", "/otexan", "/zp1"),
+
     'configure_hunt_level': ("/of+", "/5r", "/otexan", "/zp1"),
     'randomize_hunt_population': ("/of+", "/5r", "/otexan", "/zp1"),
 

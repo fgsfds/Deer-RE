@@ -1619,3 +1619,32 @@ routines and pinned objects. Previous checkpoint: 59,398 compiler bytes at
 18:26:48 UTC, approximately 68 hours. The full goal remains active.
 Evidence: work/hunt-audio-probe/qualified-loader-keys.pkl and
 loader-keys-attribution.json.
+
+## 2026-12-01T18:47:27.757925+00:00 hunting key input
+
+Restored the complete 726-byte hunt_key_input body and its three five-way
+dispatch tables (60 bytes) directly in C. All 70 LE sites match. There are
+no guards or inline instructions. The routine retains control-input polling,
+modifier-key early exits, hidden-key handling, menu/request gates, player
+state checks, ordered key resets, per-mode actions, weapon selection and
+player sound requests. Existing playback/main restorations supply the input
+record layout and menu/audio call contracts, confirmed against Deer output.
+
+The first ordinary-C draft matches all 786 bytes. Byte-register constraints
+are unnecessary and give 816 bytes, so none is retained. The hunting unit
+now has 25 of 26 bodies in C; sprite initialization remains 1,450 instruction
+bytes, with 53 layout/padding bytes elsewhere. Its exploratory C body is
+1,454 bytes and remains unqualified.
+
+The complete windowless DOSBox Staging build verifies the original 833,363
+bytes, SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped. Compiler lower bound is now
+60,991 of 515,868 code-bearing bytes, excluding 281 declared C data
+bytes. Whole-scope assembly upper bound, including inline, guards and
+unattributed pinned objects, is 88.177014%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+gives approximately 68 hours remaining if maintained through harder
+routines and pinned objects. Previous checkpoint: 60,265 compiler bytes at
+18:35:38 UTC, approximately 68 hours. The full goal remains active.
+Evidence: work/hunt-audio-probe/qualified-input.pkl and input-attribution.json.

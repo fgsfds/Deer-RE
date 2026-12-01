@@ -1050,3 +1050,32 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   60 dispatch data bytes, 80 LE sites, no new guards or inline instructions.
   Two original hunting bodies remain. Evidence:
   work/hunt-audio-probe/qualified-loader-keys.pkl and loader-keys-attribution.json.
+
+## 2026-12-01 hunting key input and initialization probes
+
+- Watcom 10.5 /of+ /5r /otexan /zp1. hunt_key_input matches the first
+  786-byte C draft, including its three five-way tables. Control input is
+  six ints (24 bytes). Player newowner/gm/mode offsets are 0x2d4/0x53c/0x61f
+  with the original 1,571-byte stride. The requested-menu short at 0xa2fc
+  uses Watcom's optimized DWORD read from two bytes earlier. Explicit byte
+  identities give 816 rather than 786 and are rejected.
+- initialize_hunt_sprites is now drafted across all original phases: sprite
+  validation/classification, population limiting, animal scales/status,
+  wall flag clearing, loaded tile accounting and setup calls. The initial
+  body is 1,426 versus 1,450. A DX classifier result recovers sector lifetime
+  and gives 1,432; additional SI constraints alone do not qualify.
+- Tile width identities in DX/AX recover original short-load forms. An AL
+  repeat identity recovers the original zero-extension choice; volatile
+  repeat temporaries recover the two stack-based argument preparations.
+  Together these give 1,454, with long matching instruction regions.
+  Sharing the byte temporary or constraining zero stores does not eliminate
+  the last four bytes. Remaining differences include first-pass zero-store
+  scheduling/registers, deletion clears and tile-width argument order.
+  No broad replacement is accepted. Keep all 1,450 assembly bytes.
+- Proposed initialization inline kernels declare their actual EAX/EDX
+  clobbers. The scratch draft has one absolute-value and four signed
+  multiply/shift kernels; none is integrated or credited as C progress.
+- Full image SHA/LE gate and 20 regressions pass for accepted key input:
+  726 instruction bytes, 60 dispatch data bytes, 70 LE sites, no guards or
+  inline instructions. Only sprite initialization remains from this unit.
+  Evidence: work/hunt-audio-probe/qualified-input.pkl and input-attribution.json.
