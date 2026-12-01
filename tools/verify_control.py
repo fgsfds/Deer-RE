@@ -2568,23 +2568,73 @@ CODE = (
         (0x2c65a, 3, 0xbd9cc), (0x2c663, 3, 0xbd9cc),
     )}),
     ("clear_sound_locks_padding", 0x2C677, 9, {}),
-    ("audio_level_tail", 0x2C680, 5292, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+    ("do_torch", 0x2C680, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                   for site, obj, target in (
-        (0x2c684, 3, 0x339c), (0x2c698, 3, 0x33b4), (0x2c6ac, 3, 0x33d0),
-        (0x2c6c4, 3, 0x33ec), (0x2c6ef, 3, 0x3404), (0x2c726, 3, 0x3404),
+        (0x2c684, 3, 0x339c),
+    )}),
+    ("do_torch_padding", 0x2C691, 3, {}),
+    ("do_jail_door", 0x2C694, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2c698, 3, 0x33b4),
+    )}),
+    ("do_jail_door_padding", 0x2C6A5, 3, {}),
+    ("move_mine_cart", 0x2C6A8, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2c6ac, 3, 0x33d0),
+    )}),
+    ("move_mine_cart_padding", 0x2C6B9, 7, {}),
+    ("thunder", 0x2C6C0, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2c6c4, 3, 0x33ec),
+    )}),
+    ("thunder_padding", 0x2C6D1, 15, {}),
+    ("user_get_memory", 0x2C6E0, 46, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2c6ef, 3, 0x3404),
+    )}),
+    ("user_get_memory_padding", 0x2C70E, 2, {}),
+    ("user_free_memory", 0x2C710, 40, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2c726, 3, 0x3404),
+    )}),
+    ("user_free_memory_padding", 0x2C738, 8, {}),
+    ("draw_mirror", 0x2C740, 209, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
         (0x2c74f, 3, 0x169e68), (0x2c763, 3, 0x17cee6), (0x2c76a, 3, 0x1816e6),
         (0x2c793, 3, 0x19137e), (0x2c79d, 3, 0x191375), (0x2c7a3, 3, 0x191382),
         (0x2c7ac, 3, 0x191370), (0x2c7b5, 3, 0x19136c), (0x2c7bf, 3, 0x191368),
         (0x2c7d1, 3, 0x191382), (0x2c7d7, 3, 0x19136c), (0x2c7dd, 3, 0xc0044),
-        (0x2c7e6, 3, 0x191368), (0x2c7f3, 3, 0xc0044), (0x2c821, 3, 0xbfb4f),
-        (0x2c82d, 3, 0xbfb4f), (0x2c83a, 3, 0xbfb4f), (0x2c844, 3, 0xbfb4f),
-        (0x2c852, 3, 0xbfb4f), (0x2c875, 3, 0xbfb4f), (0x2c883, 3, 0x216f88),
-        (0x2c892, 3, 0x216f88), (0x2c8a3, 3, 0x216f88), (0x2c8ae, 3, 0xbfb4f),
-        (0x2c8bf, 3, 0xbfb4f), (0x2c8ce, 3, 0xbfb4b), (0x2c8d7, 3, 0xbffe3),
-        (0x2c8df, 3, 0xcf656), (0x2c8f5, 3, 0xcf53e), (0x2c922, 3, 0xbfb4f),
-        (0x2c93e, 3, 0x216f84), (0x2c94a, 3, 0x216f84), (0x2c96b, 3, 0xc003a),
-        (0x2c971, 3, 0xc003b), (0x2c984, 3, 0x3410), (0x2c9aa, 3, 0x1699e8),
+        (0x2c7e6, 3, 0x191368), (0x2c7f3, 3, 0xc0044),
+    )}),
+    ("draw_mirror_padding", 0x2C811, 3, {}),
+    ("resize_view", 0x2C814, 363, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2c821, 3, 0xbfb4f), (0x2c82d, 3, 0xbfb4f), (0x2c83a, 3, 0xbfb4f),
+        (0x2c844, 3, 0xbfb4f), (0x2c852, 3, 0xbfb4f), (0x2c875, 3, 0xbfb4f),
+        (0x2c883, 3, 0x216f88), (0x2c892, 3, 0x216f88), (0x2c8a3, 3, 0x216f88),
+        (0x2c8ae, 3, 0xbfb4f), (0x2c8bf, 3, 0xbfb4f), (0x2c8ce, 3, 0xbfb4b),
+        (0x2c8d7, 3, 0xbffe3), (0x2c8df, 3, 0xcf656), (0x2c8f5, 3, 0xcf53e),
+        (0x2c922, 3, 0xbfb4f), (0x2c93e, 3, 0x216f84), (0x2c94a, 3, 0x216f84),
+        (0x2c96b, 3, 0xc003a), (0x2c971, 3, 0xc003b),
+    )}),
+    ("resize_view_padding", 0x2C97F, 1, {}),
+    ("pick_random_spot", 0x2C980, 17, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2c984, 3, 0x3410),
+    )}),
+    ("pick_random_spot_padding", 0x2C991, 3, {}),
+    ("mark_tile", 0x2C994, 33, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2c9aa, 3, 0x1699e8),
+    )}),
+    ("mark_tile_padding", 0x2C9B5, 3, {}),
+    ("cache_needed_tiles", 0x2C9B8, 165, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
         (0x2c9d3, 3, 0x1699e8), (0x2c9e4, 3, 0x169e68), (0x2ca10, 3, 0x1699e8),
+    )}),
+    ("cache_needed_tiles_padding", 0x2CA5D, 3, {}),
+    ("player_level_setup", 0x2CA60, 4300, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
         (0x2ca73, 3, 0x8be10), (0x2cbed, 3, 0xbf575), (0x2cbf9, 3, 0xbf574),
         (0x2cc05, 3, 0xbffe3), (0x2cc16, 3, 0xbfb4b), (0x2cc4c, 3, 0xc003b),
         (0x2cc5d, 3, 0x209d68), (0x2cd35, 3, 0xbffeb), (0x2cd48, 3, 0xbf398),
@@ -4143,6 +4193,68 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "do_torch": {
+        "_message": (3, 0x339C),
+        "print_notice_": (1, 0x4130C),
+    },
+    "do_jail_door": {
+        "_message": (3, 0x33B4),
+        "print_notice_": (1, 0x4130C),
+    },
+    "move_mine_cart": {
+        "_message": (3, 0x33D0),
+        "print_notice_": (1, 0x4130C),
+    },
+    "thunder": {
+        "_message": (3, 0x33EC),
+        "print_notice_": (1, 0x4130C),
+    },
+    "user_get_memory": {
+        "_source_name": (3, 0x3404),
+        "debug_allocate_": (1, 0x51223),
+    },
+    "user_free_memory": {
+        "_source_name": (3, 0x3404),
+        "debug_free_": (1, 0x5123F),
+    },
+    "draw_mirror": {
+        "_tile_offsets": (3, 0x169E68),
+        "load_tile_": (1, 0x2A5F3),
+        "_tile_widths": (3, 0x17CEE8),
+        "_tile_heights": (3, 0x1816E8),
+        "set_view_to_tile_": (1, 0x3D6C1),
+        "_sprites": (3, 0x191368),
+        "draw_rooms_": (1, 0x236B2),
+        "_display_mirror": (3, 0xC0044),
+        "animate_sprites_": (1, 0x675C),
+        "draw_masks_": (1, 0x2B895),
+        "set_view_back_": (1, 0x3D86F),
+        "rotate_tile_": (1, 0x3D9E1),
+    },
+    "resize_view": {
+        "_settings": (3, 0xBF9F4),
+        "flush_permanent_sprites_": (1, 0x37F72),
+        "_screen_width": (3, 0x216F88),
+        "_connect_head": (3, 0xCF658),
+        "_connect_next": (3, 0xCF540),
+        "_screen_height": (3, 0x216F84),
+        "set_view_": (1, 0x37B92),
+        "_redraw_page": (3, 0xC003A),
+        "_redraw_status": (3, 0xC003B),
+    },
+    "pick_random_spot": {
+        "_message": (3, 0x3410),
+        "print_notice_": (1, 0x4130C),
+    },
+    "mark_tile": {
+        "_needed_tiles": (3, 0x1699E8),
+    },
+    "cache_needed_tiles": {
+        "_needed_tiles": (3, 0x1699E8),
+        "_tile_offsets": (3, 0x169E68),
+        "load_tile_": (1, 0x2A5F3),
+        "get_packets_": (1, 0x1FB0),
+    },
     "xyz_sound": {
         "_invalid_sprite_message": (3, 0x3320),
         "print_notice_": (1, 0x4130C),
@@ -4943,6 +5055,17 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "do_torch": ("/of+", "/5r", "/otexan", "/zp1"),
+    "do_jail_door": ("/of+", "/5r", "/otexan", "/zp1"),
+    "move_mine_cart": ("/of+", "/5r", "/otexan", "/zp1"),
+    "thunder": ("/of+", "/5r", "/otexan", "/zp1"),
+    "user_get_memory": ("/of+", "/5r", "/otexan", "/zp1"),
+    "user_free_memory": ("/of+", "/5r", "/otexan", "/zp1"),
+    "draw_mirror": ("/of+", "/5r", "/otexan", "/zp1"),
+    "resize_view": ("/of+", "/5r", "/otexan", "/zp1"),
+    "pick_random_spot": ("/of+", "/5r", "/otexan", "/zp1"),
+    "mark_tile": ("/of+", "/5r", "/otexan", "/zp1"),
+    "cache_needed_tiles": ("/of+", "/5r", "/otexan", "/zp1"),
     "xyz_sound": ("/of+", "/5r", "/otexan", "/zp1"),
     "music_notice_stub": ("/of+", "/5r", "/otexan", "/zp1"),
     "sound_notice_stub": ("/of+", "/5r", "/otexan", "/zp1"),
@@ -5021,6 +5144,25 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Restore viewport allocation and the cache clear alignment template.
+    "resize_view": (
+        (bytes.fromhex("31f689355b010000"),
+         bytes.fromhex("31ff893d5b010000"), {4: 4}),
+        (bytes.fromhex("31ffeb09"),
+         bytes.fromhex("31dbeb09")),
+        (bytes.fromhex("89f8eb0d"),
+         bytes.fromhex("89d8eb0d")),
+        (bytes.fromhex("8b4de8a10000000029c88b3d5b0100008945e483ff0c"),
+         bytes.fromhex("8b7de8a10000000029f88945e4833d5b0100000c"), {4: 4, 12: 15}),
+        (bytes.fromhex("a15b010000bfc800000085c0"),
+         bytes.fromhex("8b155b010000bfc800000085d2"), {1: 2}),
+        (bytes.fromhex("a15b01000083f808"),
+         bytes.fromhex("8b155b01000083fa08"), {1: 2}),
+    ),
+    "cache_needed_tiles": (
+        (bytes.fromhex("30c05788c4d1e9f266ab11c9f2aa5f"),
+         bytes.fromhex("31c083f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e90289cbc1e902f3abf6c302740266abf6c3017401aa")),
+    ),
     # Preserve positional pitch input order, owner insertion and local slots.
     # One redundant count reference must match a retained relocation exactly.
     "xyz_sound": (

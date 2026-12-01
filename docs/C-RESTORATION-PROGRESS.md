@@ -617,3 +617,35 @@ including inline, patches and unattributed objects, is
 97.674693%. Cumulative rate extrapolation from the
 09:54:53 UTC baseline projects approximately 128 hours remaining if the
 observed rate continues through harder code and pinned objects.
+
+## 2026-12-01T12:41:30.574923+00:00 mirror, viewport, cache and memory helpers
+
+Restored eleven routines totaling 941 instruction bytes and 45 LE fixups:
+five Deer notice wrappers, both usrhooks allocation/free paths, mirror
+rendering, viewport sizing, tile marking and requested-tile caching. Nine
+routines match without patches or inline instructions. Allocation preserves
+the usrhooks.c line 37/66 debug calls, null handling and result codes. Mirror
+rendering preserves tile dimensions, sprite shade, render passes and display
+flags. Remaining player/level setup assembly begins at 0x2ca60 in its own
+span; 51 alignment bytes remain separate assembly.
+
+The premap.c viewport adaptation uses the measured packed settings fields.
+Six guarded allocation adjustments total 58 bytes and move five absolute
+operands explicitly. Its four source-level scale calls merge to three emitted
+four-byte helper bodies, retaining twelve inline bytes for wide multiply/divide.
+The attribution guard checks both statements, five declaration/call occurrences
+and all three instruction sequences. The viewport contributes 293 compiler
+bytes. The cache loop's intrinsic memset emits a shorter clear sequence;
+a guarded 15-to-63-byte replacement preserves the original alignment template
+and all 1,152 cleared flags. That routine contributes 102 compiler bytes.
+
+The complete current-source executable passed under windowless DOSBox Staging:
+833,363 bytes and the pinned SHA-256. The checkout's runner exited; gameplay
+smoke was skipped. All 20 regressions pass, including five viewport operand
+identities and rejection of an unmapped operand in the clear expansion.
+Total compiler gain is 808 bytes. Whole-scope compiler lower bound is now
+12,809 of 516,104 bytes. Assembly upper bound, including inline,
+patches and unattributed objects, is 97.518136%.
+Cumulative rate extrapolation from the 09:54:53 UTC baseline projects about
+129 hours remaining if the observed rate continues through harder code and
+pinned objects.

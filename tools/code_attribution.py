@@ -79,6 +79,16 @@ def report(executable):
                 raise ValueError("Positional sound inline attribution no longer matches")
             inline_bytes = sum(map(len, sequences))
             instruction_body = False
+        if name == "resize_view" and instruction_body:
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            start = image.file_offset(address)
+            instructions = bytes.fromhex("f7eaf7f9")
+            if (bodies != ["imul edx", "idiv ecx"]
+                    or len(re.findall(r"\bscale_view\s*\(", text)) != 5
+                    or blob[start:start + size].count(instructions) != 3):
+                raise ValueError("Viewport inline attribution no longer matches")
+            inline_bytes = 3 * len(instructions)
+            instruction_body = False
         uncertain = code_size - replacement_bytes if instruction_body else 0
         generated = code_size - replacement_bytes - uncertain - inline_bytes
         verified_inline += inline_bytes

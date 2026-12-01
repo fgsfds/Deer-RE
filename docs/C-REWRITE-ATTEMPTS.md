@@ -312,3 +312,22 @@ local lifetimes. Preserve cx reuse for pitch range before visibility and
 angle calculations; correcting that apparent bug would change Deer behavior.
 Full disassembly, ABI probes and patch qualification are under ignored
 work/xyz-sound-probe/. The complete production image qualifies.
+
+## Viewport and tile-cache helpers — resolved with guarded allocation/template changes
+
+The nine neighboring helpers match directly with /4r /s /or /of+ /5r
+/otexan /zp1 /bt=dos. The first viewport draft emitted 361 bytes against 363;
+its first meaningful difference was in the screen-size maximum at offset
+0x46. Twelve maximum/register-identity variants and three packed-settings
+variants were measured. The selected premap.c maximum expression and measured
+settings aggregate emit 363 bytes. Six guarded instruction groups, 58 bytes
+total, preserve five moved operands and qualify all 20 fixups. Three scale
+bodies retain twelve inline bytes. A later retry should reproduce EBX zero
+and EDI x1 lifetime without caching the screen-size field in EDI.
+
+The cache loop with intrinsic memset emits 117 bytes against 165. Its first
+difference is xor AL versus xor EAX at offset 0x5c, followed by the shorter
+compiler clear. A guarded 15-to-63-byte clear-template replacement preserves
+the original 1,152-byte operation and has no internal relocations. All three
+routine fixups remain unchanged. Full-image acceptance qualifies both spans.
+Source and disassembly probes remain under work/level-helpers-probe/.
