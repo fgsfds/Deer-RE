@@ -206,23 +206,3 @@ loc_23fb7:
     ret
     lea eax, [byte eax + 0]
 
-add_ammo:
-    push ebp
-    mov ebp, esp
-    mov eax, 0x28e0
-    call PRINT_NOTICE
-    mov esp, ebp
-    pop ebp
-    ret
-    lea eax, [byte eax + 0]
-
-add_weapon:
-    push ebp
-    mov ebp, esp
-    mov eax, 0x28f8
-    call PRINT_NOTICE
-    mov esp, ebp
-    pop ebp
-    ret
-    lea eax, [byte eax + 0]
-

@@ -1785,7 +1785,7 @@ CODE = (
     )}),
     ("update_interpolations", 0x23D70, 52, {146807: (7, 0, 3, 37808), 146825: (7, 16, 3, 102464), 146837: (7, 16, 3, 94212)}),
     ("set_interpolation", 0x23DA4, 83, {146860: (7, 0, 3, 37808), 146890: (7, 16, 3, 102464), 146907: (7, 16, 3, 102464), 146917: (7, 16, 3, 94204), 146923: (7, 0, 3, 37808)}),
-    ("actor_interpolation", 0x23df7, 497, {
+    ("actor_interpolation", 0x23df7, 457, {
         0x23e05: (7, 0, 3, 37808),
         0x23e0e: (7, 0, 3, 37812),
         0x23e1b: (7, 0, 3, 37812),
@@ -1812,9 +1812,12 @@ CODE = (
         0x23f89: (7, 16, 3, 2138230),
         0x23f92: (7, 16, 3, 2138237),
         0x23f9c: (7, 16, 3, 2138240),
-        0x23fc4: (7, 0, 3, 10464),
         0x23fd8: (7, 0, 3, 10488)
     }),
+    ("add_ammo", 0x23fc0, 17, {147396: (7, 0, 3, 10464)}),
+    ("add_ammo_padding", 0x23fd1, 3, {}),
+    ("add_weapon", 0x23fd4, 17, {147416: (7, 0, 3, 10488)}),
+    ("add_weapon_padding", 0x23fe5, 3, {}),
     ("check_available_inventory", 0x23fe8, 17, {
         0x23fec: (7, 0, 3, 10516)
     }),
@@ -4047,6 +4050,8 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "add_ammo": {"_add_ammo_notice": (3, 0x28E0), "print_notice_": (1, 0x4130C)},
+    "add_weapon": {"_add_weapon_notice": (3, 0x28F8), "print_notice_": (1, 0x4130C)},
     "set_interpolation": {
         "_interpolation_count": (3, 0x93B0),
         "_interpolation_targets": (3, 0x19040),
@@ -4337,6 +4342,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "add_ammo": ("/of+", "/ot"),
+    "add_weapon": ("/of+", "/ot"),
     "set_interpolation": ("/of+", "/ol", "/ot"),
     "update_interpolations": ("/of+", "/ol", "/ot"),
     "code_23ffc": ("/of+", "/ot"),

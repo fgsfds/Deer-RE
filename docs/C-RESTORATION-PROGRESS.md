@@ -84,3 +84,17 @@ The conservative assembly upper bound stays 99.476839%,
 because the complete patched routine counts as mixed. Cumulative extrapolation
 using the assembly-free-C rate now gives approximately 310 hours for
 this standalone scope. Whole-goal attribution and estimation remain incomplete.
+
+## 2026-12-01T11:17:18+01:00
+
+The ammo and weapon notification wrappers now use C for 34 instruction bytes.
+Their string bindings and relative calls are exact. The original six alignment
+bytes remain separate assembly spans. Whole executable acceptance passed using
+windowless DOSBox Staging, and the runner exited.
+
+The 194,204-byte denominator now includes 1,050 C bytes without detected
+inline declarations or patches, 1,986 mixed C bytes, and 191,168
+assembly source bytes (98.436695%). Including mixed
+spans fully gives an assembly upper bound of 99.459331%.
+Cumulative extrapolation from the first checkpoint gives about 312 hours
+for this standalone scope. Whole-goal attribution and estimation remain open.
