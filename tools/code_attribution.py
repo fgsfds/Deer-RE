@@ -55,6 +55,15 @@ def report(executable):
                 raise ValueError("Ambient poll dispatch data no longer matches")
             embedded_data = len(table)
             data += embedded_data
+        if name == "animal_call_sound":
+            # Four compiler-generated case offsets precede the function.
+            table = b"".join(target.to_bytes(4, "little") for target in
+                             (0x42725, 0x4273f, 0x42759, 0x42773))
+            start = image.file_offset(address)
+            if blob[start:start + len(table)] != table:
+                raise ValueError("Animal call dispatch data no longer matches")
+            embedded_data = len(table)
+            data += embedded_data
         code_size = size - padding - embedded_data
         replacement_bytes = sum(len(patch[1]) for patch in C_CODE_PATCHES.get(name, ()))
         # Counting entire replacements also covers overlaps and encoding-only

@@ -1526,3 +1526,32 @@ gives approximately 67 hours remaining if maintained through harder
 routines and pinned objects. Previous checkpoint: 55,557 compiler bytes at
 17:52:34 UTC, approximately 68 hours. The full goal remains active.
 Evidence: work/hunt-audio-probe/qualified.pkl and attribution.json.
+
+## 2026-12-01T18:14:37.722078+00:00 animal calls and population limiting
+
+Restored animal_call_sound (243 instruction bytes plus its 16-byte dispatch
+table) and limit_sprite_count (198 instruction bytes) directly in C. All
+24 LE sites match. There are no new guards or inline instructions. The
+animal call preserves player/sprite validation and level-dependent sound
+selection. Population limiting retains signed random remainder comparison,
+unsigned count bounds, picnum clearing before deletion, and alternating
+descending/ascending passes. Each deletion index is in 0..4095 and passed
+in the full EAX register, without an unnecessary short temporary.
+
+The hunting unit now has 21 of 26 bodies represented in C. Five original
+bodies (3,948 bytes) and 221 layout/table bytes remain assembly sources.
+The new compiler gain is 441 bytes; 16 additional table bytes are verified
+as data rather than credited as instructions.
+
+The complete windowless DOSBox Staging build verifies the original 833,363
+bytes, SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped. Compiler lower bound is now
+58,534 of 516,036 code-bearing bytes, excluding 113 declared C data
+bytes. Whole-scope assembly upper bound, including inline, guards and
+unattributed pinned objects, is 88.656993%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+gives approximately 67 hours remaining if maintained through harder
+routines and pinned objects. Previous checkpoint: 58,093 compiler bytes at
+18:05:35 UTC, approximately 67 hours. The full goal remains active.
+Evidence: work/hunt-audio-probe/qualified-second.pkl and second-attribution.json.

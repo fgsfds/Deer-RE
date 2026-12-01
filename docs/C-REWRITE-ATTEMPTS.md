@@ -971,3 +971,28 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   24 inline bytes, six guarded bytes and 2,536 compiler bytes. Full image
   SHA/LE gate and 20 regressions pass. Seven original bodies and layout/table
   spans remain for continued restoration. Evidence: work/hunt-audio-probe/.
+
+## 2026-12-01 animal calls and population limiter
+
+- Watcom 10.5 /of+ /5r /otexan /zp1. animal_call_sound matches its full
+  259 bytes, including four dispatch entries, directly with the existing
+  accurate AX short identity. All validation calls and sound-count checks
+  are retained; no new instruction kernel or guard.
+- limit_sprite_count initially gives 192 versus 198. Passing the known
+  0..4095 deletion index as int removes an unnecessary preserved short
+  temporary and gives 190. Explicit direction assignments recover 198;
+  spelling the descending/ascending choice as if/else recovers all bytes.
+  Preserve the signed remainder test and unsigned count comparison.
+- configure_hunt_level remains exploratory at 599 versus 596; an AX
+  number identity gives 597. First meaningful register difference is the
+  initial list pointer in ECX rather than ESI. Pointer constraints give
+  599-612, loop-index constraints 594/597, and top-level number declarations
+  remain 599. Correcting the log wrapper's conservative clobber declaration
+  to EAX-only changes neither result. No broad register patch is accepted.
+- The key-sequence handler draft is 349 versus 331, with differing byte
+  zeroing registers and redundant step copies. Keep the original 307-byte
+  body and 24-byte table; it is not a qualified replacement.
+- Full image SHA/LE gate and 20 regressions pass. Two accepted spans,
+  441 instruction bytes, 16 dispatch data bytes, 24 LE sites, no new guards
+  or inline instructions. Five hunting bodies remain for continued work.
+  Evidence: work/hunt-audio-probe/qualified-second.pkl and second-attribution.json.

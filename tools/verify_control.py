@@ -4591,13 +4591,12 @@ CODE = (
         0x525fe: (7, 0, 3, 41572),
         0x52628: (7, 0, 3, 41572),
     }),
-    ('player_step_sound_layout', 0x52691, 19, {
+    ('player_step_sound_layout', 0x52691, 3, {}),
+    ('animal_call_sound', 0x52694, 259, {
         0x52694: (7, 16, 1, 272165),
         0x52698: (7, 16, 1, 272191),
         0x5269c: (7, 16, 1, 272217),
         0x526a0: (7, 16, 1, 272243),
-    }),
-    ('animal_call_sound', 0x526a4, 243, {
         0x526b7: (7, 0, 3, 16792),
         0x526c1: (7, 16, 3, 572944),
         0x526c6: (7, 0, 3, 16820),
@@ -6005,6 +6004,30 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'animal_call_sound': {
+        '_trace1': (3, 16792),
+        'trace_player_index_': (1, 267272),
+        '_players': (3, 572944),
+        '_trace2': (3, 16820),
+        'trace_player_': (1, 267340),
+        '_trace3': (3, 16848),
+        'trace_sprite_index_': (1, 267192),
+        '_trace4': (3, 16876),
+        '_sprites': (3, 1643368),
+        'trace_sprite_': (1, 267236),
+        'is_blocking_sprite_': (1, 267656),
+        '_level': (3, 786411),
+        '_sounds': (3, 776648),
+        'sprite_sound_': (1, 114860),
+    },
+    'limit_sprite_count': {
+        '_sprites': (3, 1643368),
+        '_trace1': (3, 16984),
+        'trace_sprite_index_': (1, 267192),
+        'game_random_': (1, 266208),
+        'delete_sprite_': (1, 200397),
+    },
+
     'player_fired_gun_near': {
         '_trace1': (3, 16556),
         'trace_sprite_': (1, 267236),
@@ -8770,6 +8793,9 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'animal_call_sound': ("/of+", "/5r", "/otexan", "/zp1"),
+    'limit_sprite_count': ("/of+", "/5r", "/otexan", "/zp1"),
+
     'player_fired_gun_near': ("/of+", "/5r", "/otexan", "/zp1"),
     'hunt_play_sound': ("/of+", "/5r", "/otexan", "/zp1"),
     'hunt_sprite_sound': ("/of+", "/5r", "/otexan", "/zp1"),
