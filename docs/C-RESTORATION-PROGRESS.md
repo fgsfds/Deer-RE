@@ -2469,3 +2469,65 @@ Evidence: work/map-sector-probe/qualification-overhead_struct_coords_promoted.lo
 overhead_struct_coords_promoted.c/.pkl, overhead-final/draw_overhead_map.c/.pkl,
 qualified.pkl, negative-guard-probes.log, negative-inline-probes.log,
 acceptance.log and attribution.json. Further work can reduce the layout guards.
+
+
+## 2026-12-01T23:11:58.102327+00:00 C input collection and hunt weapon dispatch
+
+Adapt the pinned NBlood/Redneck-Rampage-RE player3.c input flow to the
+measured Deer controls, movement limits, sneak toggle, tagged-sector behavior
+and hunting activity fields. Weapon firing/display use Deer's five-case
+mode dispatch. Eight small input entries retain their exact original behavior.
+
+- shoot_hunt_weapon: 0x298ac, 111 bytes, 8 LE sites.
+- display_masks_notice: 0x29920, 17 bytes, 1 LE sites.
+- display_hunt_weapon: 0x29934, 138 bytes, 9 LE sites.
+- get_player_input: 0x299c0, 1786 bytes, 146 LE sites.
+- get_motorcycle_input: 0x2a0bc, 7 bytes, 0 LE sites.
+- get_boat_input: 0x2a0c4, 7 bytes, 0 LE sites.
+- player_increment_zero: 0x2a0cc, 9 bytes, 0 LE sites.
+- player_inventory_zero: 0x2a0d8, 9 bytes, 0 LE sites.
+- player_increment_empty: 0x2a0e4, 7 bytes, 0 LE sites.
+- player_has_key: 0x2b41c, 9 bytes, 0 LE sites.
+- computer_input_notice: 0x2b430, 17 bytes, 1 LE sites.
+
+The get_player_input span also retains clear_sneaking at offset 0 and
+get_sneaking at offset 24; its public input entry is offset 84 (0x29a14).
+Keep those C helper definitions in the original context so Watcom expands
+get_sneaking inline in input collection while retaining the standalone entry.
+Use a stack-resident volatile sneak value and a short second mulscale9
+argument; the latter preserves the original word-load LE operands.
+
+All 2,117 bytes and 165 LE sites qualify with Watcom 10.5 /of+ /5r
+/otexan /zp1. Ten spans match directly; input uses 21 complete-instruction
+guards, 376 output bytes, maximum 55, with no operand copies or folds.
+All 42 changed/duplicate guard-preimage probes reject. Four six-byte
+mulscale9 kernels total 24 inline bytes; verify bodies, calls and machine
+sequences independently. Two five-entry compiler jump tables are 40 bytes
+of checked data, excluded from the instruction denominator. Three modified
+inline/dispatch-data probes reject. Credit 1,677 compiler bytes.
+
+Preserve 52 separate layout bytes. process_player_input.asm retains the
+4,907-byte movement body at 0x2a0f0 and 61 LE sites. The original 7,076-byte
+player_input unit and all 226 LE sites remain contiguous with identical
+identities; the old aggregate assembly file is removed.
+
+Full windowless DOSBox Staging acceptance verifies all 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298
+and original loader fixups. All 42 regressions pass. Compiler exited;
+gameplay smoke skipped. Compiler lower bound: 120,509 of
+514,284 code-bearing bytes (40 newly declared C data bytes
+are excluded). Whole assembly upper bound including inline, guards and
+unattributed pinned objects: 76.567616%.
+Standalone assembly upper bound: 37.345520%.
+Verified inline instructions: 1,772 bytes.
+
+Cumulative measured-rate projection from the actual 09:54:53 UTC /
+1,993-byte baseline is approximately 44 hours remaining if sustained through
+harder routines and pinned objects. Previous checkpoint: 22:57:19.383799 UTC /
+118,832 compiler bytes / approximately 44 hours. Weekly allowance was checked
+at 81% consumed / 19% remaining, outside the pause range. Goal remains active.
+Evidence: work/player-input-probe/original.bin/.lst, qualification-input_vol_sneak_first_short.log,
+input_vol_sneak_first_short.c/.pkl and final/get_player_input.c/.pkl,
+qualified.pkl, integrated-spans.pkl, qualification.log, negative-guard-probes.log,
+negative-attribution-probes.log, acceptance.log and attribution.json.
+Next: the remaining process_player_input movement body.

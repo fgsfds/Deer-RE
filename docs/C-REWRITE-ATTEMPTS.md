@@ -1782,3 +1782,45 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   acceptance.log and attribution.json. Next: reduce persistent-value
   register/stack layout differences, or restore remaining player/hunt units
   while retaining this candidate and measured guard baseline.
+
+
+## 2026-12-01 C player input collection and weapon dispatch
+
+- Freeze player_input 0x298ac/7,076/226 LE. Adapt pinned player3.c getinput
+  to Deer: different button positions, three speed levels, forward/backward
+  handling, sector hitag 2003, constant mouse aiming, movement/activity
+  fields at player offsets 0x60f/0x613/0x617 and periodic hunt-key polling.
+  Preserve full 0x623 player stride and the packed ten-byte input layout.
+- A KB_KeyPressed-style explicit nonzero comparison retains the original
+  SETE/AND sequence. Keep clear_sneaking and get_sneaking before the main
+  definition: Watcom retains their 0/24 entries and expands the latter in
+  get_player_input, public offset 84. A separate jumping temporary preserves
+  the original delayed loc.bits write. A volatile sneak local declared
+  before the other booleans retains the original stack-resident value.
+- Initial long/long mulscale9 declaration emits widened sine loads at
+  sintable-2; qualification correctly rejects the changed LE targets.
+  A long/short declaration matches the unprototyped experiment's CODE,
+  fixups and externals, preserving short word loads and explicit signed
+  extension into EDX. Use the typed declaration. The best input candidate
+  emits 1,793 versus 1,786 bytes. Twenty-one unique complete-instruction
+  guards retain original scheduling, stack slots and branch encoding:
+  376 output bytes, maximum 55. No copied/folded operands. Every changed
+  and duplicate preimage rejects: 42 negative probes.
+- Both hunt weapon dispatchers match directly, including their five-entry
+  tables and trace/error paths. Eight empty/zero/notice helpers also match
+  directly. The input C span includes all three helper/main definitions.
+  All 2,117 bytes / 165 LE sites qualify. Preserve 52 standalone alignment
+  bytes and process_player_input 0x2a0f0/4,907/61 LE in assembly; define
+  the removed shoot entry address for its remaining call.
+- Count four six-byte mulscale9 kernels (24 inline bytes), 376 guard bytes
+  and 40 verified jump-table data bytes separately. Credit 1,677 compiler
+  bytes. Verify both tables against pinned code targets and verify all
+  quoted inline bodies/calls/sequences. Three modified-body/data probes
+  reject. Full original size/SHA/LE acceptance and all 42 regressions pass.
+  Compiler exited; gameplay smoke skipped. Evidence:
+  work/player-input-probe/qualification-input_vol_sneak_first_short.log,
+  input_vol_sneak_first_short.c/.pkl, final/get_player_input.c/.pkl,
+  qualified.pkl, integrated-spans.pkl, qualification.log,
+  negative-guard-probes.log, negative-attribution-probes.log and acceptance.log.
+  Next: reconstruct the remaining movement routine using player4.c and
+  Deer's already restored prediction path as references.

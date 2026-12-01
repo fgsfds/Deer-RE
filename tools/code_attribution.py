@@ -154,6 +154,16 @@ def report(executable):
                 raise ValueError("Runtime interpreter dispatch data no longer matches")
             embedded_data = len(table)
             data += embedded_data
+        if name in ("shoot_hunt_weapon", "display_hunt_weapon"):
+            targets = ((0x298f0, 0x298f9, 0x298f9, 0x29903, 0x2990c)
+                       if name == "shoot_hunt_weapon" else
+                       (0x29980, 0x2998b, 0x29998, 0x299a8, 0x299b3))
+            table = b"".join((target - 0x10000).to_bytes(4, "little") for target in targets)
+            start = image.file_offset(address)
+            if blob[start:start + len(table)] != table:
+                raise ValueError(f"Hunt weapon dispatch data no longer matches {name}")
+            embedded_data = len(table)
+            data += embedded_data
         code_size = size - padding - embedded_data
         replacement_bytes = sum(len(patch[1]) for patch in C_CODE_PATCHES.get(name, ()))
         replacement_bytes += sum(len(old) * count
@@ -206,6 +216,16 @@ def report(executable):
                 raise ValueError("Overhead map inline attribution no longer matches")
             inline_bytes = sum(len(bytes.fromhex(sequence)) * count
                                for _, sequence, count in kernels)
+            instruction_body = False
+        if name == "get_player_input" and instruction_body:
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            start = image.file_offset(address)
+            sequence = bytes.fromhex("f7ea0facd009")
+            if (bodies != ["imul edx", "shrd eax,edx,9"]
+                    or len(re.findall(r"\bmulscale9\s*\(", text)) != 5
+                    or blob[start:start + size].count(sequence) != 4):
+                raise ValueError("Player input inline attribution no longer matches")
+            inline_bytes = 24
             instruction_body = False
         if name == "load_scripts" and instruction_body:
             expected_bodies = [
