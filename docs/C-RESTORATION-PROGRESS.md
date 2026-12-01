@@ -1760,3 +1760,44 @@ is approximately 68 hours remaining if sustained through harder routines
 and pinned objects. Previous checkpoint: 63,121 compiler bytes at
 19:16:51 UTC, approximately 69 hours. The full goal remains active.
 Evidence: work/packet-probe/qualified-network.pkl and network-attribution.json.
+
+## 2026-12-01T19:49:17.914026+00:00 menu helper unit
+
+Restored all nine bodies from menu_helpers: probe (1,462 instruction bytes),
+menu_text (681), end_level_menu_text (21), menu_text_c (21), bar (561),
+display_names (17), get_filenames (19), sort_filenames (17) and
+reset_menu_state (76). The complete 2,904-byte inventory retains 2,875 body
+bytes, 29 separately registered assembly layout bytes and all 152 LE sites.
+The source uses NBlood Redneck-Rampage-RE menus1.c from pinned local revision
+4109fb04260eaaddf9ccfcd5ef42bcd355b5f353 as its active reference, retaining
+attribution and licensing. The reset routine follows Deer's original
+instructions; unknown state globals retain address-based names.
+
+Navigation keeps Deer's keyboard/mouse gates, number-key selection,
+Escape-release transition, feedback calls, centered icon animation and
+per-mode cursor scales. The clock and keys are volatile. The original call
+ABI passes promoted integer tile/shade/palette arguments; narrowing dynamic
+tile expressions adds unwanted sign extension. Four small guards retain
+paired clip-register choices and independent argument setup order. All 51
+guarded bytes are conservatively counted as assembly. Moved operands have
+explicit OMF maps. Missing/duplicate guard probes reject unexpected input.
+The other eight bodies match directly. No inline instructions are added.
+The text renderer preserves punctuation, centering and half-width advances;
+the slider retains Deer's omitted sounds and asymmetric 63/64 limits.
+
+The complete windowless DOSBox Staging build verifies all 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All nine integrated sources were also individually
+compiled and checked against their exact spans/LE identities. All 20
+regressions pass. The compiler exited; gameplay smoke was skipped.
+
+This batch adds 2,824 compiler-origin bytes. Compiler lower bound is now
+68,307 of 515,868 code-bearing bytes,
+excluding 281 declared C data bytes. Whole-scope assembly upper bound,
+including inline, guards and unattributed pinned objects, is
+86.758822%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+is approximately 67 hours remaining if sustained through harder routines
+and pinned objects. Previous checkpoint: 65,483 compiler bytes at
+19:34:08 UTC, approximately 68 hours. The full goal remains active.
+Evidence: work/menu-helper-probe/qualified-menu.pkl and attribution.json.

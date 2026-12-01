@@ -1192,3 +1192,50 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   packet NOPs and two checker layout bytes remain separate assembly spans.
   Evidence: work/packet-probe/qualified-network.pkl, wait_call_clobber.c,
   sync_sprintf_abi.c, packets_ud_debugabi.c and network-attribution.json.
+
+## 2026-12-01 receiver debug-option probes and menu qualification
+
+- Receiver: the upstream copy pragma with implicit declaration or a void
+  declaration gives 4,084 bytes. Empty value[] is invalid for this Watcom
+  intrinsic. /d1 leaves the closest 4,062-byte candidate unchanged. /d2
+  emits a non-CODE debug fixup and grows the code to 4,719; it does not
+  explain Deer's frame layout. A scratch-only compiler clone filtered
+  debug relocations solely to inspect that code; production verification
+  remains strict. Keep the complete receiver draft and 3,915 assembly bytes.
+- Menus: Watcom 10.5 /of+ /5r /otexan /zp1. The reference is pinned NBlood
+  menus1.c, adapted against the complete original Deer menu helper unit.
+  menu_text first gives 680 versus 681: narrowing palette/shade to bytes
+  produces different loads. Promoting the signed-short inputs to int at
+  the draw call gives every original byte directly, including frame slots.
+- Bar initially gives 590 versus 561. Deer removes all four slider sounds;
+  promoted shade/palette arguments and removal give exactly 561 bytes.
+  Volatile keys restore the four key-reset/value-update orderings without
+  patches. Keep normal upper limit 63 and reversed upper limit 64.
+- Five diagnostic notice bodies match initial C drafts: end-level text,
+  alternate menu text, names display, filename enumeration (returns zero),
+  and filename sorting. The two text entries retain the ret-4 ABI.
+- Reset's combined/separate assignment drafts give 70/68 versus 76 bytes.
+  Zero-byte DX/CX/BX/DI identities recover all original clear registers.
+  Initializing those values in the original order gives all 76 bytes.
+  Conservatively declared output clobbers are safe for the empty helpers.
+- Probe first gives 1,470 versus 1,462. Preserve Deer's disabled Page Up/
+  Page Down and accept/cancel sounds, eight numeric choices, and inlined
+  Escape-release state transition. Volatile keys match the input/reset
+  ordering. Promoted integer sprite arguments avoid dynamic tile narrowing
+  (1,451 bytes); volatile totalclock prevents hoisting across cursor cases
+  and recovers 1,462. Clip-register hints instead give 1,473/1,463/1,468.
+- Retain four guards (13/27/4/7 bytes) for paired clip EAX/EDX renaming,
+  matching stack pushes, and independent setup. The two data-bearing guards
+  map OMF operands explicitly: {2:1,7:7} and {3:5,16:18}. Bounds remain in
+  the original width/height argument positions along every rendered path.
+  All four guards reject modified or duplicated input. No inline code.
+- Preserve punctuation character literals and line comments when integrating
+  qualified C. The generic whitespace formatter damaged those in text/bar;
+  their qualified bodies are now retained verbatim. The corrected production
+  sources individually match all nine spans and the complete image passes.
+- Full size/SHA/LE gate and 20 regressions pass. All nine bodies are C;
+  29 layout bytes remain assembly. Credit 2,824 compiler-origin bytes and
+  51 guarded bytes, with no new inline bytes. Evidence:
+  work/menu-helper-probe/qualified-menu.pkl, check-production.py,
+  probe_promoted_clock.c, menu_text_wide.c, bar_volatile_keys.c,
+  reset_regs_order.c and attribution.json.
