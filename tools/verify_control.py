@@ -5514,6 +5514,22 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "alter_angle": {
+        '_g_t': (3, 799584),
+        '_g_sp': (3, 799588),
+        '_wind_direction': (3, 37820),
+        '_g_p': (3, 799606),
+        '_players': (3, 572944),
+        '_sprites': (3, 1643368),
+        '_g_i': (3, 799604),
+        '_hit_states': (3, 132152),
+        'get_angle_': (1, 177404),
+        'get_inc_angle_': (1, 40944),
+        'krand_': (1, 225184),
+        'hits_': (1, 103912),
+        'furthest_angle_': (1, 53012),
+    },
+
     'dodge': {
         '_dodge_trace': (3, 10400),
         'trace_sprite_': (1, 267236),
@@ -8017,6 +8033,7 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "alter_angle": ("/of+", "/5r", "/otexan", "/zp1"),
     'dodge': ("/of+", "/5r", "/otexan", "/zp1"),
     'furthest_angle': ("/of+", "/5r", "/otexan", "/zp1"),
     'furthest_can_see_point': ("/of+", "/5r", "/otexan", "/zp1"),
@@ -8290,6 +8307,14 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Steering: wind registers and coordinate evaluation order.
+    "alter_angle": (
+        (bytes.fromhex("8b150000000066a1000000006689421c"),
+         bytes.fromhex("a100000000668b15000000006689501c"), {2: 1, 8: 8}),
+        (bytes.fromhex("8d3cdd0000000001dfc1e70329df8b871b0000008b1a29d889c38b871f0000008b7a0489c289d829fa"),
+         bytes.fromhex("8d04dd0000000001d8c1e00329d88b7a0489c38b801f00000029f889c78b831b0000008b1a89fa29d8"), {28: 21, 16: 31}),
+    ),
+
     # Equivalent final address: retain the original ECX accumulator.
     "get_label": ((bytes.fromhex("01f8c6040100"), bytes.fromhex("01f9c6040100")),),
     # Six entry register choices and eleven original EBP displacements.

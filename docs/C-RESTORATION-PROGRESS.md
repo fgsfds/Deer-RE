@@ -1399,3 +1399,33 @@ gives approximately 65 hours remaining if maintained through harder
 routines and pinned objects. Previous checkpoint: 51,907 compiler bytes at
 16:49:55 UTC, approximately 64 hours. The full goal remains active.
 Probe evidence: work/actor-move-probe/.
+
+## 2026-12-01T17:18:48.030775+00:00 actor steering
+
+Restored the complete 600-byte alter_angle body using NBlood gamedef2.c.
+All 25 LE sites match. The C code retains velocity convergence, wind and
+player targeting, remembered coordinates, short angle differences, randomized
+steering with obstruction checks, and furthest/flee direction selection.
+The wind direction is declared long, consistent with the reference; its
+assignment to the short sprite angle uses the original low word.
+
+Correcting the wind width recovers all initial velocity-update bytes. Named
+X/Y differences recover the original body length. Two unique guards retain
+the original wind-assignment registers (16 bytes) and coordinate evaluation
+order/registers (41). Each affected OMF operand has an explicit move map;
+all original relocation identities are checked. Neither guard overlaps an
+inline kernel. Two absolute-value kernels contribute 12 inline bytes.
+Compiler gain is 531 bytes; the main movement's 3,240 assembly bytes remain.
+
+The complete windowless DOSBox Staging build verifies the original 833,363
+bytes, SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped. Compiler lower bound is now
+53,227 of 516,076 code-bearing bytes. Whole-scope assembly upper bound,
+including inline, guards and unattributed pinned objects, is
+89.686209%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+gives approximately 67 hours remaining if maintained through harder
+routines and pinned objects. Previous checkpoint: 52,696 compiler bytes at
+17:03:27 UTC, approximately 65 hours. The full goal remains active.
+Probe evidence: work/actor-move-probe/.

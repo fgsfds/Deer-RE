@@ -846,3 +846,33 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   patches. Two original bodies (3,840 bytes) remain registered separately;
   three original padding bytes remain explicit. Evidence:
   work/actor-move-probe/.
+
+## 2026-12-01 actor steering qualification
+
+- Watcom 10.5 /of+ /5r /otexan /zp1, active reference gamedef2.c. The initial
+  signed steering candidate was 603 versus 600 bytes. Alternate optimization
+  flags and division temporaries do not qualify. Explicit velocity copies
+  and register identities recover some allocations but perturb others; none
+  is retained. Unsigned division remains rejected because it changes behavior.
+- The reference declares WindDir as long. Correcting the earlier short
+  declaration recovers the first 125 bytes exactly and gives 592 bytes.
+  Named coordinate differences evaluated X then Y prevent an eight-byte
+  common-tail reduction and recover the full 600-byte size. C equivalent
+  orderings, volatile reads and register constraints do not recover the last
+  operand/evaluation choices without other changes.
+- Retain two unique guarded regions: 16 wind-assignment bytes swap the
+  EAX/EDX roles; 41 bytes preserve the original remembered-coordinate load,
+  evaluation and argument-register order. All four affected data operands
+  retain identity, with explicit maps for moved OMF offsets. No inline
+  kernel is covered by either guard. The 12 absolute-value bytes remain
+  independently verified and conservatively counted as assembly.
+- Complete production SHA/fixup gate and 20 regressions pass. 600 body bytes,
+  25 LE sites, 57 guarded bytes, 12 inline bytes and 531 compiler bytes.
+  The source needs no register identities or volatile reads. Evidence:
+  work/actor-move-probe/qualified-steering.pkl and steering-attribution.json.
+- Main movement remains exploratory: collision return and j/assignment forms
+  give 3,272, 3,224 or 3,229 versus 3,240 bytes, with larger register/control
+  differences. A forced shared trace tail gives 3,205. Keeping the actor
+  classification in EDI gives 3,227 but changes other allocations. These
+  sources remain under work/ and are not accepted; retain the original
+  3,240-byte move_actor assembly body for the next pass.

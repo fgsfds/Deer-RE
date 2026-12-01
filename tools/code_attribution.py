@@ -67,10 +67,10 @@ def report(executable):
                 raise ValueError(f"Inline copy attribution no longer matches {name}")
             inline_bytes = len(instructions)
             instruction_body = False
-        if name in ("furthest_angle", "furthest_can_see_point") and instruction_body:
+        if name in ("furthest_angle", "furthest_can_see_point", "alter_angle") and instruction_body:
             expected_bodies = ["test eax,eax", "jns abs_done", "neg eax", "abs_done:"]
             instructions = bytes.fromhex("85c07902f7d8")
-            count = 2 if name == "furthest_angle" else 4
+            count = 4 if name == "furthest_can_see_point" else 2
             bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
             start = image.file_offset(address)
             if (bodies != expected_bodies
