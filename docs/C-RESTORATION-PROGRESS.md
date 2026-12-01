@@ -1336,3 +1336,36 @@ gives approximately 66 hours remaining if maintained through harder
 routines and pinned objects. Previous checkpoint: 47,000 compiler bytes at
 16:18:46 UTC, approximately 67 hours. The full goal remains active.
 Probe evidence: work/tick-probe/.
+
+## 2026-12-01T16:49:55.229225+00:00 vertical movement and script tokenization
+
+Restored all six functions in the 2,567-byte script_lexer assembly unit:
+get_global_z, make_it_fall, get_label, keyword, translate_word and
+translate_number. NBlood gamedef1.c is the active reference. The 2,555 body
+bytes and all 144 LE sites match; twelve original padding bytes remain
+explicit. Collision queries retain the 44-byte sprite, 71-byte hit-state
+and 40-byte sector layouts. Gravity preserves Deer's ceiling/floor checks,
+5890/5891 adjustments, underwater velocity clamp and floor contact.
+Tokenization retains 147 keywords, symbol lookup, number conversion and
+all source/line diagnostic calls.
+
+The vertical routines now match directly with the production flags, resolving
+the earlier get_global_z attempt (646 instruction bytes plus two padding).
+The number parser requires long locals: int locals produce 503 rather than
+502 bytes. Explicit byte-valued whitespace handling recovers label parsing;
+one equivalent final-address accumulator operand remains different. A unique
+six-byte guard retains the original ECX addition instead of EAX. No inline
+assembly is added. Compiler gain is 2,549 bytes.
+
+The complete windowless DOSBox Staging build verifies the original 833,363
+bytes, SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped. Compiler lower bound is now
+51,907 of 516,076 code-bearing bytes. Whole-scope assembly upper bound,
+including inline, guards and unattributed pinned objects, is
+89.941985%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+gives approximately 64 hours remaining if maintained through harder
+routines and pinned objects. Previous checkpoint: 49,358 compiler bytes at
+16:36:39 UTC, approximately 66 hours. The full goal remains active.
+Probe evidence: work/lexer-probe/.

@@ -782,3 +782,32 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   functions, 2,419 body bytes, 126 LE sites; 61 verified inline copy bytes
   leave 2,358 compiler bytes. Forty-five original padding bytes are retained.
   Evidence: work/tick-probe/.
+
+## 2026-12-01 vertical movement and script tokenization
+
+- NBlood gamedef1.c supplies getglobalz/makeitfall and the four lexer helpers.
+  Watcom 10.5 /of+ /5r /otexan /zp1. Production flags recover both vertical
+  routines directly: 646 and 530 instruction bytes. The former 648-byte
+  get_global_z record included two alignment bytes. Retain Deer's actual
+  gravity checks and 5890/5891 picture adjustments. Sector base is 0x20a068,
+  ceiling/floor at 4/8 and lotag at 34; hit-state stride is 71.
+- keyword (131 bytes) and translate_word (586) match directly. The 147-keyword
+  table and Pascal debug/cdecl printf wrappers retain all diagnostic sites.
+  translate_number initially has 503 versus 502 bytes, differing around the
+  first error's cursor reload and the symbol loop. Use long i,l as upstream:
+  both locals change code selection even with Watcom's 32-bit int/long.
+  The final 502 bytes and all 45 fixups match without patches.
+- get_label's integer-valued whitespace expression gives 171 versus 160
+  bytes. Explicit unsigned-char character/result locals recover the AL
+  branches and most register lifetimes. Flattening the final pointer sum
+  gives 160 bytes, with one differing ADD accumulator operand. Retain one
+  unique six-byte guard: add EAX,EDI becomes add ECX,EDI before the same
+  [EAX+ECX] terminator store. Both intermediate sums are dead afterward;
+  no relocation is affected. All eight original LE sites match.
+- Other expression associations, static helper definitions, pointer/index
+  register identities and narrower wrapper clobbers do not recover the last
+  operand and are discarded. No inline instructions are introduced.
+- Complete production SHA/fixup gate and 20 regressions pass. Six routines,
+  2,555 body bytes, 144 LE sites; six conservative guarded bytes leave 2,549
+  compiler bytes. Twelve original padding bytes remain. Evidence:
+  work/lexer-probe/.
