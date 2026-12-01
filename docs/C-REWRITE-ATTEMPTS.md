@@ -1697,3 +1697,46 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   Evidence: work/actor-movers-probe/qualification.log, original.bin/.lst,
   per-function .c/.pkl and linked binaries, integrated-spans.pkl,
   acceptance.log and attribution.json.
+
+
+## 2026-12-01 direct C map/sector helpers and overhead-map research
+
+- Freeze map_sector 0x27980/7,980/301 LE. Watcom 10.5 /of+ /5r
+  /otexan /zp1. The pinned sector1.c checkcursectnums, ldist, dist,
+  findplayer, findotherplayer, doanimations, getanimationgoal, setanimation,
+  animatecamsprite and operaterespawns match directly with the full 0x623
+  Deer player structure. Keep Deer's myconnectindex at 0xcf65e and
+  screenpeek at 0xbf562 distinct. Animation queue updates, carried players,
+  sprite z/history, interpolation and sound calls retain their exact order.
+- player1.c forceplayerangle, hits, hitasprite and hitawall match directly.
+  The reduced setpal retains the original palette-address check and notice
+  fallback. menus3.c palto matches with its original retrace kernel.
+  Recover diagnostic names from the pinned executable's actual notice text;
+  preserve AL versus EAX zero returns and stack pops 8/12 where present.
+- The nearest-player queries require six and three six-byte klabs kernels.
+  Intrinsic abs candidates emit 311 versus 306 and 212 versus 209 bytes;
+  keep the measured branch/neg kernels. The palette wait is 14 bytes.
+  Verify bodies, source calls and executable sequences; three mutated
+  quoted-body probes reject. No guards are introduced in the integrated C.
+- Initial RRRA drawoverheadmap emits 3,741 versus 4,191 bytes. Deer adds a
+  status-1 marker loop before the connected-player loop. Reconstruct its
+  extra next-sprite short and preserve the measured unusual use of picnum
+  as the subsequent sprite-array index for size/shade/palette/cstat.
+  Candidate becomes 4,108 bytes. /ot, /otex, /otexn and /ol or /ol+ do not
+  solve the mismatch. Stack/register choices remain, including 0x10c versus
+  0x118 frame allocation. All original call targets are now represented.
+- Complete-instruction qualification can reproduce all 4,191 bytes and
+  121 LE sites with 79 guards / 3,404 guarded bytes (maximum 178), but it
+  is not integrated. Keep the drawing body in assembly and retain this
+  candidate for a narrower context/layout probe; do not count it as C.
+  Next: resolve local allocation around the added marker loop before
+  qualifying the drawing body again.
+- Integrate the 49 exact bodies / 3,647 bytes / 180 LE sites; preserve
+  142 layout bytes and the 4,191-byte drawing assembly with 121 LE sites.
+  Verify full original range continuity and all 301 relocation identities.
+  Credit 3,579 compiler bytes and 68 inline bytes. The full original
+  size/SHA/LE gate and all 42 regressions pass. Compiler exited; gameplay
+  smoke skipped. Evidence: work/map-sector-probe/direct-compile.log,
+  qualification.log, overhead-qualification.log, qualified-draw_overhead_map.pkl,
+  original.bin/.lst, per-function .c/.pkl and linked binaries,
+  integrated-spans.pkl, negative-inline-probes.log and acceptance.log.

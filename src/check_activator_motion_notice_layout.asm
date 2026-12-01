@@ -1,0 +1,4 @@
+bits 32
+org 0x28b6b
+
+db 0x90

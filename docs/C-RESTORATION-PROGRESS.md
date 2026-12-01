@@ -2334,3 +2334,91 @@ continues through harder routines and pinned objects. Previous checkpoint:
 Weekly allowance: 78% consumed / 22% remaining, outside the pause range.
 The goal remains active. Evidence: work/actor-movers-probe/original.bin/.lst,
 qualification.log, integrated-spans.pkl, acceptance.log and attribution.json.
+
+
+## 2026-12-01T22:44:28.385400+00:00 direct C sector, animation and hitscan helpers
+
+Replace 49 bodies in map_sector with exact C. Use the pinned
+NBlood/Redneck-Rampage-RE sector1.c, player1.c and menus3.c reference,
+retaining GPL attribution, Deer's structure layouts and diagnostic behavior.
+
+- palette_fade: 0x27980, 221 bytes, 5 LE sites.
+- animation_sounds: 0x28ac0, 17 bytes, 1 LE sites.
+- logo_animation_sounds: 0x28ad4, 17 bytes, 1 LE sites.
+- play_animation: 0x28ae8, 19 bytes, 1 LE sites.
+- play_map_animation: 0x28afc, 17 bytes, 1 LE sites.
+- show_map_frame: 0x28b10, 17 bytes, 1 LE sites.
+- call_sound_player_notice: 0x28b30, 19 bytes, 1 LE sites.
+- sector_call_sound_notice: 0x28b44, 19 bytes, 1 LE sites.
+- check_activator_motion_notice: 0x28b58, 19 bytes, 1 LE sites.
+- check_door_tile_notice: 0x28b6c, 19 bytes, 1 LE sites.
+- is_block_door_notice: 0x28b80, 19 bytes, 1 LE sites.
+- is_under_operator_notice: 0x28b94, 19 bytes, 1 LE sites.
+- is_near_operator_notice: 0x28ba8, 19 bytes, 1 LE sites.
+- check_player_sector: 0x28bbc, 75 bytes, 4 LE sites.
+- sprite_distance_2d: 0x28c08, 42 bytes, 0 LE sites.
+- sprite_distance_3d: 0x28c34, 52 bytes, 0 LE sites.
+- find_player_distance: 0x28c68, 306 bytes, 15 LE sites.
+- find_other_player_distance: 0x28d9c, 209 bytes, 10 LE sites.
+- do_animations: 0x28e70, 705 bytes, 52 LE sites.
+- get_animation_goal: 0x29134, 61 bytes, 2 LE sites.
+- set_animation: 0x29174, 164 bytes, 8 LE sites.
+- animate_camera_sprite: 0x29218, 232 bytes, 13 LE sites.
+- animate_walls_notice: 0x29300, 17 bytes, 1 LE sites.
+- activate_warp_elevators_notice: 0x29314, 19 bytes, 1 LE sites.
+- operate_sectors_notice: 0x29328, 17 bytes, 1 LE sites.
+- operate_respawns: 0x2933c, 202 bytes, 9 LE sites.
+- operate_activators_notice: 0x29410, 17 bytes, 1 LE sites.
+- operate_master_switches_notice: 0x29424, 17 bytes, 1 LE sites.
+- operate_forcefields_notice: 0x29438, 17 bytes, 1 LE sites.
+- check_hit_switch_notice: 0x2944c, 19 bytes, 1 LE sites.
+- activate_by_sector_notice: 0x29460, 17 bytes, 1 LE sites.
+- break_wall_notice: 0x29474, 17 bytes, 1 LE sites.
+- check_hit_wall_notice2: 0x29488, 19 bytes, 1 LE sites.
+- check_player_hurt_notice: 0x2949c, 17 bytes, 1 LE sites.
+- check_hit_ceiling_notice: 0x294b0, 19 bytes, 1 LE sites.
+- check_hit_sprite_notice2: 0x294d0, 17 bytes, 1 LE sites.
+- align_warp_elevators_notice: 0x294e4, 17 bytes, 1 LE sites.
+- cheat_keys_notice: 0x294f8, 17 bytes, 1 LE sites.
+- check_sectors_notice: 0x2950c, 17 bytes, 1 LE sites.
+- do_furniture_notice: 0x29520, 17 bytes, 1 LE sites.
+- set_player_palette: 0x29540, 46 bytes, 3 LE sites.
+- empty_player_entry: 0x29570, 7 bytes, 0 LE sites.
+- quick_kill_notice: 0x29578, 17 bytes, 1 LE sites.
+- force_player_angle: 0x2958c, 69 bytes, 0 LE sites.
+- player_tracers_notice: 0x295d4, 19 bytes, 1 LE sites.
+- scan_player_view: 0x295e8, 229 bytes, 11 LE sites.
+- hit_sprite_distance: 0x296d0, 324 bytes, 14 LE sites.
+- hit_player_wall: 0x29814, 131 bytes, 2 LE sites.
+- aim_notice: 0x29898, 19 bytes, 1 LE sites.
+
+All 3,647 body bytes and 180 LE sites match directly with Watcom 10.5
+/of+ /5r /otexan /zp1. There are no byte patches, copied or folded operands.
+The two nearest-player queries retain nine six-byte absolute-value kernels;
+palette fading retains one 14-byte VGA retrace kernel. Verify the quoted
+bodies, call counts and executable sequences independently: 68 inline bytes,
+3,579 compiler bytes. All three modified-body probes reject.
+
+Preserve 142 separate layout bytes. draw_overhead_map.asm retains the
+4,191-byte drawing body at 0x27a60 and its 121 LE sites. The entire original
+7,980-byte map_sector range and all 301 LE sites remain contiguous and exact.
+The old aggregate map_sector.asm is removed after splitting.
+
+The full windowless DOSBox Staging gate verifies all 833,363 bytes and
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298.
+All 42 regressions pass. Compiler exited; gameplay smoke was skipped.
+Compiler lower bound: 118,187 of 514,324
+code-bearing bytes. Whole assembly upper bound including inline, guards
+and unattributed pinned objects: 77.020905%.
+Standalone assembly upper bound: 38.565540%.
+Verified inline instructions: 1,332 bytes.
+
+Cumulative measured-rate projection from the actual 09:54:53 UTC /
+1,993-byte baseline is approximately 44 hours remaining if sustained through
+harder routines and pinned objects. Previous checkpoint: 22:31:13.906074 UTC /
+114,608 compiler bytes / approximately 45 hours. Weekly allowance was checked
+at 79% consumed / 21% remaining, outside the pause range. Goal remains active.
+Evidence: work/map-sector-probe/original.bin/.lst, direct-compile.log,
+qualification.log, integrated-spans.pkl, negative-inline-probes.log,
+acceptance.log and attribution.json. The unintegrated overhead-map candidate
+and complete-instruction qualification are retained for further research.

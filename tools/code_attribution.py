@@ -169,6 +169,25 @@ def report(executable):
         if re.search(r"\b(?:__asm|_asm)\b", text):
             instruction_body = True
         inline_bytes = 0
+        if name in ("find_player_distance", "find_other_player_distance", "palette_fade") and instruction_body:
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            start = image.file_offset(address)
+            if name == "palette_fade":
+                expected_bodies = ["mov dx,0x3da", "wait1: in al,dx", "test al,8",
+                                   "jnz wait1", "wait2: in al,dx", "test al,8", "jz wait2"]
+                sequence = bytes.fromhex("66bada03eca80875fbeca80874fb")
+                helper, count = "limitrate", 1
+            else:
+                expected_bodies = ["test eax,eax", "jns abs_done", "neg eax", "abs_done:"]
+                sequence = bytes.fromhex("85c07902f7d8")
+                helper = "klabs"
+                count = 6 if name == "find_player_distance" else 3
+            if (bodies != expected_bodies
+                    or len(re.findall(r"\b" + helper + r"\s*\(", text)) != count + 1
+                    or blob[start:start + size].count(sequence) != count):
+                raise ValueError(f"Sector helper inline attribution no longer matches {name}")
+            inline_bytes = len(sequence) * count
+            instruction_body = False
         if name == "load_scripts" and instruction_body:
             expected_bodies = [
                 "rep stosd", "cmp ecx,4", "jae clear_dwords", "test cl,1",
