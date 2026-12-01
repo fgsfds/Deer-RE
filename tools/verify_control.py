@@ -4273,6 +4273,31 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "clear_fifo": {
+        "_myminlag": (3, 102400),
+        "_syncvaltail": (3, 773288),
+        "_syncvaltottail": (3, 773308),
+        "_syncstat": (3, 786488),
+        "_bufferjitter": (3, 37804),
+        "_otherminlag": (3, 773440),
+        "_mymaxlag": (3, 783248),
+        "_fakemovefifoplc": (3, 775948),
+        "_movefifosendplc": (3, 775952),
+        "_movefifoplc": (3, 775972),
+        "_avgbits": (3, 775968),
+        "_avghorz": (3, 775960),
+        "_avgavel": (3, 775964),
+        "_avgsvel": (3, 773272),
+        "_avgfvel": (3, 773276),
+        "_local_input": (3, 783664),
+        "_sync_input": (3, 756720),
+        "_input_fifo": (3, 638640),
+        "_movefifoend": (3, 422968),
+        "_syncvalhead": (3, 114752),
+        "_connecthead": (3, 849496),
+        "_connectpoint2": (3, 849216),
+    },
+
     "enter_level": {
         "_settings": (3, 784884),
         "show_front_screens_": (1, 125272),
@@ -5471,6 +5496,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "clear_fifo": ("/of+", "/5r", "/otexan", "/zp1"),
+
     "enter_level": ("/of+", "/5r", "/otexan", "/zp1"),
 
     "cache_level_tiles": ("/of+", "/5r", "/otexan", "/zp1"),
@@ -5586,6 +5613,20 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Keep four aligned byte clears and both sixteen-dword clear kernels.
+    "clear_fifo": (
+        (bytes.fromhex("30c08915000000005788c4d1e9f266ab11c9f2aa5f"),
+         bytes.fromhex("31c089150000000083f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e90289cbc1e902f3abf6c302740266abf6c3017401aa"), {4: 4}),
+        (bytes.fromhex("b90a000000bf000000005788c4d1e9f266ab11c9f2aa5f"),
+         bytes.fromhex("b90a000000bf0000000031c083f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e90289cbc1e902f3abf6c302740266abf6c3017401aa"), {6: 6}),
+        (bytes.fromhex("b9a0000000bf000000005788c4d1e9f266ab11c9f2aa5f"),
+         bytes.fromhex("b9a0000000bf0000000031c083f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e90289cbc1e902f3abf6c302740266abf6c3017401aa"), {6: 6}),
+        (bytes.fromhex("b900a00000bf000000005788c4d1e9f266ab11c9f2aa5f"),
+         bytes.fromhex("b900a00000bf0000000031c083f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e90289cbc1e902f3abf6c302740266abf6c3017401aa"), {6: 6}),
+        (bytes.fromhex("b940000000bf000000005788c4d1e9f266ab11c9f2aa5fb940000000bf000000005788c4d1e9f266ab11c9f2aa5f"),
+         bytes.fromhex("b910000000bf0000000031c0f3abb910000000bf00000000f3ab"), {6: 6, 29: 20}),
+    ),
+
     # Keep the level-entry clear templates and final timer scheduling.
     "enter_level": (
         (bytes.fromhex("30c08a55e85788c4d1e9f266ab11c9f2aa5f"),

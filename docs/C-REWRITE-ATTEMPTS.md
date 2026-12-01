@@ -472,3 +472,21 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   registered spans. FIFO remains assembly for the next restoration pass.
 - Full production executable/fixup SHA gate and 20 regressions pass.
   Evidence: `work/entry-state-probe/`.
+
+## 2026-12-01 input FIFO reset and clear intrinsics
+
+- Watcom 10.5 `/of+ /5r /otexan /zp1`: clearfifo state stores and signed
+  connection-list traversal match directly. Six intrinsic memsets emit 283
+  bytes versus the original 461, differing only in clear templates/count units.
+- 386/486/Pentium /3r,/4r,/5r and /oi variants emit the identical word/byte
+  clear. Compiler strings include internal .stosd symbols, but __STOSD and a
+  .stosd external-name alias remain actual external calls; neither provides
+  a usable intrinsic. A normal sixteen-word C loop emits scalar stores.
+  Keep these probes as evidence before repeating clear-backend investigations.
+- Five guarded expansions/contractions retain four aligned byte clears and
+  both sixteen-dword kernels; the final two guards are combined because their
+  unlinked single-buffer patterns are identical. All six affected absolute
+  operands have explicit maps. Complete 461-byte body / 23 LE sites qualifies:
+  147 compiler bytes, 314 retained replacement bytes, no inline instructions.
+- Full production executable/fixup SHA gate and 20 regressions pass.
+  Evidence: `work/fifo-probe/`.

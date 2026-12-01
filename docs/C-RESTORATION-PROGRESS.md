@@ -872,3 +872,33 @@ patches and unattributed objects, is 96.078116%.
 Cumulative rate extrapolation from the actual 09:54:53 UTC baseline gives about
 104 hours remaining if that rate continues through harder routines and
 pinned objects. The full goal remains active.
+
+## 2026-12-01T13:50:47.479921+00:00 input FIFO reset
+
+Restored clearfifo at 0x2eb18: 461 instruction bytes and 23 LE fixups.
+C preserves the synchronization/lag/movement reset, ten-byte packed input
+record, 160-byte sync array, 40,960-byte FIFO, three sixteen-integer lag/end/head
+arrays and the signed connection-list traversal. The original state stores
+and final traversal match immediately. The three-byte trailing alignment is
+unchanged.
+
+The pinned compiler emits compact word/byte memset kernels for all six clears.
+CPU 386/486/Pentium probes, with and without /oi, produce identical kernels.
+The internal .stosd names are not callable C intrinsics through tested names
+or aliases; a normal C word loop does not emit REP STOSD. Five guarded
+replacements preserve the four aligned byte-clear templates and both original
+sixteen-dword kernels. Six absolute operand maps retain all destinations and
+the adjacent final scalar store. Total replacement attribution is 314 bytes,
+leaving 147 additional compiler bytes and no inline instructions. Those clear
+kernels remain included in the assembly upper bound.
+
+The full windowless DOSBox Staging gate passes at 833,363 bytes and SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including every relocation. All 20 regressions pass. The checkout's runner
+exited and gameplay smoke was skipped. Whole-scope compiler lower bound is
+20,388 of 516,104 bytes. Assembly upper bound, including inline,
+patches and unattributed objects, is 96.049633%.
+Cumulative rate extrapolation from the actual 09:54:53 UTC baseline gives about
+106 hours remaining, assuming that rate continues through harder routines
+and pinned objects. Player-sprite reset remains a substantial adjacent target;
+the full goal stays active.
