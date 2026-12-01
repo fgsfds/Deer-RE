@@ -1393,3 +1393,39 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   count and 56 instruction-guard negative probes reject. Evidence:
   work/receiver-final-probe/full-row.pkl, frame-patches.pkl,
   qualified-receiver_frames.pkl, negative-probes.txt and attribution.json.
+
+## 2026-12-01 direct C restoration of script loading support
+
+- Watcom 10.5 /of+ /5r /otexan /zp1; pinned gamedef1.c is the active
+  reference. Split the three complete support bodies from the larger
+  parser unit while retaining the command tables, parser entry and padding.
+  Exact boundaries: parse_command 0x1ad94, pass_one 0x1ca5c/51,
+  copy_default_scripts 0x1ca90/228, load_scripts 0x1cb74/861. Initial manual
+  copy/load boundary estimates were eight bytes early; comparing emitted
+  bytes exposes the complete copy epilogue. Freeze actual spans before
+  qualifying or changing the production inventory.
+- All three initial C algorithms match directly with the corrected
+  boundaries and bindings. Pascal helper symbols are emitted uppercase
+  (DEBUG_LINE/SPRINTF_LINE), while cdecl printf/sprintf use leading
+  underscores. Retain exact file/read/close and debug-wrapper contracts;
+  the script loader keeps ECX's file size live across read/close calls.
+- Inject the original debug-line/file wrappers at their measured source
+  lines. The copy loop retains the RRRA handle tests. The loader omits
+  the reference's final Code Size printf, matching Deer. Keep the warning
+  prompt's while(KeyWaiting()) and error prompt's while(!KeyWaiting())
+  separately; they have different polling polarity in the original.
+- The standalone clearbuf is two inline bytes; clearbufbyte is 61 bytes.
+  Its conservative EAX modification retains Deer's independent EDX zero
+  initialization. Attribute exactly 63 inline bytes after checking quoted
+  bodies, call counts and both rep-stosd occurrences. Remove unused clear
+  declarations from the other support sources, whose bodies contain no
+  inline instructions. Production compilation still matches all bytes.
+- Inventory retains all 9,252 bytes and 795 LE sites, without gaps or
+  overlaps. Keep existing compact relocation-comprehension formatting to
+  avoid unrelated review churn. The remaining parser assembly dispatch
+  contains 148 entries and 31 distinct handlers; command-handlers.json
+  records their actual targets and source keyword numbers.
+- Complete size/SHA/LE acceptance and all 30 regressions pass. Credit
+  1,077 compiler-origin bytes, 63 inline bytes and no instruction guards.
+  Evidence: work/script-parser-probe/pass_one.pkl, copy_default_scripts.pkl,
+  load_scripts.pkl, command-handlers.json and attribution.json.

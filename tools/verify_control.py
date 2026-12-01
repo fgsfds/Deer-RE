@@ -2106,8 +2106,8 @@ CODE = (
         0x1aaac: (7, 16, 3, 776640),
     }),
     ('translate_number_padding', 0x1aaba, 2, {}),
-    ("script_parser", 0x1AABC, 9252, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
-                                     for site, obj, target in (
+    ("script_parser", 0x1aabc, 8096, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
         (0x1aabc, 1, 0xca4c), (0x1aac0, 1, 0xc284), (0x1aac4, 1, 0xbb89),
         (0x1aac8, 1, 0xbeae), (0x1aacc, 1, 0xbf59), (0x1aad0, 1, 0xc7fd),
         (0x1aad4, 1, 0xbf5e), (0x1aad8, 1, 0xbf5e), (0x1aadc, 1, 0xb9c9),
@@ -2350,10 +2350,20 @@ CODE = (
         (0x1c9da, 3, 0x9370), (0x1c9e6, 3, 0x9370), (0x1c9f4, 3, 0x9370),
         (0x1c9fd, 3, 0xc0036), (0x1ca06, 3, 0xbf368), (0x1ca0f, 3, 0xbf36c),
         (0x1ca18, 3, 0xbf374), (0x1ca31, 3, 0xbd9c0), (0x1ca3c, 3, 0xbd9c0),
+    )}),
+    ("pass_one", 0x1ca5c, 51, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
         (0x1ca6e, 3, 0xc0046), (0x1ca74, 3, 0xc0045), (0x1ca80, 3, 0x2678),
+    )}),
+    ("pass_one_layout", 0x1ca8f, 1, {}),
+    ("copy_default_scripts", 0x1ca90, 228, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
         (0x1caaa, 3, 0x997c), (0x1cab4, 3, 0x1e00), (0x1cac8, 3, 0x26a0),
         (0x1cace, 3, 0x997c), (0x1cae6, 3, 0x1e00), (0x1cb03, 3, 0x20438),
         (0x1cb19, 3, 0x1e00), (0x1cb30, 3, 0x20438), (0x1cb43, 3, 0x1e00),
+    )}),
+    ("load_scripts", 0x1cb74, 861, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
         (0x1cb8e, 3, 0xc0043), (0x1cb96, 3, 0x26a4), (0x1cba0, 3, 0x26c4),
         (0x1cbcc, 3, 0x26f0), (0x1cbe0, 3, 0xc0043), (0x1cbf1, 3, 0xc0043),
         (0x1cbf9, 3, 0x26f8), (0x1cc04, 3, 0xc0043), (0x1cc0f, 3, 0x1e00),
@@ -2374,6 +2384,7 @@ CODE = (
         (0x1ce62, 3, 0x2880), (0x1ce8e, 3, 0x26f0), (0x1ce9b, 3, 0xc0043),
         (0x1cea9, 3, 0x289c), (0x1cebd, 3, 0xc3358), (0x1cec4, 3, 0xc3354),
     )}),
+    ("load_scripts_layout", 0x1ced1, 15, {}),
     ('dodge', 0x1cee0, 52, {
         0x1cee8: (7, 0, 3, 10400),
     }),
@@ -6613,6 +6624,76 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'pass_one': {
+        '_error': (3, 786502),
+        '_text_2678': (3, 9848),
+        '_warning': (3, 786501),
+        'parsecommand_': (1, 44436),
+        'puts_': (1, 322009),
+    },
+    'copy_default_scripts': {
+        'DEBUG_LINE': (1, 305970),
+        '_defaultcons': (3, 39292),
+        '_script_copy_buffer': (3, 132152),
+        '_source_name': (3, 7680),
+        '_text_26a0': (3, 9888),
+        'close_output_': (1, 318453),
+        'kclose_': (1, 136132),
+        'kfilelength_': (1, 136067),
+        'kopen4load_': (1, 135359),
+        'kread_': (1, 135681),
+        'open_output_': (1, 318273),
+        'write_output_': (1, 328270),
+    },
+    'load_scripts': {
+        'DEBUG_LINE': (1, 305970),
+        'KB_FlushKeyboardQueue_': (1, 306636),
+        'KB_Getch_': (1, 306496),
+        'KB_KeyWaiting_': (1, 306476),
+        'SPRINTF_LINE': (1, 317513),
+        'SafeFileExists_': (1, 319228),
+        '_actorscrptr': (3, 533120),
+        '_actortype': (3, 430032),
+        '_buf': (3, 572608),
+        '_error': (3, 786502),
+        '_groupfile': (3, 776028),
+        '_labelcnt': (3, 776628),
+        '_last_used_size': (3, 799560),
+        '_last_used_text': (3, 799552),
+        '_line_number': (3, 799576),
+        '_loadfromgrouponly': (3, 786499),
+        '_printf': (1, 306180),
+        '_script': (3, 439264),
+        '_scriptptr': (3, 776640),
+        '_source_name': (3, 7680),
+        '_sprintf': (1, 317644),
+        '_text_26a4': (3, 9892),
+        '_text_26c4': (3, 9924),
+        '_text_26f0': (3, 9968),
+        '_text_26f8': (3, 9976),
+        '_text_2710': (3, 10000),
+        '_text_2724': (3, 10020),
+        '_text_274c': (3, 10060),
+        '_text_2798': (3, 10136),
+        '_text_27d4': (3, 10196),
+        '_text_27f0': (3, 10224),
+        '_text_2800': (3, 10240),
+        '_text_2844': (3, 10308),
+        '_text_2880': (3, 10368),
+        '_text_289c': (3, 10396),
+        '_textptr': (3, 776644),
+        '_total_lines': (3, 799572),
+        '_warning': (3, 786501),
+        'copydefaultcons_': (1, 51856),
+        'gameexit_': (1, 20264),
+        'kclose_': (1, 136132),
+        'kfilelength_': (1, 136067),
+        'kopen4load_': (1, 135359),
+        'kread_': (1, 135681),
+        'passone_': (1, 51804),
+        'puts_': (1, 322009),
+    },
+
     "get_packets": {
         'DEBUG_LINE': (1, 305970),
         '_board_filename': (3, 38328),
@@ -9933,6 +10014,10 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'pass_one': ("/of+", "/5r", "/otexan", "/zp1"),
+    'copy_default_scripts': ("/of+", "/5r", "/otexan", "/zp1"),
+    'load_scripts': ("/of+", "/5r", "/otexan", "/zp1"),
+
     "get_packets": ("/of+", "/5r", "/otexan", "/zp1"),
     "game_input_timer": ("/of+", "/5r", "/otexan", "/zp1"),
     "menus": ("/of+", "/5r", "/otexan", "/zp1"),

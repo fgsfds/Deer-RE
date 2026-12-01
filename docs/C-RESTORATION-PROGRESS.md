@@ -1982,3 +1982,48 @@ harder routines and pinned objects. Previous checkpoint: 76,974 compiler
 bytes at 20:27:46 UTC, approximately 62 hours remaining. The full goal
 remains active. Evidence: work/receiver-final-probe/qualified-receiver_frames.pkl,
 frame-patches.pkl, negative-probes.txt, acceptance.log and attribution.json.
+
+## 2026-12-01T20:50:04.638146+00:00 script loading and compilation support
+
+Restored pass_one (51 bytes, three LE sites), copy_default_scripts (228,
+nine), and load_scripts (861, 57) directly in C from the shared gamedef1.c
+logic in NBlood revision 4109fb04260eaaddf9ccfcd5ef42bcd355b5f353. All
+1,140 bytes and 69 LE sites match without instruction guards or frame
+rewrites. Upstream attribution and licensing remain. Deer debug source
+locations, file-wrapper calls and omitted final code-size diagnostic follow
+the original instructions. The default-copy error branches deliberately
+retain the observed file-handle tests rather than correcting their logic.
+
+The loader preserves missing-file/default-copy prompts, external/group
+selection, keyboard polling polarity, file reads, script/actor table resets,
+compilation, warning/error prompts, grouped-file fallback and fatal paths.
+The two clearing helpers contain 63 verified inline bytes: one standalone
+rep stosd and the 61-byte byte-clear expansion. All quoted bodies, helper
+calls and instruction occurrences are checked. Other support bodies have
+no inline instructions. Compiler-origin credit is 1,077 bytes.
+
+The original 9,252-byte unit and all 795 LE sites remain registered:
+8,096 bytes of parser/tables/alignment remain assembly, followed by the
+three C bodies and sixteen standalone padding bytes. The parser still
+calls pass_one at 0x1ca5c, and pass_one reaches parse_command at 0x1ad94.
+The exact copy/load boundary is 0x1cb74. All addresses, sizes, continuity
+and relocation identities were compared with the previous full inventory.
+The remaining command dispatch has 148 entries and 31 distinct handlers;
+its handler map is saved for the next restoration pass.
+
+The full windowless DOSBox Staging build verifies all 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 30 regressions pass. The compiler exited;
+gameplay smoke was skipped.
+
+Compiler lower bound is now 80,473 of
+515,768 code-bearing bytes; declared C data stays at 381 bytes.
+Whole-scope assembly upper bound, including inline, guards and unattributed
+pinned objects, is 84.397442%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+is approximately 61 hours remaining if sustained through
+harder routines and pinned objects. Previous checkpoint: 79,396 compiler
+bytes at 20:40:56 UTC, approximately 61 hours remaining. The full goal
+remains active. Evidence: work/script-parser-probe/pass_one.pkl,
+copy_default_scripts.pkl, load_scripts.pkl, command-handlers.json,
+acceptance.log and attribution.json.

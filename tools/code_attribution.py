@@ -139,6 +139,30 @@ def report(executable):
         if re.search(r"\b(?:__asm|_asm)\b", text):
             instruction_body = True
         inline_bytes = 0
+        if name == "load_scripts" and instruction_body:
+            expected_bodies = [
+                "rep stosd", "cmp ecx,4", "jae clear_dwords", "test cl,1",
+                "jz clear_words", "stosb", "clear_words:", "shr ecx,1",
+                "rep stosw", "jmp clear_done", "clear_dwords:", "test edi,1",
+                "jz clear_aligned_word", "stosb", "dec ecx", "clear_aligned_word:",
+                "test edi,2", "jz clear_aligned_dword", "stosw", "sub ecx,2",
+                "clear_aligned_dword:", "mov ebx,ecx", "shr ecx,2", "rep stosd",
+                "test bl,2", "jz clear_last_byte", "stosw", "clear_last_byte:",
+                "test bl,1", "jz clear_done", "stosb", "clear_done:",
+            ]
+            instructions = bytes.fromhex(
+                "83f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49"
+                "f7c702000000740566ab83e90289cbc1e902f3abf6c302740266abf6c3017401aa")
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            start = image.file_offset(address)
+            if (bodies != expected_bodies
+                    or any(len(re.findall(r"\b" + helper + r"\s*\(", text)) != 2
+                           for helper in ("clearbuf", "clearbufbyte"))
+                    or blob[start:start + size].count(instructions) != 1
+                    or blob[start:start + size].count(bytes.fromhex("f3ab")) != 2):
+                raise ValueError("Script loader inline attribution no longer matches")
+            inline_bytes = len(instructions) + 2
+            instruction_body = False
         if name == "game_input_timer" and instruction_body:
             expected_bodies = [
                 "test eax,eax", "jns absolute_done", "neg eax", "absolute_done:",
