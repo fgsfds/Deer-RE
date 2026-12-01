@@ -4220,6 +4220,40 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "reset_pre_stats": {
+        "_spriteqamount": (3, 37744),
+        "_spriteqloc": (3, 783722),
+        "_players": (3, 572944),
+        "_spriteq": (3, 569984),
+        "_settings": (3, 784884),
+        "_myconnectindex": (3, 849502),
+        "_screenpeek": (3, 783714),
+        "_camerasprite": (3, 785147),
+        "_randomseed": (3, 2191208),
+        "_numanimwalls": (3, 783726),
+        "_numcyclers": (3, 783724),
+        "_animatecnt": (3, 776032),
+        "_tempwallptr": (3, 798880),
+        "_pause_on": (3, 785143),
+        "_word_119BE2": (3, 37834),
+        "_word_119BE0": (3, 37832),
+        "_parallaxtype": (3, 786498),
+        "_earthquaketime": (3, 783731),
+        "_BellTime": (3, 37830),
+        "_camsprite": (3, 783712),
+        "_WindTime": (3, 37816),
+        "_WindDir": (3, 37820),
+        "_numinterpolations": (3, 37808),
+        "_word_119BD8": (3, 37824),
+        "_startofdynamicinterpolations": (3, 37812),
+        "_numplayers": (3, 849500),
+        "reset_weapons_": (1, 118692),
+        "reset_inventory_": (1, 118936),
+        "_ufospawn": (3, 783680),
+        "_ufocnt": (3, 783682),
+        "_hulkspawn": (3, 783686),
+    },
+
     "reset_player_stats": {
         "_players": (3, 572944),
         "_settings": (3, 784884),
@@ -5123,6 +5157,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "reset_pre_stats": ("/of+", "/5r", "/otexan", "/zp1"),
+
     "reset_player_stats": ("/of+", "/5r", "/otexan", "/zp1"),
     "reset_weapons": ("/of+", "/5r", "/otexan", "/zp1"),
     "reset_inventory": ("/of+", "/5r", "/otexan", "/zp1"),
@@ -5219,6 +5255,22 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Preserve pre-level cached counts and original global-store scheduling.
+    "reset_pre_stats": (
+        (bytes.fromhex("89c68855ec0fbfd069d22306000031db668b0d00000000"),
+         bytes.fromhex("668b0d0000000089c68855ec0fbfd069d22306000031db"), {19: 3}),
+        (bytes.fromhex("bfffffffff66c7821c0500000000"),
+         bytes.fromhex("bf1100000066c7821c0500000000")),
+        (bytes.fromhex("b91100000066a30000000066893d00000000899a68020000890d0000000031c031db31ff66a30000000066a300000000891d0000000031c9893d0000000066890d0000000066890d0000000066890d0000000030e430db31ff882500000000881d00000000b8ffffffff66893d0000000066a30000000031c031dba300000000a30000000031c3a30000000066891d000000008a7deca300000000"),
+         bytes.fromhex("66a300000000893d00000000899a6802000031c031db31ff66a30000000066a300000000891d0000000066a300000000891d00000000b8ffffffffbbffffffff66a30000000066891d0000000030e430db88250000000031c0881d00000000a300000000a30000000031c731c08a7dec66a30000000066a30000000066a30000000031c066893d00000000a300000000a300000000"), {7: 2, 14: 66, 26: 8, 38: 26, 44: 32, 50: 38, 58: 50, 65: 44, 72: 114, 79: 126, 91: 91, 97: 83, 109: 120, 115: 73, 124: 96, 129: 101, 136: 140, 143: 135, 151: 145}),
+        (bytes.fromhex("668b1d00000000"),
+         bytes.fromhex("668b0d00000000"), {3: 3}),
+        (bytes.fromhex("8b0def050000c782900200000000000083f901"),
+         bytes.fromhex("a1ef050000c782900200000000000083f801"), {2: 1}),
+        (bytes.fromhex("31c96689150000000066890d000000006689350000000066891d00000000"),
+         bytes.fromhex("31db6689150000000066891d000000006689350000000066890d00000000"), {5: 5, 12: 12, 19: 19, 26: 26}),
+    ),
+
     # Preserve original player-reset allocation and tile-mask scheduling.
     "reset_player_stats": (
         (bytes.fromhex("88a2420500008b1def05000088a2410500008825000000008b8a2002000088a271050000882500000000898a24020000"),

@@ -682,3 +682,31 @@ including the unchanged 44 verified inline bytes, patches and unattributed
 objects, is 97.083921%. Extrapolating cumulative gain since the actual
 09:54:53 UTC baseline gives about 115 hours remaining, assuming the measured
 rate continues through harder routines and pinned objects.
+
+## 2026-12-01T13:02:33.177262+00:00 pre-level player reset
+
+Restored resetprestat at 0x2d284: 917 instruction bytes and 43 LE sites.
+Compared NBlood/Redneck-Rampage-RE premap.c against the original Deer routine,
+retaining packed player/settings fields, the sprite queue fill, seventeen-slot
+weapon conventions, conditional inventory reset and remote-bomb conversion,
+multiplayer access keys, food/drink state, and single/multiplayer spawn counts.
+The measured sprite queue amount is cached and written back at both original
+points. The 3-byte alignment span remains unchanged.
+
+Ordinary C emits 924 bytes. Six guarded replacements total 241 bytes, retaining
+original global clear scheduling, zero/register choices, cached amount handling
+and the seven-byte net encoding difference. All 26 affected absolute operands
+have explicit identity-preserving maps, including moved globals and the
+multiplayer load. The existing verifier rejects unmapped overlapping operands.
+No inline instructions or empty register constraints are used in this routine.
+Compiler contribution is 676 bytes; the source-backed whole-scope lower bound
+is now 15,726 of 516,104 bytes.
+
+The complete production gate passes at 833,363 bytes and the pinned SHA-256,
+including LE relocation records. All 20 regressions pass. Windowless DOSBox
+Staging exited and gameplay smoke was skipped. Assembly upper bound, including
+inline, patches and unattributed objects, is 96.952940%.
+Cumulative rate extrapolation from the actual 09:54:53 UTC baseline gives
+approximately 114 hours remaining, assuming that rate continues through the
+remaining harder routines and pinned objects. The 1,008-byte prelevel assembly
+is the next adjacent restoration candidate; the overall goal remains active.

@@ -353,3 +353,21 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   the identity to every case needlessly changes all four scheduling sites.
 - Six routines qualify at 2,361 bytes / 46 LE sites. Full production executable
   and fixups match the pinned hash; 20 regressions pass. No gameplay smoke.
+
+## 2026-12-01 pre-level player reset
+
+- Watcom 10.5 `/of+ /5r /otexan /zp1`: resetprestat adapted from premap.c
+  emits 924 bytes versus 917. Measured types matter: constant visibility is
+  at settings +271; animatecnt is 32-bit, while pause_on is 16-bit and
+  parallaxtype is 8-bit. Keep the queue amount cached and reproduce both
+  original writes around the reset calls.
+- Global initialization is the main mismatch: clear ordering and register
+  choices differ across independent globals, including redundant zeroing.
+  Imposing six EAX/EBX/EDI/AH/BL empty constraints introduces spills and
+  worsens allocation; the unconstrained candidate is preferable. Six unique
+  guarded patterns qualify it with 241 replacement bytes and 26 absolute
+  operand maps. Relative weapon/inventory calls link correctly after the
+  six-byte global-clear contraction and one-byte multiplayer-load contraction.
+- All 917 bytes and 43 LE sites match, with 676 compiler bytes and no inline
+  instructions. Full production SHA/fixup gate and 20 regressions pass.
+  Scratch and variant evidence: `work/prelevel-probe/`.
