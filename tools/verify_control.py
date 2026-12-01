@@ -5122,6 +5122,55 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "predict_movement": {
+        '_fake_move_fifo_plc': (3, 773440),
+        '_input_fifo': (3, 638640),
+        '_myconnectindex': (3, 849502),
+        '_players': (3, 572944),
+        '_sprites': (3, 1643368),
+        '_mycursectnum': (3, 783694),
+        '_sectors': (3, 2138216),
+        '_clipping': (3, 783735),
+        '_omyx': (3, 773460),
+        '_myx': (3, 773456),
+        '_omyy': (3, 773464),
+        '_myy': (3, 773452),
+        '_myhoriz': (3, 783688),
+        '_omyhoriz': (3, 783690),
+        '_myhorizoff': (3, 783692),
+        '_omyhorizoff': (3, 783702),
+        '_myz': (3, 773316),
+        '_omyz': (3, 773436),
+        '_myang': (3, 783698),
+        '_omyang': (3, 783700),
+        'get_z_range_': (1, 225204),
+        'get_floor_z_': (1, 253644),
+        '_myonground': (3, 786497),
+        '_sintable': (3, 1824104),
+        'update_sector_': (1, 217103),
+        'get_ceiling_z_': (1, 253417),
+        'badguy_': (1, 18452),
+        'get_angle_': (1, 177404),
+        '_myxvel': (3, 773448),
+        '_myyvel': (3, 773444),
+        'clip_move_': (1, 209139),
+        'push_move_': (1, 216067),
+        '_myjumpingcounter': (3, 783696),
+        '_myzvel': (3, 773312),
+        '_myhardlanding': (3, 786495),
+        'floor_space_': (1, 81780),
+        'ceiling_space_': (1, 81704),
+        '_gravity': (3, 783152),
+        '_myjumpingtoggle': (3, 786496),
+        '_rdnk_friction': (3, 37788),
+        '_myreturntocenter': (3, 786494),
+        '_myxbak': (3, 116352),
+        '_myybak': (3, 117376),
+        '_myzbak': (3, 115328),
+        '_myangbak': (3, 118400),
+        '_myhorizbak': (3, 118912),
+    },
+
     'playback': {
         '_ready_to_send': (3, 786505),
         '_myconnectindex': (3, 849502),
@@ -7331,6 +7380,7 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "predict_movement": ("/of+", "/5r", "/otexan", "/zp1"),
     'playback': ("/of+", "/5r", "/otexan", "/zp1"),
     'move_loop': ("/of+", "/5r", "/otexan", "/zp1"),
     'correct_predicted_movement': ("/of+", "/5r", "/otexan", "/zp1"),
@@ -7573,6 +7623,27 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Six entry register choices and eleven original EBP displacements.
+    "predict_movement": (
+        (bytes.fromhex("d08b15feffffff"), bytes.fromhex("d08b1dfeffffff"), {3: 3}),
+        (bytes.fromhex("05c1fa10"), bytes.fromhex("05c1fb10")),
+        (bytes.fromhex("c18d04950000000001"), bytes.fromhex("c18d049d0000000001")),
+        (bytes.fromhex("01d069"), bytes.fromhex("01d869")),
+        (bytes.fromhex("69d223060000"), bytes.fromhex("69db23060000")),
+        (bytes.fromhex("01d6"), bytes.fromhex("01de")),
+        (bytes.fromhex("8955e0"), bytes.fromhex("8955dc")),
+        (bytes.fromhex("8945c4"), bytes.fromhex("8945c8")),
+        (bytes.fromhex("8d5ddc"), bytes.fromhex("8d5de0")),
+        (bytes.fromhex("668945dc"), bytes.fromhex("668945e0")),
+        (bytes.fromhex("66837ddc00"), bytes.fromhex("66837de000")),
+        (bytes.fromhex("8b45c4"), bytes.fromhex("8b45c8")),
+        (bytes.fromhex("8b55dc"), bytes.fromhex("8b55e0")),
+        (bytes.fromhex("e08945c8"), bytes.fromhex("e08945c4")),
+        (bytes.fromhex("8b45da"), bytes.fromhex("8b45de")),
+        (bytes.fromhex("008b45c8"), bytes.fromhex("008b45c4")),
+        (bytes.fromhex("d08b55e0"), bytes.fromhex("d08b55dc")),
+    ),
+
     # Original stack slots; each guard changes one EBP displacement.
     "animate_sprites": (
         (bytes.fromhex("8955d4"), bytes.fromhex("8955c8")),

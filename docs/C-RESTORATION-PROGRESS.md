@@ -1259,3 +1259,48 @@ Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
 gives approximately 71 hours remaining if maintained through harder
 routines and pinned objects. The full goal remains active. Probe evidence:
 work/playback-probe/.
+
+## 2026-12-01T16:18:46.380048+00:00 movement prediction
+
+Replaced the complete 4,528-byte predict_movement assembly body with C based
+on NBlood game8.c, DUKE3D.H and PRAGMAS.H. All 277 LE sites match. The body
+preserves the original collision bounds, slopes, sprite bridges, dead-player
+movement, underwater/jetpack/vehicle checks, jumping/gravity, turning,
+friction, clipping/pushing, view controls and five prediction-history arrays.
+The predictor's input record is signed angular/vertical bytes at 0/1, velocity
+words at 2/4 and an unsigned button mask at 6. The player record retains
+1,571 bytes, with on_crane at 0x2f6 and sprite index at 0x2f8. Earlier
+copy-only/reconciliation declarations now carry the same unused field
+metadata; their generated code is unchanged.
+
+The first candidate was 4,530 bytes. The reference sgn pragma recovers the
+original carry-based sign calculation; ordinary C comparisons introduce
+extra temporaries. Collision calls require all four argument registers in
+the modify set. A short angle return recovers most allocation but inserts
+one redundant sign extension. An empty AX-to-EAX identity retains the
+engine's full angle value (0..2047) without emitting instructions. Moving
+the short locals before the integer locals recovers almost every stack slot.
+
+The final unguarded body has exactly 4,528 bytes and seventeen differing
+operand bytes: six entry register selections and eleven stack offsets.
+Seventeen ordered unique guards retain these choices, totaling 70
+conservative replacement bytes. One unchanged data operand has an explicit
+identity OMF map. No guard overlaps inline instructions. Further declaration
+orders and an EBX player-index constraint do not remove the remaining
+permutation; that extra constraint is not retained.
+
+Seven fixed-point multiply kernels (42 bytes), five absolute-value kernels
+(30) and two sign kernels (18) contribute 90 verified inline bytes. These
+and the 70 guarded bytes remain in the assembly upper bound. Compiler gain
+is 4,368 bytes; compiler lower bound is now 47,000 of
+516,076 code-bearing bytes. Whole-scope assembly upper bound, including
+inline, guards and unattributed pinned objects, is
+90.892814%.
+
+The full windowless DOSBox Staging build verifies the original 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped. Cumulative measured-rate projection from the
+actual 09:54:53 UTC baseline gives approximately 67 hours remaining
+if maintained through harder routines and pinned objects. The full goal
+remains active. Probe evidence: work/predict-probe/.

@@ -730,3 +730,31 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   compiler bytes. Five original padding bytes remain explicit. The 4,528-byte
   predictor stays in its own assembly span, with the original inventory.
   Evidence: work/playback-probe/.
+
+## 2026-12-01 movement prediction
+
+- NBlood game8.c/DUKE3D.H/PRAGMAS.H are the active references. Watcom 10.5
+  /of+ /5r /otexan /zp1. The initial 4,530 versus 4,528 bytes differ in
+  stack slots, slope/angle lifetimes, sign calculation and collision-call
+  setup. Input layout is avel/horz bytes 0/1, fvel/svel words 2/4, bits at 6;
+  player stride 1,571, on_crane 0x2f6, sprite index 0x2f8.
+- Use the original sgn pragma (add/sbb/cmp/adc), and four clobbers for clip
+  and push. This removes extra sign temporaries and restores parameter
+  reloads. Engine floor/ceiling queries preserve ECX but may modify EAX,
+  EBX and EDX; updatesector uses the same three-register set.
+- int/long substitution, legacy parameter declarations and slope parameter
+  widths do not recover allocation. A short get_angle return gives 4,529
+  bytes and the correct body except entry registers/slots and a redundant
+  CWDE. Unsigned/cast variants add more bytes. A zero-instruction AX-to-EAX
+  identity retains the full engine angle (0..2047), giving 4,528 bytes.
+- Place short locals before integer locals. This leaves six entry register
+  bytes and eleven EBP displacement bytes. All 24 short-local permutations
+  and an empty EBX player-index constraint fail to improve the result.
+  Retain 17 unique guards, 70 replacement bytes; one unchanged data fixup
+  keeps an identity OMF map. No guard overlaps an inline helper. The extra
+  player-index constraint is discarded.
+- Complete production SHA/fixup gate and 20 regressions pass. 4,528 bytes,
+  277 LE sites, 4,368 compiler bytes. Inline is seven mulscale16 kernels
+  (42), five absolute-value kernels (30), and two sign kernels (18).
+  Corrected unused earlier input/player field metadata without changing
+  playback or reconciliation code. Evidence: work/predict-probe/.

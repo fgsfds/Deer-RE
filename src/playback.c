@@ -12,13 +12,13 @@
  *
  * Reference: https://github.com/NBlood/Redneck-Rampage-RE/blob/main/game8.c
  */
-struct input { short fvel,svel;signed char avel,horz;unsigned bits; };
+struct input { signed char avel,horz;short fvel,svel;unsigned bits; };
 struct player {
  char gap0[0x214];int posx,posy,posz,horiz,ohoriz,ohorizoff;char gap22c[12];
  int oposx,oposy,oposz;char gap244[8];int posxv,posyv,poszv;char gap258[0x3c];
  short ang,oang,angvel,cursectnum;char gap29c[0x32];short horizoff;
- char gap2d0[12];short jumping_counter;char gap2de[0x18];short i;
- char gap2f8[0x244];char gm,on_warping_sector;char gap53e[2];
+ char gap2d0[12];short jumping_counter;char gap2de[0x18];short on_crane,i;
+ char gap2fa[0x242];char gm,on_warping_sector;char gap53e[2];
  char jumping_toggle,rapid_fire_hold,on_ground;char gap543[0x17];char aim_mode;
  char gap55b[0x12];char *palette;char gap571[4];char hard_landing;char gap576[9];
  char return_to_center;char tail[0xa3];

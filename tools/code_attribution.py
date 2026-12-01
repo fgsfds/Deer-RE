@@ -138,7 +138,7 @@ def report(executable):
                 raise ValueError("Multiplayer copy inline attribution no longer matches")
             inline_bytes = len(instructions)
             instruction_body = False
-        if name in ("view", "display_rooms", "draw_background", "animate_sprites") and instruction_body:
+        if name in ("view", "display_rooms", "draw_background", "animate_sprites", "predict_movement") and instruction_body:
             if name == "view":
                 expected_bodies = ["imul edx", "shrd eax,edx,16",
                                    "imul edx", "shrd eax,edx,28",
@@ -152,6 +152,13 @@ def report(executable):
                 expected_bodies = ["imul edx", "shrd eax,edx,16"]
                 helper_calls = {"mulscale16": 7}
                 sequences = (("f7ea0facd010", 6),)
+            elif name == "predict_movement":
+                expected_bodies = ["imul edx", "shrd eax,edx,16",
+                                   "test eax,eax", "jns abs_done", "neg eax", "abs_done:",
+                                   "add ebx,ebx", "sbb eax,eax", "cmp eax,ebx", "adc eax,0"]
+                helper_calls = {"mulscale16": 11, "prediction_abs": 6, "sign": 3}
+                sequences = (("f7ea0facd010", 7), ("85c07902f7d8", 5),
+                             ("01db19c039d883d000", 2))
             elif name == "animate_sprites":
                 expected_bodies = ["imul edx", "shrd eax,edx,16",
                                    "test eax,eax", "jns abs_done", "neg eax", "abs_done:"]
