@@ -284,3 +284,31 @@ assuming the same rate through harder code and pinned objects.
 
 Reference:
 https://github.com/NBlood/Redneck-Rampage-RE/blob/main/CONFIG.C
+
+## 2026-12-01T10:54:54+00:00
+
+Gamepad setup now uses C for the complete 524-byte routine. The upstream
+CONFIG_SetupGamePad provides the eight-button and two-axis loops. Deer-specific
+debug source/line arguments and the byte-sized joystick port are preserved.
+A Pascal auxiliary alias keeps debug arguments on the stack, and exact helper
+clobbers reproduce the original frame without an added FS save.
+Four guarded adjustments restore independent EDX-zeroing and local-buffer
+address calculations to their original order. They preserve flags and register
+results and leave relocation offsets unchanged. The natural destination/value/
+length helper signature is retained.
+
+Whole executable acceptance passed under windowless DOSBox Staging and its
+runner exited. Focused checks reject changed or duplicated ordering sites.
+Attribution conservatively counts all four ten-byte guarded replacements,
+including unchanged line pushes, as 40 patch bytes. The remaining 484 bytes
+are compiler-origin bytes as a lower bound.
+
+Whole code-bearing scope remains 516,104 bytes.
+Compiler-origin bytes total at least 3,616.
+The assembly upper bound including patches, inline and unattributed objects
+is 99.299366%. Baseline gain is 1623 bytes;
+the cumulative elapsed-time projection is about 316 hours, assuming
+the same rate applies to harder routines and pinned object code.
+
+Reference:
+https://github.com/NBlood/Redneck-Rampage-RE/blob/main/CONFIG.C

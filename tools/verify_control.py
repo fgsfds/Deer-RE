@@ -4069,6 +4069,24 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "setup_gamepad": {
+        "_source_file": (3, 0x278),
+        "_controls": (3, 0x450),
+        "_joystick_button": (3, 0x4E0),
+        "_clicked_button": (3, 0x4F4),
+        "_digital_negative": (3, 0x510),
+        "_digital_positive": (3, 0x528),
+        "_port_key": (3, 0x540),
+        "_joystick_port": (3, 0xB0AC),
+        "DEBUG_LINE": (1, 0x4D849),
+        "format_key_": (1, 0x4D8CC),
+        "clear_value_": (1, 0x4BF59),
+        "get_string_": (1, 0x4BA40),
+        "get_number_": (1, 0x4BBF8),
+        "action_lookup_": (1, 0x328),
+        "map_button_": (1, 0x4CAB0),
+        "map_digital_axis_": (1, 0x4CB5C),
+    },
     "read_keys": {
         "_script_handle": (3, 0xC0050),
         "_key_definitions": (3, 0x430),
@@ -4404,6 +4422,7 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "setup_gamepad": ("/of+", "/5r", "/otexan"),
     "read_keys": ("/of+", "/5r", "/otexan"),
     "config_defaults": ("/of+", "/5r", "/otexan", "/zp1"),
     "do_interpolations": ("/of+", "/ol", "/ot"),
@@ -4455,6 +4474,15 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Restore the original order of independent EDX zeroing and local-buffer
+    # address formation. LEA preserves flags; XOR establishes the same flags
+    # in either order. Include each line argument to guard one unique site.
+    "setup_gamepad": (
+        (bytes.fromhex("68950100008d459831d2"), bytes.fromhex("689501000031d28d4598")),
+        (bytes.fromhex("689b0100008d459831d2"), bytes.fromhex("689b01000031d28d4598")),
+        (bytes.fromhex("68a50100008d459831d2"), bytes.fromhex("68a501000031d28d4598")),
+        (bytes.fromhex("68ab0100008d459831d2"), bytes.fromhex("68ab01000031d28d4598")),
+    ),
     # Restore independent count/spill/bound scheduling and discard the unused
     # ECX-to-ESI copy. ESI is overwritten at the loop head before its first use.
     "stop_interpolation": (
