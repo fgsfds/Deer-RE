@@ -758,3 +758,27 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   (42), five absolute-value kernels (30), and two sign kernels (18).
   Corrected unused earlier input/player field metadata without changing
   playback or reconciliation code. Evidence: work/predict-probe/.
+
+## 2026-12-01 game tick and controls
+
+- NBlood game9.c is the active source reference, adapted to Deer control
+  flow, hunting callbacks, wrappers and 1,571-byte player records. Watcom
+  10.5 /of+ /5r /otexan /zp1. The earlier rejected direct transplant is
+  resolved by translating the measured Deer body; process_input is 0x2a0f0.
+- Sixteen helper candidates match immediately. The vglass notice stub needs
+  its fifth stack argument to preserve RET 4. All 52 control registrations
+  pass false. Calibration wrappers use Pascal source/line reporting and
+  cdecl printf with EAX/EBX/ECX/EDX clobbers.
+- The simulation's initial 1,408 versus 1,411 bytes differ around FIFO copying
+  and player lifetimes. A void copy interface with exact EBX/ECX/ESI/EDI
+  clobbers correctly preserves EAX and restores the length. Empty EDX
+  identities for the FIFO index and local-save quote index, plus EDI
+  identities for the departing-player and checksum indices, recover the
+  original allocation without emitted instructions or byte guards.
+- Extra source-pointer constraints, integer loop counters, narrower wrapper
+  clobbers and an ESI checksum constraint do not improve the result and
+  are discarded. The final 1,411-byte step has 106 matching LE sites.
+- Complete production SHA/fixup gate and 20 regressions pass. Seventeen C
+  functions, 2,419 body bytes, 126 LE sites; 61 verified inline copy bytes
+  leave 2,358 compiler bytes. Forty-five original padding bytes are retained.
+  Evidence: work/tick-probe/.

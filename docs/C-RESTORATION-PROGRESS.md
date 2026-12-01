@@ -1304,3 +1304,35 @@ gameplay smoke was skipped. Cumulative measured-rate projection from the
 actual 09:54:53 UTC baseline gives approximately 67 hours remaining
 if maintained through harder routines and pinned objects. The full goal
 remains active. Probe evidence: work/predict-probe/.
+
+## 2026-12-01T16:36:39.847925+00:00 game tick and controls
+
+Restored all 17 functions in the former 2,464-byte game_tick assembly unit,
+using NBlood game9.c as a reference and retaining Deer's measured control
+flow. The 2,419 instruction bytes and all 126 LE sites match. Forty-five
+original alignment bytes remain explicit, including LEA/MOV/NOP padding.
+The simulation step includes multiplayer save/load and quitting, input FIFO
+transfer, periodic synchronization checksums, prediction correction and
+Deer-specific hunting updates. The other routines cover 52 control bindings,
+clock reading, nine notice stubs and five calibration callbacks.
+
+The first simulation candidate had 1,408 bytes versus 1,411. Its copy kernel
+must preserve EAX; a void interface with exact EBX/ECX/ESI/EDI clobbers
+restores the size. Empty EDX and EDI identities preserve FIFO/player/checksum
+index lifetimes and restore every byte without patches. The inline copy
+kernel contributes 61 assembly bytes; compiler gain is 2,358 bytes. The
+vglass stub retains its fifth stack argument and RET 4. Source/debug and
+formatting wrappers retain their original calling conventions and clobbers.
+
+The complete windowless DOSBox Staging build verifies the original 833,363
+bytes, SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped. Compiler lower bound is now
+49,358 of 516,076 code-bearing bytes. Whole-scope assembly upper bound,
+including inline, guards and unattributed pinned objects, is
+90.435905%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+gives approximately 66 hours remaining if maintained through harder
+routines and pinned objects. Previous checkpoint: 47,000 compiler bytes at
+16:18:46 UTC, approximately 67 hours. The full goal remains active.
+Probe evidence: work/tick-probe/.

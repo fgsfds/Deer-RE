@@ -56,7 +56,7 @@ def report(executable):
         if re.search(r"\b(?:__asm|_asm)\b", text):
             instruction_body = True
         inline_bytes = 0
-        if name == "playback" and instruction_body:
+        if name in ("playback", "do_move_things") and instruction_body:
             expected_bodies = ['cmp ecx,4', 'jae copy_dwords', 'test cl,1', 'jz copy_words', 'movsb', 'copy_words:', 'shr ecx,1', 'rep movsw', 'jmp copy_done', 'copy_dwords:', 'test edi,1', 'jz copy_aligned_word', 'movsb', 'dec ecx', 'copy_aligned_word:', 'test edi,2', 'jz copy_aligned_dword', 'movsw', 'sub ecx,2', 'copy_aligned_dword:', 'mov ebx,ecx', 'shr ecx,2', 'rep movsd', 'test bl,2', 'jz copy_last_byte', 'movsw', 'copy_last_byte:', 'test bl,1', 'jz copy_done', 'movsb', 'copy_done:']
             instructions = bytes.fromhex("83f904730df6c1017401a4d1e9f366a5eb2bf7c7010000007402a449f7c702000000740566a583e90289cbc1e902f3a5f6c302740266a5f6c3017401a4")
             bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
@@ -64,7 +64,7 @@ def report(executable):
             if (bodies != expected_bodies
                     or len(re.findall(r"\bcopy_bytes\s*\(", text)) != 2
                     or blob[start:start + size].count(instructions) != 1):
-                raise ValueError("Playback inline copy attribution no longer matches")
+                raise ValueError(f"Inline copy attribution no longer matches {name}")
             inline_bytes = len(instructions)
             instruction_body = False
         if name in ("write_text_screen", "shutdown", "main") and instruction_body:
