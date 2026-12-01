@@ -1465,3 +1465,23 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   diagnostics.pkl, negative-probes.txt and attribution.json. The accurate
   printf preservation contract is also useful evidence for future guard
   minimization in previously restored diagnostic callers.
+
+## 2026-12-01 direct C actor script execution wrapper
+
+- Watcom 10.5 /of+ /5r /otexan /zp1; NBlood gamedef2.c execute is the
+  active source. Freeze the exact NASM boundary 0x23b2c and split its
+  580-byte body from the remaining 23,056-byte runtime interpreter unit.
+  All 580 bytes and 28 LE sites match on the first compiled candidate.
+- Remove Redneck's complete statnum-1 actor sleep branch, retaining Deer's
+  early return and statnum-6 prop switch. Preserve all other source logic.
+  The packed player stride is 0x623; base 0x8be10, actorsqu at 0x30e,
+  actors_killed at 0x57d. Bind g_i/g_p at 0xc3374/0xc3376: Watcom widens
+  short loads from two bytes before these addresses, then shifts by 16.
+- badguy returns short AX, not EAX. parse preserves everything except EAX.
+  deletesprite's result is EAX; move and changespritestat use conservative
+  four-register clobbers. No guard or stack-slot rewrite is necessary.
+  Two klabs expansions contribute 12 verified inline bytes; credit 568
+  compiler bytes. Full exact acceptance and all 30 regressions pass.
+  Evidence: work/runtime-execute-probe/execute_scripts.c/.pkl, bindings.pkl,
+  original.lst, acceptance.log and attribution.json. Next: the complete
+  runtime opcode interpreter, whose conditional helper is inlined.

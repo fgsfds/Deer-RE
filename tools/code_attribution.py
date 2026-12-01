@@ -367,6 +367,16 @@ def report(executable):
             inline_bytes = sum(len(bytes.fromhex(sequence)) * count
                                for sequence, count in sequences)
             instruction_body = False
+        if name == "execute_scripts" and instruction_body:
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            start = image.file_offset(address)
+            instructions = bytes.fromhex("85c07902f7d8")
+            if (bodies != ["test eax,eax", "jns abs_done", "neg eax", "abs_done:"]
+                    or len(re.findall(r"\bklabs\s*\(", text)) != 3
+                    or blob[start:start + size].count(instructions) != 2):
+                raise ValueError("Script execution absolute-value attribution no longer matches")
+            inline_bytes = 2 * len(instructions)
+            instruction_body = False
         uncertain = code_size - replacement_bytes if instruction_body else 0
         generated = code_size - replacement_bytes - uncertain - inline_bytes
         verified_inline += inline_bytes

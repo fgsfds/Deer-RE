@@ -2609,7 +2609,7 @@ CODE = (
         0x1e100: (7, 16, 3, 776040),
         0x1e10d: (7, 16, 3, 776040),
     }),
-    ("script_execute", 0x1E11C, 23636, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+    ("script_execute", 0x1E11C, 23056, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                       for site, obj, target in (
         (0x1e11c, 1, 0x1028f), (0x1e120, 1, 0xe421), (0x1e124, 1, 0xe3fc),
         (0x1e128, 1, 0xe8e6), (0x1e12c, 1, 0xea59), (0x1e130, 1, 0xec22),
@@ -3141,16 +3141,20 @@ CODE = (
         (0x23a42, 3, 0xbd768), (0x23a59, 3, 0xbd768), (0x23a63, 3, 0xbd768),
         (0x23a74, 3, 0xbd768), (0x23aa0, 3, 0xc3374), (0x23aaa, 3, 0x7f3a0),
         (0x23ad4, 3, 0xbd768), (0x23aeb, 3, 0xbd768), (0x23af5, 3, 0xbd768),
-        (0x23b02, 3, 0xbd768), (0x23b19, 3, 0xc0048), (0x23b33, 3, 0xc3368),
-        (0x23b3c, 3, 0xc3374), (0x23b4f, 3, 0xc3376), (0x23b56, 3, 0x191368),
-        (0x23b6e, 3, 0x20438), (0x23b76, 3, 0xc3360), (0x23b85, 3, 0x82280),
-        (0x23b8b, 3, 0xc3364), (0x23b9b, 3, 0xbd768), (0x23ba7, 3, 0xc0048),
-        (0x23bb8, 3, 0xc3364), (0x23bc7, 3, 0xc3374), (0x23bd7, 3, 0x8c38d),
-        (0x23bdc, 3, 0xc3372), (0x23bee, 3, 0xc3360), (0x23c23, 3, 0xc3360),
-        (0x23c32, 3, 0xc3360), (0x23c4d, 3, 0xc3360), (0x23c63, 3, 0xc0048),
-        (0x23c6b, 3, 0xc3374), (0x23c7b, 3, 0xc3374), (0x23c82, 3, 0x8c11e),
-        (0x23c8b, 3, 0x8c11e), (0x23c92, 3, 0xc3372), (0x23cab, 3, 0xc3364),
-        (0x23d28, 3, 0xc3372), (0x23d40, 3, 0x20449), (0x23d50, 3, 0x20449),
+        (0x23b02, 3, 0xbd768), (0x23b19, 3, 0xc0048),
+    )}),
+    ("execute_scripts", 0x23b2c, 580, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                       for site, obj, target in (
+        (0x23b33, 3, 0xc3368), (0x23b3c, 3, 0xc3374), (0x23b4f, 3, 0xc3376),
+        (0x23b56, 3, 0x191368), (0x23b6e, 3, 0x20438), (0x23b76, 3, 0xc3360),
+        (0x23b85, 3, 0x82280), (0x23b8b, 3, 0xc3364), (0x23b9b, 3, 0xbd768),
+        (0x23ba7, 3, 0xc0048), (0x23bb8, 3, 0xc3364), (0x23bc7, 3, 0xc3374),
+        (0x23bd7, 3, 0x8c38d), (0x23bdc, 3, 0xc3372), (0x23bee, 3, 0xc3360),
+        (0x23c23, 3, 0xc3360), (0x23c32, 3, 0xc3360), (0x23c4d, 3, 0xc3360),
+        (0x23c63, 3, 0xc0048), (0x23c6b, 3, 0xc3374), (0x23c7b, 3, 0xc3374),
+        (0x23c82, 3, 0x8c11e), (0x23c8b, 3, 0x8c11e), (0x23c92, 3, 0xc3372),
+        (0x23cab, 3, 0xc3364), (0x23d28, 3, 0xc3372), (0x23d40, 3, 0x20449),
+        (0x23d50, 3, 0x20449),
     )}),
     ("update_interpolations", 0x23D70, 52, {146807: (7, 0, 3, 37808), 146825: (7, 16, 3, 102464), 146837: (7, 16, 3, 94212)}),
     ("set_interpolation", 0x23DA4, 83, {146860: (7, 0, 3, 37808), 146890: (7, 16, 3, 102464), 146907: (7, 16, 3, 102464), 146917: (7, 16, 3, 94204), 146923: (7, 0, 3, 37808)}),
@@ -6625,6 +6629,24 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "execute_scripts": {
+        '_actorscrptr': (3, 533120),
+        '_g_i': (3, 799604),
+        '_g_p': (3, 799606),
+        '_g_sp': (3, 799588),
+        '_g_t': (3, 799584),
+        '_g_x': (3, 799592),
+        '_hittype': (3, 132152),
+        '_insptr': (3, 776040),
+        '_killit_flag': (3, 786504),
+        '_ps': (3, 572944),
+        '_sprite': (3, 1643368),
+        'badguy_': (1, 18452),
+        'changespritestat_': (1, 267152),
+        'deletesprite_': (1, 200397),
+        'move_': (1, 54332),
+        'parse_': (1, 58344),
+    },
     "script_parser": {
         'DEBUG_LINE': (1, 305970),
         '_actorscrptr': (3, 533120),
@@ -10123,6 +10145,7 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "execute_scripts": ("/of+", "/5r", "/otexan", "/zp1"),
     "script_parser": ("/of+", "/5r", "/otexan", "/zp1"),
     'pass_one': ("/of+", "/5r", "/otexan", "/zp1"),
     'copy_default_scripts': ("/of+", "/5r", "/otexan", "/zp1"),

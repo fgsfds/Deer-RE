@@ -2074,3 +2074,32 @@ bytes at 20:50:04 UTC, approximately 61 hours remaining. The full goal
 remains active. Evidence: work/command-parser-probe/qualified.pkl,
 printf_eax.pkl, diagnostics.pkl, negative-probes.txt, acceptance.log
 and attribution.json.
+
+## 2026-12-01T21:11:55.105855+00:00 actor script execution wrapper
+
+Restored execute_scripts at 0x23b2c: all 580 bytes and 28 LE sites match
+directly under Watcom 10.5 /of+ /5r /otexan /zp1. The active NBlood
+gamedef2.c reference is revision 4109fb04260eaaddf9ccfcd5ef42bcd355b5f353.
+Deer omits Redneck's statnum-1 actor sleep block. Preserve its early return,
+the statnum-6 prop cases, script pointer setup, invalid-sector deletion,
+action animation, parser loop, kill/squish handling and movement calls.
+
+The wrapper contributes 568 compiler-origin bytes and two six-byte inline
+absolute-value expansions. Both helper calls, quoted instructions and
+machine sequences are verified by attribution. There are no guards or
+frame rewrites. The remaining interpreter/tables/alignment span is 23,056
+bytes. Its entry parse is 0x1e3e8; execute_scripts starts at 0x23b2c.
+Together both spans preserve the prior 23,636 bytes and all 1,620 LE sites.
+
+The full windowless DOSBox Staging build verifies 833,363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every LE identity. All 30 regressions pass. Compiler exited; gameplay
+smoke skipped. Compiler lower bound: 88,212 of
+515,040 code-bearing bytes. Assembly upper bound,
+including inline, guards and pinned objects: 82.872787%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline:
+approximately 56 hours remaining if sustained through harder routines
+and pinned objects. Previous checkpoint: 87,644 compiler bytes at
+21:01:00.816782 UTC, approximately 55 hours. Goal remains active.
+Evidence: work/runtime-execute-probe/execute_scripts.pkl, original.lst,
+acceptance.log and attribution.json.
