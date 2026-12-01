@@ -46,6 +46,15 @@ def report(executable):
                 raise ValueError("Sprite animation dispatch data no longer matches")
             embedded_data = len(table)
             data += embedded_data
+        if name == "ambient_loop_poll":
+            # Six compiler-generated case offsets precede the function.
+            table = b"".join(target.to_bytes(4, "little") for target in
+                             (0x41a2d, 0x41a32, 0x41a37, 0x41a3c, 0x41a2d, 0x41a32))
+            start = image.file_offset(address)
+            if blob[start:start + len(table)] != table:
+                raise ValueError("Ambient poll dispatch data no longer matches")
+            embedded_data = len(table)
+            data += embedded_data
         code_size = size - padding - embedded_data
         replacement_bytes = sum(len(patch[1]) for patch in C_CODE_PATCHES.get(name, ()))
         # Counting entire replacements also covers overlaps and encoding-only
@@ -78,6 +87,17 @@ def report(executable):
                     or blob[start:start + size].count(instructions) != count):
                 raise ValueError(f"Actor visibility inline attribution no longer matches {name}")
             inline_bytes = len(instructions) * count
+            instruction_body = False
+        if name in ("footstep_sound", "player_touched_sprite") and instruction_body:
+            expected_bodies = ["test eax,eax", "jns abs_done", "neg eax", "abs_done:"]
+            instructions = bytes.fromhex("85c07902f7d8")
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            start = image.file_offset(address)
+            if (bodies != expected_bodies
+                    or len(re.findall(r"\bhunt_abs\s*\(", text)) != 3
+                    or blob[start:start + size].count(instructions) != 2):
+                raise ValueError(f"Hunt proximity inline attribution no longer matches {name}")
+            inline_bytes = 12
             instruction_body = False
         if name in ("write_text_screen", "shutdown", "main") and instruction_body:
             if name == "write_text_screen":

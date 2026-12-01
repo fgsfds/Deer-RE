@@ -934,3 +934,40 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   No added inline instructions. All 24 former diagnostic bodies are now C;
   57 padding bytes remain explicit assembly. Evidence:
   work/diagnostics-probe/qualified-remaining.pkl and remaining-attribution.json.
+
+## 2026-12-01 hunting audio qualification
+
+- Watcom 10.5 /of+ /5r /otexan /zp1. Map all 26 bodies and dispatch tables
+  before splitting. Existing play_sound/sprite_sound sources refer to NBlood
+  SOUNDS.C; raw callee instructions confirm EAX-only and EAX/EDX clobbers.
+  Hunting logic comes from Deer. Sound records are packed 13 bytes, with
+  count at offset 9; player records are 1,571 bytes, sprite index at 0x2f8.
+- Twelve wrappers/classifiers match directly. random_ambient_call gives 96
+  versus 99 when retaining the adjusted number; keeping the remainder and
+  adding 60 at both uses recovers all 99 bytes. The gunfire switch deliberately
+  falls through later animal cases. Preserve that behavior.
+- player_made_sound and hunt_player_sound match with accurate zero-byte
+  short identities in AX and DX. The argument registers must be AX/DX, not
+  EAX/EDX; full-width parameter constraints introduce redundant extensions.
+  ambient_loop additionally uses a BX unsigned-short identity and matches
+  all 122 bytes, including its original >500 bound.
+- footstep_sound initially gives 1,292 versus 1,324; caching a player pointer
+  gives 1,332. Direct indexed access with the original absolute-value
+  kernels recovers 1,324. player_touched_sprite similarly recovers 178.
+  The four six-byte kernels remain explicitly counted as inline assembly.
+  Compiler intrinsic abs gives 1,322/176 and does not qualify.
+- ambient_loop_poll includes a 24-byte table before its 103-byte body.
+  Reuse one number temporary for the initial mask and later remainder to
+  recover all allocations. Two guarded LEA EBX,[EDX+imm8] instructions
+  become ADD EBX,imm8 (six bytes total). EBX equals EDX before the dispatch;
+  neither case changes it before the addition. Flags are dead before the
+  subsequent call. Register identities here give 124-131 rather than 127.
+- Retained assembly table labels must use each DD's address from the NASM
+  listing. A listing parser that skipped bracketed fixup bytes accidentally
+  bound five table names to the following function. The full SHA gate caught
+  this; all five definitions are corrected, and all retained assembly spans
+  now match independently before the successful full gate.
+- Nineteen accepted spans: 2,566 instruction bytes, 24 dispatch data bytes,
+  24 inline bytes, six guarded bytes and 2,536 compiler bytes. Full image
+  SHA/LE gate and 20 regressions pass. Seven original bodies and layout/table
+  spans remain for continued restoration. Evidence: work/hunt-audio-probe/.

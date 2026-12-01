@@ -1493,3 +1493,36 @@ routines and pinned objects. Previous checkpoint: 54,971 compiler bytes at
 17:44:02 UTC, approximately 68 hours. The full goal remains active.
 Evidence: work/diagnostics-probe/qualified-remaining.pkl and
 remaining-attribution.json.
+
+## 2026-12-01T18:05:35.954791+00:00 hunting audio and proximity checks
+
+Restored 19 routines from hunt_audio: ambient polling/looping, player and
+random ambient calls, gunfire/footstep/contact checks, three sound wrappers,
+sprite classifiers, random percentage selection, request/pause helpers and
+the player-made-sound wrapper. Their 2,566 instruction bytes, 24 compiler
+dispatch-table bytes and 95 LE sites match. The existing NBlood SOUNDS.C
+restorations and raw callee instructions establish the sound call contracts;
+the hunting-specific logic is reconstructed from Deer instructions.
+
+Four six-byte absolute-value kernels remain inline assembly. Two three-byte
+guards preserve the ambient poller's ADD encoding where the compiler uses
+LEA; the source register values are equal and flags are dead. All other
+accepted output is direct C with accurate zero-byte register identities
+where needed. Compiler gain is 2,536 bytes. The six-entry ambient table is
+verified separately and excluded from instruction coverage. Seven bodies
+(4,389 bytes) and 237 layout/table bytes remain explicit assembly spans.
+
+The complete windowless DOSBox Staging build verifies the original 833,363
+bytes, SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass; 30 retained assembly spans
+(4,626 bytes) also match independently. The compiler exited and gameplay
+smoke was skipped. Compiler lower bound is now
+58,093 of 516,052 code-bearing bytes; declared C data excluded
+from that denominator increases from 73 to 97 bytes. Whole-scope assembly
+upper bound, including inline, guards and unattributed pinned objects, is
+88.742801%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+gives approximately 67 hours remaining if maintained through harder
+routines and pinned objects. Previous checkpoint: 55,557 compiler bytes at
+17:52:34 UTC, approximately 68 hours. The full goal remains active.
+Evidence: work/hunt-audio-probe/qualified.pkl and attribution.json.
