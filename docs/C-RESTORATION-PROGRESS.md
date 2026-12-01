@@ -153,3 +153,28 @@ assembly and the eventual completion date remain uncertain.
 
 Accounting checks passed and a wrong executable was rejected. This audit
 changes measurement precision and scope, with no additional C restoration.
+
+## 2026-12-01T10:29:50+00:00
+
+Interpolation removal now uses C for all 131 original instruction bytes.
+Instruction-free identities constrain ECX for the count and EDX for the first
+bound read. The C source preserves both pre-loop bound reads and caches the
+second read for the loop. A guarded prologue patch restores count/spill/bound
+scheduling and removes a dead ECX-to-ESI copy; ESI is overwritten at the loop
+head before its first use. A second patch replaces a scale LEA with the
+original SHL. CMP overwrites flags before they are consumed. Both count and
+bound relocations follow their loads.
+
+Exact whole executable acceptance passed under windowless DOSBox Staging,
+and the runner exited. Focused checks verify both operand remaps and reject
+unexpected, duplicated, or unmapped patch inputs. The resolved blocker entry
+was removed.
+
+Whole code-bearing scope remains 516,104 bytes.
+Compiler-origin bytes as a lower bound now total
+2,593. The assembly upper bound including
+patches, inline-containing C, and unattributed pinned objects is
+99.497582%. The comparable timed baseline
+gives a cumulative gain of 600 compiler bytes and projects approximately
+499 hours for the remaining whole-scope upper bound, assuming this rate
+continues through the harder and unattributed code.

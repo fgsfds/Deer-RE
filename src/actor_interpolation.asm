@@ -1,5 +1,5 @@
 bits 32
-org 0x23df7
+org 0x23e7b
 
 %define SET_SPRITE 0x40b6d
 %define CHANGE_SPRITE_SECT 0x410f9
@@ -16,55 +16,7 @@ org 0x23df7
 %define DELETE_SPRITE 0x40ecd
 %define GET_ANGLE 0x3b4fc
 
-    nop ; Alignment after set_interpolation.
-
-stop_interpolation:
-    push ebp
-    mov ebp, esp
-    push ebx
-    push ecx
-    push edx
-    push esi
-    push edi
-    sub esp, 4
-    mov ecx, dword [0x93b0]
-    mov dword [ebp - 0x18], eax
-    mov edx, dword [0x93b4]
-    lea ebx, [ecx - 1]
-    cmp ebx, edx
-    jl short loc_23e6b
-    mov edi, dword [0x93b4]
-    lea eax, [ebx*4]
-    lea edx, [ecx*4]
-    shl edi, 2
-loc_23e30:
-    mov esi, dword [eax + 0x19040]
-    cmp esi, dword [ebp - 0x18]
-    jne short loc_23e63
-    mov esi, dword [edx + 0x16ffc]
-    mov dword [eax + 0x17000], esi
-    mov esi, dword [edx + 0x14ffc]
-    sub edx, 4
-    mov dword [eax + 0x15000], esi
-    mov esi, dword [edx + 0x19040]
-    dec ecx
-    mov dword [eax + 0x19040], esi
-loc_23e63:
-    sub eax, 4
-    dec ebx
-    cmp eax, edi
-    jge short loc_23e30
-loc_23e6b:
-    mov dword [0x93b0], ecx
-    lea esp, [ebp - 0x14]
-    pop edi
-    pop esi
-    pop edx
-    pop ecx
-    pop ebx
-    pop ebp
-    ret
-    nop
+    nop ; Alignment after stop_interpolation.
 
 do_interpolations:
     push ebp

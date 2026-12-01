@@ -1785,7 +1785,9 @@ CODE = (
     )}),
     ("update_interpolations", 0x23D70, 52, {146807: (7, 0, 3, 37808), 146825: (7, 16, 3, 102464), 146837: (7, 16, 3, 94212)}),
     ("set_interpolation", 0x23DA4, 83, {146860: (7, 0, 3, 37808), 146890: (7, 16, 3, 102464), 146907: (7, 16, 3, 102464), 146917: (7, 16, 3, 94204), 146923: (7, 0, 3, 37808)}),
-    ("actor_interpolation", 0x23df7, 249, {
+    ("set_interpolation_padding", 0x23df7, 1, {
+    }),
+    ("stop_interpolation", 0x23df8, 131, {
         0x23e05: (7, 0, 3, 0x93b0),
         0x23e0e: (7, 0, 3, 0x93b4),
         0x23e1b: (7, 0, 3, 0x93b4),
@@ -1797,6 +1799,8 @@ CODE = (
         0x23e58: (7, 16, 3, 0x19040),
         0x23e5f: (7, 16, 3, 0x19040),
         0x23e6d: (7, 0, 3, 0x93b0),
+    }),
+    ("actor_interpolation", 0x23e7b, 117, {
         0x23e8b: (7, 0, 3, 0x93b0),
         0x23ea2: (7, 16, 3, 0x19040),
         0x23eaa: (7, 16, 3, 0x15000),
@@ -4061,6 +4065,13 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "stop_interpolation": {
+        "_interpolation_count": (3, 0x93B0),
+        "_interpolation_fixed_count": (3, 0x93B4),
+        "_interpolation_targets": (3, 0x19040),
+        "_interpolation_previous": (3, 0x17000),
+        "_interpolation_saved": (3, 0x15000),
+    },
     "restore_interpolations": {
         "_interpolation_count": (3, 0x93B0),
         "_interpolation_targets": (3, 0x19040),
@@ -4360,6 +4371,7 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "stop_interpolation": ("/of+", "/ol", "/ot"),
     "restore_interpolations": ("/of+", "/ol", "/ot"),
     "ceiling_space": ("/of+", "/ol", "/ot", "/zp1"),
     "floor_space": ("/of+", "/ol", "/ot", "/zp1"),
@@ -4407,6 +4419,14 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Restore independent count/spill/bound scheduling and discard the unused
+    # ECX-to-ESI copy. ESI is overwritten at the loop head before its first use.
+    # The later scale LEA becomes SHL; CMP resets flags before they are read.
+    "stop_interpolation": (
+        (bytes.fromhex("8945e88b0d0000000089ce8d59ff8b150000000039d37c56"),
+         bytes.fromhex("8b0d000000008945e88b15000000008d59ff39d37c52"), {5: 2, 16: 11}),
+        (bytes.fromhex("8d3cbd00000000"), bytes.fromhex("c1e702")),
+    ),
     # The following TEST overwrites flags, so the shorter original SHL
     # preserves the observable result of the compiler-generated scale LEA.
     "ceiling_space": ((bytes.fromhex("8d04c500000000"), bytes.fromhex("c1e003")),),

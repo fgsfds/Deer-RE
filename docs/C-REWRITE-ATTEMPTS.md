@@ -234,16 +234,3 @@ load later. Volatile globals emit 140 bytes, use immediate stores for the volume
 screen size, and still omit the target's ECX and EDI saves. Next investigate
 explicit local lifetimes or register allocation with the original store order. Production retains the
 original assembly. The candidate is preserved in ignored scratch.
-
-## Interpolation removal at 0x23df8
-
-With /4r /s /or /of+ /ol /ot /bt=dos, the complete C candidate emits
-135 bytes against the original 131 instruction bytes and one alignment NOP.
-The first mismatch is after stack allocation at offset 0x0b. The candidate
-spills EAX before loading the count into EBX, while the target loads ECX before
-spilling EAX. It uses ECX for the loop index where the target uses EBX.
-The fixed lower bound is scaled with an eight-byte LEA in the candidate,
-against the target's three-byte shift. The loop's table copy and count
-decrement operations otherwise follow the original sequence. Next isolate
-the local count/index allocation and fixed-bound scaling before integrating.
-The failed candidate remains in ignored scratch, with assembly authoritative.
