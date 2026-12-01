@@ -107,8 +107,28 @@ def report(executable):
                 raise ValueError("Menu animation dispatch data no longer matches")
             embedded_data = len(table)
             data += embedded_data
+        if name == "menus":
+            # Four compiler switch tables precede the menu dispatcher.
+            targets = (0x16a6e, 0x16ad0, 0x16b19, 0x16b7f, 0x16bc6, 0x16c0b,
+                       0x16d89, 0x16d89, 0x16d1c, 0x16d37, 0x16d54, 0x16d71,
+                       0x16f08, 0x16f19, 0x16f25, 0x16f36,
+                       0x17286, 0x17292, 0x1729e, 0x172aa, 0x172b6)
+            table = b"".join(target.to_bytes(4, "little") for target in targets)
+            start = image.file_offset(address)
+            patch = C_CODE_PATCHES[name][0]
+            raw = b"".join((target - (address - 0x10000)).to_bytes(4, "little")
+                           for target in targets)
+            if (blob[start:start + len(table)] != table
+                    or len(patch[0]) != len(table) or patch[1] != raw
+                    or patch[2] != {offset: offset for offset in range(0, 84, 4)}):
+                raise ValueError("Menu dispatcher table attribution no longer matches")
+            embedded_data = len(table)
+            data += embedded_data
         code_size = size - padding - embedded_data
         replacement_bytes = sum(len(patch[1]) for patch in C_CODE_PATCHES.get(name, ()))
+        if name == "menus":
+            # The separately verified first guard adjusts data, not instructions.
+            replacement_bytes -= embedded_data
         # Counting entire replacements also covers overlaps and encoding-only
         # changes conservatively, without attributing them to generated C.
         replacement_bytes = min(code_size, replacement_bytes)

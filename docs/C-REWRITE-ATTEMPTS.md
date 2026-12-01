@@ -1280,3 +1280,41 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   59 guarded bytes and 16 declared C data bytes; no new inline instructions.
   Evidence: work/menu-main-probe/qualified-support.pkl,
   options_draw_no_height.c and support-attribution.json.
+
+## 2026-12-01 complete menu dispatcher qualification
+
+- Watcom 10.5 /of+ /5r /otexan /zp1; active reference pinned menus2.c.
+  The complete first candidate gives 4,529 versus 4,541 bytes. The reference
+  user_defs field names do not describe every Deer menu field correctly:
+  retain measured binding addresses rather than importing unrelated behavior.
+  Dynamic artwork tiles are full-width ints; only the angle is narrowed.
+- Explicit original clear order gives 4,534. Independent AX/BX/CX/DX/DI
+  empty identities reproduce the six reset cases; preserving the original
+  XOR clear expressions gives 4,541 before the other allocation differences
+  are resolved. Shared tile/angle locals give different frame placements.
+  Keep the per-case lifetimes rather than forcing one broad shared local.
+- Tile and angle register hints give 4,546; selection and previous-menu
+  constraints give 4,538. Reading previous_menu through its original short
+  alias and retaining the DX clock-step lifetime gives the final 4,540-byte
+  compiler candidate. Short-return angle helpers and int-angle/short-cast
+  variants give 4,538 but worsen artwork register placement. Preserve all
+  bounded candidates and their complete OMF rows in scratch.
+- Qualified clock_previous.c against all 4,541 bytes and 259 LE identities.
+  Twenty-eight instruction guards cover 494 bytes: independent clear/setup
+  order and equivalent registers, consistently mapped frame slots, the
+  selection-row store order, and local branch encodings after those changes.
+  The largest instruction guard is 60 bytes. The 84-byte prefix guard adjusts
+  the four compiler switch tables and retains all 21 local target offsets.
+  Every moved operand has an explicit OMF map. Guard matching was tested
+  in production order: short preimages can become ambiguous after an earlier
+  rewrite, so retain enough complete-instruction context to remain unique.
+- Integrated menus.c retains the qualified body verbatim and adds comments
+  only. All ten states remain C; only separately registered layout bytes
+  remain standalone assembly in this menu unit. No new inline instructions.
+  All 58 changed/duplicate guard probes reject. The table attribution verifies
+  image bytes, raw local offsets and all 21 identity operand maps before
+  excluding data. Both length/map metadata mutations reject.
+- Complete size/SHA/LE acceptance and all 20 regressions pass. Credit 3,963
+  compiler-origin bytes, 494 guarded instruction bytes and 84 C data bytes.
+  Evidence: work/menus-probe/qualified-clock_previous.pkl, clock_previous.c,
+  settings_registers.c, angle-lifetime.py, negative-probes.txt and attribution.json.

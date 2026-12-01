@@ -1842,3 +1842,45 @@ is approximately 67 hours remaining if sustained through harder routines
 and pinned objects. Previous checkpoint: 68,307 compiler bytes at
 19:49:17 UTC, approximately 67 hours. The full goal remains active.
 Evidence: work/menu-main-probe/qualified-support.pkl and support-attribution.json.
+
+## 2026-12-01T20:17:41.437828+00:00 complete menu dispatcher
+
+Restored all ten Deer menu states in menus.c: main menu, in-game menu,
+the two hunting selections, destination selection, settings, trophy display,
+help, quit confirmation and end-hunt confirmation. NBlood's menus2.c at
+pinned revision 4109fb04260eaaddf9ccfcd5ef42bcd355b5f353 supplies the shared
+controller/menu/quit structure; Deer-specific branches, artwork and fields
+follow the original instructions. Upstream attribution and licensing remain.
+The complete 4,541-byte span contains 4,457 instruction bytes and four
+switch tables totaling 84 bytes. All 259 LE sites and targets match.
+
+The original player stride is 0x623, with fields measured relative to
+fta at 0x8c0f4. State fields whose meanings differ from the reference retain
+measured bindings. The previous-menu value is written as an int but read
+through its original short alias. Empty ABI identities retain independent
+zero values, tile/angle lifetimes, clock-step setup and selection stores;
+they add no inline instructions. Twenty-eight instruction guards retain
+register choices, frame-slot placement, independent store/draw setup and
+local branch encodings. Their complete 494 bytes count as assembly.
+The largest instruction guard is 60 bytes; moved OMF operands are mapped
+explicitly. The separate table guard retains all 21 internal target offsets.
+
+The full windowless DOSBox Staging build verifies all 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. All 58 changed/duplicated
+guard preimages reject, as do changed table-attribution length and operand
+map metadata. Every inventory source remains unambiguous. The compiler
+exited; gameplay smoke was skipped.
+
+This batch adds 3,963 compiler-origin instruction bytes and excludes the
+separately verified 84-byte table as C data. Compiler lower bound is now
+73,200 of 515,768 code-bearing bytes,
+with 381 declared C data bytes excluded. Whole-scope
+assembly upper bound, including inline, guards and unattributed pinned
+objects, is 85.807572%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+is approximately 65 hours remaining if sustained through
+harder routines and pinned objects. Previous checkpoint: 69,237 compiler
+bytes at 20:02:04 UTC, approximately 67 hours remaining. The full goal
+remains active. Evidence: work/menus-probe/qualified-clock_previous.pkl,
+negative-probes.txt, acceptance.log and attribution.json.
