@@ -312,3 +312,28 @@ the same rate applies to harder routines and pinned object code.
 
 Reference:
 https://github.com/NBlood/Redneck-Rampage-RE/blob/main/CONFIG.C
+
+## 2026-12-01T10:59:15+00:00
+
+Mouse and joystick setup now use C for 709 and 722 instruction bytes.
+Original debug lines, mapping constants, axis scales, sensitivity, joystick
+port and rudder state bindings are preserved. The formatter's observed EBX/ECX
+preservation allows the scale-output address to remain live across formatting.
+Five guarded ordering adjustments in each routine restore independent buffer
+address formation and EDX zeroing to their original order. Five alignment
+bytes remain assembly. The unused assembly macro include was removed.
+
+The complete pinned executable passed under windowless DOSBox Staging and its
+runner exited. Changed and duplicated ordering sites are rejected by focused
+checks. Attribution counts 644 mouse bytes and 672 joystick bytes as compiler
+origin, with the entire guarded replacements counted conservatively as patches.
+
+Whole code-bearing scope remains 516,104 bytes.
+Compiler-origin lower-bound bytes total 4,932.
+The assembly upper bound including inline, patches and unknown pinned objects
+is 99.044379%. Comparable baseline gain is
+2939 bytes and cumulative linear extrapolation gives about 187 hours,
+assuming the observed rate continues through harder code and pinned objects.
+
+Reference:
+https://github.com/NBlood/Redneck-Rampage-RE/blob/main/CONFIG.C

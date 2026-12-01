@@ -54,7 +54,7 @@ CODE = (
         0x1051D: (7, 0, 3, 0x430), 0x10523: (7, 16, 3, 0xC0050),
     }),
     ("read_keys_padding", 0x10583, 1, {}),
-    ("setup_mouse", 0x10584, 712, {site: (7, 0, 3, target) for site, target in (
+    ("setup_mouse", 0x10584, 709, {site: (7, 0, 3, target) for site, target in (
         (0x10597, 0x278), (0x105A7, 0x440), (0x105BA, 0x278), (0x105DF, 0x450),
         (0x10607, 0x278), (0x10617, 0x45C), (0x1062A, 0x278), (0x1064F, 0x450),
         (0x10686, 0x278), (0x10696, 0x474), (0x106A9, 0x278), (0x106CE, 0x450),
@@ -63,6 +63,7 @@ CODE = (
         (0x107DD, 0x278), (0x107ED, 0x4B8), (0x10804, 0x450), (0x10827, 0x4CC),
         (0x1082C, 0x450),
     )}),
+    ("setup_mouse_padding", 0x10849, 3, {}),
     ("setup_gamepad", 0x1084C, 524, {site: (7, 0, 3, target) for site, target in (
         (0x1085F, 0x278), (0x1086F, 0x4E0), (0x10885, 0x278), (0x108A7, 0x450),
         (0x108CC, 0x278), (0x108DC, 0x4F4), (0x108F2, 0x278), (0x10914, 0x450),
@@ -70,7 +71,7 @@ CODE = (
         (0x109B7, 0x278), (0x109C7, 0x528), (0x109DD, 0x278), (0x109FF, 0x450),
         (0x10A36, 0x540), (0x10A3B, 0x450), (0x10A4A, 0xB0AC),
     )}),
-    ("setup_joystick", 0x10A58, 724, {site: (7, 0, 3, target) for site, target in (
+    ("setup_joystick", 0x10A58, 722, {site: (7, 0, 3, target) for site, target in (
         (0x10A6B, 0x278), (0x10A7B, 0x4E0), (0x10A91, 0x278), (0x10AB3, 0x450),
         (0x10AD8, 0x278), (0x10AE8, 0x4F4), (0x10AFE, 0x278), (0x10B20, 0x450),
         (0x10B54, 0x278), (0x10B64, 0x550), (0x10B7A, 0x278), (0x10B9C, 0x450),
@@ -80,6 +81,7 @@ CODE = (
         (0x10CF7, 0x450), (0x10D06, 0xB09C), (0x10D0B, 0x5B8), (0x10D10, 0x450),
         (0x10D15, 0xB0AC),
     )}),
+    ("setup_joystick_padding", 0x10D2A, 2, {}),
     ("read_save_names", 0x10D2C, 196, {
         0x10D3A: (7, 0, 3, 0x5C8), 0x10D46: (7, 0, 3, 0x278),
         0x10D5A: (7, 0, 3, 0x5D4), 0x10D5F: (7, 0, 3, 0x5C8),
@@ -4069,6 +4071,54 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "setup_mouse": {
+        "_source_file": (3, 0x278),
+        "_controls": (3, 0x450),
+        "_clicked_button": (3, 0x45c),
+        "_digital_negative": (3, 0x488),
+        "_digital_positive": (3, 0x4a0),
+        "DEBUG_LINE": (1, 0x4d849),
+        "format_key_": (1, 0x4d8cc),
+        "clear_value_": (1, 0x4bf59),
+        "get_string_": (1, 0x4ba40),
+        "get_number_": (1, 0x4bbf8),
+        "action_lookup_": (1, 0x328),
+        "map_button_": (1, 0x4cab0),
+        "map_digital_axis_": (1, 0x4cb5c),
+        "analog_name_to_index_": (1, 0x380),
+        "map_analog_axis_": (1, 0x4caf4),
+        "set_axis_scale_": (1, 0x4cb34),
+        "set_sensitivity_": (1, 0x4c00c),
+        "_mouse_button": (3, 0x440),
+        "_analog_axis": (3, 0x474),
+        "_analog_scale": (3, 0x4b8),
+        "_sensitivity": (3, 0x4cc),
+    },
+    "setup_joystick": {
+        "_source_file": (3, 0x278),
+        "_controls": (3, 0x450),
+        "_joystick_button": (3, 0x4e0),
+        "_clicked_button": (3, 0x4f4),
+        "_digital_negative": (3, 0x568),
+        "_digital_positive": (3, 0x584),
+        "_port_key": (3, 0x540),
+        "_joystick_port": (3, 0xb0ac),
+        "DEBUG_LINE": (1, 0x4d849),
+        "format_key_": (1, 0x4d8cc),
+        "clear_value_": (1, 0x4bf59),
+        "get_string_": (1, 0x4ba40),
+        "get_number_": (1, 0x4bbf8),
+        "action_lookup_": (1, 0x328),
+        "map_button_": (1, 0x4cab0),
+        "map_digital_axis_": (1, 0x4cb5c),
+        "analog_name_to_index_": (1, 0x380),
+        "map_analog_axis_": (1, 0x4caf4),
+        "set_axis_scale_": (1, 0x4cb34),
+        "_rudder_state": (3, 0xb09c),
+        "_enable_rudder": (3, 0x5b8),
+        "_analog_axis": (3, 0x550),
+        "_analog_scale": (3, 0x5a0),
+    },
     "setup_gamepad": {
         "_source_file": (3, 0x278),
         "_controls": (3, 0x450),
@@ -4422,6 +4472,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "setup_mouse": ("/of+", "/5r", "/otexan"),
+    "setup_joystick": ("/of+", "/5r", "/otexan"),
     "setup_gamepad": ("/of+", "/5r", "/otexan"),
     "read_keys": ("/of+", "/5r", "/otexan"),
     "config_defaults": ("/of+", "/5r", "/otexan", "/zp1"),
@@ -4474,6 +4526,30 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    "setup_mouse": (
+        (bytes.fromhex("68560100008d8544ffffff31d2"),
+         bytes.fromhex("685601000031d28d8544ffffff")),
+        (bytes.fromhex("685c0100008d8544ffffff31d2"),
+         bytes.fromhex("685c01000031d28d8544ffffff")),
+        (bytes.fromhex("68660100008d8544ffffff31d2"),
+         bytes.fromhex("686601000031d28d8544ffffff")),
+        (bytes.fromhex("686e0100008d8544ffffff31d2"),
+         bytes.fromhex("686e01000031d28d8544ffffff")),
+        (bytes.fromhex("68740100008d8544ffffff31d2"),
+         bytes.fromhex("687401000031d28d8544ffffff")),
+    ),
+    "setup_joystick": (
+        (bytes.fromhex("68c70100008d459431d2"),
+         bytes.fromhex("68c701000031d28d4594")),
+        (bytes.fromhex("68cd0100008d459431d2"),
+         bytes.fromhex("68cd01000031d28d4594")),
+        (bytes.fromhex("68d70100008d459431d2"),
+         bytes.fromhex("68d701000031d28d4594")),
+        (bytes.fromhex("68df0100008d459431d2"),
+         bytes.fromhex("68df01000031d28d4594")),
+        (bytes.fromhex("68e50100008d459431d2"),
+         bytes.fromhex("68e501000031d28d4594")),
+    ),
     # Restore the original order of independent EDX zeroing and local-buffer
     # address formation. LEA preserves flags; XOR establishes the same flags
     # in either order. Include each line argument to guard one unique site.
