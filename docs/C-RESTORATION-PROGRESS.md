@@ -2641,3 +2641,65 @@ Next: the remaining trophy display/name-entry routines, then hunting actions.
 Evidence: work/trophy-probe/original.bin/.lst, per-routine C/.pkl files,
 qualification.log, negative-guard-probes.log, integrated-spans.pkl,
 remaining.bin, acceptance.log and attribution.json.
+
+## 2026-12-01T23:51:42.497836+00:00 C trophy display, initials and hunting scope
+
+Restore all nine remaining trophy_render routines:
+- edit_score_initials: 0x53e38, 2145 bytes, 189 LE sites.
+- show_hunt_summary: 0x5469c, 909 bytes, 49 LE sites.
+- reset_trophy_scores: 0x54a2c, 197 bytes, 21 LE sites.
+- read_initial_key: 0x54af4, 657 bytes, 64 LE sites.
+- draw_scope_reticle: 0x54d90, 77 bytes, 4 LE sites.
+- initialize_hunt_scope: 0x54de0, 73 bytes, 7 LE sites.
+- prepare_hunt_scope: 0x54e2c, 374 bytes, 36 LE sites.
+- draw_hunt_scope: 0x54fa4, 329 bytes, 21 LE sites.
+- initialize_scope_sprites: 0x550f0, 146 bytes, 12 LE sites.
+
+The new C spans cover 4,907 bytes / 403 LE sites; preserve 34 separate layout
+bytes. Together with the preceding score-file/trophy-hit restoration, the
+entire original 7,044-byte unit is now 19 C spans plus 44 layout bytes,
+with all 537 LE identities and contiguous placement preserved. Remove the
+exhausted trophy_render.asm.
+
+Use Watcom 10.5 /4r /s /or /of+ /5r /otexan /zp1. Six routines match directly,
+including the 2,145-byte initials editor and 657-byte key translator with
+all 160 dispatch-data bytes. Mark the asynchronously supplied scan byte
+volatile to preserve the exact read/clear ordering and register allocation.
+Move local initializations to their original lifetimes; use the drawing
+helper's four-register clobber contract. Independent early-return tests
+preserve the summary's original calls and return paths. Check 15/20/44/40/3-byte
+score, hit, sprite, sector and scope-entry layouts at compile time.
+The pinned RR BUILD.H agrees with the signed-short tile-size arrays; Deer
+instructions determine the scope logic and field addresses.
+
+Three routines retain 28 complete-instruction guards: 565 output bytes,
+maximum 51. Five additional absolute external operands reuse unchanged
+identities/addends; no duplicate-operand folds are needed. All 56 changed
+or duplicate preimage probes reject. Verify both dispatch tables against
+literal pinned targets and exclude their 160 bytes from instruction coverage;
+both wrong-table probes reject. Credit 4,182 compiler bytes. No new inline
+assembly; guarded output remains in the assembly upper bound. The complete
+former trophy unit now contains 5,924 credited compiler bytes, 916 guarded
+bytes, 160 checked data bytes and 44 alignment bytes.
+
+Full windowless DOSBox Staging acceptance verifies all 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and the original loader relocations. All 42 regressions pass. The compiler
+process exited; gameplay smoke skipped.
+
+Compiler lower bound: 129,828 / 514,124 code-bearing bytes.
+Whole assembly upper bound, including guards, inline and unattributed
+pinned objects: 74.747726%.
+Standalone assembly upper bound: 32.444232%.
+Verified inline remains 1,844 bytes. Declared C data excluded:
+2,025 bytes.
+
+Cumulative measured-rate projection from the actual 09:54:53 UTC /
+1,993-byte baseline is approximately 41.9 hours remaining if sustained through
+harder routines and pinned objects. Previous checkpoint: 23:37:40.860622 UTC /
+125,646 compiler bytes / approximately 43.1 hours. Weekly allowance: 85% used,
+15% remaining, outside the requested pause range. Goal remains active.
+Next: hunt_actions.asm, beginning with water-sprite maintenance.
+Evidence: work/trophy-display-probe/original.bin, per-routine .c/.pkl files,
+qualification.log, integrated-spans.pkl, negative-guard-probes.log,
+negative-data-probes.log, acceptance.log and attribution.json.

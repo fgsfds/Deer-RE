@@ -164,6 +164,32 @@ def report(executable):
                 raise ValueError(f"Hunt weapon dispatch data no longer matches {name}")
             embedded_data = len(table)
             data += embedded_data
+        if name == "edit_score_initials":
+            targets = (
+                0x44013, 0x44036, 0x44056, 0x44076, 0x44096,
+            )
+            table = b"".join(target.to_bytes(4, "little") for target in targets)
+            start = image.file_offset(address)
+            if blob[start:start + len(table)] != table:
+                raise ValueError(f"Trophy dispatch data no longer matches {name}")
+            embedded_data = len(table)
+            data += embedded_data
+        if name == "read_initial_key":
+            targets = (
+                0x44cc2, 0x44d2c, 0x44bea, 0x44cd4, 0x44cf6,
+                0x44d50, 0x44d08, 0x44c32, 0x44c9e, 0x44cb0,
+                0x44d73, 0x44d73, 0x44d73, 0x44d73, 0x44ba2,
+                0x44ce5, 0x44bd8, 0x44bfc, 0x44c0e, 0x44c20,
+                0x44c44, 0x44c56, 0x44c68, 0x44d73, 0x44d73,
+                0x44d73, 0x44d73, 0x44d73, 0x44d62, 0x44d3e,
+                0x44bc6, 0x44d1a, 0x44bb4, 0x44c8c, 0x44c7a,
+            )
+            table = b"".join(target.to_bytes(4, "little") for target in targets)
+            start = image.file_offset(address)
+            if blob[start:start + len(table)] != table:
+                raise ValueError(f"Trophy dispatch data no longer matches {name}")
+            embedded_data = len(table)
+            data += embedded_data
         code_size = size - padding - embedded_data
         replacement_bytes = sum(len(patch[1]) for patch in C_CODE_PATCHES.get(name, ()))
         replacement_bytes += sum(len(old) * count

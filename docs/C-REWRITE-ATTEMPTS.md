@@ -1887,3 +1887,30 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   Compiler exited; gameplay smoke skipped. Evidence: work/trophy-probe/
   original.bin/.lst, qualification.log, negative-guard-probes.log,
   integrated-spans.pkl, remaining.bin, acceptance.log and attribution.json.
+
+## Trophy display, initials and scope: qualified C
+
+- Restore all remaining trophy_render instructions as nine C spans, 4,907
+  bytes / 403 LE sites, with /4r /s /or /of+ /5r /otexan /zp1. Six match
+  directly; three retain 28 guarded regions totaling 565 output bytes,
+  maximum 51. Five unchanged external operands are copied; no folds.
+- The 2,145-byte initials editor matches directly with its five-target table
+  after delaying local initialization to the original lifetimes and using
+  the drawing-call clobbers. The 657-byte key translator matches directly
+  only when last_scan is volatile; signedness or removing its own pragma
+  did not repair the read/clear scheduling. A separate local promoted sector
+  index restores the original widened sprite/sector reads and all LE targets.
+- Preserve the summary's independent early returns. A nested else-if chain
+  merged two drawing calls and was rejected before integration. Its remaining
+  differences are register allocation and scheduling. Scope preparation keeps
+  the checked dimensions, centering arithmetic, tile copy and transparency
+  mask; scope drawing preserves its pixel loops and three sprite passes.
+- Exclude only the two verified dispatch tables (160 bytes) from coverage.
+  Both wrong-table probes reject; all 56 mutated/duplicate guard probes reject.
+  Credit 4,182 compiler bytes, no new inline instructions. Keep 34 layout
+  bytes separate. The entire former trophy unit preserves 7,044 bytes and
+  537 LE sites across 19 C spans plus 44 alignment bytes; remove exhausted ASM.
+- Full original size/SHA/LE acceptance and all 42 regressions pass. Compiler
+  exited; gameplay smoke skipped. Evidence: work/trophy-display-probe/
+  qualification.log, integrated-spans.pkl, negative-guard-probes.log,
+  negative-data-probes.log, acceptance.log and attribution.json.
