@@ -178,3 +178,32 @@ patches, inline-containing C, and unattributed pinned objects is
 gives a cumulative gain of 600 compiler bytes and projects approximately
 499 hours for the remaining whole-scope upper bound, assuming this rate
 continues through the harder and unattributed code.
+
+## 2026-12-01T10:35:28+00:00
+
+The user's requested NBlood/Redneck-Rampage-RE reference was inspected directly.
+Its actors1.c at file revision 0752cbc8d55af21dfe77a33e15fedbd7b7b1bc31
+contains the matching dointerpolations statement order. Moving the old-difference
+copy after the saved-value store reproduces all 114 original bytes without
+patches. The adapted source preserves the upstream copyright and GPL notice.
+Unsigned intermediates express wrapping subtraction and addition, with the
+signed fixed-point multiply retained in a six-byte inline auxiliary.
+The upstream floor predicate also confirms the shared ceiling-palette check.
+Deer's notification-only ammo/weapon functions retain their observed behavior.
+
+Whole executable verification passed under windowless Staging. The runner
+exited. Inline attribution verifies both auxiliary text and the unique six-byte
+sequence in the pinned image, rejects changed auxiliary instructions, and
+counts the remaining 108 bytes as compiler-generated C. Source acceptance
+still requires the complete build gate.
+
+The whole 516,104-byte scope has at least
+2,701 compiler bytes and a conservative assembly
+upper bound of 99.476656%, including the
+six explicit inline bytes, patches, other inline-containing spans, and pinned
+objects. The comparable baseline gain is 708 bytes. Cumulative extrapolation
+projects about 490 hours for the remaining whole-scope upper bound,
+assuming the measured rate continues through harder code and pinned objects.
+
+Reference source:
+https://github.com/NBlood/Redneck-Rampage-RE/blob/0752cbc8d55af21dfe77a33e15fedbd7b7b1bc31/actors1.c

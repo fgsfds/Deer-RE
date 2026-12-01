@@ -6,14 +6,17 @@ from pathlib import Path
 import re
 
 from link_enginera import MODULES
-from rdh import ROOT, TARGET
+from rdh import Image, ROOT, TARGET
 from verify_control import CODE, C_CODE_PATCHES, C_PADDING_SYMBOLS
 
 
 def report(executable):
-    if sha256(executable.read_bytes()).hexdigest() != TARGET:
+    blob = executable.read_bytes()
+    if sha256(blob).hexdigest() != TARGET:
         raise ValueError("Expected the pinned, exactly rebuilt RDH.EXE")
 
+    image = Image(blob)
+    verified_inline = 0
     assembly = 0
     compiler = 0
     patched = 0
@@ -41,8 +44,20 @@ def report(executable):
         instruction_body = any("=" in pragma and '"' in pragma for pragma in pragmas)
         if re.search(r"\b(?:__asm|_asm)\b", text):
             instruction_body = True
+        inline_bytes = 0
+        if name == "do_interpolations" and instruction_body:
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            start = image.file_offset(address)
+            instructions = bytes.fromhex("f7ea0facd010")
+            if (bodies != ["imul edx", "shrd eax,edx,16"]
+                    or len(re.findall(r"\bscale16\s*\(", text)) != 2
+                    or blob[start:start + size].count(instructions) != 1):
+                raise ValueError("Fixed-point inline attribution no longer matches")
+            inline_bytes = len(instructions)
+            instruction_body = False
         uncertain = code_size - replacement_bytes if instruction_body else 0
-        generated = code_size - replacement_bytes - uncertain
+        generated = code_size - replacement_bytes - uncertain - inline_bytes
+        verified_inline += inline_bytes
         compiler += generated
         patched += replacement_bytes
         inline_uncertain += uncertain
@@ -51,15 +66,16 @@ def report(executable):
             "compiler_bytes_lower_bound": generated,
             "patch_bytes_upper_bound": replacement_bytes,
             "inline_containing_bytes_unattributed": uncertain,
+            "verified_inline_bytes": inline_bytes,
         })
 
     manifest = json.loads((ROOT / "tools/data/library-layout.json").read_text())
     external = sum(module.size for module in MODULES)
     external += sum(section["size"] for library in manifest.values()
                     for section in library["sections"])
-    standalone = assembly + compiler + patched + inline_uncertain
+    standalone = assembly + compiler + patched + inline_uncertain + verified_inline
     whole = standalone + external
-    authored_upper = assembly + patched + inline_uncertain
+    authored_upper = assembly + patched + inline_uncertain + verified_inline
     return {
         "executable_sha256": TARGET,
         "scope": "Registered code-bearing spans, including embedded data and alignment except declared C data",
@@ -69,6 +85,7 @@ def report(executable):
         "compiler_bytes_lower_bound": compiler,
         "patch_bytes_upper_bound": patched,
         "inline_containing_bytes_unattributed": inline_uncertain,
+        "verified_inline_bytes": verified_inline,
         "standalone_assembly_percent_upper_bound": 100 * authored_upper / standalone,
         "pinned_object_code_bytes_unattributed": external,
         "whole_code_bearing_bytes": whole,

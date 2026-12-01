@@ -11,6 +11,8 @@
 - From the repository root on Windows, run `python tools/verify_ci_build.py --dosbox work/dosbox-staging/dosbox.exe` for local acceptance with DOSBox Staging. Confirm this checkout’s previous compiler process has exited before launching another run. It verifies pinned inputs and rebuilds the complete production `RDH.EXE` to check the original size and SHA-256, including the LE loader and fixups. See [exact build and verification](docs/EXACT-BUILD.md) for comparisons against an original copy. Use DOSBox for windowless compilation and skip gameplay smoke.
 - After an authorized push, the integrator observes the `Build and verify Deer` workflow and its `build` job for the exact pushed SHA. Use the [CI observation procedure](docs/RESTORATION-AGENTS.md#ci-observation).
 
+- Use NBlood/Redneck-Rampage-RE as an active source reference for restoration. Compare candidate routines with the original Deer instructions before reuse, and preserve upstream attribution and licenses.
+
 ## Source code references
 
 Consult historical Build Engine sources for algorithms, types, and compiler idioms. Start with the pinned Rides Again input revision in [build input provenance](docs/EXACT-BUILD.md#input-provenance). Preserve attribution and applicable licenses. Confirm any proposed match against Deer-RE's pinned executable and relocation evidence.
