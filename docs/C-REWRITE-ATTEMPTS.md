@@ -234,3 +234,14 @@ load later. Volatile globals emit 140 bytes, use immediate stores for the volume
 screen size, and still omit the target's ECX and EDI saves. Next investigate
 explicit local lifetimes or register allocation with the original store order. Production retains the
 original assembly. The candidate is preserved in ignored scratch.
+
+## Upstream production flags on remaining large patched spans
+
+A bounded /4r /s /or /of+ /5r /otexan /bt=dos trial did not remove these
+patch sets. code_5d8cc emitted 158 bytes and its first relocation-set difference
+was at 0x5d8e1, an extra data binding to object 3 offset 0xb71f.
+get_inc_angle emitted 89 bytes against 84, differing from offset zero.
+code_629c5 emitted 148 bytes and lacked the expected relocation at 0x629cd.
+These trials do not justify changing their accepted flags. Next isolate the
+specific frame or allocation difference for each routine before widening
+compiler options again.

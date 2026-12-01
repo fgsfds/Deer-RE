@@ -4380,13 +4380,13 @@ C_PADDING_SYMBOLS = {
 }
 C_COMPILE_OPTIONS = {
     "do_interpolations": ("/of+", "/ol", "/ot"),
-    "stop_interpolation": ("/of+", "/ol", "/ot"),
+    "stop_interpolation": ("/of+", "/5r", "/otexan"),
     "restore_interpolations": ("/of+", "/ol", "/ot"),
-    "ceiling_space": ("/of+", "/ol", "/ot", "/zp1"),
-    "floor_space": ("/of+", "/ol", "/ot", "/zp1"),
+    "ceiling_space": ("/of+", "/5r", "/otexan", "/zp1"),
+    "floor_space": ("/of+", "/5r", "/otexan", "/zp1"),
     "add_ammo": ("/of+", "/ot"),
     "add_weapon": ("/of+", "/ot"),
-    "set_interpolation": ("/of+", "/ol", "/ot"),
+    "set_interpolation": ("/of+", "/5r", "/otexan"),
     "update_interpolations": ("/of+", "/ol", "/ot"),
     "code_23ffc": ("/of+", "/ot"),
     "code_24004": ("/of+", "/ot"),
@@ -4430,22 +4430,9 @@ C_COMPILE_OPTIONS = {
 C_CODE_PATCHES = {
     # Restore independent count/spill/bound scheduling and discard the unused
     # ECX-to-ESI copy. ESI is overwritten at the loop head before its first use.
-    # The later scale LEA becomes SHL; CMP resets flags before they are read.
     "stop_interpolation": (
-        (bytes.fromhex("8945e88b0d0000000089ce8d59ff8b150000000039d37c56"),
+        (bytes.fromhex("8945e88b0d0000000089ce8d59ff8b150000000039d37c52"),
          bytes.fromhex("8b0d000000008945e88b15000000008d59ff39d37c52"), {5: 2, 16: 11}),
-        (bytes.fromhex("8d3cbd00000000"), bytes.fromhex("c1e702")),
-    ),
-    # The following TEST overwrites flags, so the shorter original SHL
-    # preserves the observable result of the compiler-generated scale LEA.
-    "ceiling_space": ((bytes.fromhex("8d04c500000000"), bytes.fromhex("c1e003")),),
-    "floor_space": ((bytes.fromhex("8d04c500000000"), bytes.fromhex("c1e003")),),
-    # These compiler-generated operations are independent: the EAX-to-EBX copy
-    # neither reads nor changes ECX or memory. Restore their original order
-    # and move the count operand's fixup with its load.
-    "set_interpolation": (
-        (bytes.fromhex("5589e553515289c38b0d00000000"),
-         bytes.fromhex("5589e55351528b0d0000000089c3"), {10: 8}),
     ),
     "get_inc_angle": (
         (bytes.fromhex("80e407"), bytes.fromhex("89c380e707")),

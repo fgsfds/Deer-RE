@@ -207,3 +207,29 @@ assuming the measured rate continues through harder code and pinned objects.
 
 Reference source:
 https://github.com/NBlood/Redneck-Rampage-RE/blob/0752cbc8d55af21dfe77a33e15fedbd7b7b1bc31/actors1.c
+
+## 2026-12-01T10:40:23+00:00
+
+The NBlood reference MAKEFILE uses /5r /otexan. With /of+ retained for Deer's
+frames, these options reproduce registration and both sector predicates
+directly from C. The registration source now uses the attributed upstream
+global-counter formulation. Their three code-patch entries were removed.
+Interpolation removal also emits the original SHL directly, removing its
+scale patch. Its single remaining guarded prologue adjustment still verifies
+both operand remaps and rejects duplicated input.
+
+The full pinned executable passed under windowless DOSBox Staging and the
+runner exited. Whole scope remains 516,104 bytes.
+Compiler-origin lower-bound bytes now total 2,724;
+patch replacement upper-bound bytes total 650.
+The whole-program assembly upper bound, including inline and unattributed
+objects, is 99.472199%.
+The comparable baseline gain is 731 bytes and the cumulative projection
+is about 533 hours, assuming the same rate through harder code.
+
+Keep these compiler settings per routine. The same options did not qualify
+three larger patched candidates, so their production settings remain as
+previously accepted.
+
+Reference build settings:
+https://github.com/NBlood/Redneck-Rampage-RE/blob/4109fb04260eaaddf9ccfcd5ef42bcd355b5f353/MAKEFILE
