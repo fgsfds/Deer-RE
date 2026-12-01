@@ -603,3 +603,32 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   (36); three scale kernels in draw_background (12). Compiler gain 2,166.
 - Full executable SHA/fixup gate and 20 regressions pass. Evidence:
   work/view-probe/. Remaining stack-slot and inline reductions stay open.
+
+## 2026-12-01 EGS and spawn
+
+- Watcom 10.5 /of+ /5r /otexan /zp1: sprite/hit-state strides 44/71.
+  EGS with short insert_sprite parameters/return and four clobbers gives
+  603 versus 598 bytes. Preserving EBX gives 598 with swapped X/Z register
+  allocation; preserving ECX as well gives 596. The correct explicit call
+  is int insert_sprite(int,int), modify exact [eax ecx edx]: all 598 bytes
+  and 36 LE sites match. A fully unprototyped declaration introduces a GS
+  save/restore. Parameter or coordinate-use ESI/EDI identities add spills
+  and fail. Keep the direct C implementation without those constraints.
+- Spawn initially gives 2,121 versus 2,132 bytes. Engine status changes use
+  default integer promotions; the game EGS prototype retains its thirteen
+  measured parameters. Full-width EGS caller prototypes do not fix the
+  allocation. /3r and /4r yield 1,802/1,945 bytes; /ot gives 2,146. int/long
+  substitutions, register parameters, volatile cstat/palette variants and
+  owner/index register identities all perturb other regions. Direct DI/DX
+  status-bit constraints recover selected regions but upset global allocation.
+- Copy the source parameter into local short j. This recovers the complete
+  body with only tile/angle stack-slot permutation and prologue scheduling
+  differences. Declaring j last in the original short-local list restores
+  all stack slots. Moving it after all locals has the same result; changing
+  the shell angle declaration order makes output worse. Reintroducing an
+  SI identity or an explicit self ABI disturbs allocation. Retain ordinary
+  local j=source and one six-byte prologue reorder guard:
+  668955ec89c6 -> 89c6668955ec. No relocation overlaps it.
+- Full production SHA/fixup gate and 20 regressions pass. Three routines,
+  2,739 bytes, 141 LE sites, 2,733 compiler bytes, zero inline instructions.
+  Evidence: work/spawn-probe/.

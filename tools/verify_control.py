@@ -707,7 +707,7 @@ CODE = (
         (0x15c60, 3, 0xe64),
     )}),
     ("locate_the_locator_padding", 0x15c72, 2, {}),
-    ("game_spawn", 0x15C74, 2764, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+    ("egs", 0x15c74, 598, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                   for site, obj, target in (
         (0x15ca4, 3, 0xe84), (0x15cd1, 3, 0x2045b), (0x15cda, 3, 0x2045f),
         (0x15ce0, 3, 0x191368), (0x15ce6, 3, 0x20463), (0x15d67, 3, 0x20457),
@@ -721,6 +721,12 @@ CODE = (
         (0x15e2e, 3, 0x20477), (0x15e37, 3, 0x2046b), (0x15e47, 3, 0x20477),
         (0x15e4d, 3, 0x2046b), (0x15e79, 3, 0x19137e), (0x15e81, 3, 0x191380),
         (0x15e92, 3, 0x1694e8), (0x15eb0, 3, 0x172e68), (0x15eba, 3, 0x172e68),
+    )}),
+    ("egs_padding", 0x15eca, 2, {}),
+    ("wall_switch_check", 0x15ecc, 9, {}),
+    ("wall_switch_check_padding", 0x15ed5, 11, {}),
+    ("spawn", 0x15ee0, 2132, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
         (0x15f20, 3, 0x191370), (0x15f26, 3, 0x19136c), (0x15f2d, 3, 0x19137e),
         (0x15f33, 3, 0x191368), (0x15f57, 3, 0x191376), (0x15f5e, 3, 0x20439),
         (0x15f8f, 3, 0x191376), (0x15f96, 3, 0x20439), (0x15f9f, 3, 0x20449),
@@ -757,6 +763,7 @@ CODE = (
         (0x1663f, 3, 0x1bd566), (0x16654, 3, 0x191368), (0x16666, 3, 0x1bd566),
         (0x1666f, 3, 0x19136c), (0x166e2, 3, 0xbfb4b), (0x166f0, 3, 0xbffe3),
     )}),
+    ("spawn_padding", 0x16734, 12, {}),
     ("animate_sprites", 0x16740, 2176, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                        for site, obj, target in (
         (0x16740, 1, 0x6bba), (0x16744, 1, 0x6be6), (0x16748, 1, 0x6be6),
@@ -4624,6 +4631,42 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "egs": {
+        "insert_sprite_": (1, 0x30d50),
+        "_sprite_limit_error": (3, 0xe84),
+        "game_exit_": (1, 0x4f28),
+        "_hit_states": (3, 0x20438),
+        "_sprites": (3, 0x191368),
+        "_actor_scripts": (3, 0x82280),
+        "_show2d_sectors": (3, 0x1694e8),
+        "_show2d_sprites": (3, 0x172e68),
+    },
+    "wall_switch_check": {
+    },
+    "spawn": {
+        "_sprites": (3, 0x191368),
+        "egs_": (1, 0x5c74),
+        "_hit_states": (3, 0x20438),
+        "_sectors": (3, 0x20a068),
+        "wall_switch_check_": (1, 0x5ecc),
+        "_multimode": (3, 0xbffe3),
+        "_coop": (3, 0xbfb4b),
+        "change_sprite_stat_": (1, 0x41390),
+        "_impact_damage": (3, 0xbf37c),
+        "_actor_scripts": (3, 0x82280),
+        "_player_skill": (3, 0xbffe7),
+        "_actor_type": (3, 0x68fd0),
+        "_monsters_off": (3, 0xbffaf),
+        "make_it_fall_": (1, 0xa340),
+        "actor_fella_": (1, 0x47e0),
+        "_myconnectindex": (3, 0xcf65e),
+        "_players": (3, 0x8be10),
+        "set_fog_": (1, 0x1f3c0),
+        "_view_player": (3, 0xbf562),
+        "krand_": (1, 0x36fa0),
+        "_sintable": (3, 0x1bd568),
+    },
+
     "update_sector_z": {
         "get_zs_of_slope_": (1, 0x3dfb5),
         "inside_": (1, 0x2b442),
@@ -6413,6 +6456,10 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "egs": ("/of+", "/5r", "/otexan", "/zp1"),
+    "wall_switch_check": ("/of+", "/5r", "/otexan", "/zp1"),
+    "spawn": ("/of+", "/5r", "/otexan", "/zp1"),
+
     "update_sector_z": ("/of+", "/5r", "/otexan", "/zp1"),
     "view": ("/of+", "/5r", "/otexan", "/zp1"),
     "draw_background": ("/of+", "/5r", "/otexan", "/zp1"),
@@ -6626,6 +6673,10 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Keep the original source-index copy before the independent tile spill.
+    "spawn": ((bytes.fromhex("668955ec89c6"),
+               bytes.fromhex("89c6668955ec")),),
+
     # Retain the original chase-camera stack-slot permutation.
     "view": (
         (bytes.fromhex("8955dc"), bytes.fromhex("8955d0")),

@@ -1067,3 +1067,41 @@ patches and unattributed pinned objects, is 93.643529%.
 Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
 gives approximately 76 hours remaining if maintained through harder
 routines and pinned objects. The full goal remains active.
+
+## 2026-12-01T15:10:50.430992+00:00 sprite creation and spawn initialization
+
+Replaced game_spawn with three registered C routines: egs (598 bytes), the
+wall-switch predicate (9), and spawn (2,132). All 141 LE sites qualify.
+The remaining 25 bytes are explicit alignment/object-padding spans. Adapted
+NBlood game3.c/game4.c and checked FUNCT.H, BUILD.H and DUKE3D.H for types.
+Deer retains only six tile cases and the scripted-actor default path; its
+wall-switch predicate returns zero. No omitted reference gameplay is added.
+
+EGS initializes the complete 44-byte sprite and 71-byte hit-state records,
+parent coordinates/ownership, script-defined defaults, six temporary slots
+and automap bits. It matches directly when the insertion ABI uses full-width
+integer arguments/return and clobbers EAX/ECX/EDX while preserving EBX.
+Short declarations initially alter allocation; a fully unprototyped call
+adds a GS save/restore. Accurate explicit integer ABI declarations recover
+the exact body without register identities or patches.
+
+Spawn preserves map-sprite initialization, switch/tag filtering, skill and
+monster checks, script defaults, actor accounting, status transitions,
+fog setup, shell placement/velocity and player spawn filtering. Retaining
+the parameter directly gives 2,121 bytes with broad allocation differences.
+Copying it to a local short source index recovers the original body. Declare
+that local last in the reference short-local list to restore the tile/angle
+stack slots. One unique six-byte guard retains the original order of the
+independent source-index register copy and tile spill. There are no fixups
+in the guard and no inline instructions in any of these routines. Compiler
+gain is 2,733 bytes; the six guarded bytes remain in the assembly upper bound.
+
+The full windowless DOSBox Staging build verifies the original 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler process exited
+and gameplay smoke was skipped. Compiler lower bound is now 35,539 of
+516,104 bytes. Whole-scope assembly upper bound, including inline, guarded
+patches and unattributed pinned objects, is 93.113985%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+gives approximately 75 hours remaining if maintained through harder
+routines and pinned objects. The full goal remains active.
