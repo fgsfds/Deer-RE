@@ -811,3 +811,38 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   2,555 body bytes, 144 LE sites; six conservative guarded bytes leave 2,549
   compiler bytes. Twelve original padding bytes remain. Evidence:
   work/lexer-probe/.
+
+## 2026-12-01 actor visibility and movement probes
+
+- NBlood gamedef2.c is the active reference. Watcom 10.5 /of+ /5r /otexan
+  /zp1. dodge requires Deer's trace call and random low-byte perturbation;
+  separate angle addition and masking recover all 52 bytes. The reference
+  projectile scan is absent. parse_if_else matches all 56 bytes directly.
+- furthest_angle (289) and furthest_can_see_point (428) match with the six
+  upstream absolute-value kernels, 36 inline bytes. Their EAX clobber is
+  explicit. The sine table is 0x1bd568; optimized DWORD reads use base-2.
+  Ordinary C absolute-value expressions give 291/432 bytes with different
+  temporary allocation and are not retained.
+- Steering remains 603 versus 600 bytes. First meaningful difference is
+  offset 0x19: expected 0x50, candidate 0x78, selecting a different move
+  pointer register. The candidate spills initial x velocity rather than the
+  pointer. Explicit assignments, declaration orders, long locals, pointer/
+  velocity register identities and broader angle-call clobbers do not match.
+  An unsigned divide variant happens to have 600 bytes but changes negative
+  velocity semantics and is rejected. Do not use it as a qualified candidate.
+- Main movement includes Deer-specific wall/sector collision recovery and
+  trace calls absent upstream, plus a ceiling-stat check on the rising clamp.
+  Corrected player stride is 1,571, with sprite index at 0x2f8; g_i/g_p are
+  words 0xc3374/0xc3376. Typed integer collision returns improve 3,274 to
+  3,272 versus 3,240 bytes. Remaining differences include early shade
+  temporaries, signed flag lifetime, movement-result storage and the shared
+  collision trace tail. No broad byte substitutions are accepted.
+- Inline helper contracts must name every modified register: sign changes
+  EAX/EBX; variable-shift multiply changes EAX/EDX. An empty modify set
+  permits invalid instruction scheduling and is not retained. The corrected
+  exploratory sources are preserved for the next pass.
+- Complete production SHA/fixup gate and 20 regressions pass. Four accepted
+  routines, 825 body bytes, 15 LE sites, 789 compiler bytes. No byte
+  patches. Two original bodies (3,840 bytes) remain registered separately;
+  three original padding bytes remain explicit. Evidence:
+  work/actor-move-probe/.

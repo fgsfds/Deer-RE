@@ -1,0 +1,46 @@
+/*
+ * Adapted from NBlood/Redneck-Rampage-RE gamedef2.c, actor movement.
+ * Copyright (C) 1996, 2003 - 3D Realms Entertainment
+ * Copyright (C) 2017-2019 Nuke.YKT
+ * Original source: 1996 - Todd Replogle.
+ * Prepared for public release: 03/21/2003 - Charlie Wiederhold, 3D Realms.
+ *
+ * This file is free software under the GNU General Public License,
+ * version 2 or (at your option) any later version.
+ * Distributed without any warranty, including MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See GPL-2.0.TXT for the license.
+ *
+ * Reference: https://github.com/NBlood/Redneck-Rampage-RE/blob/main/gamedef2.c
+ */
+struct sprite {
+    int x,y,z;short cstat,picnum;signed char shade;unsigned char pal,clipdist,filler;
+    unsigned char xrepeat,yrepeat;signed char xoffset,yoffset;
+    short sectnum,statnum,ang,owner,xvel,yvel,zvel,lotag,hitag,extra;
+};
+extern struct sprite sprites[4096];
+extern int *g_t;
+extern short sintable[2048];
+void hitscan(int,int,int,short,int,int,int,short *,short *,short *,int *,int *,int *,unsigned);
+#pragma aux hitscan modify exact [eax ebx ecx edx]
+short furthest_angle(short,short);
+#pragma aux furthest_angle modify exact [eax edx]
+/* Upstream PRAGMAS.H absolute value kernel; counted as inline assembly. */
+int actor_abs(int);
+#pragma aux actor_abs = "test eax,eax" "jns abs_done" "neg eax" "abs_done:" parm nomemory [eax] value [eax] modify exact [eax];
+short furthest_angle(short i,short angs) {
+    short j,hitsect,hitwall,hitspr,furthest_angle,angincs;
+    int hx,hy,hz,d,greatestd;
+    struct sprite *s=&sprites[i];
+    greatestd=-(1<<30);
+    angincs=2048/angs;
+    if(s->picnum!=3845) if((g_t[0]&63)>2) return s->ang+1024;
+    for(j=s->ang;j<2048+s->ang;j+=angincs) {
+        hitscan(s->x,s->y,s->z-2048,s->sectnum,sintable[(j+512)&2047],sintable[j&2047],0,&hitsect,&hitwall,&hitspr,&hx,&hy,&hz,0x1000040);
+        d=actor_abs(hx-s->x)+actor_abs(hy-s->y);
+        if(d>greatestd) {
+            greatestd=d;
+            furthest_angle=j;
+        }
+    }
+    return furthest_angle&2047;
+}

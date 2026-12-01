@@ -67,6 +67,18 @@ def report(executable):
                 raise ValueError(f"Inline copy attribution no longer matches {name}")
             inline_bytes = len(instructions)
             instruction_body = False
+        if name in ("furthest_angle", "furthest_can_see_point") and instruction_body:
+            expected_bodies = ["test eax,eax", "jns abs_done", "neg eax", "abs_done:"]
+            instructions = bytes.fromhex("85c07902f7d8")
+            count = 2 if name == "furthest_angle" else 4
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            start = image.file_offset(address)
+            if (bodies != expected_bodies
+                    or len(re.findall(r"\bactor_abs\s*\(", text)) != count + 1
+                    or blob[start:start + size].count(instructions) != count):
+                raise ValueError(f"Actor visibility inline attribution no longer matches {name}")
+            inline_bytes = len(instructions) * count
+            instruction_body = False
         if name in ("write_text_screen", "shutdown", "main") and instruction_body:
             if name == "write_text_screen":
                 expected_bodies = ["rep stosw"]

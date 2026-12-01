@@ -1369,3 +1369,33 @@ gives approximately 64 hours remaining if maintained through harder
 routines and pinned objects. Previous checkpoint: 49,358 compiler bytes at
 16:36:39 UTC, approximately 66 hours. The full goal remains active.
 Probe evidence: work/lexer-probe/.
+
+## 2026-12-01T17:03:27.479750+00:00 actor visibility and dispatch
+
+Restored dodge, furthest_angle, furthest_can_see_point and parse_if_else
+from the actor_movement unit, using NBlood gamedef2.c and Deer's original
+instructions. All 825 body bytes and 15 LE sites match without patches.
+Deer's dodge is a traced random angle adjustment rather than the reference's
+projectile scan. The two search routines retain hitscan/cansee, randomized
+sampling and Manhattan-distance selection. Conditional script dispatch
+retains its original pointer advancement and optional else branch.
+
+Six absolute-value kernels contribute 36 verified inline bytes; ordinary C
+conditional expressions give 291/432 rather than 289/428-byte search bodies.
+Compiler gain is 789 bytes. The original three-byte alignment remains
+explicit. The remaining 600-byte steering and 3,240-byte main movement
+bodies are now separate assembly spans. Their C probes remain under work/;
+the best current lengths are 603 and 3,272, so neither is accepted yet.
+
+The complete windowless DOSBox Staging build verifies the original 833,363
+bytes, SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped. Compiler lower bound is now
+52,696 of 516,076 code-bearing bytes. Whole-scope assembly upper bound,
+including inline, guards and unattributed pinned objects, is
+89.789101%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+gives approximately 65 hours remaining if maintained through harder
+routines and pinned objects. Previous checkpoint: 51,907 compiler bytes at
+16:49:55 UTC, approximately 64 hours. The full goal remains active.
+Probe evidence: work/actor-move-probe/.
