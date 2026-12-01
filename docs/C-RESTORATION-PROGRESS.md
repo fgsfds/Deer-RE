@@ -710,3 +710,35 @@ Cumulative rate extrapolation from the actual 09:54:53 UTC baseline gives
 approximately 114 hours remaining, assuming that rate continues through the
 remaining harder routines and pinned objects. The 1,008-byte prelevel assembly
 is the next adjacent restoration candidate; the overall goal remains active.
+
+## 2026-12-01T13:10:27.825870+00:00 main level initialization
+
+Restored the prelevel adaptation at 0x2d73c: 1,005 instruction bytes and
+60 LE fixups, with its 3-byte trailing alignment retained separately. Compared
+the premap.c reference with Deer's reduced initialization path. The C retains
+player state, three automap clears, shaded-sector and ambient/geometry arrays,
+pre-stat reset, multiplayer palette handling, sprite spawning, wall defaults,
+mirror invalidation, brightness/visibility and Deer-specific helper calls.
+Packed adjacent high-half-word reads retain their measured source addresses
+and signed interpretation. Sprite records retain their full 44-byte stride.
+
+A volatile mode-byte local restores the original stack slot and frees the
+registers needed by the loops. An empty ESI identity restores the original
+player-index calculation without instructions, removing a 33-byte adjustment.
+Three guarded clear expansions (72/73/75 bytes, including adjacent scheduling
+context) preserve the original aligned clear templates; a 137-byte replacement
+preserves global-zero scheduling. Total replacement attribution is 357 bytes,
+leaving 648 compiler bytes and no added inline instructions. Nineteen operand
+maps preserve 18 absolute identities and move the relative reset_pre_stats
+operand from patch offset 6 to 12; its target is verified independently before
+linking. All 60 loader fixups remain exact.
+
+The full windowless DOSBox Staging gate passes at 833,363 bytes and SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298.
+All 20 regressions pass. This checkout's runner exited; gameplay smoke was
+skipped. Compiler lower bound is now 16,374 of 516,104 bytes.
+Assembly upper bound, including inline, patches and unattributed objects, is
+96.827384%. Cumulative rate extrapolation from the actual
+09:54:53 UTC baseline gives about 113 hours remaining, assuming the observed
+rate continues through harder routines and pinned objects. The larger level
+entry span remains assembly and the overall goal is active.

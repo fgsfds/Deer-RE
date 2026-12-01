@@ -2690,7 +2690,7 @@ CODE = (
     ("cache_sprite_tiles_padding", 0x2d731, 3, {}),
     ("cache_good_sprites", 0x2d734, 7, {}),
     ("cache_good_sprites_padding", 0x2d73b, 1, {}),
-    ("player_level_setup", 0x2d73c, 1008, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+    ("player_level_setup", 0x2d73c, 1005, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                   for site, obj, target in (
         (0x2d74c, 3, 0xbf560), (0x2d762, 3, 0x8be10), (0x2d77a, 3, 0x1694e8),
         (0x2d797, 3, 0x93c2), (0x2d7a8, 3, 0x93c4), (0x2d7b8, 3, 0x93ca),
@@ -2713,6 +2713,7 @@ CODE = (
         (0x2dae3, 3, 0xbf53e), (0x2daeb, 3, 0xbffb3), (0x2daf3, 3, 0x209d68),
         (0x2db08, 3, 0x215c9c), (0x2db10, 3, 0x1816e8), (0x2db16, 3, 0x17cee8),
     )}),
+    ("player_level_setup_padding", 0x2db29, 3, {}),
     ("level_entry", 0x2DB2C, 6068, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                    for site, obj, target in (
         (0x2db3a, 3, 0xc0049), (0x2db45, 3, 0xbffc3), (0x2db4a, 3, 0x8be10),
@@ -4220,6 +4221,62 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "player_level_setup": {
+        "_packed_camera": (3, 783712),
+        "_players": (3, 572944),
+        "sub_86730_": (1, 127936),
+        "_show2dsector": (3, 1479912),
+        "_word_119BDA": (3, 37826),
+        "_word_119BDC": (3, 37828),
+        "_word_119BE2": (3, 37834),
+        "_show2dwall": (3, 1480040),
+        "_show2dsprite": (3, 1519208),
+        "_shadedsector": (3, 813136),
+        "_geosectorwarp": (3, 810928),
+        "_geosectorwarp2": (3, 810800),
+        "_ambienthitag": (3, 813008),
+        "_ambientlotag": (3, 812752),
+        "_ambientsprite": (3, 812880),
+        "reset_pre_stats_": (1, 119428),
+        "_lightnincnt": (3, 810792),
+        "_torchcnt": (3, 810794),
+        "_geocnt": (3, 812744),
+        "_jaildoorcnt": (3, 810798),
+        "_minecartcnt": (3, 810796),
+        "_ambientfx": (3, 814168),
+        "_thunderon": (3, 783678),
+        "_chickenplant": (3, 783676),
+        "_word_119BD8": (3, 37824),
+        "_BellTime": (3, 37830),
+        "_crashcnt": (3, 798868),
+        "_WindTime": (3, 37816),
+        "_WindDir": (3, 37820),
+        "_word_119BE0": (3, 37832),
+        "_sprites": (3, 1643368),
+        "_numplayers": (3, 849500),
+        "delete_sprite_": (1, 200397),
+        "change_sprite_stat_": (1, 267152),
+        "_byte_21805c": (3, 2195548),
+        "spawn_": (1, 24288),
+        "_numwalls": (3, 2195404),
+        "_mirrorcnt": (3, 783708),
+        "_walls": (3, 1828200),
+        "_numanimwalls": (3, 783726),
+        "_animwall_error": (3, 13392),
+        "game_exit_": (1, 20264),
+        "_packed_anim": (3, 783724),
+        "_animwalls": (3, 635568),
+        "_mirror_sector_bytes": (3, 131126),
+        "_sectors": (3, 2138216),
+        "_brightness": (3, 786355),
+        "_palette": (3, 2137448),
+        "set_brightness_": (1, 240170),
+        "_visibility": (3, 2186396),
+        "_tile_heights": (3, 1578728),
+        "_tile_widths": (3, 1560296),
+        "finish_level_setup_": (1, 273320),
+    },
+
     "reset_pre_stats": {
         "_spriteqamount": (3, 37744),
         "_spriteqloc": (3, 783722),
@@ -5157,6 +5214,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "player_level_setup": ("/of+", "/5r", "/otexan", "/zp1"),
+
     "reset_pre_stats": ("/of+", "/5r", "/otexan", "/zp1"),
 
     "reset_player_stats": ("/of+", "/5r", "/otexan", "/zp1"),
@@ -5255,6 +5314,19 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Preserve the aligned clear templates and prelevel global scheduling.
+    # The last map also moves the relative reset_pre_stats operand (6 -> 12).
+    "player_level_setup": (
+        (bytes.fromhex("30c066c7860906000000005788c4d1e9f266ab11c9f2aa5f"),
+         bytes.fromhex("31c066c78609060000000083f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e90289cbc1e902f3abf6c302740266abf6c3017401aa")),
+        (bytes.fromhex("b900040000bf000000005788c4d1e9f266ab11c9f2aa5f"),
+         bytes.fromhex("b900040000bf0000000031c083f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e90289cbc1e902f3abf6c302740266abf6c3017401aa"), {6: 6}),
+        (bytes.fromhex("b900020000bf000000005788c4d1e9f266ab11c9f2aa5f30e4"),
+         bytes.fromhex("b900020000bf0000000031c083f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e90289cbc1e902f3abf6c302740266abf6c3017401aa31c0"), {6: 6}),
+        (bytes.fromhex("8a55e831c0e80000000031ff31c966893d0000000066893d0000000066893d0000000066893d0000000066893d0000000066893d0000000066893d0000000066893d0000000066893d0000000066893d0000000031d266893d0000000089150000000089150000000089150000000031d1ba0f00000066893d0000000066891500000000"),
+         bytes.fromhex("31c031ff31db8a55e831c9e80000000066893d0000000066893d0000000066893d0000000066893d0000000066893d0000000066893d0000000066893d0000000066893d0000000066893d0000000031c031d2bf0f00000089150000000089150000000089150000000066a30000000031d331d166891d0000000066893d0000000066890d00000000"), {6: 12, 17: 19, 24: 26, 31: 33, 38: 40, 45: 47, 52: 54, 59: 61, 66: 68, 73: 75, 80: 119, 89: 108, 95: 90, 101: 96, 107: 102, 121: 133, 128: 126}),
+    ),
+
     # Preserve pre-level cached counts and original global-store scheduling.
     "reset_pre_stats": (
         (bytes.fromhex("89c68855ec0fbfd069d22306000031db668b0d00000000"),

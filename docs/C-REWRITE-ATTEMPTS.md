@@ -371,3 +371,24 @@ Source and disassembly probes remain under work/level-helpers-probe/.
 - All 917 bytes and 43 LE sites match, with 676 compiler bytes and no inline
   instructions. Full production SHA/fixup gate and 20 regressions pass.
   Scratch and variant evidence: `work/prelevel-probe/`.
+
+## 2026-12-01 main level initialization
+
+- Watcom 10.5 `/of+ /5r /otexan /zp1`: premap.c prelevel adapts to Deer's
+  stripped loops and measured packed records. First candidate keeps mode in
+  EBX and perturbs the loop allocation. A volatile local puts mode at EBP-24,
+  reproducing the original frame and nearly all loop instructions.
+- Sprite records need six bytes between palette and sector, giving stride 44.
+  Preserve the original signed high-word reads at camera, animation-count and
+  mirror-sector bases rather than rebinding operands to nearby short symbols.
+- An empty ESI identity for the player index eliminates the 33-byte prologue
+  mismatch. A preserved EDI zero adds five bytes and changes global allocation;
+  retain only the ESI identity, which emits no instructions.
+- Intrinsic memset emits compact REP word/byte clears. Three guarded expansions
+  retain the original aligned templates and adjacent initialization/loop setup.
+  A fourth guard retains global clears around reset_pre_stats; maps include
+  its relative operand 6 -> 12 with independent call-target validation. All
+  four patches total 357 bytes, with 19 maps (18 absolute and one relative).
+- Full 1,005-byte routine and 60 LE sites qualify; 648 compiler bytes, no inline
+  instructions. Production executable/fixup SHA gate and 20 regressions pass.
+  Evidence: `work/level-init-probe/`.
