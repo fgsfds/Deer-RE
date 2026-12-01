@@ -2467,7 +2467,7 @@ CODE = (
         (0x2b752, 3, 0xbd9cc), (0x2b758, 3, 0xbd9c8), (0x2b76e, 3, 0xbd9c8),
     )}),
     ("load_sound_padding", 0x2B78A, 2, {}),
-    ("audio_level", 0x2B78C, 3424, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+    ("audio_level", 0x2B78C, 2336, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                   for site, obj, target in (
         (0x2b793, 3, 0x330c), (0x2b7c5, 3, 0x3320), (0x2b7e4, 3, 0xc00b8),
         (0x2b7f2, 3, 0xbcd5c), (0x2b7fb, 3, 0xbfb53), (0x2b808, 3, 0xc0058),
@@ -2504,24 +2504,38 @@ CODE = (
         (0x2bf91, 3, 0xbd9c8), (0x2bfa2, 3, 0xbcf50), (0x2bfc6, 3, 0x1f350),
         (0x2bfe2, 3, 0xbcf50), (0x2c003, 3, 0x1f350), (0x2c01e, 3, 0xbd9c8),
         (0x2c02c, 3, 0xbcf50), (0x2c04e, 3, 0xbcf50), (0x2c080, 3, 0xbd9cc),
-        (0x2c086, 3, 0xbd9cc), (0x2c09d, 3, 0x3358), (0x2c0d5, 3, 0x191370),
-        (0x2c0dc, 3, 0x19136c), (0x2c0e4, 3, 0x191368), (0x2c10e, 3, 0x3370),
-        (0x2c12c, 3, 0xbd9d1), (0x2c14c, 3, 0x7f3a2), (0x2c17b, 3, 0x3384),
-        (0x2c199, 3, 0xbd9d1), (0x2c1a3, 3, 0xbd9d1), (0x2c1bf, 3, 0x7f3a0),
-        (0x2c1c7, 3, 0x7f3a2), (0x2c1f7, 3, 0xc5874), (0x2c1fd, 3, 0xbfaf9),
-        (0x2c20a, 3, 0xbf560), (0x2c219, 3, 0x8c048), (0x2c222, 3, 0x8c04c),
-        (0x2c22b, 3, 0x8c050), (0x2c235, 3, 0x8c0aa), (0x2c23c, 3, 0x8c0ac),
-        (0x2c247, 3, 0x8c0a4), (0x2c260, 3, 0x191368), (0x2c26a, 3, 0x19136c),
-        (0x2c274, 3, 0x191370), (0x2c27f, 3, 0x191380), (0x2c28b, 3, 0x191384),
-        (0x2c2b7, 3, 0x7f3a0), (0x2c2ca, 3, 0x191368), (0x2c2d3, 3, 0x19136c),
-        (0x2c2dc, 3, 0x191370), (0x2c2e6, 3, 0x191376), (0x2c2f1, 3, 0xbf562),
-        (0x2c2f8, 3, 0x19138a), (0x2c359, 3, 0xbcd5c), (0x2c36c, 3, 0x191376),
-        (0x2c376, 3, 0x19138e), (0x2c380, 3, 0x19137e), (0x2c38d, 3, 0x20a08a),
-        (0x2c39b, 3, 0x19138e), (0x2c3b7, 3, 0x1fb1e), (0x2c3ce, 3, 0x191376),
-        (0x2c3d7, 3, 0x19137e), (0x2c41b, 3, 0x191376), (0x2c425, 3, 0x19138e),
-        (0x2c42f, 3, 0xc5874), (0x2c447, 3, 0x191376), (0x2c460, 3, 0xbd9c8),
-        (0x2c47a, 3, 0xbcd5c), (0x2c4b0, 3, 0x7f3a2), (0x2c4cb, 3, 0xbd9d1),
+        (0x2c086, 3, 0xbd9cc), (0x2c09d, 3, 0x3358),
     )}),
+    ("sprite_sound", 0x2C0AC, 80, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2c0d5, 3, 0x191370), (0x2c0dc, 3, 0x19136c), (0x2c0e4, 3, 0x191368),
+    )}),
+    ("stop_sound", 0x2C0FC, 104, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2c10e, 3, 0x3370), (0x2c12c, 3, 0xbd9d1), (0x2c14c, 3, 0x7f3a2),
+    )}),
+    ("stop_environment_sound", 0x2C164, 132, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2c17b, 3, 0x3384), (0x2c199, 3, 0xbd9d1), (0x2c1a3, 3, 0xbd9d1),
+        (0x2c1bf, 3, 0x7f3a0), (0x2c1c7, 3, 0x7f3a2),
+    )}),
+    ("pan_3d_sound", 0x2C1E8, 771, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+                                  for site, obj, target in (
+        (0x2c1f7, 3, 0xc5874), (0x2c1fd, 3, 0xbfaf9), (0x2c20a, 3, 0xbf560),
+        (0x2c219, 3, 0x8c048), (0x2c222, 3, 0x8c04c), (0x2c22b, 3, 0x8c050),
+        (0x2c235, 3, 0x8c0aa), (0x2c23c, 3, 0x8c0ac), (0x2c247, 3, 0x8c0a4),
+        (0x2c260, 3, 0x191368), (0x2c26a, 3, 0x19136c), (0x2c274, 3, 0x191370),
+        (0x2c27f, 3, 0x191380), (0x2c28b, 3, 0x191384), (0x2c2b7, 3, 0x7f3a0),
+        (0x2c2ca, 3, 0x191368), (0x2c2d3, 3, 0x19136c), (0x2c2dc, 3, 0x191370),
+        (0x2c2e6, 3, 0x191376), (0x2c2f1, 3, 0xbf562), (0x2c2f8, 3, 0x19138a),
+        (0x2c359, 3, 0xbcd5c), (0x2c36c, 3, 0x191376), (0x2c376, 3, 0x19138e),
+        (0x2c380, 3, 0x19137e), (0x2c38d, 3, 0x20a08a), (0x2c39b, 3, 0x19138e),
+        (0x2c3b7, 3, 0x1fb1e), (0x2c3ce, 3, 0x191376), (0x2c3d7, 3, 0x19137e),
+        (0x2c41b, 3, 0x191376), (0x2c425, 3, 0x19138e), (0x2c42f, 3, 0xc5874),
+        (0x2c447, 3, 0x191376), (0x2c460, 3, 0xbd9c8), (0x2c47a, 3, 0xbcd5c),
+        (0x2c4b0, 3, 0x7f3a2), (0x2c4cb, 3, 0xbd9d1),
+    )}),
+    ("pan_3d_sound_padding", 0x2C4EB, 1, {}),
     ("sound_callback", 0x2C4EC, 355, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                   for site, obj, target in (
         (0x2c51b, 3, 0xbd9d1), (0x2c52b, 3, 0xbcd5c), (0x2c556, 3, 0x7f39e),
@@ -4112,6 +4126,43 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "sprite_sound": {
+        "_sprites": (3, 0x191368),
+        "xyz_sound_": (1, 0x1B7A4),
+    },
+    "stop_sound": {
+        "_invalid_sound_message": (3, 0x3370),
+        "print_notice_": (1, 0x4130C),
+        "_sounds": (3, 0xBD9C8),
+        "_owners": (3, 0x7F3A0),
+        "stop_voice_": (1, 0x4F448),
+        "sound_callback_": (1, 0x1C4EC),
+    },
+    "stop_environment_sound": {
+        "_invalid_environment_message": (3, 0x3384),
+        "print_notice_": (1, 0x4130C),
+        "_sounds": (3, 0xBD9C8),
+        "_owners": (3, 0x7F3A0),
+        "stop_voice_": (1, 0x4F448),
+    },
+    "pan_3d_sound": {
+        "_environmental_sounds": (3, 0xC5874),
+        "_camera_sprite": (3, 0xBFAFB),
+        "_screen_peek": (3, 0xBF562),
+        "_players": (3, 0x8BE10),
+        "_sprites": (3, 0x191368),
+        "_owners": (3, 0x7F3A0),
+        "get_angle_": (1, 0x2B4FC),
+        "distance_3d_": (1, 0x508FC),
+        "_sound_flags": (3, 0xBCD5C),
+        "_sectors": (3, 0x20A06C),
+        "_sound_distance": (3, 0x1FB20),
+        "can_see_": (1, 0x31280),
+        "stop_sound_": (1, 0x1C0FC),
+        "_sounds": (3, 0xBD9C8),
+        "load_sound_": (1, 0x1B6C0),
+        "pan_voice_": (1, 0x4F418),
+    },
     "load_sound": {
         "_sound_enabled": (3, 0xC0058),
         "_fx_device": (3, 0xC00B8),
@@ -4809,6 +4860,10 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "sprite_sound": ("/of+", "/5r", "/otexan", "/zp1"),
+    "stop_sound": ("/of+", "/5r", "/otexan", "/zp1"),
+    "stop_environment_sound": ("/of+", "/5r", "/otexan", "/zp1"),
+    "pan_3d_sound": ("/of+", "/5r", "/otexan", "/zp1"),
     "menu_sounds": ("/of+", "/5r", "/otexan", "/zp1"),
     "play_music_file": ("/of+", "/5r", "/otexan", "/zp1"),
     "load_sound": ("/of+", "/5r", "/otexan", "/zp1"),
@@ -4878,6 +4933,19 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Preserve the panning divider operand setup and its four crossing branches.
+    "pan_3d_sound": (
+        (bytes.fromhex("e90c020000"),
+         bytes.fromhex("e910020000")),
+        (bytes.fromhex("e9a2000000"),
+         bytes.fromhex("e9a6000000")),
+        (bytes.fromhex("8b5ddc89c66685db7c5b0fbfd7f6820000000010754f8b4ddac1f9106bc92c6683b90e00000005753c6681b926000000e7037d318b9116000000c1fa106bd228668b921e00000030f66683fa097d168b9926000000c1fb1043"),
+         bytes.fromhex("8b5ddc89c289c66685db7c5d0fbfc7f680000000001075518b45dac1f8106bc02c6683b80e00000005753e6681b826000000e7037d338b9816000000c1fb106bdb28668b9b1e00000030ff6683fb097d188b9826000000c1fb1089d043"), {15: 17, 34: 36, 44: 46, 54: 56, 67: 69, 81: 83}),
+        (bytes.fromhex("0f8cdcfdffff"),
+         bytes.fromhex("0f8cd8fdffff")),
+        (bytes.fromhex("0f8cc5fdffff"),
+         bytes.fromhex("0f8cc1fdffff")),
+    ),
     "read_setup": (
         # Keep the name-option index in EDX and load argv through EAX.
         # The equivalent compiler sequence is one byte shorter; the enclosing

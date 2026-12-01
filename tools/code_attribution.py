@@ -55,6 +55,16 @@ def report(executable):
                 raise ValueError("Fixed-point inline attribution no longer matches")
             inline_bytes = len(instructions)
             instruction_body = False
+        if name == "pan_3d_sound" and instruction_body:
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            start = image.file_offset(address)
+            instructions = bytes.fromhex("89c2c1fa12c1e00ef7fb")
+            if (bodies != ["mov edx,eax", "sar edx,18", "shl eax,14", "idiv ebx"]
+                    or len(re.findall(r"\bscale_distance\s*\(", text)) != 2
+                    or blob[start:start + size].count(instructions) != 1):
+                raise ValueError("Panning inline attribution no longer matches")
+            inline_bytes = len(instructions)
+            instruction_body = False
         uncertain = code_size - replacement_bytes if instruction_body else 0
         generated = code_size - replacement_bytes - uncertain - inline_bytes
         verified_inline += inline_bytes

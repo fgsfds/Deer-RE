@@ -514,3 +514,36 @@ including inline, patches and unattributed objects, is
 98.248996%. Cumulative rate extrapolation from the
 09:54:53 UTC baseline projects approximately 129 hours remaining, assuming
 that rate continues through harder code and pinned objects.
+
+## 2026-12-01T11:52:58.719129+00:00 sprite sound controls and panning
+
+Restored sprite playback, sound stopping, environmental-sound stopping and
+3D panning from NBlood/Redneck-Rampage-RE SOUNDS.C. Deer-specific invalid-index
+notices and its distance behavior are preserved. Camera and player positions,
+line-of-sight attenuation, environmental counts, lazy sound loading, angle
+and distance scaling, and owner-specific voice panning follow the original.
+The four instruction spans total 1,087 bytes and preserve all 49 LE fixups.
+The final panning NOP remains a separate alignment span.
+
+The three simple controls match 316 bytes without patches or inline code.
+The complete panning body is 771 bytes. Watcom /of+ /5r /otexan /zp1 emits
+767 bytes with a different temporary register choice before fixed-point
+division. One guarded 89-to-93-byte adjustment restores EDX distance/EAX
+sprite traversal and six relocated operands. Four guarded crossing branches
+account for the expansion. Three regressions check operand identity, shifted
+relative calls, rejected mutations/unmapped sites, and branch destinations.
+
+The PRAGMAS.H divscale14 helper retains ten inline instruction bytes for the
+64-bit intermediate. Watcom 10.5 rejects both __int64 and long long; scratch
+logs preserve that evidence. No other inline instructions were added.
+Attribution verifies the four helper statements, single use and unique
+instruction sequence. It assigns 646 panning bytes to the compiler, 115 to
+guarded replacements and ten to inline assembly. Total compiler gain is 962.
+
+The full current-source executable passed under windowless DOSBox Staging:
+833,363 bytes and pinned SHA-256. The runner exited; gameplay smoke was skipped.
+Compiler lower-bound attribution is 9,999 of 516,104 whole-scope bytes.
+Assembly upper bound including inline, patches and unattributed objects is
+98.062600%. Cumulative rate extrapolation from the
+09:54:53 UTC baseline projects approximately 124 hours remaining, assuming
+the observed rate continues through harder code and pinned objects.

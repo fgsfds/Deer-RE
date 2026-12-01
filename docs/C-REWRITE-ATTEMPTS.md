@@ -247,3 +247,20 @@ macro literal and six switch slots are guarded and bound to existing data;
 slot targets include the one-byte adjustment. The full production image
 passes exact verification. Source and probe history remain under ignored
 work/read-setup-probe/.
+
+## 3D sound panning at 0x2c1e8 — resolved with guarded allocation adjustment
+
+The adapted upstream body with /4r /s /or /of+ /5r /otexan /zp1 /bt=dos
+emits 767 bytes instead of 771. Its first meaningful allocation mismatch is
+a missing EDX distance copy at offset 0x163, followed by ECX sprite traversal
+where Deer uses EAX. The rest of the function matches after placement shifts.
+Twelve divider input/clobber variants and eight angle/distance helper variants
+did not remove the mismatch. An empty EDX identity also changed the frame and
+broader allocation, so it was rejected.
+
+One guarded 89-to-93-byte setup patch and four crossing-branch adjustments
+preserve six operand identities and the exact 38 loader fixups. The complete
+executable qualifies. Ten divscale14 inline bytes remain: both __int64 and
+long long probes are rejected by pinned Watcom 10.5. A future attempt should
+isolate the temporary distance lifetime before changing the accepted frame
+or adding wider patches. Full probes are under work/sound-control-probe/.
