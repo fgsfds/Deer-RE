@@ -390,12 +390,13 @@ CODE = (
         (0x13dfa, 3, 0xcf53e), (0x13e09, 3, 0xbf390), (0x13e0e, 3, 0x93a2),
         (0x13e16, 3, 0xbf390),
     )}),
-    ("cache_display", 0X13E20, 160, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+    ("cache_display", 0X13E20, 158, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                   for site, obj, target in (
         (0x13e3c, 3, 0xcf7ec), (0x13e46, 3, 0x860), (0x13e56, 3, 0xcf7ec),
         (0x13e65, 3, 0xcf7e8), (0x13e6c, 3, 0x8d0), (0x13e71, 3, 0xa6ab0),
         (0x13e8d, 3, 0xa6ab0), (0x13ea9, 3, 0x9e51),
     )}),
+    ("cache_display_padding", 0x13EBE, 2, {}),
     ("check_sync", 0x13EC0, 2240, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                  for site, obj, target in (
         (0x13ecd, 3, 0xbccbc), (0x13ed4, 3, 0xcf658), (0x13ee2, 3, 0x1c040),
@@ -4072,6 +4073,16 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "cache_display": {
+        "_cache_entries": (3, 0xCF7E8),
+        "_cache_count": (3, 0x9E51),
+        "_source_name": (3, 0x860),
+        "_cache_format": (3, 0x8D0),
+        "_temporary_buffer": (3, 0xA6AB0),
+        "DEBUG_LINE": (1, 0x4D849),
+        "format_text_": (1, 0x4D8CC),
+        "print_text_": (1, 0x36E99),
+    },
     "read_save_names": {
         "_save_filename": (3, 0x5C8),
         "_read_binary": (3, 0x5D4),
@@ -4483,6 +4494,7 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "cache_display": ("/of+", "/5r", "/otexan"),
     "read_save_names": ("/of+", "/5r", "/otexan"),
     "setup_mouse": ("/of+", "/5r", "/otexan"),
     "setup_joystick": ("/of+", "/5r", "/otexan"),
@@ -4538,6 +4550,13 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Restore the original draw-call argument scheduling and move the text
+    # pointer's relocation with its PUSH. The resulting flag state also
+    # matches the original XOR immediately before the call.
+    "cache_display": (
+        (bytes.fromhex("8b55e6b9ffffffff6a01bb1f00000031c06800000000c1fa10"),
+         bytes.fromhex("b9ffffffff6a018b55e6bb1f0000006800000000c1fa1031c0"), {18: 16}),
+    ),
     # Zero the independent counter before loading the filename pointer.
     # MOV preserves flags, so both orders establish identical flags and values.
     "read_save_names": (

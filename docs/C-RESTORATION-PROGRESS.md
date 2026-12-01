@@ -359,3 +359,25 @@ bound including inline, patches and unknown pinned objects is
 99.008339%. Comparable baseline gain is
 3125 bytes; cumulative elapsed-time extrapolation projects approximately
 186 hours, assuming the same rate through harder code and pinned objects.
+
+## 2026-12-01T11:07:16+00:00
+
+The cache diagnostic display now uses C for its complete 158-byte instruction
+span. The 12-byte cache entries, lock threshold 200, short row/index counters,
+six-pixel row step, formatter and text-drawing ABI are preserved. The two
+alignment bytes remain separate assembly. One guarded draw-call scheduling
+adjustment moves the text-pointer relocation from offset 18 to 16 and restores
+the original pre-call flag state. No inline instructions were introduced.
+
+The pinned whole executable passed under windowless DOSBox Staging and its
+runner exited. Focused checks verify the relocation target, reject changed
+and duplicated patch patterns, and reject an unmapped operand.
+Attribution counts 133 compiler bytes and 25 conservative replacement bytes.
+
+Whole code-bearing scope remains 516,104 bytes.
+Compiler-origin lower-bound bytes total 5,251.
+The whole-program assembly upper bound including inline, patches and
+unattributed objects is 98.982569%.
+Comparable baseline gain is 3258 bytes, projecting approximately
+189 hours at the observed cumulative rate. Harder routines and pinned
+objects may change that rate.
