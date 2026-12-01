@@ -451,3 +451,24 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   patches or inline instructions.
 - Full production executable/fixup SHA gate and 20 regressions pass; combined
   gain 873 compiler bytes. Evidence: `work/level-cache-probe/`.
+
+## 2026-12-01 main level-entry transition
+
+- Watcom 10.5 `/of+ /5r /otexan /zp1`: the measured player/settings layouts,
+  register helpers, Pascal debug-location call and cdecl formatter reproduce
+  the first 479 bytes of enterlevel immediately. Preserve debug lines and the
+  original normal-path *7 versus error-path *8 level-file index.
+- A ternary for restart/demo mode introduces a different branch shape. Use
+  the reference's explicit nested if/else: remaining non-clear code is almost
+  entirely exact. Extra EDX/ESI/CL zero constraints perturb allocation broadly
+  and are rejected. Retain only an empty EBX identity for the connection-list
+  index, with the interpolation count correctly declared as int.
+- Two intrinsic clears emit shorter templates. Three unique guarded patches
+  retain those templates and final clock/ready ordering: 203 replacement bytes,
+  eleven operand maps (ten absolute and one relative). The qualifier decodes
+  the clear_frags relative call target before linking. All 1,514 bytes / 140 LE
+  sites match; 1,311 compiler bytes and no inline instructions.
+- Split clear_fifo and all trailing alignment/object padding into explicit
+  registered spans. FIFO remains assembly for the next restoration pass.
+- Full production executable/fixup SHA gate and 20 regressions pass.
+  Evidence: `work/entry-state-probe/`.

@@ -840,3 +840,35 @@ patches and unattributed objects, is 96.332135%.
 Cumulative rate extrapolation from the actual 09:54:53 UTC baseline gives
 about 107 hours remaining, assuming the measured rate continues through
 harder routines and pinned objects. The overall goal remains active.
+
+## 2026-12-01T13:44:35.890825+00:00 main level-entry state transition
+
+Restored enterlevel at 0x2ece8: 1,514 instruction bytes and 140 LE fixups,
+adapted from the premap.c reference with Deer's measured fields and helper
+calls. Retains recording/respawn/cooperative settings, viewport transition,
+three map-loading paths and debug line 0x4f4/0x4fd/0x503 errors, 7-versus-8
+volume-stride error-path behavior, tile setup/cache, sound-lock wait and audio
+reset, mode selection, hazardous-floor weapon resets, local prediction state,
+interpolation snapshots, network synchronization, rendering and final clocks.
+The FIFO reset remains its own 461-byte assembly span for the next pass.
+Three inter-routine alignment bytes and fourteen object-padding bytes remain
+separate assembly, preserving all boundaries.
+
+Ordinary C emits 1,414 bytes. Explicit nested restart/recording branches retain
+the original shape; a ternary increases allocation and branch differences.
+An empty EBX identity retains the connection-list index without instructions.
+Three guarded replacements total 203 bytes: the two aligned clears and final
+clock/ready scheduling. Eleven operand maps preserve ten absolute identities
+and the clear_frags relative operand, whose target is independently decoded
+and checked. Compiler gain is 1,311 bytes, with no added inline instructions.
+The first 479 bytes, including map selection and debug handling, need no patch.
+
+The full windowless DOSBox Staging gate verifies 833,363 bytes and SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including every loader fixup. All 20 regressions pass. The checkout's runner
+exited; gameplay smoke was skipped. Whole-scope compiler lower bound is now
+20,241 of 516,104 bytes. Assembly upper bound, including inline,
+patches and unattributed objects, is 96.078116%.
+Cumulative rate extrapolation from the actual 09:54:53 UTC baseline gives about
+104 hours remaining if that rate continues through harder routines and
+pinned objects. The full goal remains active.
