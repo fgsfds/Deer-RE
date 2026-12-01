@@ -371,7 +371,7 @@ void move_players(void) //Players
                 }
                 else
                 {
-                    
+
                     p->posx = s->x;
                     p->posy = s->y;
                     p->posz = s->z-(20<<8);
