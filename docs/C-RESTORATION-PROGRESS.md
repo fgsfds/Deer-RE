@@ -381,3 +381,30 @@ unattributed objects is 98.982569%.
 Comparable baseline gain is 3258 bytes, projecting approximately
 189 hours at the observed cumulative rate. Harder routines and pinned
 objects may change that rate.
+
+## 2026-12-01T11:13:36+00:00
+
+Setup-file writing now uses C for the complete 805-byte instruction span.
+The unrolled setting writes, password string, player-specific aim mode,
+ten weapon choices, controller sensitivity case, and script save/free calls
+are preserved. Address-based names identify fields whose semantics still need
+confirmation. The measured player stride is 1571 bytes and the choice-row
+stride is 68 bytes.
+
+A guarded aim-byte setup adjustment restores the original ECX reuse, mask and
+loop initialization. Six operands, including a relative call, follow explicit
+offset remaps. The early exit branch accounts for the five-byte length change.
+Fifteen original alignment bytes remain assembly. No inline instructions were
+introduced.
+
+The pinned whole executable passed under windowless DOSBox Staging and its
+runner exited. Focused checks verify target/frame/relative identity for all six
+remaps and reject changed, duplicate or unmapped inputs. Attribution counts
+744 compiler bytes and conservatively assigns 61 bytes to guarded replacements.
+
+Whole scope remains 516,104 bytes, with at least
+5,995 compiler-origin bytes. The assembly upper
+bound including inline, patches and unattributed objects is
+98.838412%. Baseline gain is 4002 bytes.
+Cumulative elapsed-time extrapolation projects about 167 hours,
+assuming the observed rate continues through harder code and pinned objects.

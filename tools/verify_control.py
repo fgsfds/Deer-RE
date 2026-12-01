@@ -168,7 +168,7 @@ CODE = (
         (0x11506, 3, 0xc0050), (0x11510, 3, 0xc0050), (0x1151b, 3, 0x9520),
         (0x1152e, 3, 0xc0050), (0x11539, 3, 0x9520),
     )}),
-    ("write_setup", 0x1154C, 820, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+    ("write_setup", 0x1154C, 805, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                    for site, obj, target in (
         (0x11556, 3, 0x9520), (0x11564, 3, 0x660), (0x11569, 3, 0x668),
         (0x11571, 3, 0xbfb2f), (0x11576, 3, 0xc0050), (0x11580, 3, 0xbf9f4),
@@ -204,6 +204,7 @@ CODE = (
         (0x1183f, 3, 0xc0050), (0x1184f, 3, 0x94a0), (0x11854, 3, 0xc0050),
         (0x1185e, 3, 0xc0050),
     )}),
+    ("write_setup_padding", 0x11871, 15, {}),
     ("ui_text", 0x11880, 1700, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                               for site, obj, target in (
         (0x11884, 3, 0x216f7c), (0x1188a, 3, 0x216f7c), (0x118a5, 1, 0x1880),
@@ -4073,6 +4074,69 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "write_setup": {
+        "_setup_read": (3, 0x9520),
+        "_script_handle": (3, 0xc0050),
+        "_controller_type": (3, 0xc0078),
+        "_current_player": (3, 0xcf65e),
+        "_players": (3, 0x8c36a),
+        "_weapon_choice": (3, 0xbfb5b),
+        "_screen": (3, 0x668),
+        "_sound": (3, 0x728),
+        "_misc": (3, 0x6f0),
+        "_controls": (3, 0x450),
+        "_setup_path": (3, 0x94a0),
+        "_source_file": (3, 0x278),
+        "_password_key": (3, 0x678),
+        "_password": (3, 0xbf9f4),
+        "_aim_key": (3, 0x850),
+        "_choice_format": (3, 0x70c),
+        "_choice_buffer": (3, 0x8bcc0),
+        "_sensitivity_key": (3, 0x4cc),
+        "put_number_": (1, 0x4be74),
+        "put_string_": (1, 0x4be10),
+        "DEBUG_LINE": (1, 0x4d849),
+        "format_key_": (1, 0x4d8cc),
+        "mouse_sensitivity_": (1, 0x4c000),
+        "save_script_": (1, 0x4b24c),
+        "free_script_": (1, 0x4b0b4),
+        "_key_660": (3, 0x660),
+        "_data_bfb2f": (3, 0xbfb2f),
+        "_key_684": (3, 0x684),
+        "_data_bffcb": (3, 0xbffcb),
+        "_key_68c": (3, 0x68c),
+        "_data_bfb2b": (3, 0xbfb2b),
+        "_key_694": (3, 0x694),
+        "_data_bfb33": (3, 0xbfb33),
+        "_key_6e0": (3, 0x6e0),
+        "_data_bfb53": (3, 0xbfb53),
+        "_key_740": (3, 0x740),
+        "_data_c00a0": (3, 0xc00a0),
+        "_key_74c": (3, 0x74c),
+        "_data_c00a4": (3, 0xc00a4),
+        "_key_758": (3, 0x758),
+        "_data_c0058": (3, 0xc0058),
+        "_key_770": (3, 0x770),
+        "_data_c005c": (3, 0xc005c),
+        "_key_77c": (3, 0x77c),
+        "_data_c0060": (3, 0xc0060),
+        "_key_764": (3, 0x764),
+        "_data_c0054": (3, 0xc0054),
+        "_key_818": (3, 0x818),
+        "_data_c007c": (3, 0xc007c),
+        "_key_6d4": (3, 0x6d4),
+        "_data_bfb4f": (3, 0xbfb4f),
+        "_key_6c8": (3, 0x6c8),
+        "_data_bffb3": (3, 0xbffb3),
+        "_key_6e4": (3, 0x6e4),
+        "_data_bfb37": (3, 0xbfb37),
+        "_key_6f8": (3, 0x6f8),
+        "_data_bfb3b": (3, 0xbfb3b),
+        "_key_700": (3, 0x700),
+        "_data_bfb57": (3, 0xbfb57),
+        "_key_838": (3, 0x838),
+        "_data_bfffb": (3, 0xbfffb),
+    },
     "cache_display": {
         "_cache_entries": (3, 0xCF7E8),
         "_cache_count": (3, 0x9E51),
@@ -4494,6 +4558,7 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "write_setup": ("/of+", "/5r", "/otexan", "/zp1"),
     "cache_display": ("/of+", "/5r", "/otexan"),
     "read_save_names": ("/of+", "/5r", "/otexan"),
     "setup_mouse": ("/of+", "/5r", "/otexan"),
@@ -4550,6 +4615,13 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Reproduce the original masked aim-byte argument and loop initialization.
+    # Every moved external operand, including the relative call, is remapped.
+    "write_setup": (
+        (bytes.fromhex("0f8401030000"), bytes.fromhex("0f8406030000")),
+        (bytes.fromhex("a1feffffffc1f81069c02306000031f66a00bb00000000ba0000000031c96a008a8800000000a10000000031ffe800000000"),
+         bytes.fromhex("8b0dfeffffffc1f91069c9230600006a006a008a8900000000bb00000000ba00000000a10000000081e1ff000000e80000000031f631ff"), {1: 2, 19: 26, 24: 31, 34: 21, 39: 36, 46: 47}),
+    ),
     # Restore the original draw-call argument scheduling and move the text
     # pointer's relocation with its PUSH. The resulting flag state also
     # matches the original XOR immediately before the call.
