@@ -1216,3 +1216,46 @@ gameplay smoke was skipped. Cumulative measured-rate projection from the
 actual 09:54:53 UTC baseline gives approximately 71 hours remaining
 if maintained through harder routines and pinned objects. The full goal
 remains active. Probe evidence: work/main-probe/.
+
+## 2026-12-01T16:01:05.960571+00:00 playback and prediction reconciliation
+
+Restored playback (1,174 bytes), move_loop (196) and
+correct_predicted_movement (453) in C from the NBlood game8.c template.
+All 125 LE sites match directly without byte patches. Two padding spans
+retain five alignment bytes. The remaining 4,528-byte predictor is now its
+own predict_movement assembly span at 0x184a0 and remains restoration work;
+its source and fixup inventory are preserved.
+
+Playback preserves Deer's recheck/menu flow, recorded-input FIFO transfer,
+frame interpolation, typing controls, camera timing, screenshot and status
+handling. Reset the demo flag inside the recheck block after pub/pus setup.
+Resetting it only once before the label lets loop optimization remove the
+recorded-input paths, yielding 578 bytes. Volatile/opaque flag workarounds and
+alternate optimization sets were rejected. The original constant reset
+location and maximum optimization retain the observed branches.
+
+The byte-copy pragma uses the legacy integer interface and modify [ebx],
+which conservatively includes EAX in the call interface. A void interface
+that preserves EAX changes FIFO loop allocation. An empty EDI identity on
+the FIFO row index restores the original address calculation; it emits no
+instructions. The 61-byte copy kernel remains explicit inline assembly and
+is checked and counted separately. No new guards or opaque flag helpers are
+retained. Compiler gain is 1,762 bytes.
+
+Movement dispatch preserves multiplayer prediction catch-up, packet polling,
+jitter buffering and readiness checks. Reconciliation compares the five
+saved state arrays, restores position/velocity/view/jump/landing state from
+the measured 1,571-byte player record, then replays pending inputs. Both
+bodies match ordinary C directly.
+
+The full windowless DOSBox Staging build verifies the original 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped. Compiler lower bound is now
+42,632 of 516,076 code-bearing bytes. Whole-scope assembly upper bound,
+including inline, guards and unattributed pinned objects, is
+91.739201%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+gives approximately 71 hours remaining if maintained through harder
+routines and pinned objects. The full goal remains active. Probe evidence:
+work/playback-probe/.

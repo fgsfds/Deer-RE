@@ -703,3 +703,30 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   1,781 instruction bytes, 140 LE sites, eleven retained padding bytes.
   BIOS INT 10h contributes two inline bytes; compiler gain 1,779. The strlen
   intrinsic is compiler-generated C. Evidence: work/main-probe/.
+
+## 2026-12-01 playback and movement reconciliation
+
+- NBlood game8.c supplies playback, moveloop and fakedomovethingscorrect.
+  Watcom 10.5 /of+ /5r /otexan /zp1 matches the latter two bodies immediately:
+  196/453 bytes, 18/35 LE sites. Use 1,571-byte player records and the
+  observed position/view/jump/landing fields; FIFO inputs have ten bytes.
+- Playback with foundemo=0 before RECHECK gives 578 versus 1,174 bytes:
+  loop optimization eliminates demo branches. /ot gives 1,205; /od gives
+  1,316; enabling /ol restores the shorter result. Other individual options,
+  int/long declarations, explicit copy sizes and nominal pointer types do
+  not recover the original. Volatile or opaque flag variants retain code
+  but alter header scheduling and register allocation; none is retained.
+- Move foundemo=0 inside RECHECK, after pub/pus initialization. Use the
+  original copybufbyte instructions and legacy integer return interface,
+  modify [ebx]. This includes EAX conservatively; a void/EAX-preserving
+  interface changes source-pointer and loop-counter allocation. The result
+  is 1,175 bytes with the FIFO-row address expression remaining different.
+- An empty EDI identity on move_fifo_end[j]&255 restores all 1,174 bytes and
+  72 LE sites. Constraining the complete destination pointer is worse;
+  constraining the loop counter gives 1,169. Retain only the row constraint,
+  which emits no instructions. No byte patches or flag helpers are needed.
+- Complete production SHA/fixup gate and 20 regressions pass. Three routines,
+  1,823 instruction bytes, 125 LE sites; 61 inline copy bytes leave 1,762
+  compiler bytes. Five original padding bytes remain explicit. The 4,528-byte
+  predictor stays in its own assembly span, with the original inventory.
+  Evidence: work/playback-probe/.
