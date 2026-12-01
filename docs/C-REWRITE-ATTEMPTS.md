@@ -1485,3 +1485,70 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   Evidence: work/runtime-execute-probe/execute_scripts.c/.pkl, bindings.pkl,
   original.lst, acceptance.log and attribution.json. Next: the complete
   runtime opcode interpreter, whose conditional helper is inlined.
+
+## 2026-12-01T21:42:33.829310+00:00 complete runtime interpreter candidate
+
+- Production remains the verified assembly at 0x1e11c/23,056 bytes: 716
+  bytes of dispatch data, 22,338 instructions and two alignment bytes;
+  1,592 LE sites. The actor execution wrapper is already C in 49302ba.
+  This checkpoint records compiler evidence, not additional C coverage.
+- Prepared all 131 runtime handler groups from pinned NBlood gamedef2.c,
+  revision 4109fb04260eaaddf9ccfcd5ef42bcd355b5f353, selecting RRRA.
+  Match Deer-specific hit detection, pause, movement and sound callbacks;
+  replace opcodes 111/116/123/124/132; retain no-op 13, the two separate
+  pointer increments in 88 and the common 5120 spawn in 136. Keep the
+  individual 136 case bodies so Watcom retains the four-entry C table.
+- The reference player structure ends at 0x60f. Deer appends 20 bytes,
+  producing the measured 0x623 stride, including a long at 0x60f tested
+  by opcode 51. Earlier player fields match: posx 0x214, i 0x2f8,
+  actorsqu 0x30e and actors_killed 0x57d. Opcode 51 uses hunt callbacks
+  for the original touching, footsteps and firing tests. Opcode 5 uses
+  a facing dot product and two random-height cansee arguments, with no
+  Redneck furthest-point fallback. Sector tests 43/44 use hitag 2003;
+  64 uses hitag 2000. Remove PIG from the falling actor OR and CHEERBOAT
+  from its water-height switch. Retain Deer's debug location 0x555.
+- Bindings follow original fixups and per-handler call sequences. Inspect
+  actual callee saves: spawn, hitasprite and the three lotsof helpers
+  preserve EBX/ECX and modify EAX/EDX; guts and EGS modify all four.
+  getincangle and changespritesect modify EAX/EDX; updatesector modifies
+  EAX/EBX/EDX. Hunt sound wrapper modifies EAX/EDX. Keep the cdecl printf
+  EAX-only contract. The obsolete Build header function examples occur
+  inside comments; do not treat them as actual prototypes. Default
+  integer argument promotions for changespritesect and neartag remove
+  unwanted narrowing and the final char-argument materialization.
+- Watcom 10.5 /of+ /5r /otexan /zp1: runtime_parser_hitag.c emits 23,114
+  CODE bytes, including a separate 56-byte parseifelse function followed
+  by the 716-byte C dispatch prefix. Removing only that unused preceding
+  helper leaves 23,058 bytes versus the original 23,054 body/tables,
+  four bytes larger. It has 1,591 non-relative body operands versus 1,592
+  original LE sites. Function entry is at emitted offset 772; intended
+  registered entry remains 0x1e3e8 after removing the helper. All opcode
+  group call counts and targets match, but byte/fixup acceptance is not
+  established. Thirty groups still differ in instructions/frame placement.
+- Per-handler operand counters identify removed original g_sp/g_t/insptr
+  loads and extra generated loads in other branches. The existing guard
+  mapper can remove identical duplicate OMF operands but cannot create a
+  second relocation from a retained load. Do not balance a missing operand
+  against an unrelated handler and thereby enlarge a guard across handlers.
+  The next useful hypothesis is explicit, guarded OMF operand duplication
+  for compiler common-subexpression elimination, with complete identity,
+  encoded addend, output-site and negative-input checks. Retain assembly
+  until complete bytes and original LE identities both qualify.
+- Bounded probes: a dot-product accumulator worsens allocation; static
+  globals plus the real execute writer produce the same parser bytes as
+  extern declarations. Pointer volatile casts can disable conditional
+  helper inlining globally when insptr's address escapes; /oe=100 does not
+  recover it. Isolating volatile g_t leaves inlining but emits seven extra
+  g_t operands and misses two insptr operands. Empty register identities
+  do not recover the required operand set. Explicit aliases of pointer
+  storage recover some loads but move deficits among unrelated handlers;
+  prefer the unhinted source baseline over further allocation guessing.
+- Scratch evidence: work/runtime-execute-probe/runtime_parser_hitag.c/.pkl,
+  runtime_parser_hitag.diff, runtime-handlers.json, parser-binding-proposals.pkl,
+  operand_counts.py and parser-*.log. Compiler processes exited; no gameplay
+  smoke ran. The accepted production image and coverage remain unchanged:
+  88,212 compiler-origin bytes out of 515,040; assembly upper bound including
+  inline and pinned objects 82.872787%.
+  Cumulative measured-rate ETA at this actual checkpoint is approximately
+  58 hours, from the 09:54:53 UTC / 1,993-byte baseline. Previous
+  completed checkpoint was 21:11:55.105855 UTC / 88,212 bytes, about 56 hours.
