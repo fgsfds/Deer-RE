@@ -143,6 +143,21 @@ def report(executable):
                 raise ValueError(f"Hunt proximity inline attribution no longer matches {name}")
             inline_bytes = 6 * count
             instruction_body = False
+        if name == "initialize_hunt_sprites" and instruction_body:
+            expected_bodies = ["test eax,eax", "jns abs_done", "neg eax", "abs_done:",
+                               "imul edx", "shrd eax,edx,7"]
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            start = image.file_offset(address)
+            sequences = ((bytes.fromhex("85c07902f7d8"), 1),
+                         (bytes.fromhex("f7ea0facd007"), 4))
+            if (bodies != expected_bodies
+                    or len(re.findall(r"\bhunt_abs\s*\(", text)) != 2
+                    or len(re.findall(r"\btile_scale7\s*\(", text)) != 5
+                    or any(blob[start:start + size].count(sequence) != count
+                           for sequence, count in sequences)):
+                raise ValueError("Hunt initialization inline attribution no longer matches")
+            inline_bytes = 30
+            instruction_body = False
         if name in ("write_text_screen", "shutdown", "main") and instruction_body:
             if name == "write_text_screen":
                 expected_bodies = ["rep stosw"]

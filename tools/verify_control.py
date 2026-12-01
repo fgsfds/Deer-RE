@@ -6000,6 +6000,53 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'initialize_hunt_sprites': {
+        '_text0': (3, 17008),
+        'print_notice_': (1, 267020),
+        '_text1': (3, 17012),
+        '_level': (3, 786411),
+        'print_notice_pair_': (1, 267088),
+        'setup_59c20_': (1, 302112),
+        'setup_54a2c_': (1, 281132),
+        '_sprites': (3, 1643368),
+        '_numsectors': (3, 2195406),
+        '_sectors': (3, 2138216),
+        '_text2': (3, 17020),
+        '_text3': (3, 17056),
+        '_text4': (3, 17084),
+        '_text5': (3, 17112),
+        '_text6': (3, 17140),
+        'delete_sprite_': (1, 200397),
+        'is_blocking_sprite_': (1, 267656),
+        'limit_sprite_count_': (1, 272880),
+        'change_sprite_stat_': (1, 267152),
+        'random_percent_byte_': (1, 273080),
+        '_tile_width': (3, 1560296),
+        'game_random_': (1, 266208),
+        '_text7': (3, 17168),
+        '_numwalls': (3, 2195404),
+        '_text8': (3, 17184),
+        '_text9': (3, 17196),
+        '_walls': (3, 1828200),
+        '_tile_memory': (3, 1482344),
+        '_tile_height': (3, 1578728),
+        '_text10': (3, 17212),
+        '_text11': (3, 17224),
+        'setup_55f8c_': (1, 286604),
+        'setup_566f0_': (1, 288496),
+        'setup_558f4_': (1, 284916),
+        'setup_56ab8_': (1, 289464),
+        'setup_573c0_': (1, 291776),
+        'setup_59314_': (1, 299796),
+        'configure_hunt_level_': (1, 272316),
+        'setup_55184_': (1, 283012),
+        'setup_57b24_': (1, 293668),
+        'setup_58388_': (1, 295816),
+        'setup_59b50_': (1, 301904),
+        'setup_level_': (1, 302976),
+        'setup_299c0_': (1, 104896),
+    },
+
     'hunt_key_input': {
         'get_control_input_': (1, 316404),
         '_keys': (3, 2223056),
@@ -8868,6 +8915,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "initialize_hunt_sprites": ("/of+", "/5r", "/otexan", "/zp1"),
+
     'hunt_key_input': ("/of+", "/5r", "/otexan", "/zp1"),
 
     'configure_hunt_level': ("/of+", "/5r", "/otexan", "/zp1"),
@@ -9198,6 +9247,34 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Hunting initializer: independent scheduling, pooled constants, and product registers.
+    "initialize_hunt_sprites": (
+        (bytes.fromhex("6689930c00000030e4668bb31800000088a311000000"),
+         bytes.fromhex("30e46689930c00000088a311000000668bb318000000"), {3: 5, 12: 18, 18: 11}),
+        (bytes.fromhex("31f289c8"),
+         bytes.fromhex("89c831d2")),
+        (bytes.fromhex("bf01010000"),
+         bytes.fromhex("bf01000000")),
+        (bytes.fromhex("756f89fa0fbfc16689930c000000ba01000000"),
+         bytes.fromhex("756fba010100000fbfc16689930c00000089fa"), {10: 13}),
+        (bytes.fromhex("040a8883150000008b830c000000c1f810668b1445000000008a83140000000fbfd2"),
+         bytes.fromhex("040a8883150000008b830c000000c1f810668b1445000000000fbfd28a8314000000"), {4: 4, 10: 10, 21: 21, 27: 30}),
+        (bytes.fromhex("89fa0fbfc16689930c000000ba01000000e800000000b807000000"),
+         bytes.fromhex("ba010100000fbfc16689930c00000089fae800000000b807000000"), {8: 11, 18: 18}),
+        (bytes.fromhex("040e8a93140000008883150000008855e88b830c000000c1f810668b044500000000"),
+         bytes.fromhex("040e8883150000008b830c000000c1f8108a9314000000668b0445000000008855e8"), {4: 19, 10: 4, 19: 10, 30: 27}),
+        (bytes.fromhex("756989fa0fbfc16689930c000000ba01000000"),
+         bytes.fromhex("7569ba010100000fbfc16689930c00000089fa"), {10: 13}),
+        (bytes.fromhex("04088883150000008b830c000000c1f810668b1445000000008a83140000000fbfd2"),
+         bytes.fromhex("04088883150000008b830c000000c1f810668b1445000000000fbfd28a8314000000"), {4: 4, 10: 10, 21: 21, 27: 30}),
+        (bytes.fromhex("6681bb0e000000021a756c89fa0fbfc16689930c000000ba01000000"),
+         bytes.fromhex("6681bb0e000000021a756cba010100000fbfc16689930c00000089fa"), {3: 3, 19: 22}),
+        (bytes.fromhex("04088a93140000008883150000008855e88b830c000000c1f810668b044500000000"),
+         bytes.fromhex("04088883150000008b830c000000c1f8108a9314000000668b0445000000008855e8"), {4: 19, 10: 4, 19: 10, 30: 27}),
+        (bytes.fromhex("c1fe108b7de00faffe4101fa"),
+         bytes.fromhex("8b7de0c1fe100faff74101f2")),
+    ),
+
     # Player footsteps: independent next-index/context setup, with moved operands.
     "player_step_sound": ((bytes.fromhex("c1f81081c3000000008945ecba00000000"),
                            bytes.fromhex("ba00000000c1f81081c3000000008945ec"), {5: 10, 13: 1}),),

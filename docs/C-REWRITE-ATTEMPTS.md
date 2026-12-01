@@ -1079,3 +1079,42 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   726 instruction bytes, 60 dispatch data bytes, 70 LE sites, no guards or
   inline instructions. Only sprite initialization remains from this unit.
   Evidence: work/hunt-audio-probe/qualified-input.pkl and input-attribution.json.
+
+## 2026-12-01 hunting sprite initializer qualification
+
+- Watcom 10.5 /of+ /5r /otexan /zp1. Preserving the deletion zero value
+  across delete_sprite, volatile footstep-flag stores, and the original
+  volatile tile-width stack slot resolve the initial length mismatch.
+  DX/CX/SI/DI identities retain tile-accounting lifetimes. The qualified
+  cstat_dx identity conservatively declares its EDX output modified.
+- The second-pass actor-status invariant forced at every loop head grows
+  to 1,488 bytes; pre-loop status constraints give 1,463, while forcing the
+  100-percent argument into ESI gives 1,463/1,471. Direct status constants
+  recover exactly 1,450. Removing nomemory on the empty identities does
+  not improve scheduling. Wrapping the tile product in an SI identity
+  fixes that product but worsens global constant allocation; not retained.
+- Retain twelve narrow unique guards (272 bytes total): first-pass
+  independent zero stores/sector load; deletion-zero setup; the second-pass
+  EDI constant (257 versus 1) and its four complete CSTAT/status uses; two
+  width/repeat extension orders; two byte-temporary/pic-index preparations;
+  and tile-product register/order. Changing the EDI pool and all its uses
+  together preserves semantics. Each guard spans 4..34 bytes; additional
+  context only distinguishes repeated compiler patterns.
+- Zeroing EDX after the sector log is valid because that wrapper preserves
+  EDX and the argument equals ESI. Initial stores target distinct sprite
+  fields; tile repeat/index loads and stores target distinct fields or a
+  stack temporary. Width/repeat normalization instructions are independent.
+  The tile multiplication uses the same low 32 bits with swapped operands;
+  its final accumulator receives the correspondingly renamed register.
+- All moved data operands have explicit OMF offset maps, including
+  unchanged operand offsets inside a guard. The full linker verifies all
+  87 LE site/class/target identities. No guard overlaps any inline kernel.
+- Inline attribution checks both quoted bodies, helper-call counts, and
+  one/four exact machine-code occurrences. Negative scratch probes reject
+  altered absolute/scale kernels and an extra scale call. Count 30 bytes
+  inline, 272 guarded, and 1,148 compiler-origin bytes.
+- Full image size/SHA/LE gate and 20 regressions pass. All 26 hunting
+  bodies are now in C; separate 53-byte layout spans remain assembly.
+  Evidence: work/hunt-audio-probe/qualified-initialize.pkl,
+  init_cstat_clobber.c, check-initialize-attribution.py and
+  initialize-attribution.json.

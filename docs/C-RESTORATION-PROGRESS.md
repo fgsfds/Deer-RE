@@ -1648,3 +1648,39 @@ gives approximately 68 hours remaining if maintained through harder
 routines and pinned objects. Previous checkpoint: 60,265 compiler bytes at
 18:35:38 UTC, approximately 68 hours. The full goal remains active.
 Evidence: work/hunt-audio-probe/qualified-input.pkl and input-attribution.json.
+
+## 2026-12-01T19:04:39.212357+00:00 hunting sprite initialization
+
+Restored initialize_hunt_sprites at 0x52ba8: all 1,450 instruction bytes
+and 87 LE sites qualify. The complete flow covers sprite validation and
+classification, deletion diagnostics, population limits, independent animal
+status/scale checks, floating props, wall flags, loaded tile accounting,
+and ordered setup calls. Existing Build layouts and the earlier NBlood
+reference restorations provide shared types; this hunting body follows
+Deer's original instructions rather than a transplanted Rampage routine.
+
+All 26 bodies from the former hunt_audio unit are now C. Its 53 layout
+bytes remain in separate assembly spans. The initializer retains 30 inline
+bytes (one absolute-value and four signed multiply/shift kernels), with
+accurate EAX/EDX contracts. Twelve individually unique guards retain
+register and scheduling choices; all 272 replacement bytes are counted
+conservatively as assembly. Their moved data operands have explicit OMF
+maps, and complete relocation identities still pass the production linker.
+This body adds 1,148 compiler-origin bytes, not the entire 1,450 bytes.
+
+The full windowless DOSBox Staging acceptance build verifies all 833,363
+bytes, SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and all loader fixups. All 20 regressions pass. Negative attribution probes
+reject either changed math kernel or an extra kernel invocation. The
+compiler exited; gameplay smoke was skipped.
+
+Compiler lower bound is 62,139 of 515,868
+code-bearing bytes, excluding 281 declared C data bytes. Whole-scope
+assembly upper bound, including inline, guards and unattributed pinned
+objects, is 87.954477%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+is approximately 69 hours remaining if sustained through harder routines
+and pinned objects. Previous checkpoint: 60,991 compiler bytes at
+18:47:27 UTC, approximately 68 hours. The full goal remains active.
+Evidence: work/hunt-audio-probe/qualified-initialize.pkl and
+initialize-attribution.json.
