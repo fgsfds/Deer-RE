@@ -1429,3 +1429,35 @@ gives approximately 67 hours remaining if maintained through harder
 routines and pinned objects. Previous checkpoint: 52,696 compiler bytes at
 17:03:27 UTC, approximately 65 hours. The full goal remains active.
 Probe evidence: work/actor-move-probe/.
+
+## 2026-12-01T17:44:02.829205+00:00 diagnostics and collision helpers
+
+Restored 21 routines from game_diagnostics in ordinary C: the player debug
+display, log and notice wrappers, sprite-stat wrapper, sprite/player/wall/
+sector validation, abort wrapper, tree and blocking-sprite classification,
+the empty trace-line hook, sprite clearing, and wall/sector checks. Their
+1,775 instruction bytes and 97 LE sites match. The original clear loop
+preserves sectnum/statnum; an accurate zero-byte register identity retains
+the runtime end-pointer calculation without adding inline instructions.
+
+Twenty bodies match directly. The display uses one unique 31-byte guard
+for the third row's independent argument-register load order. Only 12 bytes
+are reordered; identifying context and its three unchanged OMF operands
+are included and conservatively counted in full. Compiler gain is 1,744
+bytes, with no additional inline instructions. The three unresolved bodies
+(wall_normal, random_spot, find_new_spot; 620 bytes) and 57 padding bytes
+remain explicit assembly spans. The original unit was 2,452 bytes.
+
+The complete windowless DOSBox Staging build verifies the original 833,363
+bytes, SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped. Compiler lower bound is now
+54,971 of 516,076 code-bearing bytes. Whole-scope assembly upper bound,
+including inline, guards and unattributed pinned objects, is
+89.348274%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+gives approximately 68 hours remaining if maintained through harder
+routines and pinned objects. Previous checkpoint: 53,227 compiler bytes at
+17:18:48 UTC, approximately 67 hours. The full goal remains active.
+Probe evidence: work/diagnostics-probe/attribution.json and the candidate
+sources/OMF snapshots in that directory.

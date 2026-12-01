@@ -876,3 +876,33 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   classification in EDI gives 3,227 but changes other allocations. These
   sources remain under work/ and are not accepted; retain the original
   3,240-byte move_actor assembly body for the next pass.
+
+## 2026-12-01 diagnostics and collision helpers
+
+- Watcom 10.5 /of+ /5r /otexan /zp1. Twenty direct C matches and the
+  player display qualify: 21 bodies, 1,775 bytes. The display differs only
+  in the third row's independent argument loads. A unique 31-byte guard
+  reorders 12 bytes and retains three fixed data operands with identity
+  OMF maps. Repeated unanchored 12-byte patterns are deliberately rejected.
+- clear_sprites originally gives 109 bytes with a for loop or 100 with a
+  do loop, versus 105. An accurate zero-byte EAX identity on the initial
+  base retains the runtime end pointer and all 105 bytes. Explicit stores
+  preserve sectnum/statnum. No added inline instructions.
+- wall_normal remains 87 versus 85; snapshotting coordinates gives 79.
+  Original ESI holds the next wall's X coordinate while ECX holds current
+  X. random_spot gives 184, or 178 with an int RNG result, versus 182;
+  splitting offset subtraction does not recover the original ESI/EDI
+  allocation or LEA-before-IMUL. find_new_spot gives 351 versus 353, with
+  the index in ECX rather than EDI. Do not repair the original pointer
+  comparisons or sector-as-Z call while matching these routines.
+- Main movement follow-up: reusing long collision state gives 3,227,
+  chained assignment 3,264 and a short cast 3,267 versus 3,240. All 24
+  short-local declaration permutations remain 3,272. Volatile coordinate/
+  friction variants and register constraints disturb other allocations.
+  ABI audit confirms collision/trace helpers preserve their advertised
+  registers. badguy returns AX only; upper EAX can retain pointer bits, so
+  a full-register boolean identity would be incorrect. No such contract
+  or movement probe is accepted. Evidence: work/actor-move-probe/.
+- Full image SHA/LE gate and 20 regressions pass for the integrated helpers.
+  Remaining diagnostic bodies and padding are split and independently
+  registered. No gameplay smoke. Evidence: work/diagnostics-probe/.
