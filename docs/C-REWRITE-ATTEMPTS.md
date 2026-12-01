@@ -288,3 +288,27 @@ A future retry should reproduce the saved 32-bit pitch-start value before
 the absolute difference and division without perturbing the loop-index slot.
 The actual unsigned-long callback signature must remain. Full evidence is
 under work/play-sound-probe/; the complete production executable qualifies.
+
+## Positional playback at 0x2b7a4 — resolved with guarded frame/owner changes
+
+The first complete C draft emitted 1,677 bytes against 1,662 instruction bytes
+with /4r /s /or /of+ /5r /otexan /zp1 /bt=dos. The first frame mismatch was at
+offset 0x7: 0x2c allocated versus 0x34 expected. Main mismatches were pitch
+input/register allocation, packed local slots, and redundant owner-count loads.
+Empty input-register identities, volatile pitch storage and cached owner
+pointers were measured. Ordinary C variants required broader replacements.
+
+The upstream klabs helper with an explicit EAX-only clobber produces the
+correct frame size and a 1,670-byte body. Omitting that clobber adds GS saves.
+A static C helper emits a separate 16-byte function; __inline and _inline are
+rejected by the pinned compiler. The accepted body retains 16 helper bytes
+including divscale14, and uses 163 guarded replacement bytes. Sixteen patches
+preserve 79 LE fixups. The eight-byte owner contraction explicitly maps four
+operands and removes one proven-identical duplicate count read.
+
+A future retry should reproduce the EDX pitch-array index with AX start/DX
+end loading, and the single owner-count read, while retaining the accepted
+local lifetimes. Preserve cx reuse for pitch range before visibility and
+angle calculations; correcting that apparent bug would change Deer behavior.
+Full disassembly, ABI probes and patch qualification are under ignored
+work/xyz-sound-probe/. The complete production image qualifies.

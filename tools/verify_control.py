@@ -2471,7 +2471,7 @@ CODE = (
                                   for site, obj, target in (
         (0x2b793, 3, 0x330c),
     )}),
-    ("xyz_sound", 0x2B7A4, 1664, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+    ("xyz_sound", 0x2B7A4, 1662, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                   for site, obj, target in (
         (0x2b7c5, 3, 0x3320), (0x2b7e4, 3, 0xc00b8), (0x2b7f2, 3, 0xbcd5c),
         (0x2b7fb, 3, 0xbfb53), (0x2b808, 3, 0xc0058), (0x2b820, 3, 0xbd9d1),
@@ -2501,6 +2501,7 @@ CODE = (
         (0x2bdee, 3, 0x7f3a2), (0x2bdf4, 3, 0xbd9d1), (0x2be0d, 3, 0xbd9cc),
         (0x2be13, 3, 0xbd9cc),
     )}),
+    ("xyz_sound_padding", 0x2BE22, 2, {}),
     ("sound_notice_stub", 0x2BE24, 23, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                   for site, obj, target in (
         (0x2be2c, 3, 0x3348),
@@ -4142,6 +4143,41 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "xyz_sound": {
+        "_invalid_sprite_message": (3, 0x3320),
+        "print_notice_": (1, 0x4130C),
+        "_fx_device": (3, 0xC00B8),
+        "_sound_flags": (3, 0xBCD5C),
+        "_lockout": (3, 0xBFB53),
+        "_sound_enabled": (3, 0xC0058),
+        "_sounds": (3, 0xBD9C8),
+        "_sound_priority": (3, 0xBCF50),
+        "voice_available_": (1, 0x4F1DC),
+        "_local_player": (3, 0xCF65E),
+        "_players": (3, 0x8BE10),
+        "_voice_enabled": (3, 0xC005C),
+        "_multiplayer_mode": (3, 0xBFFE3),
+        "_sprites": (3, 0x191368),
+        "_screen_peek": (3, 0xBF562),
+        "_cooperative": (3, 0xBFB4B),
+        "distance_3d_": (1, 0x508FC),
+        "_sectors": (3, 0x20A06C),
+        "_pitch_starts": (3, 0x1EF68),
+        "_pitch_ends": (3, 0x1EB80),
+        "random_number_": (1, 0x511EF),
+        "_sound_distance": (3, 0x1FB20),
+        "can_see_": (1, 0x31280),
+        "_owners": (3, 0x7F3A0),
+        "is_enemy_": (1, 0x4814),
+        "stop_sound_": (1, 0x1C0FC),
+        "get_angle_": (1, 0x2B4FC),
+        "load_sound_": (1, 0x1B6C0),
+        "_sound_sizes": (3, 0x1F350),
+        "play_looped_voc_": (1, 0x4F278),
+        "play_looped_wav_": (1, 0x4F2EC),
+        "play_voc_3d_": (1, 0x4F32C),
+        "play_wav_3d_": (1, 0x4F35C),
+    },
     "music_notice_stub": {
         "_message": (3, 0x330C),
         "print_sound_notice_": (1, 0x41350),
@@ -4907,6 +4943,7 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "xyz_sound": ("/of+", "/5r", "/otexan", "/zp1"),
     "music_notice_stub": ("/of+", "/5r", "/otexan", "/zp1"),
     "sound_notice_stub": ("/of+", "/5r", "/otexan", "/zp1"),
     "play_sound": ("/of+", "/5r", "/otexan", "/zp1"),
@@ -4984,6 +5021,42 @@ C_COMPILE_OPTIONS = {
     "code_5e9ab": ("/of+", "/os"),
 }
 C_CODE_PATCHES = {
+    # Preserve positional pitch input order, owner insertion and local slots.
+    # One redundant count reference must match a retained relocation exactly.
+    "xyz_sound": (
+        (bytes.fromhex("668955f0"),
+         bytes.fromhex("668955ec")),
+        (bytes.fromhex("e949060000"),
+         bytes.fromhex("e941060000")),
+        (bytes.fromhex("7e498b55ee"),
+         bytes.fromhex("7e498b55ea")),
+        (bytes.fromhex("668955f4"),
+         bytes.fromhex("668955f0")),
+        (bytes.fromhex("8b4df0"),
+         bytes.fromhex("8b4dec")),
+        (bytes.fromhex("756c8b5dee"),
+         bytes.fromhex("756c8b5dea")),
+        (bytes.fromhex("0fbfc7668b144500000000668b044500000000668945ec8b45eac1f8100fbfca"),
+         bytes.fromhex("0fbfd7668b045500000000668945f4668b1455000000008b4df20fbfc2c1f910"), {7: 7, 15: 19}),
+        (bytes.fromhex("663b55ec7d10"),
+         bytes.fromhex("663b55f47e10")),
+        (bytes.fromhex("746b8b55ee"),
+         bytes.fromhex("746b8b55ea")),
+        (bytes.fromhex("81ea001800008b4df2"),
+         bytes.fromhex("81ea001800008b4dee")),
+        (bytes.fromhex("7e2d8b55ee"),
+         bytes.fromhex("7e2d8b55ea")),
+        (bytes.fromhex("8b5dee"),
+         bytes.fromhex("8b5dea")),
+        (bytes.fromhex("663b45f0"),
+         bytes.fromhex("663b45ec")),
+        (bytes.fromhex("8b55ee"),
+         bytes.fromhex("8b55ea")),
+        (bytes.fromhex("7e4e"),
+         bytes.fromhex("7e46")),
+        (bytes.fromhex("0fbfdf8d049d0000000029d8c1e0028d14038bb2090000008d04b50000000029f08d34008d049d000000008bba0900000029d8478b5df0898cc60200000089ba0900000066899cc600000000"),
+         bytes.fromhex("0fbff78d04b50000000029f0c1e0028d14068b9a090000008d3c9d000000008d04b50000000029df29f001ff8b5dec66899cc700000000898cc702000000ff8209000000"), {20: 20, 58: 58, 72: 51, 64: 64}, {45: 20}),
+    ),
     # Match the non-positional pitch block, frame and saved loop-index slot.
     # Seven early branches cross the eight-byte pitch-block contraction.
     "play_sound": (
@@ -6734,25 +6807,46 @@ def split_c_padding(name, code, omf_fixups, sections, publics):
 
 
 def apply_c_code_patches(name, code, omf_fixups):
-    """Adjust compiler-equivalent instruction choices to the original encoding."""
+    """Adjust compiler-equivalent instruction choices to the original encoding.
+
+    A fourth patch item maps removed duplicate operands to retained old operands.
+    Their complete OMF identities and encoded addends must match exactly.
+    """
     code = bytes(code)
     for patch in C_CODE_PATCHES.get(name, ()):
         old, new = patch[:2]
         relocation_offsets = dict(patch[2]) if len(patch) > 2 else {}
+        duplicates = dict(patch[3]) if len(patch) > 3 else {}
+        if (duplicates.keys() & relocation_offsets.keys()
+                or any(anchor not in relocation_offsets for anchor in duplicates.values())):
+            raise ValueError(f"Invalid duplicate C relocation map in {name}")
         offset = code.find(old)
         if offset < 0 or code.find(old, offset + 1) >= 0:
             raise ValueError(f"Expected one C code patch site in {name}")
         end = offset + len(old)
         delta = len(new) - len(old)
         adjusted = []
+        seen_duplicates = set()
         for fix in omf_fixups:
             if offset < fix.offset < end:
                 relative = fix.offset - offset
+                if relative in duplicates:
+                    anchor_offset = offset + duplicates[relative]
+                    anchors = [other for other in omf_fixups if other.offset == anchor_offset]
+                    if (len(anchors) != 1
+                            or replace(fix, offset=anchor_offset) != anchors[0]
+                            or code[fix.offset:fix.offset + fix.width]
+                               != code[anchor_offset:anchor_offset + fix.width]):
+                        raise ValueError(f"Duplicate C relocation identity differs in {name}")
+                    seen_duplicates.add(relative)
+                    continue
                 if relative not in relocation_offsets:
                     raise ValueError(f"C code patch overlaps relocation in {name}")
                 adjusted.append(replace(fix, offset=offset + relocation_offsets[relative]))
             else:
                 adjusted.append(replace(fix, offset=fix.offset + delta if fix.offset >= end else fix.offset))
+        if seen_duplicates != duplicates.keys():
+            raise ValueError(f"Missing duplicate C relocation in {name}")
         omf_fixups = adjusted
         code = code[:offset] + new + code[end:]
     return code, omf_fixups

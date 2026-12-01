@@ -578,3 +578,42 @@ Assembly upper bound, including inline, patches and unattributed objects, is
 97.962039%. Cumulative rate extrapolation from the
 09:54:53 UTC baseline projects approximately 134 hours remaining, assuming
 the observed rate continues through harder code and pinned objects.
+
+## 2026-12-01T12:26:55.222636+00:00 positional playback
+
+Restored the complete 1,662-byte positional playback routine from the
+NBlood/Redneck-Rampage-RE SOUNDS.C reference, retaining Deer-specific sprite
+validation, mode guards, water pitch behavior and distance limits. Voice
+limits, visibility attenuation, environmental scaling, competing voice
+stopping, lazy loading, VOC/WAV paths and owner insertion are preserved.
+The original reuses cx for pitch range before visibility/angle calls; that
+observable behavior is kept. All 79 LE fixups match, and the final two-byte
+alignment remains assembly.
+
+The chosen /of+ /5r /otexan /zp1 body emits 1,670 bytes. Sixteen guarded patches
+cover pitch input order, local slots, two crossing branches and owner
+insertion. The owner block contracts by eight bytes and drops one redundant
+count read. Its removed operand must have the exact OMF target, frame, kind,
+width, relative mode, displacement and encoded addend of a retained count
+reference. Missing or non-unique anchors and undeclared changes are rejected.
+Five new tests cover those identities, missing references and the real owner
+patch; all 18 current regressions pass.
+
+The upstream divscale14 and klabs register helpers retain 16 inline bytes.
+Explicit EAX clobbers avoid unwanted GS saves. Ordinary C/identity/qualifier
+variants and a static C absolute-value helper were measured; the latter emits
+a separate 16-byte function, and this compiler rejects __inline/_inline.
+The accepted form minimizes measured authored bytes among these probes.
+Attribution validates both helper bodies, uses and unique byte sequences.
+It assigns 1,483 bytes to the compiler, 163 to guarded replacements and 16
+to inline assembly. Remaining code is not claimed compiler-generated.
+
+The final current-source complete executable passes under windowless DOSBox
+Staging: 833,363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298.
+The checkout's runner exited; gameplay smoke was skipped. Whole-scope compiler
+lower bound is 12,001 of 516,104 bytes. Assembly upper bound,
+including inline, patches and unattributed objects, is
+97.674693%. Cumulative rate extrapolation from the
+09:54:53 UTC baseline projects approximately 128 hours remaining if the
+observed rate continues through harder code and pinned objects.

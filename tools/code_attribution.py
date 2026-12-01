@@ -65,6 +65,20 @@ def report(executable):
                 raise ValueError("Panning inline attribution no longer matches")
             inline_bytes = len(instructions)
             instruction_body = False
+        if name == "xyz_sound" and instruction_body:
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            start = image.file_offset(address)
+            sequences = (bytes.fromhex("89c2c1fa12c1e00ef7fb"),
+                         bytes.fromhex("85c07902f7d8"))
+            if (bodies != ["mov edx,eax", "sar edx,18", "shl eax,14", "idiv ebx",
+                           "test eax,eax", "jns abs_done", "neg eax", "abs_done:"]
+                    or any(len(re.findall(r"\b" + helper + r"\s*\(", text)) != 2
+                           for helper in ("scale_distance", "pitch_absolute"))
+                    or any(blob[start:start + size].count(sequence) != 1
+                           for sequence in sequences)):
+                raise ValueError("Positional sound inline attribution no longer matches")
+            inline_bytes = sum(map(len, sequences))
+            instruction_body = False
         uncertain = code_size - replacement_bytes if instruction_body else 0
         generated = code_size - replacement_bytes - uncertain - inline_bytes
         verified_inline += inline_bytes
