@@ -1,10 +1,8 @@
 bits 32
-org 0x8c1ae
+org 0x8c1b1
 
 ; Explicit encodings preserve operand direction and prefix order.
 
-    xor eax, eax
-    ret
     db 0    ; Alignment
     push ebp
     db 0x8b, 0xec    ; mov ebp, esp

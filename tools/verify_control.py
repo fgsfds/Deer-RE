@@ -3664,7 +3664,8 @@ CODE = (
         (0x8BEF2, 3, 0x9045), (0x8BF03, 3, 0x23F240), (0x8BF0A, 3, 0x23F23C),
         (0x8BF12, 3, 0x23F238), (0x8BF1E, 3, 0xB8F1), (0x8BF2F, 3, 0xB920),
     )}),
-    ("library_shutdown", 0x8C1AE, 1152,
+    ("code_8c1ae", 0x8C1AE, 3, {}),
+    ("library_shutdown", 0x8C1B1, 1149,
         {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                             for site, obj, target in (
         (0x8C1FF, 3, 0xD2D0), (0x8C205, 3, 0xB234), (0x8C20A, 3, 0xD2CC),

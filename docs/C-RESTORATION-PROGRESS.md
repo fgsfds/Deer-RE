@@ -1,0 +1,21 @@
+# C restoration progress
+
+## 2026-12-01 at 09:54:53 UTC
+
+The registered standalone spans total 194,204 bytes. Assembly source spans
+account for 191,482 bytes (98.598%). Mixed C spans using code patches or detected
+inline instruction declarations account for 1,903 bytes (0.980%). C spans
+without those forms account for 819 bytes (0.422%).
+
+The conservative assembly upper bound is 99.578%, counting each mixed span
+entirely toward assembly. This denominator includes padding and embedded data
+in registered spans. Pinned Build and library objects need separate instruction
+attribution before a whole-program assembly percentage can be established.
+
+The runtime zero-return function at 0x8c1ae now uses compiler-generated C for
+all three bytes. Whole executable verification passed with the original
+833,363-byte size and SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298.
+
+This is the first timestamped coverage checkpoint in this chat. A completion
+estimate needs subsequent measured checkpoints using the same denominator.

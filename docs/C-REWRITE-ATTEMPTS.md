@@ -221,3 +221,15 @@ argument load, an immediate width, a branch displacement, a call fixup, or
 stack cleanup. Mark inferences as hypotheses until confirmed by another
 byte comparison. This prevents speculative ABI explanations from being
 mistaken for measured causes.
+
+## Lexer whitespace helper at 0x1a044
+
+A C probe with Watcom 10.5, /4r /s /or /of+ /bt=dos and an
+EAX input / AL result reproduces the newline counter operation and both
+data fixups. The compiler emits 47 bytes against the 52-byte original routine
+before its NOP. It shares the final epilogue, while the original duplicates
+the early-success epilogue. The first mismatch is the short jump displacement
+after the newline path. The initial AL parameter declaration fell back to a
+stack parameter. Use the EAX parameter declaration for further trials.
+Next investigate compiler return-merging options or a control-flow formulation
+that retains both epilogues. The production assembly remains the baseline.
