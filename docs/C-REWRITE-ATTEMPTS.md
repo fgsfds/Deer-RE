@@ -1429,3 +1429,39 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   1,077 compiler-origin bytes, 63 inline bytes and no instruction guards.
   Evidence: work/script-parser-probe/pass_one.pkl, copy_default_scripts.pkl,
   load_scripts.pkl, command-handlers.json and attribution.json.
+
+## 2026-12-01 complete command parser qualification
+
+- Watcom 10.5 /of+ /5r /otexan /zp1. Start from the complete gamedef1.c
+  parsecommand, selecting RRRA's 147-keyword/34-startup-setting branches.
+  Retain Deer's no-op 122. Map all 32 diagnostic formats and debug-line
+  constants in emitted handler order. Use measured arrays: 33-byte metadata
+  names, 128-byte map filenames, 13-byte music names, 14-byte sound names,
+  short pitch/volume fields and byte priority/flag fields.
+- The first full candidate is exactly 8,094 bytes, including the 728-byte
+  switch-table prefix, with 7,080 bytes equal before qualification. Inspect
+  the actual cdecl printf wrapper rather than assuming four call clobbers:
+  0x5ac04 saves EBX/EDX and calls 0x62aa0, whose prologue/epilogue save
+  ECX/ESI/EDI/EBP. EAX-only and conservative EAX/ECX declarations both
+  recover 8,057 matching bytes. Keep the accurate EAX-only contract.
+- All remaining differences are the startup loop's register permutation:
+  original ESI step, EDI cursor/index and CX lower clamp versus generated
+  ECX step, ESI cursor/index and DI lower clamp. Empty CX-bound and ESI-step
+  identities perturb allocation and loop code: 8,086/8,098/8,083 bytes.
+  Preserving their parameter registers gives 8,084/8,099/8,083 and does not
+  improve it. Retain the unhinted complete C body and the measured ABI.
+- Thirty-two unique complete-instruction guards, totaling 195 bytes with
+  maximum nine bytes, preserve that equivalent register permutation.
+  There are no moved operands; every overlapped OMF field is explicitly
+  identity-mapped. All 64 changed/duplicate preimage probes reject. All
+  8,094 bytes and 726 LE sites qualify, including the two compiler tables.
+  Keep the final mov-eax,eax alignment in its own two-byte assembly span.
+- No inline instructions or frame rewrites are used. Independently verify
+  the complete 728-byte dispatch data hash and that every target lies in
+  the parser body before excluding it from instruction attribution.
+  Credit 7,171 compiler-origin bytes and 195 guarded bytes.
+- Full size/SHA/LE acceptance and all 30 regressions pass. Evidence:
+  work/command-parser-probe/qualified.pkl, printf_eax.pkl, parser.diff,
+  diagnostics.pkl, negative-probes.txt and attribution.json. The accurate
+  printf preservation contract is also useful evidence for future guard
+  minimization in previously restored diagnostic callers.

@@ -2027,3 +2027,50 @@ bytes at 20:40:56 UTC, approximately 61 hours remaining. The full goal
 remains active. Evidence: work/script-parser-probe/pass_one.pkl,
 copy_default_scripts.pkl, load_scripts.pkl, command-handlers.json,
 acceptance.log and attribution.json.
+
+## 2026-12-01T21:01:00.816782+00:00 complete command parser restoration
+
+Restored the complete command parser in C from NBlood gamedef1.c at pinned
+revision 4109fb04260eaaddf9ccfcd5ef42bcd355b5f353. Its 8,094-byte inventory
+contains 7,366 instruction bytes and 728 bytes of compiler switch data;
+all 726 LE sites and targets match. Two alignment bytes remain standalone
+assembly. The complete original 9,252-byte parser/support unit now has C
+function bodies, with its guards, inline clearing helpers and padding
+still counted as assembly.
+
+The C retains all 147 keyword numbers, actor/state/action/move/AI definitions,
+nested braces and conditional fixups, comment/include handling, diagnostics,
+music/sound/level/volume/skill/quote metadata, and all 34 startup settings.
+Deer's no-op keyword 122 is retained. Measured filename/name dimensions and
+sound field widths reproduce the original arrays. All 32 printf diagnostic
+sites bind their original format addresses and debug source lines. Upstream
+attribution and GPL notices remain.
+
+The initial complete draft already has the exact 8,094-byte size. The real
+printf wrapper at 0x5ac04 saves EBX/EDX, and its callee at 0x62aa0 saves
+ECX/ESI/EDI/EBP. Declaring its EAX-only clobber restores every handler outside
+the startup-setting loop. That loop differs only by a register permutation.
+Thirty-two guards cover 195 complete instruction bytes (largest nine bytes),
+with explicit identity maps for every overlapped OMF operand. No inline
+instructions or frame rewrites are added. Compiler credit is 7,171 bytes.
+Both dispatch tables, 148 keyword cases and 34 startup-setting cases, are
+verified by their pinned 728-byte hash and in-body targets before exclusion
+as C data. Declared C data is now 1,109 bytes.
+
+The full windowless DOSBox Staging build verifies all 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 30 regressions pass; all 64 changed/duplicated
+guard preimages reject. Source inventory and all original LE identities
+remain intact. The compiler exited; gameplay smoke was skipped.
+
+Compiler lower bound is now 87,644 of
+515,040 code-bearing bytes. Whole-scope assembly upper bound,
+including inline, guards and unattributed pinned objects, is
+82.983069%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+is approximately 55 hours remaining if sustained through
+harder routines and pinned objects. Previous checkpoint: 80,473 compiler
+bytes at 20:50:04 UTC, approximately 61 hours remaining. The full goal
+remains active. Evidence: work/command-parser-probe/qualified.pkl,
+printf_eax.pkl, diagnostics.pkl, negative-probes.txt, acceptance.log
+and attribution.json.

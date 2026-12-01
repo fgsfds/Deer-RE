@@ -124,6 +124,18 @@ def report(executable):
                 raise ValueError("Menu dispatcher table attribution no longer matches")
             embedded_data = len(table)
             data += embedded_data
+        if name == "script_parser":
+            # 148 keyword cases and 34 startup-setting cases are C data.
+            start = image.file_offset(address)
+            table = blob[start:start + 728]
+            targets = [int.from_bytes(table[offset:offset + 4], "little")
+                       for offset in range(0, 728, 4)]
+            if (sha256(table).hexdigest()
+                    != "b42e27d7ee7fc278eada5b1a26a68e4c346417cc5ecf2fc4f106edc63b18c442"
+                    or any(not 0xad94 <= target < 0xca5a for target in targets)):
+                raise ValueError("Command parser dispatch data no longer matches")
+            embedded_data = len(table)
+            data += embedded_data
         code_size = size - padding - embedded_data
         replacement_bytes = sum(len(patch[1]) for patch in C_CODE_PATCHES.get(name, ()))
         replacement_bytes += sum(len(old) * count
