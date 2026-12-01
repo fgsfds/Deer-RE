@@ -221,3 +221,15 @@ argument load, an immediate width, a branch displacement, a call fixup, or
 stack cleanup. Mark inferences as hypotheses until confirmed by another
 byte comparison. This prevents speculative ABI explanations from being
 mistaken for measured causes.
+
+## Configuration defaults initializer at 0x103e8
+
+The C candidate assigns all 17 original globals with the same values.
+Watcom /4r /s /or /of+ /bt=dos emits 144 bytes against the original
+145 instruction bytes plus three alignment bytes. Adding /ot gives identical
+output. Separate and chained assignments also give identical output.
+The first mismatch is the prologue, where the target also saves ECX.
+The candidate uses EBX for the shared one constant and moves the screen-size
+load later. Next test volatile global declarations to constrain store
+scheduling before investigating register allocation. Production retains the
+original assembly. The candidate is preserved in ignored scratch.

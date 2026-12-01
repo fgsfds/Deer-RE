@@ -39,3 +39,17 @@ unmeasured pinned objects. Harder routines will change the rate. A whole-goal
 completion time remains undetermined until those objects are attributed.
 
 The whole executable again passed its pinned size and SHA-256 gate.
+
+## 2026-12-01T11:05:46+01:00
+
+The inventory notification helper and two adjacent actor stubs now compile
+from C, replacing 33 instruction bytes. The data binding and relative call
+remain exact. Assembly retains the alignment bytes. Whole-image verification
+passed and Deer-RE's compiler process exited.
+
+Of 194,204 standalone span bytes, C without detected inline declarations or
+patches covers 964, mixed C covers 1,903, and assembly spans cover
+191,337. The conservative assembly upper bound is
+99.503615%. Cumulative linear extrapolation from 09:54:53 UTC
+gives about 242 hours for this standalone scope. Whole-goal estimation
+still needs pinned-object attribution.
