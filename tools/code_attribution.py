@@ -137,6 +137,35 @@ def report(executable):
         if re.search(r"\b(?:__asm|_asm)\b", text):
             instruction_body = True
         inline_bytes = 0
+        if name == "game_input_timer" and instruction_body:
+            expected_bodies = [
+                "test eax,eax", "jns absolute_done", "neg eax", "absolute_done:",
+                "add ebx,ebx", "sbb eax,eax", "cmp eax,ebx", "adc al,0",
+                "cmp ecx,4", "jae copy_dwords", "test cl,1", "jz copy_words",
+                "movsb", "copy_words:", "shr ecx,1", "rep movsw", "jmp copy_done",
+                "copy_dwords:", "test edi,1", "jz copy_aligned_word", "movsb",
+                "dec ecx", "copy_aligned_word:", "test edi,2",
+                "jz copy_aligned_dword", "movsw", "sub ecx,2",
+                "copy_aligned_dword:", "mov ebx,ecx", "shr ecx,2", "rep movsd",
+                "test bl,2", "jz copy_last_byte", "movsw", "copy_last_byte:",
+                "test bl,1", "jz copy_done", "movsb", "copy_done:",
+            ]
+            sequences = (("85c07902f7d8", 4), ("01db19c039d81400", 2),
+                         ("83f904730df6c1017401a4d1e9f366a5eb2bf7c7010000007402a449"
+                          "f7c702000000740566a583e90289cbc1e902f3a5f6c302740266a5"
+                          "f6c3017401a4", 1))
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            start = image.file_offset(address)
+            if (bodies != expected_bodies
+                    or any(len(re.findall(r"\b" + helper + r"\s*\(", text)) != count
+                           for helper, count in (("klabs", 5), ("ksgn", 3),
+                                                 ("copybufbyte", 2)))
+                    or any(blob[start:start + size].count(bytes.fromhex(sequence)) != count
+                           for sequence, count in sequences)):
+                raise ValueError("Input timer inline attribution no longer matches")
+            inline_bytes = sum(len(bytes.fromhex(sequence)) * count
+                               for sequence, count in sequences)
+            instruction_body = False
         if name in ("playback", "do_move_things") and instruction_body:
             expected_bodies = ['cmp ecx,4', 'jae copy_dwords', 'test cl,1', 'jz copy_words', 'movsb', 'copy_words:', 'shr ecx,1', 'rep movsw', 'jmp copy_done', 'copy_dwords:', 'test edi,1', 'jz copy_aligned_word', 'movsb', 'dec ecx', 'copy_aligned_word:', 'test edi,2', 'jz copy_aligned_dword', 'movsw', 'sub ecx,2', 'copy_aligned_dword:', 'mov ebx,ecx', 'shr ecx,2', 'rep movsd', 'test bl,2', 'jz copy_last_byte', 'movsw', 'copy_last_byte:', 'test bl,1', 'jz copy_done', 'movsb', 'copy_done:']
             instructions = bytes.fromhex("83f904730df6c1017401a4d1e9f366a5eb2bf7c7010000007402a449f7c702000000740566a583e90289cbc1e902f3a5f6c302740266a5f6c3017401a4")

@@ -1,6 +1,7 @@
 """Build and verify standalone RDH code and control data spans."""
 import argparse
 from dataclasses import replace
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -482,7 +483,7 @@ CODE = (
         0x12eed: (7, 0, 3, 2252),
     }),
     ('get_packets_layout', 0x12efb, 1, {}),
-    ("game_input_timer", 0X12EFC, 3876, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
+    ("game_input_timer", 0X12EFC, 3875, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                   for site, obj, target in (
         (0x12f08, 3, 0xbd6f8), (0x12f11, 3, 0x216f7c), (0x12f1d, 3, 0xc0049),
         (0x12f29, 3, 0xbd6f8), (0x12f41, 3, 0xcf656), (0x12f4e, 3, 0xcf65c),
@@ -578,6 +579,7 @@ CODE = (
         (0x13dfa, 3, 0xcf53e), (0x13e09, 3, 0xbf390), (0x13e0e, 3, 0x93a2),
         (0x13e16, 3, 0xbf390),
     )}),
+    ("game_input_timer_layout", 0x13e1f, 1, {}),
     ("cache_display", 0X13E20, 158, {site: (7, 16 if target > 0xFFFF else 0, obj, target)
                                   for site, obj, target in (
         (0x13e3c, 3, 0xcf7ec), (0x13e46, 3, 0x860), (0x13e56, 3, 0xcf7ec),
@@ -6611,6 +6613,46 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "game_input_timer": {
+        '_avgavel': (3, 775968),
+        '_avgbits': (3, 775952),
+        '_avgfvel': (3, 775964),
+        '_avghorz': (3, 775972),
+        '_avgsvel': (3, 775960),
+        '_bufferjitter': (3, 37804),
+        '_connecthead': (3, 849496),
+        '_connectpoint2': (3, 849216),
+        '_inputfifo': (3, 638640),
+        '_loc': (3, 783664),
+        '_movefifoend': (3, 422968),
+        '_movefifosendplc': (3, 783248),
+        '_movesperpacket': (3, 37794),
+        '_myconnectindex': (3, 849502),
+        '_mymaxlag': (3, 773272),
+        '_myminlag': (3, 102400),
+        '_networkmode': (3, 37793),
+        '_numplayers': (3, 849500),
+        '_otherminlag': (3, 773276),
+        '_ototalclock': (3, 775928),
+        '_packbuf': (3, 572032),
+        '_playerquitflag': (3, 439248),
+        '_ps': (3, 574397),
+        '_ready2send': (3, 786505),
+        '_syncval': (3, 110656),
+        '_syncvalhead': (3, 114752),
+        '_syncvaltail': (3, 773288),
+        '_totalclock': (3, 2191228),
+        '_ud': (3, 783728),
+        'computergetinput_': (1, 111664),
+        'getinput_': (1, 104980),
+        'getinputboat_': (1, 106692),
+        'getinputmotorcycle_': (1, 106684),
+        'getoutputcirclesize_': (1, 131228),
+        'getpackets_': (1, 8112),
+        'sendpacket_': (1, 131248),
+        'timer_restore_': (1, 8101),
+    },
+
     "menus": {
         '_controller': (3, 786552),
         '_mouse_present': (3, 2224896),
@@ -9851,6 +9893,7 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "game_input_timer": ("/of+", "/5r", "/otexan", "/zp1"),
     "menus": ("/of+", "/5r", "/otexan", "/zp1"),
     'draw_menu_options': ("/of+", "/5r", "/otexan", "/zp1"),
     'draw_menu_background': ("/of+", "/5r", "/otexan", "/zp1"),
@@ -12404,6 +12447,67 @@ def apply_c_code_patches(name, code, omf_fixups):
     return code, omf_fixups
 
 
+def split_input_timer_context(code, omf_fixups, externals, sections, publics):
+    """Discard C optimizer context and bind nine shared epilogue branches.
+
+    Watcom /or reuses a preceding function's identical register restore.
+    The C-only prefix makes that optimization available when this function
+    is compiled separately. It is never linked into the executable.
+    """
+    prefix = 680
+    segment = next(index for index, section in enumerate(sections)
+                   if section and section["cls"] == "CODE")
+    expected_publics = [(segment, 0, "previous_frame_"),
+                        (segment, 32, "prefix_gap_"),
+                        (segment, prefix, "game_input_timer_")]
+    if (publics != expected_publics or len(code) != prefix + 3875
+            or sha256(code[:prefix]).hexdigest()
+               != "8b5d659542a3ed0a2b2ab46be8056307dd3c12749e4f40876c562e40f7732d16"
+            or code[21:31] != bytes.fromhex("8d65ec5f5e5a595b5dc3")):
+        raise ValueError("Input timer optimizer context no longer matches")
+    context = [fix for fix in omf_fixups if fix.offset < prefix]
+    expected = [(17, "shared_call_", True), (40, "_prefix_memory", False)]
+    expected += [(offset, "_prefix_memory", False) for offset in range(46, 667, 10)]
+    actual = []
+    for fix in context:
+        if (fix.segment != segment or fix.width != 4 or fix.location != 9
+                or fix.frame != (1, 2) or fix.target[0] != 2
+                or not 0 < fix.target[1] < len(externals) or fix.displacement):
+            raise ValueError("Unexpected input timer context relocation")
+        actual.append((fix.offset, externals[fix.target[1]], fix.relative))
+    if actual != expected:
+        raise ValueError("Input timer context relocation set no longer matches")
+    body = bytearray(code[prefix:])
+    adjusted = []
+    for fix in omf_fixups:
+        if fix.offset < prefix:
+            continue
+        if fix.segment != segment or fix.target[0] != 2:
+            raise ValueError("Unexpected internal input timer relocation")
+        adjusted.append(replace(fix, offset=fix.offset - prefix))
+    externals = list(externals)
+    if "timer_restore_" in externals:
+        raise ValueError("Unexpected input timer restore alias")
+    externals.append("timer_restore_")
+    template = next((fix for fix in adjusted if fix.relative), None)
+    if template is None or template.width != 4 or template.location != 9:
+        raise ValueError("Missing input timer relative relocation template")
+    branches = ((25, 0x8f), (38, 0x84), (62, 0x8d), (115, 0x8f),
+                (657, 0x8e), (674, 0x8c), (1856, 0x8c),
+                (2724, 0x8c), (2823, 0x8d))
+    for offset, opcode in branches:
+        site = offset + 2
+        target = prefix + offset + 6 + struct.unpack_from("<i", body, site)[0]
+        if (body[offset:site] != bytes((0x0f, opcode)) or target != 21
+                or any(fix.offset < site + 4 and fix.offset + fix.width > offset
+                       for fix in adjusted)):
+            raise ValueError("Input timer shared epilogue branch no longer matches")
+        struct.pack_into("<I", body, site, 0)
+        adjusted.append(replace(template, offset=site,
+                                target=(2, len(externals) - 1), displacement=0))
+    return bytes(body), adjusted, externals
+
+
 def split_read_setup_data(code, omf_fixups, externals, sections, publics):
     """Bind the reader's compiler-generated template and table to pinned data.
 
@@ -12469,6 +12573,9 @@ def verify(image, nasm, output, generated_fixups=None, *, collect=None,
             if assembly.exists():
                 raise ValueError(f"Ambiguous C and assembly sources for {name}")
             code, omf_fixups, externals, sections, publics = c_payloads[name]
+            if name == "game_input_timer":
+                code, omf_fixups, externals = split_input_timer_context(
+                    code, omf_fixups, externals, sections, publics)
             code, omf_fixups, padding = split_c_padding(
                 name, code, omf_fixups, sections, publics)
             code, omf_fixups = apply_c_code_patches(name, code, omf_fixups)

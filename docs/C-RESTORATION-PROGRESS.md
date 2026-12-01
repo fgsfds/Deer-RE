@@ -1884,3 +1884,48 @@ harder routines and pinned objects. Previous checkpoint: 69,237 compiler
 bytes at 20:02:04 UTC, approximately 67 hours remaining. The full goal
 remains active. Evidence: work/menus-probe/qualified-clock_previous.pkl,
 negative-probes.txt, acceptance.log and attribution.json.
+
+## 2026-12-01T20:27:46.107670+00:00 exact input timer restoration
+
+Restored the complete 3,875-byte game input timer in C from NBlood's
+game1.c faketimerhandler at pinned revision
+4109fb04260eaaddf9ccfcd5ef42bcd355b5f353. All 277 LE sites and targets match.
+One final NOP remains in game_input_timer_layout.asm. The C retains
+four-tick gating, queue/backlog checks, vehicle input dispatch, averaged
+local samples, bot inputs, lag/jitter correction, peer/slave/master delta
+packets, synchronization bytes, resend requests and remote quit flags.
+
+Watcom /or shares a preceding function's register-restore epilogue. A
+C-only optimizer context supplies an identical restore and sufficient
+preceding code to select the original near branches when compiling this
+routine separately. The binder verifies its exact public placements,
+680-byte prefix hash and all 65 discarded relocations, then removes it.
+None of the context functions or globals enters the executable. All nine
+compiler-generated early-return branches are checked for their exact
+conditions and context destination before their operands are bound to
+the existing quit_wait restore at 0x11fa5. No instruction guards are used.
+
+Measured inline code is 101 bytes: one 61-byte byte-copy helper, four
+six-byte absolute-value instances and two eight-byte sign instances.
+The attribution profile verifies every quoted body, helper-call count and
+complete instruction occurrence before crediting the remaining 3,774 bytes
+to the compiler. The discarded C context receives no runtime code credit.
+
+The full windowless DOSBox Staging build verifies all 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 24 regressions pass. Four new tests verify
+the nine resolved return destinations and reject changed prefix bytes,
+public placements, relocation identities, branch conditions/destinations,
+overlapping fixups, unexpected internal references and a duplicate alias.
+The compiler exited; gameplay smoke was skipped.
+
+Compiler lower bound is now 76,974 of
+515,768 code-bearing bytes; declared C data stays at 381 bytes.
+Whole-scope assembly upper bound, including inline, guards and unattributed
+pinned objects, is 85.075848%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+is approximately 62 hours remaining if sustained through
+harder routines and pinned objects. Previous checkpoint: 73,200 compiler
+bytes at 20:17:41 UTC, approximately 65 hours remaining. The full goal
+remains active. Evidence: work/input-timer-probe/timer_context_pragmas.pkl,
+extraction.pkl, acceptance.log and attribution.json.

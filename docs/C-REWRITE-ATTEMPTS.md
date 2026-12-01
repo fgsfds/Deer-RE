@@ -1318,3 +1318,39 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   compiler-origin bytes, 494 guarded instruction bytes and 84 C data bytes.
   Evidence: work/menus-probe/qualified-clock_previous.pkl, clock_previous.c,
   settings_registers.c, angle-lifetime.py, negative-probes.txt and attribution.json.
+
+## 2026-12-01 exact input timer and shared optimizer epilogue
+
+- Watcom 10.5 /of+ /5r /otexan /zp1. The active reference is pinned
+  game1.c faketimerhandler. Keep the original packed ten-byte input,
+  sixteen-player/256-frame FIFO, measured player vehicle fields and
+  source call clobbers. The standalone pure-C candidate is 3,885 versus
+  3,875 instruction bytes; restoring the original copy pragma gives 3,936.
+- The earliest original returns reach quit_wait's identical restore at
+  0x11fa5. An isolated compilation chooses different local return blocks.
+  A preceding C function saving the same registers exposes Watcom /or's
+  cross-function restore sharing. With only its 32-byte prefix, the first
+  four branches become short and the timer body is 3,920 bytes.
+- Add 64 volatile C stores in a separate discarded function to retain near
+  branches: the complete context is 680 bytes, body 3,936. Restore the
+  reference klabs/ksgn pragmas: body becomes exactly 3,875 bytes. No other
+  source or ABI changes are needed; every instruction and all 277 LE
+  identities match after rebinding the nine shared-return operands.
+- split_input_timer_context rejects an unexpected context SHA, any changed
+  public placement or body size, and any changed prefix relocation site,
+  symbol, width, class, frame or addend. It removes exactly 680 bytes and
+  65 prefix fixups. The body may retain only external OMF targets. Each of
+  the nine near conditional branches must retain its exact opcode, target
+  the verified context restore, and have no overlapping fixup. Their
+  operands become explicit relative bindings to timer_restore_ at 0x11fa5.
+  The ordinary linker resolves them without adding LE relocations. None
+  of the discarded context code/data is present in the production image.
+- No guards or broad instruction replacements. Count all 101 inline bytes:
+  copybufbyte 61 x 1, klabs 6 x 4, ksgn (adc al,0) 8 x 2. Validate quoted
+  instructions, call counts and exact image occurrences before attribution.
+  The trailing one-byte NOP remains standalone assembly.
+- Complete size/SHA/LE acceptance and all 24 regressions pass. Four new
+  context tests cover resolved destinations and malformed metadata/branches.
+  Credit 3,774 compiler-origin bytes and retain all 101 inline bytes as
+  assembly. Evidence: work/input-timer-probe/timer_context_pragmas.pkl,
+  timer_plain.c, timer_copy.c, timer_prefix.c, extraction.pkl and attribution.json.
