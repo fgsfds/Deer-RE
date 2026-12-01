@@ -1669,3 +1669,31 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   gameplay smoke skipped. Evidence: work/actor-update-probe/first-compile.log,
   walls-qualification.log, integrated-spans.pkl and acceptance.log.
   Next: the remaining actor movers and diagnostic entries in this unit.
+
+
+## 2026-12-01 direct C remaining actor movers
+
+- Freeze actor_updates 0x24bcc/3,240/139 LE. Watcom 10.5 /of+ /5r
+  /otexan /zp1. Pinned actors2.c movedummyplayers, moveplayers and
+  movefallers, selecting RRRA and disabling RANDCORRECT, match directly
+  at 0x24c58/461/36 LE, 0x24e28/924/29 LE and 0x251d8/820/21 LE.
+  Retain the Deer player stride 0x623 and full user-def layout. The faller
+  hit helper is Deer's diagnostic at 0x24c30, not the hunt-hit replacement.
+- Reconstruct move_actors 0x25550/296/18 LE using the matching actors4.c
+  countdown and reduced actor loop. The first candidate has the same size
+  but schedules the xrepeat load first, keeps nexti in SI rather than DI,
+  and reloads sectnum after the first test. Give sectnum a short local
+  before the tests, as in the reference: every instruction matches, with
+  no register hints, inline kernels or byte patches.
+- The marker finder, menus1.c menu selector (menu 110 selects zero in Deer),
+  Escape-release latch, empty updates and diagnostic entries all match
+  directly. Preserve load_player_header's five-argument ABI and ret 4.
+  Source signatures retain the register/stack declarations needed by callers.
+- All 30 bodies / 3,141 bytes / 139 LE sites qualify. Preserve 99 separate
+  original layout bytes, complete range continuity and relocation identities.
+  Remove the exhausted actor_updates.asm. No inline, guards, copied or
+  folded operands are introduced. All 42 regressions and the full original
+  size/SHA/LE acceptance gate pass. Compiler exited; gameplay smoke skipped.
+  Evidence: work/actor-movers-probe/qualification.log, original.bin/.lst,
+  per-function .c/.pkl and linked binaries, integrated-spans.pkl,
+  acceptance.log and attribution.json.

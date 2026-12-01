@@ -2269,3 +2269,68 @@ was checked at 77% consumed / 23% remaining, outside the pause range.
 The goal remains active. Evidence: work/actor-update-probe/first-compile.log,
 walls-qualification.log, qualified-move_sector_walls.pkl,
 integrated-spans.pkl, negative-probes.txt, acceptance.log and attribution.json.
+
+
+## 2026-12-01T22:31:13.906074+00:00 direct C actor movers and remaining actor entries
+
+Replace the complete remaining actor_updates unit with 30 direct C bodies.
+The pinned NBlood/Redneck-Rampage-RE actors2.c provides dummy-player,
+player and falling-object loops; actors4.c provides the matching portions
+of Deer's much smaller main actor loop. Preserve attribution and GPL notices.
+The menu selector uses menus1.c with Deer's zero selection for menu 110.
+Marker search, Escape release and diagnostic entries follow Deer's instructions.
+
+- move_cyclers: 0x24bcc, 7 bytes, 0 LE sites.
+- find_actor_marker: 0x24bd4, 84 bytes, 4 LE sites.
+- actor_hit_notice: 0x24c30, 19 bytes, 1 LE sites.
+- move_fx_notice: 0x24c44, 17 bytes, 1 LE sites.
+- move_dummy_players: 0x24c58, 461 bytes, 36 LE sites.
+- move_players: 0x24e28, 924 bytes, 29 LE sites.
+- move_standables_notice: 0x251c4, 17 bytes, 1 LE sites.
+- move_fallers: 0x251d8, 820 bytes, 21 LE sites.
+- move_fta_notice: 0x2550c, 17 bytes, 1 LE sites.
+- empty_before_weapons: 0x25520, 7 bytes, 0 LE sites.
+- move_weapons: 0x25528, 7 bytes, 0 LE sites.
+- move_transports: 0x25530, 17 bytes, 1 LE sites.
+- move_actors: 0x25550, 296 bytes, 18 LE sites.
+- move_respawns_notice: 0x25678, 17 bytes, 1 LE sites.
+- find_player_notice: 0x2568c, 19 bytes, 1 LE sites.
+- find_other_player_notice: 0x256a0, 19 bytes, 1 LE sites.
+- get_player_angle_notice: 0x256b4, 19 bytes, 1 LE sites.
+- check_hit_wall_notice: 0x256c8, 17 bytes, 1 LE sites.
+- check_hit_sprite_notice: 0x256dc, 17 bytes, 1 LE sites.
+- move_explosions: 0x256f0, 17 bytes, 1 LE sites.
+- move_effectors: 0x25710, 17 bytes, 1 LE sites.
+- dummy_func: 0x25730, 17 bytes, 1 LE sites.
+- ten_text: 0x25744, 17 bytes, 1 LE sites.
+- change_menu: 0x25758, 112 bytes, 7 LE sites.
+- save_temp: 0x257c8, 17 bytes, 1 LE sites.
+- get_angle_players: 0x257dc, 17 bytes, 1 LE sites.
+- load_player_header: 0x257f0, 21 bytes, 1 LE sites.
+- load_player: 0x25808, 19 bytes, 1 LE sites.
+- save_player: 0x2581c, 19 bytes, 1 LE sites.
+- escape_key_released: 0x25830, 67 bytes, 4 LE sites.
+
+All 3,141 body bytes and 139 LE relocation sites match directly with
+Watcom 10.5 /of+ /5r /otexan /zp1. No inline instructions, byte guards,
+operand copies or folds are added. Retain 99 original alignment bytes in
+separate registered layout spans. The original 3,240-byte range is contiguous,
+with identical LE identities and no overlaps; actor_updates.asm is removed.
+
+The full windowless DOSBox Staging gate verifies the original 833,363-byte
+executable and SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298.
+All 42 regressions pass. Compiler exited; gameplay smoke was skipped.
+Compiler lower bound: 114,608 of 514,324
+code-bearing bytes. Whole assembly upper bound, including inline, guards
+and unattributed pinned objects: 77.716770%.
+Standalone assembly upper bound: 40.425930%.
+Verified inline instructions remain 1,264 bytes.
+
+Cumulative measured-rate projection from the actual 09:54:53 UTC /
+1,993-byte baseline is approximately 45 hours remaining, assuming the rate
+continues through harder routines and pinned objects. Previous checkpoint:
+22:19:05.510275 UTC / 111,467 compiler bytes / approximately 46 hours.
+Weekly allowance: 78% consumed / 22% remaining, outside the pause range.
+The goal remains active. Evidence: work/actor-movers-probe/original.bin/.lst,
+qualification.log, integrated-spans.pkl, acceptance.log and attribution.json.

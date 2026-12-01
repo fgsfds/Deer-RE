@@ -3344,13 +3344,29 @@ CODE = (
     }),
     ('move_sector_walls_layout', 0x24bc9, 3, {
     }),
-    ('actor_updates', 0x24bcc, 3240, {
+    ('move_cyclers', 0x24bcc, 7, {
+    }),
+    ('move_cyclers_layout', 0x24bd3, 1, {
+    }),
+    ('find_actor_marker', 0x24bd4, 84, {
         0x24bde: (7, 16, 3, 2191254),
         0x24bf0: (7, 16, 3, 1643382),
         0x24c05: (7, 16, 3, 1643392),
         0x24c12: (7, 16, 3, 1625960),
+    }),
+    ('find_actor_marker_layout', 0x24c28, 8, {
+    }),
+    ('actor_hit_notice', 0x24c30, 19, {
         0x24c34: (7, 0, 3, 10576),
+    }),
+    ('actor_hit_notice_layout', 0x24c43, 1, {
+    }),
+    ('move_fx_notice', 0x24c44, 17, {
         0x24c48: (7, 0, 3, 10608),
+    }),
+    ('move_fx_notice_layout', 0x24c55, 3, {
+    }),
+    ('move_dummy_players', 0x24c58, 461, {
         0x24c65: (7, 16, 3, 2191270),
         0x24c7c: (7, 16, 3, 1625960),
         0x24c85: (7, 16, 3, 1643396),
@@ -3387,6 +3403,10 @@ CODE = (
         0x24df6: (7, 16, 3, 1643376),
         0x24dfc: (7, 16, 3, 1643372),
         0x24e04: (7, 16, 3, 1643368),
+    }),
+    ('move_dummy_players_layout', 0x24e25, 3, {
+    }),
+    ('move_players', 0x24e28, 924, {
         0x24e36: (7, 16, 3, 2191264),
         0x24e4d: (7, 16, 3, 1625960),
         0x24e53: (7, 16, 3, 1643368),
@@ -3416,7 +3436,13 @@ CODE = (
         0x25187: (7, 16, 3, 2138228),
         0x25190: (7, 16, 3, 2138233),
         0x25198: (7, 16, 3, 2138241),
+    }),
+    ('move_standables_notice', 0x251c4, 17, {
         0x251c8: (7, 0, 3, 10636),
+    }),
+    ('move_standables_notice_layout', 0x251d5, 3, {
+    }),
+    ('move_fallers', 0x251d8, 820, {
         0x251e5: (7, 16, 3, 2191268),
         0x25203: (7, 16, 3, 1625960),
         0x2520f: (7, 16, 3, 1643368),
@@ -3438,8 +3464,26 @@ CODE = (
         0x253dc: (7, 16, 3, 783152),
         0x253e8: (7, 16, 3, 2138224),
         0x25428: (7, 16, 3, 2138224),
+    }),
+    ('move_fta_notice', 0x2550c, 17, {
         0x25510: (7, 0, 3, 10660),
+    }),
+    ('move_fta_notice_layout', 0x2551d, 3, {
+    }),
+    ('empty_before_weapons', 0x25520, 7, {
+    }),
+    ('empty_before_weapons_layout', 0x25527, 1, {
+    }),
+    ('move_weapons', 0x25528, 7, {
+    }),
+    ('move_weapons_layout', 0x2552f, 1, {
+    }),
+    ('move_transports', 0x25530, 17, {
         0x25534: (7, 0, 3, 10692),
+    }),
+    ('move_transports_layout', 0x25541, 15, {
+    }),
+    ('move_actors', 0x25550, 296, {
         0x2555c: (7, 16, 3, 783712),
         0x2556c: (7, 16, 3, 574489),
         0x2557c: (7, 16, 3, 574489),
@@ -3458,16 +3502,58 @@ CODE = (
         0x25612: (7, 16, 3, 786403),
         0x25618: (7, 16, 3, 132195),
         0x2562f: (7, 0, 3, 38537),
+    }),
+    ('move_respawns_notice', 0x25678, 17, {
         0x2567c: (7, 0, 3, 10724),
+    }),
+    ('move_respawns_notice_layout', 0x25689, 3, {
+    }),
+    ('find_player_notice', 0x2568c, 19, {
         0x25690: (7, 0, 3, 10752),
+    }),
+    ('find_player_notice_layout', 0x2569f, 1, {
+    }),
+    ('find_other_player_notice', 0x256a0, 19, {
         0x256a4: (7, 0, 3, 10788),
+    }),
+    ('find_other_player_notice_layout', 0x256b3, 1, {
+    }),
+    ('get_player_angle_notice', 0x256b4, 19, {
         0x256b8: (7, 0, 3, 10820),
+    }),
+    ('get_player_angle_notice_layout', 0x256c7, 1, {
+    }),
+    ('check_hit_wall_notice', 0x256c8, 17, {
         0x256cc: (7, 0, 3, 10848),
+    }),
+    ('check_hit_wall_notice_layout', 0x256d9, 3, {
+    }),
+    ('check_hit_sprite_notice', 0x256dc, 17, {
         0x256e0: (7, 0, 3, 10876),
+    }),
+    ('check_hit_sprite_notice_layout', 0x256ed, 3, {
+    }),
+    ('move_explosions', 0x256f0, 17, {
         0x256f4: (7, 0, 3, 10908),
+    }),
+    ('move_explosions_layout', 0x25701, 15, {
+    }),
+    ('move_effectors', 0x25710, 17, {
         0x25714: (7, 0, 3, 10940),
+    }),
+    ('move_effectors_layout', 0x25721, 15, {
+    }),
+    ('dummy_func', 0x25730, 17, {
         0x25734: (7, 0, 3, 10972),
+    }),
+    ('dummy_func_layout', 0x25741, 3, {
+    }),
+    ('ten_text', 0x25744, 17, {
         0x25748: (7, 0, 3, 11000),
+    }),
+    ('ten_text_layout', 0x25755, 3, {
+    }),
+    ('change_menu', 0x25758, 112, {
         0x25760: (7, 0, 3, 39304),
         0x25769: (7, 16, 3, 775956),
         0x25781: (7, 16, 3, 804280),
@@ -3475,15 +3561,39 @@ CODE = (
         0x257a5: (7, 0, 3, 39310),
         0x257b4: (7, 0, 3, 39306),
         0x257bd: (7, 0, 3, 39304),
+    }),
+    ('save_temp', 0x257c8, 17, {
         0x257cc: (7, 0, 3, 11024),
+    }),
+    ('save_temp_layout', 0x257d9, 3, {
+    }),
+    ('get_angle_players', 0x257dc, 17, {
         0x257e0: (7, 0, 3, 11048),
+    }),
+    ('get_angle_players_layout', 0x257ed, 3, {
+    }),
+    ('load_player_header', 0x257f0, 21, {
         0x257f4: (7, 0, 3, 11080),
+    }),
+    ('load_player_header_layout', 0x25805, 3, {
+    }),
+    ('load_player', 0x25808, 19, {
         0x2580c: (7, 0, 3, 11108),
+    }),
+    ('load_player_layout', 0x2581b, 1, {
+    }),
+    ('save_player', 0x2581c, 19, {
         0x25820: (7, 0, 3, 11136),
+    }),
+    ('save_player_layout', 0x2582f, 1, {
+    }),
+    ('escape_key_released', 0x25830, 67, {
         0x25837: (7, 16, 3, 2223057),
         0x25847: (7, 0, 3, 39316),
         0x2584f: (7, 0, 3, 39316),
         0x2585f: (7, 0, 3, 39316),
+    }),
+    ('escape_key_released_layout', 0x25873, 1, {
     }),
     ('probe', 0x25874, 1462, {
         0x2588a: (7, 16, 3, 786552),
@@ -6674,6 +6784,171 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'move_cyclers': {
+    },
+    'find_actor_marker': {
+        '_headspritestat': (3, 2191244),
+        '_nextspritestat': (3, 1625960),
+        '_sprite': (3, 1643368),
+    },
+    'actor_hit_notice': {
+        '_notice_actor_hit_notice': (3, 10576),
+        'print_notice_': (1, 267020),
+    },
+    'move_fx_notice': {
+        '_notice_move_fx_notice': (3, 10608),
+        'print_notice_': (1, 267020),
+    },
+    'move_dummy_players': {
+        '_headspritestat': (3, 2191244),
+        '_hittype': (3, 132152),
+        '_nextspritestat': (3, 1625960),
+        '_ps': (3, 572944),
+        '_sector': (3, 2138216),
+        '_sprite': (3, 1643368),
+        'deletesprite_': (1, 200397),
+        'setsprite_': (1, 199533),
+    },
+    'move_players': {
+        '_headspritestat': (3, 2191244),
+        '_hittype': (3, 132152),
+        '_max_player_health': (3, 783224),
+        '_nextspritestat': (3, 1625960),
+        '_otherp': (3, 799640),
+        '_ps': (3, 572944),
+        '_sector': (3, 2138216),
+        '_sprite': (3, 1643368),
+        '_ud': (3, 783728),
+        'ceilingspace_': (1, 81704),
+        'deletesprite_': (1, 200397),
+        'execute_': (1, 80684),
+        'findotherplayer_': (1, 101788),
+        'floorspace_': (1, 81780),
+        'getangle_': (1, 177404),
+        'getincangle_': (1, 40944),
+        'makeitfall_': (1, 41792),
+        'quickkill_': (1, 103800),
+        'setsprite_': (1, 199533),
+        'ssp_': (1, 82944),
+    },
+    'move_standables_notice': {
+        '_notice_move_standables_notice': (3, 10636),
+        'print_notice_': (1, 267020),
+    },
+    'move_fallers': {
+        'EGS_': (1, 23668),
+        '_gc': (3, 783152),
+        '_headspritestat': (3, 2191244),
+        '_hittype': (3, 132152),
+        '_nextspritestat': (3, 1625960),
+        '_sector': (3, 2138216),
+        '_sprite': (3, 1643368),
+        'ceilingspace_': (1, 81704),
+        'deletesprite_': (1, 200397),
+        'floorspace_': (1, 81780),
+        'ifhitbyweapon_': (1, 85040),
+        'krand_': (1, 225184),
+        'ssp_': (1, 82944),
+    },
+    'move_fta_notice': {
+        '_notice_move_fta_notice': (3, 10660),
+        'print_notice_': (1, 267020),
+    },
+    'empty_before_weapons': {
+    },
+    'move_weapons': {
+    },
+    'move_transports': {
+        '_notice_move_transports': (3, 10692),
+        'print_notice_': (1, 267020),
+    },
+    'move_actors': {
+        '_actor_tog': (3, 38537),
+        '_headspritestat': (3, 2191244),
+        '_hittype': (3, 132152),
+        '_myconnectindex': (3, 783714),
+        '_nextspritestat': (3, 1625960),
+        '_ps': (3, 572944),
+        '_sprite': (3, 1643368),
+        '_ud': (3, 783728),
+        'badguy_': (1, 18452),
+        'deletesprite_': (1, 200397),
+        'execute_': (1, 80684),
+        'findplayer_': (1, 101480),
+    },
+    'move_respawns_notice': {
+        '_notice_move_respawns_notice': (3, 10724),
+        'print_notice_': (1, 267020),
+    },
+    'find_player_notice': {
+        '_notice_find_player_notice': (3, 10752),
+        'print_notice_': (1, 267020),
+    },
+    'find_other_player_notice': {
+        '_notice_find_other_player_notice': (3, 10788),
+        'print_notice_': (1, 267020),
+    },
+    'get_player_angle_notice': {
+        '_notice_get_player_angle_notice': (3, 10820),
+        'print_notice_': (1, 267020),
+    },
+    'check_hit_wall_notice': {
+        '_notice_check_hit_wall_notice': (3, 10848),
+        'print_notice_': (1, 267020),
+    },
+    'check_hit_sprite_notice': {
+        '_notice_check_hit_sprite_notice': (3, 10876),
+        'print_notice_': (1, 267020),
+    },
+    'move_explosions': {
+        '_notice_move_explosions': (3, 10908),
+        'print_notice_': (1, 267020),
+    },
+    'move_effectors': {
+        '_notice_move_effectors': (3, 10940),
+        'print_notice_': (1, 267020),
+    },
+    'dummy_func': {
+        '_notice_dummy_func': (3, 10972),
+        'print_notice_': (1, 267020),
+    },
+    'ten_text': {
+        '_notice_ten_text': (3, 11000),
+        'print_notice_': (1, 267020),
+    },
+    'change_menu': {
+        '_current_menu': (3, 775956),
+        '_last_fifty': (3, 804284),
+        '_last_threehundred': (3, 39310),
+        '_last_zero': (3, 804280),
+        '_lastprobey': (3, 39306),
+        '_probey': (3, 39304),
+    },
+    'save_temp': {
+        '_notice_save_temp': (3, 11024),
+        'print_notice_': (1, 267020),
+    },
+    'get_angle_players': {
+        '_notice_get_angle_players': (3, 11048),
+        'print_notice_': (1, 267020),
+    },
+    'load_player_header': {
+        '_notice_load_player_header': (3, 11080),
+        'print_notice_': (1, 267020),
+    },
+    'load_player': {
+        '_notice_load_player': (3, 11108),
+        'print_notice_': (1, 267020),
+    },
+    'save_player': {
+        '_notice_save_player': (3, 11136),
+        'print_notice_': (1, 267020),
+    },
+    'escape_key_released': {
+        '_escape_key': (3, 2223057),
+        '_escape_latch': (3, 39316),
+    },
+
     'actor_radius_notice': {
         '_radius_notice': (3, 10548),
         'print_notice_': (1, 267020),
@@ -10410,6 +10685,37 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'move_cyclers': ("/of+", "/5r", "/otexan", "/zp1"),
+    'find_actor_marker': ("/of+", "/5r", "/otexan", "/zp1"),
+    'actor_hit_notice': ("/of+", "/5r", "/otexan", "/zp1"),
+    'move_fx_notice': ("/of+", "/5r", "/otexan", "/zp1"),
+    'move_dummy_players': ("/of+", "/5r", "/otexan", "/zp1"),
+    'move_players': ("/of+", "/5r", "/otexan", "/zp1"),
+    'move_standables_notice': ("/of+", "/5r", "/otexan", "/zp1"),
+    'move_fallers': ("/of+", "/5r", "/otexan", "/zp1"),
+    'move_fta_notice': ("/of+", "/5r", "/otexan", "/zp1"),
+    'empty_before_weapons': ("/of+", "/5r", "/otexan", "/zp1"),
+    'move_weapons': ("/of+", "/5r", "/otexan", "/zp1"),
+    'move_transports': ("/of+", "/5r", "/otexan", "/zp1"),
+    'move_actors': ("/of+", "/5r", "/otexan", "/zp1"),
+    'move_respawns_notice': ("/of+", "/5r", "/otexan", "/zp1"),
+    'find_player_notice': ("/of+", "/5r", "/otexan", "/zp1"),
+    'find_other_player_notice': ("/of+", "/5r", "/otexan", "/zp1"),
+    'get_player_angle_notice': ("/of+", "/5r", "/otexan", "/zp1"),
+    'check_hit_wall_notice': ("/of+", "/5r", "/otexan", "/zp1"),
+    'check_hit_sprite_notice': ("/of+", "/5r", "/otexan", "/zp1"),
+    'move_explosions': ("/of+", "/5r", "/otexan", "/zp1"),
+    'move_effectors': ("/of+", "/5r", "/otexan", "/zp1"),
+    'dummy_func': ("/of+", "/5r", "/otexan", "/zp1"),
+    'ten_text': ("/of+", "/5r", "/otexan", "/zp1"),
+    'change_menu': ("/of+", "/5r", "/otexan", "/zp1"),
+    'save_temp': ("/of+", "/5r", "/otexan", "/zp1"),
+    'get_angle_players': ("/of+", "/5r", "/otexan", "/zp1"),
+    'load_player_header': ("/of+", "/5r", "/otexan", "/zp1"),
+    'load_player': ("/of+", "/5r", "/otexan", "/zp1"),
+    'save_player': ("/of+", "/5r", "/otexan", "/zp1"),
+    'escape_key_released': ("/of+", "/5r", "/otexan", "/zp1"),
+
     'actor_radius_notice': ("/of+", "/5r", "/otexan", "/zp1"),
     'move_sprite_engine': ("/of+", "/5r", "/otexan", "/zp1"),
     'move_sprite_velocity': ("/of+", "/5r", "/otexan", "/zp1"),
