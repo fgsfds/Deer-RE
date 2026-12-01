@@ -486,3 +486,31 @@ is 98.367190%. From the 09:54:53 UTC baseline,
 cumulative elapsed-time extrapolation projects approximately 134 hours
 remaining if the observed rate continues through harder code and pinned
 objects.
+
+## 2026-12-01T11:42:05.608224+00:00 sound loading and callback cleanup
+
+Restored sound loading, its completion callback, and lock cleanup from the
+NBlood/Redneck-Rampage-RE SOUNDS.C reference, preserving Deer-specific
+behavior. The loader uses 14-byte name entries, 13-byte packed sound records,
+and Deer's missing-file notice. The callback rejects indices outside 0..499,
+updates six-byte owner records, resets the environmental actor state, and
+marks the vacated owner slot. Deer has no upstream negative lump-lock path
+or lump-lock cleanup loop. A volatile lock byte reproduces its read before
+decrement. The sprite sector field is at byte 24 in a 44-byte record; sector
+records are 40 bytes and actor records use the measured 71-byte stride.
+
+The three routines match 596 instruction bytes and all 27 LE fixups with
+/of+ /5r /otexan /zp1. No patches or inline instructions were required.
+The adjacent empty menu-sound and file-music stubs add 14 exact compiler
+bytes. Fourteen alignment bytes remain in separate assembly spans. Remaining
+audio assembly is split around the restored callback and lock cleanup.
+The callback declaration in sound startup now consistently uses a signed int.
+
+The full current-source executable passed under windowless DOSBox Staging:
+833,363 bytes, SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298.
+The runner exited; gameplay smoke was skipped. Compiler lower-bound attribution
+is 9,037 of 516,104 whole-scope bytes. Assembly upper bound,
+including inline, patches and unattributed objects, is
+98.248996%. Cumulative rate extrapolation from the
+09:54:53 UTC baseline projects approximately 129 hours remaining, assuming
+that rate continues through harder code and pinned objects.

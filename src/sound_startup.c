@@ -29,8 +29,8 @@ void fx_set_reverse(int);
 #pragma aux fx_set_reverse parm [eax] modify exact [eax]
 char *fx_error_string(int);
 #pragma aux fx_error_string parm [eax] modify exact [eax]
-void sound_callback(unsigned);
-int fx_set_callback(void (*)(unsigned));
+void sound_callback(int);
+int fx_set_callback(void (*)(int));
 #pragma aux fx_set_callback parm [eax] modify exact [eax]
 void __cdecl setup_error(char *, ...);
 #pragma aux (__cdecl) setup_error modify exact [eax]
