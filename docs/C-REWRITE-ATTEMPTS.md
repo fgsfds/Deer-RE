@@ -1239,3 +1239,44 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   work/menu-helper-probe/qualified-menu.pkl, check-production.py,
   probe_promoted_clock.c, menu_text_wide.c, bar_volatile_keys.c,
   reset_regs_order.c and attribution.json.
+
+## 2026-12-01 main-menu animation/support qualification
+
+- Watcom 10.5 /of+ /5r /otexan /zp1. The first complete animation C draft
+  is 902 versus 928 bytes including its 16-byte state table. Direct short
+  stores narrow random masks into byte arithmetic and alter register use.
+  Whole-expression DX hints give 912, clock hints 912, and combined hints
+  933. Flat state globals instead of the packed struct give 929.
+- Put DX identities around both the raw random value and complete angle/
+  tile expressions. The full-width boundary prevents unwanted byte-mask
+  narrowing before short stores. Nested X-mask constraints retain the
+  original EAX constant/EDX random-value subtraction. Clock-value constraints
+  retain the original EDX differences. Conservative modified-output
+  declarations are safe for these empty helpers.
+- Explicit BX lifetime for the trigger clock and rise offset, DI for the
+  next rise position, SI/DI zero/one setup, and CX for the exit decrement
+  recover the original state lifetimes. Removing the unused SI draw hint
+  retains 928; removing the AX scale-delta hint grows to 929. Keep the AX
+  identity for the first draw expression. Other states need no draw hints.
+- The final 928-byte candidate retains only two independent order guards:
+  draw setup at 0x187..0x1ba (51 bytes), mapping relative OMF operands
+  {17:27,28:14,34:43,43:22}; and decrement/store at 0x308..0x310 (8),
+  mapping {1:4}. Draw argument stack order and all referenced fields remain
+  identical. Arithmetic and clock store are independent; final flags match.
+  The draw guard includes all moved operands rather than splitting across
+  a locally matching instruction. Both guards reject changed/duplicate input.
+- Preserve the actual predicate: 0x51b68 returns the result of an ambient
+  sound call. Production names it random_ambient_call and calls the 0x99c0
+  field trigger_clock. Treating it as a key predicate would misdescribe the
+  animation, even though an opaque call happened to generate identical code.
+- The 65-byte menu backdrop and 12-byte current-menu query match initial
+  C drafts directly. Their names now describe the observed behavior rather
+  than the old update_view_size/menu_entry_helper assembly labels.
+- The four animation state-table words remain exact C-generated data.
+  Split inventory retains all 5,556 bytes and 341 LE sites: restored spans,
+  backdrop padding, the 84-byte dispatcher table plus 4,457-byte body, and
+  final padding. No broad replacement of the dispatcher is accepted.
+- Full size/SHA/LE gate and 20 regressions pass. Credit 930 compiler bytes,
+  59 guarded bytes and 16 declared C data bytes; no new inline instructions.
+  Evidence: work/menu-main-probe/qualified-support.pkl,
+  options_draw_no_height.c and support-attribution.json.

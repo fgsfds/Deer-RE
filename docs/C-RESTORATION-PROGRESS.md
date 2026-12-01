@@ -1801,3 +1801,44 @@ is approximately 67 hours remaining if sustained through harder routines
 and pinned objects. Previous checkpoint: 65,483 compiler bytes at
 19:34:08 UTC, approximately 68 hours. The full goal remains active.
 Evidence: work/menu-helper-probe/qualified-menu.pkl and attribution.json.
+
+## 2026-12-01T20:02:04.289725+00:00 main-menu animation and support
+
+Restored draw_menu_options (912 instruction bytes plus 16 state-table bytes),
+draw_menu_background (65 instruction bytes; former assembly label
+update_view_size), and get_current_menu (12; former menu_entry_helper).
+All 82 LE sites, including the four table entries, match. The original
+5,556-byte unit and its 341 LE sites remain fully registered without gaps.
+The 4,457-byte menu dispatcher, its 84-byte table and ten layout bytes remain
+assembly. The dispatcher still reaches the animation entry at 0x263dc.
+
+The animation follows Deer's original four-state sprite logic: ambient-call
+trigger delay, randomized entry position/angle/scale/frame, timed movement,
+frame cycling and exit. The predicate at 0x51b68 is the already restored
+random_ambient_call, not a keyboard predicate. Empty ABI identities preserve
+32-bit random/time calculations before short stores, original reset values,
+and the per-state register lifetimes. Two guards retain independent draw
+argument scheduling (51 bytes) and decrement/clock-store ordering (8).
+Their moved OMF operands are explicitly mapped. Negative probes reject
+changed and duplicated preimages. No inline instructions are added.
+
+The shared menu dispatcher structure was compared with NBlood's pinned
+menus2.c reference. These custom animation/support bodies follow Deer's
+instructions directly. The four-way C state table is verified separately
+and excluded as data; declared C data is now 297 bytes. This batch adds
+930 compiler-origin bytes, with all 59 guard bytes counted as assembly.
+
+The full windowless DOSBox Staging build verifies all 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and every loader fixup. All 20 regressions pass. The compiler exited and
+gameplay smoke was skipped.
+
+Compiler lower bound is 69,237 of 515,852
+code-bearing bytes. Whole-scope assembly upper bound, including inline,
+guards and unattributed pinned objects, is
+86.578127%.
+Cumulative measured-rate projection from the actual 09:54:53 UTC baseline
+is approximately 67 hours remaining if sustained through harder routines
+and pinned objects. Previous checkpoint: 68,307 compiler bytes at
+19:49:17 UTC, approximately 67 hours. The full goal remains active.
+Evidence: work/menu-main-probe/qualified-support.pkl and support-attribution.json.
