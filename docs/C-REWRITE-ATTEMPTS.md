@@ -1824,3 +1824,44 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   negative-guard-probes.log, negative-attribution-probes.log and acceptance.log.
   Next: reconstruct the remaining movement routine using player4.c and
   Deer's already restored prediction path as references.
+
+
+## 2026-12-01 C main player movement
+
+- Freeze process_player_input 0x2a0f0/4,907/61 LE. Adapt the pinned
+  player4.c common movement path using the already restored prediction
+  code and original instructions. Preserve Deer's removed vehicle/water
+  branches, forced health 32/shield zero, gravity/landing callbacks,
+  768 jump-counter threshold, tagged sectors, activity/footstep handling,
+  smaller view adjustments, recoil and 250/-90 clamps. Retain both original
+  sector checks and trace calls. Check wide word loads carefully: a DWORD
+  load followed by SAR 16 references the field two bytes after its operand.
+- Review each state field against the instructions, including loogcnt at
+  0x210 and scuba_on at 0x555; do not substitute unrelated timers/counters.
+  Compile-time checks confirm player size 0x623, OnMotorcycle 0x5ad,
+  NotOnWater 0x5d5 and recoil/at59b 0x5a9. Watcom 10.5 /of+ /5r
+  /otexan /zp1 emits 4,888 raw code bytes.
+- The initial long ksgn formal emits a widened signed-byte read with a
+  different sync LE target. Balancing against a later read inflates one
+  region to 1,417 bytes and requires a copy/fold. Correct the formal to
+  signed char, matching the original byte load/sign extension. This removes
+  the copy/fold and reduces total guards from 2,412 to 1,440 bytes.
+- Explicit square temporaries do not improve the bound (1,457 guarded
+  bytes); integer trace-index formals and restoring extra upstream local
+  declarations leave the 1,440-byte bound unchanged. Keep the simpler
+  reviewed baseline. Seventy-five unique complete-instruction guards have
+  maximum output 115. All 4,907 bytes and 61 LE sites qualify; every
+  changed/duplicate preimage rejects (150 negative probes). No operand
+  copies/folds remain.
+- Keep klabs 6x6, ksgn 1x8, sgn 2x9 and mulscale 2x5: 72 inline bytes.
+  Compiler intrinsic abs emits the original CDQ/XOR/SUB comparisons.
+  Verify all quoted bodies, call counts and executable sequences; four
+  changed-body probes reject. Credit 3,395 compiler bytes conservatively.
+- Remove the exhausted process_player_input.asm; its CODE inventory row
+  is unchanged and its one-byte alignment remains separate. Together with
+  the previous input/weapon restoration, all 7,076 original unit bytes and
+  226 LE sites remain registered and contiguous. Full size/SHA/LE acceptance
+  and all 42 regressions pass. Compiler exited; gameplay smoke skipped.
+  Evidence: work/player-move-probe/process_player_input.c/.pkl, original.bin/.lst,
+  qualification.log, qualified-process_player_input.pkl,
+  negative-guard-probes.log, negative-inline-probes.log and acceptance.log.

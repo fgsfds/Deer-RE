@@ -2531,3 +2531,56 @@ input_vol_sneak_first_short.c/.pkl and final/get_player_input.c/.pkl,
 qualified.pkl, integrated-spans.pkl, qualification.log, negative-guard-probes.log,
 negative-attribution-probes.log, acceptance.log and attribution.json.
 Next: the remaining process_player_input movement body.
+
+
+## 2026-12-01T23:25:08.857901+00:00 C main player movement
+
+Replace process_player_input.asm at 0x2a0f0 with C adapted from the pinned
+NBlood/Redneck-Rampage-RE player4.c and Deer's measured movement flow.
+Preserve trace and sector checks, height/collision state, camera ownership,
+exit timing, sway/bobbing, gravity and jumping, friction, clipping, tagged
+sectors 2002/2003, collision callbacks, footsteps, recoil, view centering and
+firing. Deer's player health is set to 32 and its shield to zero; most
+reference vehicle/water/gameplay branches are absent. Keep Deer's jump
+counter threshold 768, small aim increments and view clamps 250/-90.
+
+All 4,907 bytes and 61 LE sites qualify with Watcom 10.5 /of+ /5r
+/otexan /zp1. The raw compiler body is 4,888 bytes. Seventy-five unique
+complete-instruction guards preserve register choices, stack slots,
+scheduling, widths and redundant original comparisons: 1,440 output bytes,
+maximum 115. There are no operand copies/folds. Every changed and duplicate
+preimage rejects: 150 negative probes.
+
+Use the signed-byte formal argument for the first ksgn call so its original
+byte read and LE target remain exact. Keep six six-byte klabs kernels,
+one eight-byte ksgn, two nine-byte sgn and two five-byte mulscale kernels:
+72 inline bytes. Ordinary compiler intrinsic abs handles the two friction
+threshold comparisons. Verify quoted bodies, source calls and executable
+sequences; all four changed-body probes reject. Compile-time layout checks
+verify the full 0x623 player stride and motorcycle, water-state and recoil
+offsets. Credit 3,395 compiler bytes; all guarded/inline bytes remain in the
+assembly upper bound, conservatively including any overlap.
+
+The entire former player_input range now uses 12 C spans covering 7,024
+bytes, including 40 checked dispatch-data bytes. Preserve all 52 separate
+alignment bytes, complete 7,076-byte continuity and all 226 LE sites.
+No span addresses, sizes or relocation identities change in this step.
+
+Full windowless DOSBox Staging acceptance verifies all 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and original loader fixups. All 42 regressions pass. Compiler exited;
+gameplay smoke skipped. Compiler lower bound: 123,904 of
+514,284 code-bearing bytes. Whole assembly upper bound,
+including guards, inline and unattributed pinned objects:
+75.907475%. Standalone assembly upper bound:
+35.580408%. Verified inline instructions:
+1,844 bytes.
+
+Cumulative measured-rate projection from the actual 09:54:53 UTC /
+1,993-byte baseline is approximately 43 hours remaining if sustained through
+harder routines and pinned objects. Previous checkpoint: 23:11:58.102327 UTC /
+120,509 compiler bytes / approximately 44 hours. Weekly allowance was checked
+at 82% consumed / 18% remaining, outside the pause range. Goal remains active.
+Evidence: work/player-move-probe/original.bin/.lst, process_player_input.c/.pkl,
+qualification.log, qualified-process_player_input.pkl, negative-guard-probes.log,
+negative-inline-probes.log, acceptance.log and attribution.json.

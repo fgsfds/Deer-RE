@@ -227,6 +227,25 @@ def report(executable):
                 raise ValueError("Player input inline attribution no longer matches")
             inline_bytes = 24
             instruction_body = False
+        if name == "process_player_input" and instruction_body:
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            expected_bodies = ["test eax,eax", "jns abs_done", "neg eax", "abs_done:",
+                               "add ebx,ebx", "sbb eax,eax", "cmp eax,ebx", "adc al,0",
+                               "add ebx,ebx", "sbb eax,eax", "cmp eax,ebx", "adc eax,0",
+                               "imul edx", "shrd eax,edx,cl"]
+            kernels = (("klabs", "85c07902f7d8", 6),
+                       ("ksgn", "01db19c039d81400", 1),
+                       ("sgn", "01db19c039d883d000", 2),
+                       ("mulscale", "f7ea0fadd0", 2))
+            start = image.file_offset(address)
+            if (bodies != expected_bodies
+                    or any(len(re.findall(r"\b" + helper + r"\s*\(", text)) != count + 1
+                           or blob[start:start + size].count(bytes.fromhex(sequence)) != count
+                           for helper, sequence, count in kernels)):
+                raise ValueError("Player movement inline attribution no longer matches")
+            inline_bytes = sum(len(bytes.fromhex(sequence)) * count
+                               for _, sequence, count in kernels)
+            instruction_body = False
         if name == "load_scripts" and instruction_body:
             expected_bodies = [
                 "rep stosd", "cmp ecx,4", "jae clear_dwords", "test cl,1",
