@@ -233,3 +233,29 @@ previously accepted.
 
 Reference build settings:
 https://github.com/NBlood/Redneck-Rampage-RE/blob/4109fb04260eaaddf9ccfcd5ef42bcd355b5f353/MAKEFILE
+
+## 2026-12-01T10:44:33+00:00
+
+Configuration defaults now uses C for 145 instruction bytes with no inline
+instructions or code patches. An aggregate preserves the measured offsets of
+Deer's packed settings fields, while upstream CONFIG_SetDefaults statement
+order preserves the register allocation and stores. The three alignment bytes
+remain in their own assembly span. The attributed reference is NBlood's
+Redneck-Rampage-RE CONFIG.C. Address-based field names remain where semantic
+identification needs further evidence.
+
+All 17 data relocations and the complete pinned executable passed through
+windowless DOSBox Staging. Its runner exited. The resolved attempt entry was
+removed. The report confirms all 145 bytes are compiler-origin bytes.
+
+Whole code-bearing scope remains 516,104 bytes.
+Compiler-origin bytes now total at least 2,869.
+The conservative whole-program assembly upper bound, including inline,
+patches, and unattributed objects, is
+99.444104%.
+The comparable baseline gain is 876 bytes and linear projection is about
+485 hours for the remaining whole-scope upper bound, assuming the
+observed rate also applies to harder and unattributed code.
+
+Reference:
+https://github.com/NBlood/Redneck-Rampage-RE/blob/main/CONFIG.C

@@ -38,13 +38,14 @@ CODE = (
         0x10388: (7, 0, 3, 0x3E8), 0x10396: (7, 0, 3, 0x3F8),
         0x103AD: (7, 0, 3, 0x408), 0x103C4: (7, 0, 3, 0x418),
     }),
-    ("config_defaults", 0x103E8, 148, {site: (7, 16, 3, target) for site, target in (
+    ("config_defaults", 0x103E8, 145, {site: (7, 16, 3, target) for site, target in (
         (0x10405, 0xC0058), (0x1040B, 0xC0054), (0x10413, 0xC005C), (0x10419, 0xC0060),
         (0x1041F, 0xC00A0), (0x10424, 0xC00A4), (0x1042A, 0xBFB4F), (0x10430, 0xBFB2B),
         (0x10436, 0xBFB2F), (0x1043E, 0xBFFF3), (0x10444, 0xBFFCF), (0x1044E, 0xC007C),
         (0x10454, 0x8C36A), (0x1045A, 0xBFFCB), (0x10460, 0xBFB53), (0x10466, 0xBF9F4),
         (0x1046C, 0xBFB57),
     )}),
+    ("config_defaults_padding", 0x10479, 3, {}),
     ("read_keys", 0x1047C, 264, {
         0x1048B: (7, 0, 3, 0x430), 0x10490: (7, 16, 3, 0xC0050),
         0x104A7: (7, 0, 3, 0x430), 0x104AC: (7, 16, 3, 0xC0050),
@@ -4067,6 +4068,17 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    "config_defaults": {
+        "_sound": (3, 0xC0058),
+        "_music": (3, 0xC0054),
+        "_voice": (3, 0xC005C),
+        "_ambience": (3, 0xC0060),
+        "_effects_volume": (3, 0xC00A0),
+        "_music_volume": (3, 0xC00A4),
+        "_reverse_stereo": (3, 0xC007C),
+        "_initial_aim": (3, 0x8C36A),
+        "_settings": (3, 0xBF9F4),
+    },
     "do_interpolations": {
         "_interpolation_count": (3, 0x93B0),
         "_interpolation_targets": (3, 0x19040),
@@ -4379,6 +4391,7 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    "config_defaults": ("/of+", "/5r", "/otexan", "/zp1"),
     "do_interpolations": ("/of+", "/ol", "/ot"),
     "stop_interpolation": ("/of+", "/5r", "/otexan"),
     "restore_interpolations": ("/of+", "/ol", "/ot"),
