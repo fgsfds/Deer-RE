@@ -2160,3 +2160,28 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   attribution.json and checkpoint.json. Whole assembly upper bound:
   71.884121%; projected remaining time: 40.5 active hours,
   excluding the approximately 14.3-hour requested pause.
+
+
+## 2026-12-02T16:11:25.637447+00:00 runtime handle store
+
+- Restore sixteen C entries, 1,524 bytes / 43 LE sites; credit 685 compiler
+  bytes. Five match directly; eleven need 33 guards / 839 bytes, maximum 82.
+  Seven guards fold repeated references; one copies a preserved reference.
+  All 66 preimage probes and the wrong context-target probe reject.
+  No new inline. Complete executable size/SHA/LE acceptance and 42 tests pass.
+- Distinguish tree stores from file handles. Packed layouts are 300/252/6
+  bytes. Bind active_handle to DATA 0x14d44; declare save-context at 0x8a19c
+  preserving all but EAX and nonreturning restore at 0x8a1d1 with EAX/EDX.
+  Preserve original callback and allocation clobbers.
+- Use /zp1 throughout, /of+ except the one-byte empty entry; select /os,
+  base /4r /s /or, or /5r /otexan per function. Bounded /4r speed and /ox /os
+  variants did not improve selected output. Retain last-entry's one-time
+  negative-slot gate and shared cross-span epilogues. Only E8 direct calls
+  contribute relative call identities; recognize only the known restore
+  context jump as a nonreturning call equivalent.
+- Exhaust setup; retain mutation/search/storage assembly totaling 4,492 bytes,
+  each reassembled against its frozen original. Update CODE registration.
+- Evidence: work/handle-runtime-probe/qualification-final.log,
+  negative-guard-probes.log, negative-context-target.log, acceptance.log,
+  attribution.json and checkpoint.json. Whole assembly upper bound:
+  71.750839%; projected remaining time: 41.1 active hours.

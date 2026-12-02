@@ -3311,3 +3311,81 @@ Evidence: work/hunt-mirror-cd-probe/*-original.asm/.bin/.lst, per-routine
 .c/.pkl, qualification-final.log, integrated-spans.pkl,
 negative-guard-probes.log, negative-inline-probes.log, acceptance.log,
 attribution.json and checkpoint.json.
+
+
+## 2026-12-02T16:11:25.637447+00:00 runtime handle store
+
+Restore sixteen runtime tree/handle routines in C: create/destroy, first/last,
+next/previous, mark/open/close, insert/update/position/step, record allocation
+and release, and the one-byte empty entry. These are private tree-store
+internals; the pinned NBlood game sources do not supply their implementation.
+Original Deer instructions and call contracts are the source of truth.
+
+| Routine | Address | Bytes | Guards | Guard bytes |
+| --- | --- | ---: | ---: | ---: |
+| create_handle_store | 0x89dd5 | 110 | 2 | 41 |
+| destroy_handle_store | 0x89e43 | 37 | 0 | 0 |
+| next_handle_entry | 0x89e68 | 278 | 5 | 199 |
+| previous_handle_entry | 0x89f7e | 255 | 7 | 208 |
+| first_handle_entry | 0x8a07d | 132 | 4 | 97 |
+| last_handle_entry | 0x8a101 | 155 | 4 | 130 |
+| mark_handle_store | 0x8613f | 14 | 0 | 0 |
+| open_handle_store | 0x8614d | 63 | 1 | 15 |
+| close_handle_store | 0x8618c | 19 | 0 | 0 |
+| insert_handle_entry | 0x8619f | 113 | 2 | 27 |
+| update_handle_record | 0x86a67 | 67 | 3 | 44 |
+| position_handle_store | 0x86aaa | 31 | 0 | 0 |
+| step_handle_store | 0x86ac9 | 64 | 1 | 18 |
+| configure_handle_records | 0x8a3d1 | 106 | 3 | 39 |
+| release_handle_records | 0x8a43b | 79 | 1 | 21 |
+| handle_noop | 0x86b09 | 1 | 0 | 0 |
+
+The 1,524 restored bytes retain 43 LE sites. Five routines match directly;
+eleven retain 33 complete-instruction guards totaling 839 bytes, maximum 82.
+Credit 685 compiler bytes and no new inline assembly. Seven guards fold
+repeated references; one copies a preserved reference. All 66 changed or
+duplicated preimage probes reject. A wrong context-restore target also fails
+identity balancing. Counts include every guarded output byte as assembly.
+
+Watcom 10.5 uses /4r /s /or and /zp1. Most functions use /of+; the one-byte
+empty entry omits it. Size profiles add /os. first_handle_entry,
+step_handle_store and configure_handle_records use /5r /otexan. Next,
+previous and insertion keep the base optimization profile. Per-function
+options are recorded in C_COMPILE_OPTIONS.
+
+Preserve packed 300-byte stores, 252-byte nodes and six-byte paths, the
+original comparison callback ABI, and active_handle at DATA offset 0x14d44.
+The 0x8a19c/0x8a1d1 helpers save/restore execution context; the restore call
+is nonreturning. Do not misclassify them as file operations. The last-entry
+negative-slot gate applies once before descent. Indirect calls do not become
+relative relocation identities; only the known context-restoration jump is
+accepted as a call-equivalent transfer in the qualification probe.
+
+The three original units total 6,016 bytes. The CODE inventory now retains
+library_handle_mutations (0x86210, 2,135 bytes), library_handle_search
+(0x8a22e, 419), and library_handle_storage (0x8a48a, 1,938). Their 4,492 bytes
+reassemble exactly. Keep shared epilogue labels bound to original addresses,
+including references into restored C spans. library_handle_setup is exhausted.
+
+Full windowless DOSBox Staging acceptance verifies 833,363 bytes and SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including all LE loader/fixup bytes. All 42 regression tests pass. Compiler
+process exited; gameplay smoke skipped.
+
+Compiler lower bound: 145,186 / 513,948 code-bearing bytes.
+Whole assembly upper bound including guards, inline and unattributed pinned
+objects: 71.750839%.
+Standalone assembly upper bound: 24.383473%.
+Verified inline: 2,083 bytes; declared C data excluded: 2,201 bytes.
+
+Previous measured checkpoint: 144,501 compiler bytes at active second 56,365,
+with about 40.5 active hours remaining. This acceptance checkpoint uses active
+second 57,603, baseline second 134 / 1,993 compiler bytes. Excluding the previous
+pause, the cumulative measured rate projects about 41.1 active hours remaining.
+Harder remaining support routines and pinned objects make this approximate.
+Weekly usage is 23%, outside the requested below 1% or above 95% pause range.
+Next: remaining tree mutation/search/storage and MemCheck support.
+Evidence: work/handle-runtime-probe/*-original.asm/.bin/.lst, per-routine
+.c/.pkl, options.pkl, qualification-final.log, integrated-spans.pkl,
+negative-guard-probes.log, negative-context-target.log, acceptance.log,
+attribution.json and checkpoint.json.
