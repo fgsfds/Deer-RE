@@ -678,7 +678,10 @@ def report(executable):
         })
 
     manifest = json.loads((ROOT / "tools/data/library-layout.json").read_text())
-    external = sum(module.size for module in MODULES)
+    restored_pinned = sum(size for _, address, size, _ in CODE
+                          if any(module.base <= address < address + size <= module.base + module.size
+                                 for module in MODULES))
+    external = sum(module.size for module in MODULES) - restored_pinned
     external += sum(section["size"] for library in manifest.values()
                     for section in library["sections"])
     standalone = assembly + compiler + patched + inline_uncertain + verified_inline
@@ -695,6 +698,7 @@ def report(executable):
         "inline_containing_bytes_unattributed": inline_uncertain,
         "verified_inline_bytes": verified_inline,
         "standalone_assembly_percent_upper_bound": 100 * authored_upper / standalone,
+        "registered_pinned_object_bytes": restored_pinned,
         "pinned_object_code_bytes_unattributed": external,
         "whole_code_bearing_bytes": whole,
         "whole_assembly_percent_upper_bound": 100 * (authored_upper + external) / whole,

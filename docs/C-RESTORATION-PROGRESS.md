@@ -4226,3 +4226,67 @@ original-rows.pkl, .c/.pkl probes, profiles.log, calloc-variants.py and variant
 logs, qualification-final.log, interface-files.txt, integrated-spans.pkl,
 negative-guard-probes.log, negative-targets.log, acceptance.log, attribution.json
 and checkpoint.json.
+
+## 2026-12-02T19:05:51+00:00 — First C replacements inside pinned CACHE1D
+
+Restore initcache (93 bytes), agecache (127), kfilelength (65) and kclose
+(45) from Ken Silverman's CACHE1D.C in the pinned Redneck Rampage reference.
+Preserve BUILDLIC.TXT attribution and revision
+4109fb04260eaaddf9ccfcd5ef42bcd355b5f353 in each C source. These four spans
+cover 330 bytes and 24 LE sites inside the previously opaque pinned object.
+Eleven complete-instruction guards cover 172 bytes, maximum 34; no new inline.
+Compiler gain is 158 bytes: initializer 39, aging 68, length 31, close 20.
+
+Add split_registered_code to the pinned-object linker. It still verifies the
+whole original object hash and linked bytes, then emits only intervals outside
+registered replacements and retains only their disjoint LE sites. Each
+replacement must stay within its module and declare exactly the original
+relocation sites/classes/targets. Reject overlap, crossing module boundaries
+and splitting a four-byte relocation operand. verify_control emits the
+compiled C spans into the gaps; the final image coverage and loader-order
+checks remain unchanged. Eight new tests cover this partitioning and verify
+that every src C file has a registered CODE entry.
+
+Use /ox for initializer/aging, default /4r /s /or for length, and /os for close.
+Preserve public register clobbers, unsigned 255 group sentinel, negative-close
+handling, original unchecked indices, cache aging arithmetic and native-file
+paths. Explicit cold-path labels reproduce original branch layout more closely
+without changing the algorithm. /ob is unsupported by Watcom 10.5 (E1074);
+loop/return-type alternatives do not improve the final choices.
+
+The first build exposed a registration error in attribution: the script used
+a list delimiter for the tuple CODE inventory, so replacements were not yet
+emitted. Correct it, assert the imported four rows and rerun acceptance. Only
+acceptance-final.log and the final 330-byte attribution transfer support this
+checkpoint. The new independent source-registration test prevents an omitted
+C file from passing regression checks unnoticed.
+
+Final windowless DOSBox Staging acceptance verifies 833,363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and original LE loader/fixups. All 50 tests pass. Twenty-two changed/duplicate
+guard-preimage probes and four shifted external target probes reject. Prior
+and final compiler processes exited. Gameplay smoke skipped.
+
+Transfer 330 bytes from pinned-object attribution into the registered spans:
+compiler lower bound 155,378, guarded upper bound 32,176; remaining pinned
+object bytes 321,615. Whole denominator stays 513,920. The legacy standalone
+field now includes registered replacements inside objects: 192,305 bytes.
+Its upper bound 19.202309% rises because
+the newly registered spans contain a larger guarded share; whole assembly
+upper bound decreases to 69.766111%. Assembly
+source upper bound remains 2,612, verified inline 2,083 and excluded C data
+2,229 bytes. Do not count the transferred spans twice.
+
+Previous checkpoint: 155,220 compiler bytes at active second 66,681, projecting
+43.3 active hours. Current acceptance uses active second 68179; cumulative
+measured extrapolation from 1,993 compiler bytes at active second 134 gives
+about 44.2 active hours remaining, excluding the requested pause.
+Infrastructure work and CI observation are included in measured active time.
+Weekly usage was 32%, outside the below 1% or above 95% pause range. Next:
+expand pinned cache/engine/library C restoration, reduce guards, and assess
+the remaining hardware-dependent runtime assembly.
+Evidence: work/cache-core-probe/*-original.bin/.dis, original-rows.pkl,
+.c/.pkl probes, profiles.log, loop-profiles.log, branch-profiles.log, layouts.py,
+qualification-final.log, integrated-spans.pkl, fix-registration.py,
+check-registration.py, negative-guard-probes.log, negative-targets.log,
+acceptance-final.log, attribution.json and checkpoint.json.

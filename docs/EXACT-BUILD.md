@@ -84,3 +84,21 @@ unattributed beyond known patches. The whole-program percentage is an upper
 bound that includes the pinned objects. Assembly spans may contain data and
 alignment. The report checks image identity. Fresh source acceptance still
 requires the build command above.
+
+## C replacements inside pinned Build objects
+
+Registered CODE entries may replace complete intervals inside CACHE1D, ENGINE
+or A. The original object hashes and full linked payload remain verified.
+The object linker then emits only the portions outside the registered spans,
+and standalone verification compiles and emits the C replacements into those
+gaps. Replacement relocation declarations must exactly match the pinned object.
+Overlapping spans, module-boundary crossings and partial relocation operands
+are rejected before collection. Final object coverage, loader order, size and
+SHA-256 checks still apply.
+
+The attribution report subtracts these registered bytes from the remaining
+pinned-object bucket. Its registered/legacy standalone denominator includes
+them, while the whole-program denominator counts each byte once. The report's
+registered_pinned_object_bytes field records the transferred scope. Keep scratch
+probes under work and confirm both CODE registration and measured attribution
+after integration.

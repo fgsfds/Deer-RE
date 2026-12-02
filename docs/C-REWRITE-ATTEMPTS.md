@@ -2468,3 +2468,30 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   Full pinned executable and all 42 tests pass. Evidence lives in
   work/memcheck-metric-probe. Whole assembly upper bound
   69.796856%; ETA 43.3 active hours.
+
+### Registered replacements inside CACHE1D — 2026-12-02T19:05:51+00:00
+
+- Restore initcache/agecache/kfilelength/kclose: 330 bytes / 24 LE sites,
+  11 guards / 172 bytes (maximum 34), compiler gain 158, no new inline.
+  Reference CACHE1D.C revision 4109fb04260eaaddf9ccfcd5ef42bcd355b5f353;
+  retain Ken Silverman attribution and BUILDLIC.TXT license.
+- Add validated pinned-module partitioning so compiled C replaces its old
+  object bytes in the actual image. Reject overlapping/cross-boundary spans,
+  changed LE declarations and cuts through relocation operands. Transfer
+  registered byte counts out of pinned-object attribution to avoid double
+  counting; whole denominator remains 513,920.
+- /ox initializer/aging, default length, /os close. Exact clobbers matter;
+  /ob is unsupported (E1074). Explicit cold paths reduce aging guards from
+  85 to 59, length 45 to 34 and close 40 to 25. Do not change unsigned 255
+  group handling or add index/empty-cache checks absent in the original.
+- Correct initial missing CODE registration (tuple versus list delimiter),
+  check the imported four rows, and rerun the exact build. The first build
+  still emitted old object bytes; only acceptance-final.log plus the measured
+  330-byte transfer proves integration. Add independent C-source registration
+  coverage to the eight new regression checks. All 50 tests pass; 22 preimage
+  and four shifted-target negative probes reject.
+- Evidence: work/cache-core-probe/profiles.log, loop-profiles.log,
+  branch-profiles.log, qualification-final.log, fix-registration.py,
+  check-registration.py, negative logs, acceptance-final.log, attribution.json
+  and checkpoint.json. Whole assembly upper bound
+  69.766111%; ETA 44.2 active hours.

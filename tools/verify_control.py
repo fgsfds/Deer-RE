@@ -32,6 +32,12 @@ ACTION_NAMES = (
     "Next_Weapon", "Previous_Weapon",
 )
 CODE = (
+    # C replacements inside the pinned CACHE1D module.
+    ('initcache', 198655, 93, {198691: (7, 16, 3, 960480), 198704: (7, 0, 3, 40524), 198715: (7, 0, 3, 40525), 198721: (7, 0, 3, 40516), 198727: (7, 16, 3, 849896), 198733: (7, 16, 3, 849900), 198739: (7, 0, 3, 40529)}),
+    ('agecache', 199934, 127, {199938: (7, 0, 3, 40533), 199944: (7, 0, 3, 40529), 199954: (7, 0, 3, 40529), 199971: (7, 0, 3, 40533), 199985: (7, 16, 3, 849900), 200014: (7, 0, 3, 40533), 200021: (7, 0, 3, 40533), 200036: (7, 0, 3, 40533), 200049: (7, 0, 3, 40529), 200055: (7, 0, 3, 40533)}),
+    ('kfilelength', 201603, 65, {201610: (7, 16, 3, 849524), 201627: (7, 0, 3, 40813), 201634: (7, 16, 3, 849508), 201655: (7, 0, 3, 40813)}),
+    ('kclose', 201668, 45, {201677: (7, 16, 3, 849524), 201687: (7, 0, 3, 40813), 201702: (7, 0, 3, 40813)}),
+
     ("code_start", 0x10010, 16, {}),
     ("action_lookup", 0x10328, 60, {0x10339: (7, 0, 3, 0x93D0)}),
     ("action_name", 0x10364, 28, {0x1036F: (7, 0, 3, 0x93D0)}),
@@ -9774,6 +9780,11 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'initcache': {'_cac': (3, 849892), '_cachesize': (3, 40516), '_cachestart': (3, 40525), '_cacnum': (3, 40529), '_lockrecip': (3, 960484), '_zerochar': (3, 40524)},
+    'agecache': {'_agecount': (3, 40533), '_cac': (3, 849892), '_cacnum': (3, 40529)},
+    'kfilelength': {'_filegrp': (3, 849524), '_filehan': (3, 40813), '_gfileoffs': (3, 849508), 'cache_filelength_': (1, 333565)},
+    'kclose': {'_filegrp': (3, 849524), '_filehan': (3, 40813), 'cache_close_': (1, 333485)},
+
     'mc_operation_name': {
         '_mc_operation_buffer': (3, 2222780),
         '_mc_operation_names': (3, 48325),
@@ -16622,6 +16633,11 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'initcache': ('/ox',),
+    'agecache': ('/ox',),
+    'kfilelength': (),
+    'kclose': ('/os',),
+
     'mc_operation_name': ('/of+', '/os', '/zp1'),
     'mc_stack_metric': ('/of+', '/os', '/zp1'),
     'mc_calloc': ('/of+', '/5r', '/otexan', '/zp1'),
@@ -17470,6 +17486,41 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # initcache: complete-instruction register allocation and branch layout.
+    'initcache': (
+        (bytes.fromhex("bb04000000b9c7000000"),
+         bytes.fromhex("b901000000"), {}, {}, {}),
+        (bytes.fromhex("89c2c1fa1ff7f983c304498983fcffffff81fb2003000075e2"),
+         bytes.fromhex("bbc800000089c229cbc1fa1ff7fb4189048dfcffffff81f9c80000007cdd"), {13: 18}, {}, {}),
+        (bytes.fromhex("bb01000000893d00000000"),
+         bytes.fromhex("b901000000893d00000000"), {7: 7}, {}, {}),
+        (bytes.fromhex("891d000000005f5e"),
+         bytes.fromhex("890d000000005f5e"), {2: 2}, {}, {}),
+    ),
+    # agecache: complete-instruction register allocation and branch layout.
+    'agecache': (
+        (bytes.fromhex("7d458b1500000000"),
+         bytes.fromhex("7d508b1500000000"), {4: 4}, {}, {}),
+        (bytes.fromhex("7c556b05000000000c8b8008000000"),
+         bytes.fromhex("0f8c500100008b0d0000000089c8c1e00229c88b048508000000"), {4: 8, 11: 22}, {}, {}),
+        (bytes.fromhex("ebc48d42ffa300000000ebb1fecb8818ebdc"),
+         bytes.fromhex("ebb98d42ffa300000000eba6fecb8818ebdc"), {6: 6}, {}, {}),
+        (bytes.fromhex("a300000000ebe05a595bc3"),
+         bytes.fromhex("a300000000ebe0"), {1: 1}, {}, {}),
+    ),
+    # kfilelength: complete-instruction register allocation and branch layout.
+    'kfilelength': (
+        (bytes.fromhex("8b98000000008b0495000000008b5498048b0c9889d029c85a595bc38b8000000000"),
+         bytes.fromhex("8b88000000008b0495000000008b5488048b1c8889d029d85a595bc38b8000000000"), {2: 2, 9: 9, 30: 30}, {}, {}),
+    ),
+    # kclose: complete-instruction register allocation and branch layout.
+    'kclose': (
+        (bytes.fromhex("7c2480b800000000ff"),
+         bytes.fromhex("7c1480b800000000ff"), {4: 4}, {}, {}),
+        (bytes.fromhex("8b048500000000e800000000ebe55ac3"),
+         bytes.fromhex("89d08b048500000000e800000000ebe3"), {3: 5, 8: 10}, {}, {}),
+    ),
+
     # mc_operation_name: complete-instruction allocation, scheduling and stack layout.
     'mc_operation_name': (
         (bytes.fromhex("0fb64508568cd98cda8b1c8500000000b800000000e800000000b800000000c68600000000005e5dc20400"),
