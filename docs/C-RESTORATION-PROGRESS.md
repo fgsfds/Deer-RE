@@ -4762,3 +4762,59 @@ integrated-spans.pkl, negative-guard-probes.log, negative-targets.log,
 acceptance.log, attribution.json and checkpoint.json. Next: remaining cache
 allocation/LZW/file transfer routines, other pinned engine/library code and
 reduction of existing guards. Completion remains unproven.
+
+### Cache allocation and strict primitive attribution - 2026-12-02T21:31:39+00:00
+
+Restore allocache at 0x3085c, 879 bytes / 44 LE sites inside CACHE1D.
+Adapt Ken Silverman's pinned CACHE1D.C/PRAGMAS.H with upstream revision and
+BUILDLIC.TXT attribution. Preserve 16-byte request rounding, unsigned size
+comparison, zero-lock rejection, backward best-candidate selection, weighted
+lock cost, locked-block cutoff, eviction/free-handle order, forward overlapping
+compaction, leftover/free-block merging and the 9216-descriptor capacity checks.
+Keep original continuations after diagnostics. Public clobbers EAX/EBX/EDX;
+ECX/ESI/EDI/EBP stay preserved. Descriptor size remains 12 bytes. Original
+format/error strings are bound to CACHE1D CONST rather than duplicated.
+
+Select base /4r /s /or with explicit C allocation/error phases. The accepted
+span contains 161 compiler bytes, 655 guarded assembly bytes in 17 regions
+(maximum 281), and 63 verified inline bytes: two for signed high multiplication
+and 61 for the reference alignment-aware forward copy. The source/ABI/opcode
+and guard-map attribution checks fail closed if either primitive or its
+placement changes. Both primitives are disjoint from all guards. The ADD ESI
+at 0x204 is compiler-generated; copy instructions start at 0x206. Eight new
+regression tests cover boundaries, altered opcodes, ABI changes, extra calls,
+extra assembly bodies, changed guard maps and missing guards.
+
+Pure-C signed high-product arithmetic passes 100196 host input pairs but
+causes worse compiler scheduling/frame output. Across explicit-phase variants,
+guarded bytes are 810 with multiply plus C byte copy, 739 with multiply plus
+C descriptor copies, 655 with both reference primitives, 817 with all-C
+arithmetic and copy, and 725 with C arithmetic plus reference copy. Earlier
+ordinary layouts/profiles were also worse. A bulk memcpy candidate yielding
+712 guarded bytes is explicitly rejected because source/destination may
+overlap. Legal per-entry memcpy with zero-shift skip yields 775 guarded bytes.
+Keep the selected reference copy until a better defined C form qualifies.
+
+All 64 regression tests, 34 altered/duplicate guard preimages and 15 shifted
+external targets pass. Full windowless DOSBox Staging acceptance verifies
+833363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including original LE loader/fixups. Compiler exited; gameplay smoke skipped.
+Registered object replacements now 5404 bytes; remaining pinned code 316541.
+Whole denominator 513920; compiler lower bound 157204; guarded upper bound
+35359; verified inline 2148; uncertain inline-containing bytes 56. Whole
+assembly upper bound including inline is 69.410803%.
+
+Previous checkpoint: 157043 compiler bytes at active second 74499, ETA 47.5
+active hours. Current active second 76871; cumulative linear projection
+from 1993 compiler bytes at active second 134 gives 49.0 active hours
+remaining, excluding the requested pause. This is a rough throughput estimate
+for the entire goal, including unresolved engine/library code and guards.
+Weekly usage 42%, outside the requested pause range. Parent e21d793 passed
+CI run 46968448146 attempt 1, build job 143775968604.
+Evidence: work/cache-allocation-probe sources/frozen rows and bytes,
+combinations.log, nonoverlapping-entry-copy.log, rejected-overlap-memcpy.txt,
+high-product-test.log, integrated-spans.pkl, negative-guard-probes.log,
+negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
+Next: remaining cache/LZW/file transfers, other pinned engine/library code
+and reduction of existing guards. Completion remains unproven.

@@ -2685,3 +2685,24 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   qualification-final.log, negative logs, acceptance.log and checkpoint.json.
   Whole assembly upper bound 69.442131%;
   projected remaining work 47.5 active hours.
+
+### Cache allocation C phases and overlap-safe copy - 2026-12-02T21:31:39+00:00
+
+- Restore allocache, 879 bytes / 44 LE sites: 161 compiler bytes, 655 guarded
+  in 17 regions (max 281), 63 inline (2 multiply + 61 reference copy).
+  Base /4r /s /or; public EAX/EBX/EDX clobbers; preserve original error
+  continuations, eviction/merge order, lock costs and descriptor limits.
+- Pure C signed high product passes 100196 host pairs but worsens generated
+  code. Explicit-phase C byte/descriptor copies with the multiply primitive
+  guard 810/739 bytes; all-C variants guard 817. Both reference primitives
+  guard 655. Ordinary layouts, clobber/profile variants do not improve it.
+- Bulk memcpy's 712-guard candidate is rejected for overlapping ranges.
+  Legal per-entry memcpy guards 775. Preserve the reference forward copy.
+- Strict inline attribution pins source/ABI, original opcodes/positions and
+  all guard maps. Copy starts at 0x206, not the preceding C ADD at 0x204.
+  Both inline intervals are disjoint from guards; no double counting.
+- All 64 tests, 34 preimage negatives, 15 shifted targets and complete exact
+  executable/LE acceptance pass. Evidence: work/cache-allocation-probe
+  sources/OMFs, combinations.log, nonoverlapping-entry-copy.log, host product
+  test, negative logs, acceptance.log and checkpoint.json. Whole assembly
+  upper bound 69.410803%; ETA 49.0 active hours.

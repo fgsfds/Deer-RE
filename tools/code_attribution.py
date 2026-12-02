@@ -35,6 +35,58 @@ def cache_copy_inline_bytes(text, payload, patches):
     return len(sequence)
 
 
+
+# Original allocache offsets, kept separate from both inline primitives.
+ALLOCACHE_GUARD_RANGES = (
+    (0x4, 0xd), (0x2e, 0x37), (0x3d, 0x45), (0x54, 0x76),
+    (0x78, 0x84), (0x91, 0x9a), (0xc8, 0xd0), (0xd2, 0xe2),
+    (0xe7, 0x120), (0x12c, 0x150), (0x153, 0x186), (0x188, 0x19c),
+    (0x1a1, 0x1a9), (0x1af, 0x1e0), (0x1e2, 0x204),
+    (0x243, 0x251), (0x256, 0x36f),
+)
+ALLOCACHE_INLINE = ((0x186, bytes.fromhex("f7ea")), (0x206, bytes.fromhex(
+    "83f904730df6c1017401a4d1e9f366a5eb2bf7c7010000007402a449"
+    "f7c702000000740566a583e90289cbc1e902f3a5f6c302740266a5f6c3017401a4")))
+
+
+def cache_allocation_inline_bytes(text, payload, patches):
+    """Pin primitive ABIs/opcodes and prove no guard covers their bytes.
+
+    The normalized pragma fingerprint includes instructions, parameters,
+    clobbers and the high-product return register. The guard fingerprint
+    pins preimages, outputs and all relocation maps; changed guards require
+    a fresh attribution audit rather than silently inflating C coverage.
+    """
+    lines = re.findall(r'^#pragma\s+aux\s+[^\n]*',
+                       text.replace("\\\n", " "), re.M)
+    inline = [" ".join(line.split()) for line in lines if '"' in line]
+    pragma_digest = sha256("\n".join(inline).encode()).hexdigest()
+    canonical = tuple((a, b, tuple(sorted(c.items())), tuple(sorted(d.items())),
+                       tuple(sorted(e.items()))) for a, b, c, d, e in patches)
+    patch_digest = sha256(repr(canonical).encode()).hexdigest()
+    if (pragma_digest != "9883b0b602c45a3ca14001ff2b4d9373ca1049b3f063d3c9dbb1deb05aa93e2e"
+            or patch_digest != "bd7a9daf016b8940992e6a1d1f0121992cfed2c170d4bfa15ea4ecf9850ab381"
+            or re.search(r"\b(?:__asm|_asm)\b", text)
+            or len(payload) != 879
+            or any(len(re.findall(r"\b" + name + r"\s*\(", text)) != 2
+                   for name in ("cache_copy_bytes", "cache_high_product"))):
+        raise ValueError("Cache allocation inline source/guard identity changed")
+    for start, sequence in ALLOCACHE_INLINE:
+        if payload[start:start + len(sequence)] != sequence:
+            raise ValueError("Cache allocation inline opcode/position changed")
+    for (start, end), patch in zip(ALLOCACHE_GUARD_RANGES, patches):
+        if len(patch[1]) != end - start or any(
+                start < off + len(seq) and off < end
+                for off, seq in ALLOCACHE_INLINE):
+            raise ValueError("Cache allocation guard overlaps inline instructions")
+        fields = list(patch[2].values()) + list(patch[4])
+        mask = {i for off in fields for i in range(off, off + 4)}
+        if any(payload[start + i] != value for i, value in enumerate(patch[1])
+               if i not in mask):
+            raise ValueError("Cache allocation guard position changed")
+    return sum(len(sequence) for _, sequence in ALLOCACHE_INLINE)
+
+
 def report(executable):
     blob = executable.read_bytes()
     if sha256(blob).hexdigest() != TARGET:
@@ -309,6 +361,12 @@ def report(executable):
         if re.search(r"\b(?:__asm|_asm)\b", text):
             instruction_body = True
         inline_bytes = 0
+        if name == "allocache" and instruction_body:
+            start = image.file_offset(address)
+            inline_bytes = cache_allocation_inline_bytes(
+                text, blob[start:start + size], C_CODE_PATCHES[name])
+            # Both primitives are outside all guarded intervals.
+            instruction_body = False
         if name == "suckcache" and instruction_body:
             start = image.file_offset(address)
             inline_bytes = cache_copy_inline_bytes(
