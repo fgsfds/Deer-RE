@@ -2706,3 +2706,24 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   sources/OMFs, combinations.log, nonoverlapping-entry-copy.log, host product
   test, negative logs, acceptance.log and checkpoint.json. Whole assembly
   upper bound 69.410803%; ETA 49.0 active hours.
+
+### LZW C search/expansion and defined copy order - 2026-12-02T21:48:17+00:00
+
+- Restore compress (558 bytes / 10 LE sites) and uncompress (363 / 9):
+  232 compiler bytes, 689 guarded, no inline; base /4r /s /or for both.
+- Compression explicit C phases plus intrinsic memset yield 494 guarded;
+  short prefix assignment/test gives 459, explicit dictionary byte offsets
+  select 447 in 18 guards (max 62). Cached prefix/sibling pointers, byte
+  wrapping and tested size/speed profiles do not improve it.
+- Decompression's prior /ox baseline guards 284; original DWORD high-half
+  header read gives 275. Explicit phases/shared return/reverse loop select
+  base with 242 in 12 guards (max 48). Keep its forward DWORD copy as C
+  and preserve the padded count; do not assume memcpy overlap constraints.
+- Preserve variable-width masks/correction, dictionary links, final code,
+  compressed/raw headers, bit-count stopping and public ECX preservation.
+- All 64 tests, 60 guard negatives, six shifted targets, 180 host reference
+  compression/decompression/roundtrip cases and full exact executable/LE
+  acceptance pass. Evidence: work/cache-lzw-phases-probe sources/frozen rows,
+  phases.log, extra.log, pointers.log, host-test.log, negative logs,
+  acceptance.log and checkpoint.json. Assembly upper bound including inline
+  69.365660%; ETA 49.5 active hours for the whole goal.

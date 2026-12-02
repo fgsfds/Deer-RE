@@ -4818,3 +4818,58 @@ high-product-test.log, integrated-spans.pkl, negative-guard-probes.log,
 negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
 Next: remaining cache/LZW/file transfers, other pinned engine/library code
 and reduction of existing guards. Completion remains unproven.
+
+### LZW dictionary search and expansion C restoration - 2026-12-02T21:48:17+00:00
+
+Restore compress at 0x31ae0 (558 bytes / 10 LE sites) and uncompress at
+0x31d0e (363 / 9), inside CACHE1D: 921 bytes / 19 sites. Adapt pinned Ken
+Silverman CACHE1D.C, preserving upstream revision and BUILDLIC.TXT attribution.
+Both public entries clobber EAX/EBX/EDX and preserve ECX/ESI/EDI/EBP. Require
+32-bit long and 16-bit short. Preserve dictionary initialization, signed
+short links, variable-width code masks/correction, final code emission,
+compressed/raw headers, bit-count cutoffs and original padded copy lengths.
+
+Explicit C search/record/compressed-result phases improve compression from
+534 guarded bytes in the earlier intrinsic baseline to 494. A short prefix
+assignment/test improves this to 459, and explicit byte-offset dictionary
+addressing yields the selected 447 guarded / 111 compiler bytes, in 18 guards
+(maximum 62). C memset intrinsics clear the dictionary/output; there are no
+source assembly bodies. Size/speed profiles and cached prefix/sibling pointer
+variants are worse. Unsigned-byte wrapping gives 449 guarded; explicit fallback
+copy layout ties 447. Select base /4r /s /or.
+
+Decompression's prior pure-C baseline /ox gives 284 guarded bytes. Reading the
+signed header count from the high half of its original DWORD gives 275.
+Explicit decode/expand/raw-copy/shorten/output phases initially give 297 at
+base; a shared return alone worsens this to 308. Adding the explicit reverse
+output loop selects base /4r /s /or at 242 guarded / 121 compiler bytes, in
+12 guards (maximum 48). Offset expansion and other tested layouts/profiles
+are worse. The forward DWORD copy stays C, preserving overlapping-copy order
+and the padded word count rather than replacing it with bulk memcpy.
+
+All 64 regression tests, 60 changed/duplicate guard preimages and six shifted
+external dictionary targets pass. A separate host differential check compares
+reference and candidate compression/decompression plus round trips in 180
+cases: six patterns and 30 lengths from 1 to 16384. Use unsigned char and
+32-bit long/16-bit short; only widen explicit pointer-to-integer casts for
+the host's 64-bit pointers. This supplements the authoritative Watcom gate.
+Full windowless DOSBox Staging acceptance verifies 833363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including original LE loader/fixups. Compiler exited; gameplay smoke skipped.
+
+Registered pinned replacements now 6325 bytes; remaining object code 315620.
+Whole denominator 513920; compiler lower bound 157436; guarded upper bound
+36048; verified inline 2148; uncertain inline-containing bytes 56. Whole
+assembly upper bound including inline is 69.365660%.
+Previous checkpoint: 157204 compiler bytes at active second 76871, ETA 49.0
+active hours. Current active second 77866; cumulative linear projection
+from 1993 compiler bytes at active second 134 gives 49.5 active hours
+remaining for the entire goal, excluding the requested pause. Weekly usage
+42%, outside the pause range. Parent 35bf01c passed CI run 46975340686,
+attempt 1, build job 143801070015.
+Evidence: work/cache-lzw-phases-probe sources/OMFs and frozen payloads,
+phases.log, extra.log, pointers.log, host-test.log, negative-guard-probes.log,
+negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
+Next CACHE1D scope: kdfread, dfread, dfwrite and reportandexit (1990 bytes).
+The remaining engine/library objects and existing guards also remain in scope;
+completion remains unproven.

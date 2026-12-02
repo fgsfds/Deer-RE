@@ -33,6 +33,10 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('compress', 203488, 558, {203511: (7, 16, 3, 961292), 203529: (7, 16, 3, 961296), 203554: (7, 16, 3, 961300), 203631: (7, 16, 3, 961292), 203641: (7, 16, 3, 961300), 203654: (7, 16, 3, 961296), 203919: (7, 16, 3, 961300), 203942: (7, 16, 3, 961292), 203958: (7, 16, 3, 961296), 203991: (7, 16, 3, 961296)}),
+    ('uncompress', 204046, 363, {204083: (7, 16, 3, 961300), 204094: (7, 16, 3, 961296), 204210: (7, 16, 3, 961296), 204229: (7, 16, 3, 961300), 204235: (7, 16, 3, 961292), 204247: (7, 16, 3, 961296), 204314: (7, 16, 3, 961292), 204336: (7, 16, 3, 961300), 204347: (7, 16, 3, 961300)}),
+
+    # C replacements inside pinned Build modules.
     ('allocache', 198748, 879, {198765: (7, 0, 3, 40516), 198790: (7, 0, 3, 40516), 198799: (7, 0, 3, 40529), 198839: (7, 16, 3, 849896), 198856: (7, 0, 3, 40516), 198876: (7, 0, 3, 15012), 198904: (7, 0, 3, 15028), 198917: (7, 0, 3, 15075), 198932: (7, 0, 3, 15107), 198970: (7, 16, 3, 849900), 198989: (7, 16, 3, 849896), 199080: (7, 16, 3, 849900), 199099: (7, 16, 3, 849896), 199117: (7, 16, 3, 849896), 199124: (7, 16, 3, 960484), 199156: (7, 0, 3, 15140), 199169: (7, 16, 3, 849892), 199188: (7, 0, 3, 40529), 199224: (7, 0, 3, 40529), 199238: (7, 16, 3, 849892), 199251: (7, 16, 3, 849892), 199337: (7, 16, 3, 849892), 199342: (7, 0, 3, 40525), 199356: (7, 0, 3, 40520), 199367: (7, 16, 3, 849896), 199376: (7, 0, 3, 40520), 199382: (7, 16, 3, 849900), 199396: (7, 0, 3, 40529), 199402: (7, 0, 3, 40529), 199417: (7, 0, 3, 40529), 199430: (7, 0, 3, 15167), 199451: (7, 0, 3, 40524), 199458: (7, 16, 3, 849896), 199465: (7, 16, 3, 849900), 199489: (7, 16, 3, 849900), 199500: (7, 0, 3, 40529), 199513: (7, 0, 3, 40529), 199557: (7, 16, 3, 849892), 199563: (7, 16, 3, 849892), 199578: (7, 16, 3, 849896), 199585: (7, 0, 3, 15167), 199604: (7, 0, 3, 40524), 199611: (7, 16, 3, 849896), 199618: (7, 16, 3, 849900)}),
 
     # C replacements inside pinned Build modules.
@@ -9826,6 +9830,9 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'compress': {'_lzwbuf1': [3, 961292], '_lzwbuf2': [3, 961300], '_lzwbuf3': [3, 961296]},
+    'uncompress': {'_lzwbuf1': [3, 961292], '_lzwbuf2': [3, 961300], '_lzwbuf3': [3, 961296]},
+
     'allocache': {'_cac': [3, 849892], '_cache_all_locked': [3, 15140], '_cache_printf': [1, 306180], '_cache_request_format': [3, 15028], '_cache_size_format': [3, 15012], '_cache_too_big': [3, 15075], '_cache_too_many': [3, 15167], '_cache_zero_lock': [3, 15107], '_cachecount': [3, 40520], '_cachesize': [3, 40516], '_cachestart': [3, 40525], '_cacnum': [3, 40529], '_lockrecip': [3, 960484], '_zerochar': [3, 40524], 'cache_report_': [1, 134525]},
 
     'initgroupfile': {'_cache_group_memory_error': [3, 15327], '_cache_open': [1, 332608], '_cache_printf': [1, 306180], '_gfilelist': [3, 849588], '_gfileoffs': [3, 849508], '_gnumfiles': [3, 849876], '_groupfil': [3, 40797], '_groupfilpos': [3, 849604], '_numgroupfiles': [3, 40793], 'cache_alloc_': [1, 145064], 'cache_close_': [1, 333485], 'cache_exit_': [1, 321917], 'cache_read_': [1, 333234]},
@@ -16715,6 +16722,9 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'compress': (),
+    'uncompress': (),
+
     'allocache': (),
 
     'initgroupfile': (),
@@ -17604,6 +17614,73 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # compress: complete-instruction register allocation and branch layout.
+    'compress': (
+        (bytes.fromhex("83ec1889c589542410"),
+         bytes.fromhex("83ec1489c689542410"), {}, {}, {}),
+        (bytes.fromhex("baff000000eb19a100000000"),
+         bytes.fromhex("b8ff0000008b150000000088040289c24230f689c1"), {8: 7}, {}, {}),
+        (bytes.fromhex("89d188140243a10000000030ff4a66891c4885d27de3b900020000b0ffba20000000"),
+         bytes.fromhex("8b15000000004866891c4a85c07ddfb8ffffffffb980000000"), {7: 2}, {}, {}),
+        (bytes.fromhex("bb080000005788c4d1e9f266ab11c9f2aa5f"),
+         bytes.fromhex("ba20000000f3ab31db"), {}, {}, {}),
+        (bytes.fromhex("31f683c1128b3c24c1f90230c0c1e1028954240c5788c4d1e9f266ab11c9f2aa5fbf00010000895c2404897c24088a042e25ff00000089442414"),
+         bytes.fromhex("8b3c2483c11231c0c1f9028954240cf3abb908000000bf00010000894c2404897c24088d2c1e0fb66d00"), {}, {}, {}),
+        (bytes.fromhex("4639c60f8528010000a1000000008a142e881407"),
+         bytes.fromhex("4339c30f85240100008d041e8b15000000008a0088043a"), {10: 14}, {}, {}),
+        (bytes.fromhex("66c70450ffff8b44240c"),
+         bytes.fromhex("8b4c240c66c70450ffff8b44240c"), {}, {}, {}),
+        (bytes.fromhex("8b4c240c01d083e1078b5424148b18d3e209d38b4c240c8918034c24048b442408"),
+         bytes.fromhex("83e10701d089ead3e289d18b1009ca8b4c240c8910034c24048b442408"), {}, {}, {}),
+        (bytes.fromhex("8b5c241421c221d8894c240c39d07e0549894c240c8b442408"),
+         bytes.fromhex("21c221e8894c240c39d07e078d41ff8944240c8b542408"), {}, {}, {}),
+        (bytes.fromhex("39c77e108b5c24048d14004389542408895c24048b4c241039ce"),
+         bytes.fromhex("39d77e108b4424048d0c1240894c2408894424048b54241039d3"), {}, {}, {}),
+        (bytes.fromhex("89c88b54240cc1e00339d00f8f4cffffff8b44240c"),
+         bytes.fromhex("89d08b4c240cc1e00339c80f8f50ffffff8b44240c"), {}, {}, {}),
+        (bytes.fromhex("8b542414c1f80383e107"),
+         bytes.fromhex("89eac1f80383e107"), {}, {}, {}),
+        (bytes.fromhex("8b74240c8908037424048b442408"),
+         bytes.fromhex("8b5c240c8908035c24048b442408"), {}, {}, {}),
+        (bytes.fromhex("8b5c241421c221d88974240c39d0"),
+         bytes.fromhex("21c221e8895c240c39d0"), {}, {}, {}),
+        (bytes.fromhex("8d4eff894c240c8b1424"),
+         bytes.fromhex("8d6bff896c240c8b1424"), {}, {}, {}),
+        (bytes.fromhex("8b742410c1f80339f00f8c960000008b1c248b7c241066c74202000031d2eb088a042a4288441a0339fa7cf48d4704e9750000008b4424148b150000000001c0"),
+         bytes.fromhex("8b542410c1f80339d00f8c920000008b04248b142466c74002000031c08b4c241039c80f8d870000008d0c06408a19885c0203ebe8a1000000008d542d00"), {58: 54}, {}, {}),
+        (bytes.fromhex("7d08668938e9bafeffff0fbfc28b15000000008a14023a142e741b8b1d000000008d140001da0fbf1a85db7d0566893aeb0489d8ebd78b0d00000000"),
+         bytes.fromhex("7c290fbfc28b0d000000008d141e8a0c013a0a74218b15000000008d0c0001ca0fbf0a85c97c0c89c8ebda668938e998feffff66893a8b0d00000000"), {15: 7, 29: 23, 56: 56}, {}, {}),
+        (bytes.fromhex("0f8478feffff8944241485c00f8d5ffeffffe967feffff66897a0283c4185d5f5e59c3"),
+         bytes.fromhex("0f847ffeffff89c585c00f8d68feffffe970feffff8b142466897a0283c4145d5f5e59c38d4104ebf3"), {}, {}, {}),
+    ),
+    # uncompress: complete-instruction register allocation and branch layout.
+    'uncompress': (
+        (bytes.fromhex("89d08b1424895424048b12c1fa108954240885d20f84b8000000b9ff000000eb15a10000000089ca"),
+         bytes.fromhex("894424048b00c1f8108944240885c00f84b5000000b9ff000000a10000000089ca"), {34: 27}, {}, {}),
+        (bytes.fromhex("b920000000be08000000"),
+         bytes.fromhex("be20000000bf08000000"), {}, {}, {}),
+        (bytes.fromhex("894c24148974240c"),
+         bytes.fromhex("89742414897c240c"), {}, {}, {}),
+        (bytes.fromhex("8b1c24c1f8038b4c241401d883e1078b00d3f889c18b442410"),
+         bytes.fromhex("8b0c24c1f80301c88b4c24148b0083e107d3f889c18b442410"), {}, {}, {}),
+        (bytes.fromhex("8b74241421c80374240c8b4c241089742414d1f98b742418494e21ce21c139f17f598b4c24188b35000000006689044e"),
+         bytes.fromhex("8b5c241421c8035c240c8b4c24108b742418d1f94e4921ce21c1895c241439f17f568b7424188b0d0000000066890471"), {40: 40}, {}, {}),
+        (bytes.fromhex("7c4f8d3400a100000000"),
+         bytes.fromhex("7c4a8b3500000000"), {6: 4}, {}, {}),
+        (bytes.fromhex("8a0406880439a100000000"),
+         bytes.fromhex("8a1c46881c398b3500000000"), {7: 8}, {}, {}),
+        (bytes.fromhex("0fbf0406ebd98b142489d94883c204c1f8024883f8ff0f847c0000008b3283c204893183c104ebea8b7c24144f"),
+         bytes.fromhex("0fbf0446ebda8b34248d4aff89dfc1f90283c604f3a58b0c240fbf09"), {}, {}, {}),
+        (bytes.fromhex("897c2414eb9a89d6494288042e"),
+         bytes.fromhex("83c41c5d5f5e59c38d73ff89c889742414eb9f89d6494288042e"), {}, {}, {}),
+        (bytes.fromhex("6689044e8d41018b5c24108944241839d8"),
+         bytes.fromhex("8d79016689044e8b4c2410897c241839cf"), {}, {}, {}),
+        (bytes.fromhex("8d0c1b46894c24108974240c"),
+         bytes.fromhex("8d1c0946895c24108974240c"), {}, {}, {}),
+        (bytes.fromhex("0f8cf7feffff8b4424040fbf0083c41c5d5f5e59c3"),
+         bytes.fromhex("0f8cfcfeffff8b4c2404e97cffffff"), {}, {}, {}),
+    ),
+
     # allocache: complete-instruction register allocation and branch layout.
     'allocache': (
         (bytes.fromhex("83ec1c5052538d420f"),
