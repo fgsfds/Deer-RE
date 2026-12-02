@@ -2101,3 +2101,31 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   qualification.log, negative-guard-probes.log, acceptance.log,
   attribution.json and checkpoint.json. Whole assembly upper bound:
   72.470271%; projected remaining time: 40.6 hours.
+
+
+## 2026-12-02T01:15:49.368257+00:00 status, bait and mirror setup
+
+- Restore seven C spans, 2,990 bytes / 141 LE sites, with Watcom 10.5
+  /4r /s /or /of+ /5r /otexan /zp1. Ammo/pickup match directly; five spans
+  use 52 complete-instruction guards / 1,147 bytes, maximum 86. No operand
+  copies/folds. All 104 guard mutations/duplicate probes reject.
+- Keep the wind local in memory and mask its high byte: status-renderer
+  guards fall from 469 to 362. Stage bait-distance sums and initialization:
+  nearest-bait guards fall from 375 to 273. Preserve all three paths and
+  the original wind/RNG calls; six absolute-value kernels total 36 inline
+  bytes. Reordered mirror-count/sector locals reduce guards to 124.
+- Verify all five ammo table targets, including the duplicate rifle target,
+  before excluding 20 data bytes. All five changed LE targets and two
+  inline body/call mutations reject. Credit 1,787 compiler bytes.
+- Preserve status811/810 heads (widened operands +2), zvel-indexed water bob,
+  lifetime, landing/gravity, original invalid-sector deletion/decay path,
+  throw/pickup gates, quotes, sounds and redraw clocks. Mirror setup uses
+  floor tile7059 as measured in Deer; pinned NBlood premap.c uses wall
+  mirrors and must not be transplanted unchanged.
+- All 3,715 original bytes / 171 LE identities remain contiguous across C,
+  twenty alignment bytes and 705 bytes of residual mirror rendering.
+  Full pinned executable size/SHA/LE acceptance and all 42 tests pass;
+  compiler exited and gameplay smoke skipped. Evidence: work/hunt-bait-probe/
+  qualification-final.log, negative-guard-probes.log,
+  negative-data-inline-probes.log, acceptance.log, attribution.json and checkpoint.json.
+  Whole assembly upper bound: 72.121499%; projected remaining time: 40.3 hours.

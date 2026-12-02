@@ -3164,3 +3164,72 @@ Next: remaining status rendering, bait/decoy handling and CD/DPMI helpers.
 Evidence: work/hunt-status-probe/original.asm/.bin/.lst, per-routine .c/.pkl,
 qualification.log, integrated-spans.pkl, negative-guard-probes.log,
 acceptance.log, attribution.json and checkpoint.json.
+
+
+## 2026-12-02T01:15:49.368257+00:00 status rendering, bait lifecycle and mirror setup
+
+Restore seven C spans: draw_hunt_ammo (171 bytes including 20 dispatch-data
+bytes), render_hunt_status (620), aim_at_nearest_bait (585), update_hunt_baits
+(645), throw_hunt_bait (641), pickup_hunt_bait (169), initialize_hunt_mirrors
+(159). All 2,990 bytes and 141 LE sites qualify with Watcom 10.5 /4r /s /or
+/of+ /5r /otexan /zp1. Ammo and pickup match directly. Five routines retain
+52 complete-instruction guards / 1,147 output bytes, maximum 86. No operand
+copies/folds. All 104 changed/duplicate guard preimages reject.
+Credit 1,787 compiler bytes after conservative inline/data attribution.
+
+The status bar preserves its menu/game-mode gate, angle-change redraw test,
+wind jitter, frame/slot state, level-specific backgrounds/overlays, wind and
+player compasses, range clock, ammo/decoy/score displays and final flag clear.
+Materializing the signed-short wind local and masking its high byte reduce
+guards from 469 to 362. The five ammo dispatch targets, including the shared
+rifle case, compile directly and are checked independently before excluding
+20 bytes of table data. All five changed table-target probes reject.
+
+Bait selection preserves status811, positive extra, the original wind call
+and random test for tile7072, all three distance paths, nearest-bound 76800
+and final angle/random fallback. Staged distance addition and initialization
+ordering reduce guards from 375 to 273. Six six-byte absolute-value kernels
+remain counted as inline assembly; quoted bodies, source calls and exact
+machine sequences are checked. Changed-body and changed-call probes reject.
+
+Bait update preserves status811/810 lists, invalid-sector diagnostics and
+deletion, the original subsequent decay check through the retained sprite
+pointer, water-sector hitag2003, zvel-indexed 32-entry bob table, scent decay,
+movement/z-range landing, status811/extra9600, sound selection and vertical
+velocity high-byte gravity. The widened 0x2175e0 head read selects short
+0x2175e2, status811; 0x2175de selects status810. Throwing preserves cooldown,
+empty-count quote, signed weapon gate, sector/allocation/pointer checks,
+sine-derived placement/velocity, scent/decoy fields and common initialization,
+quote/sound, count/redraw/clock. Pickup retains its original status/tile gate.
+
+Mirror setup preserves tile7059 dimensions, sector.extra=256, floor-tile
+sector list, identity remap, count/sector state and palette lookup arguments.
+The pinned NBlood premap.c mirror loop was compared with Deer: it registers
+wall mirrors; Deer uses floor-tile sectors. Shared layouts/interfaces remain
+from the pinned reference, while Deer's measured rules stay authoritative.
+The reordered sector/count locals reduce this helper's guards to 124 bytes.
+
+Replace the exhausted status/bait units and split the old decoy-effects unit.
+All 3,715 original bytes and 171 LE sites remain registered across C, twenty
+separate alignment bytes and render_hunt_mirrors.asm (705 bytes), independently
+reassembled against the frozen original. The CD/DPMI unit remains separate.
+
+Full windowless DOSBox Staging acceptance verifies 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and complete original loader relocations. All 42 tests pass; compiler exited
+and gameplay smoke was skipped.
+
+Compiler lower bound: 143,281 / 513,948 code-bearing bytes.
+Whole assembly upper bound, including inline, guards and unattributed pinned
+objects: 72.121499%.
+Standalone assembly upper bound: 25.375645%.
+Verified inline: 2,043 bytes; declared C data excluded:
+2,201 bytes.
+Cumulative rate from the actual 09:54:53 UTC / 1,993-byte baseline projects
+approximately 40.3 hours remaining if sustained through harder routines and
+pinned objects. Previous checkpoint: 01:06:43.516901 UTC / 141,494 compiler
+bytes / 40.6 hours. The overall goal remains active.
+Next: mirror rendering and the remaining CD/DPMI helpers.
+Evidence: work/hunt-bait-probe/*-original.asm/.bin/.lst, per-routine .c/.pkl,
+qualification-final.log, integrated-spans.pkl, negative-guard-probes.log,
+negative-data-inline-probes.log, acceptance.log, attribution.json and checkpoint.json.

@@ -233,6 +233,14 @@ def report(executable):
                 raise ValueError("Shotgun table patch no longer matches")
             embedded_data = len(table)
             data += embedded_data
+        if name == "draw_hunt_ammo":
+            targets = (0x49027, 0x4902e, 0x4902e, 0x49035, 0x4903c)
+            table = b"".join(target.to_bytes(4, "little") for target in targets)
+            start = image.file_offset(address)
+            if blob[start:start + len(table)] != table:
+                raise ValueError("Hunt ammo dispatch data no longer matches")
+            embedded_data = len(table)
+            data += embedded_data
         if name == "hit_range_target":
             targets = (0x4869c, 0x4869f, 0x486a4, 0x486a9, 0x486ae,
                        0x486de, 0x486e1, 0x486f0, 0x486e6, 0x486ed)
@@ -284,6 +292,17 @@ def report(executable):
                     or blob[start:start + size].count(sequence) != count):
                 raise ValueError(f"Sector helper inline attribution no longer matches {name}")
             inline_bytes = len(sequence) * count
+            instruction_body = False
+        if name == "aim_at_nearest_bait" and instruction_body:
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            expected_bodies = ["test eax,eax", "jns abs_done", "neg eax", "abs_done:"]
+            instructions = bytes.fromhex("85c07902f7d8")
+            start = image.file_offset(address)
+            if (bodies != expected_bodies
+                    or len(re.findall(r"\bbait_abs\s*\(", text)) != 7
+                    or blob[start:start + size].count(instructions) != 6):
+                raise ValueError("Bait distance inline attribution no longer matches")
+            inline_bytes = 6 * len(instructions)
             instruction_body = False
         if name == "draw_hunt_map" and instruction_body:
             bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))

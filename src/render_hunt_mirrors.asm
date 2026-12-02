@@ -1,5 +1,5 @@
 bits 32
-org 0x59b6f
+org 0x59cbf
 
 %define PRINT_NOTICE 0x5130c
 %define LOG_NUMBER 0x51350
@@ -9,112 +9,6 @@ org 0x59b6f
 %define INSERT_SPRITE 0x40d50
 %define CHANGE_SPRITE_SECT 0x410f9
 
-    nop
-    push ebp
-    mov ebp, esp
-    push ebx
-    push ecx
-    push esi
-    mov esi, eax
-    movsx ebx, dx
-    mov eax, ebx
-    imul ebx, ebx, strict dword 0x623
-    mov edx, 0x518c
-    mov ecx, 0x8be10
-    call 0x51408
-    add ecx, ebx
-    mov edx, 0x51ac
-    mov eax, ecx
-    movsx ebx, si
-    call 0x5144c
-    mov eax, ebx
-    lea esi, [ebx*4]
-    sub esi, ebx
-    mov edx, 0x51cc
-    shl esi, 2
-    call 0x513b8
-    sub esi, ebx
-    mov eax, 0x191368
-    shl esi, 2
-    mov edx, 0x51ec
-    add eax, esi
-    call 0x513e4
-    cmp word [esi + 0x191382], 0x32b
-    jne short loc_59c11
-    cmp word [esi + 0x191376], 0x1ba1
-    je short loc_59c11
-    mov eax, ebx
-    call 0x40ecd
-    mov edx, dword [0xaba4]
-    inc edx
-    mov eax, 0x40
-    mov dword [0xaba4], edx
-    call 0x59304
-    mov eax, 0x93
-    mov edx, ecx
-    call 0x14e68
-loc_59c11:
-    lea esp, [ebp - 0xc]
-    pop esi
-    pop ecx
-    pop ebx
-    pop ebp
-    ret
-    times 7 db 0    ; Alignment
-    push ebp
-    mov ebp, esp
-    push ebx
-    push ecx
-    push edx
-    push esi
-    push edi
-    mov di, word [0x217fce]
-    xor esi, esi
-    xor eax, eax
-    xor edx, edx
-    mov word [0x18060e], si
-    mov word [0x184e0e], si
-    jmp short loc_59c6f
-loc_59c45:
-    mov ecx, 0x100
-    mov bx, word [edx + 0x20a080]
-    mov word [edx + 0x20a08e], cx
-    cmp bx, 0x1b93
-    jne short loc_59c6b
-    movsx ecx, si
-    inc esi
-    mov word [nosplit ecx*2 + 0x21e990], ax
-loc_59c6b:
-    add edx, 0x28
-    inc eax
-loc_59c6f:
-    movsx ebx, di
-    cmp eax, ebx
-    jl short loc_59c45
-    xor eax, eax
-loc_59c78:
-    mov byte [eax + 0x21e350], al
-    inc eax
-    cmp eax, strict dword 0x100
-    jl short loc_59c78
-    push byte 1
-    mov ecx, 0xa
-    mov edx, 0x21e350
-    mov eax, 2
-    mov word [0x21ea18], si
-    push byte 0x18
-    mov ebx, ecx
-    mov word [0x217fce], di
-    call 0x4a387
-    mov si, word [0x21ea18]
-    lea esp, [ebp - 0x14]
-    pop edi
-    pop esi
-    pop edx
-    pop ecx
-    pop ebx
-    pop ebp
-    ret
     nop
     push ebp
     mov ebp, esp
