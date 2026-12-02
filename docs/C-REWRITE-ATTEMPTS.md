@@ -2326,3 +2326,32 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   acceptance.log, attribution.json and checkpoint.json. Whole assembly upper
   bound: 70.772335%; projected remaining time: 41.8 active hours,
   excluding the requested pause.
+
+
+## 2026-12-02T17:35:21.472139+00:00 MemCheck tree startup and file wrappers
+
+- Restore thirty-two C entries / 2,614 bytes / 211 LE sites. Thirteen exact;
+  nineteen retain 56 guards / 1,190 bytes, maximum 80. Four folds, one copy.
+  Credit 1,424 compiler bytes; no new inline. All 112 preimage and two shifted
+  target probes reject. Full pinned size/SHA/LE acceptance and 42 tests pass;
+  compiler exited, gameplay smoke skipped.
+- Correct current-record reader (0x75eac) and EAX pointer/size query
+  (0x626b2 -> 0x73dfe) interfaces. Rename the misleading end-of-tree/shutdown
+  names and represent the size argument/result explicitly. The two affected
+  existing C spans recompile exactly; full build includes all corrected headers.
+- Keep bootstrap sentinels 26/27/0xff1a, danger-zone minimum and update order,
+  environment retry latch, original recursion/early returns, callback order,
+  failure dispatch, status sign extension and tree filename/count behavior.
+  Signed % expresses the single original remainder calculation. Do not add
+  cleanup to early initialization failures.
+- Mostly /os with original frame selection; heap trace/bootstrap/shutdown use
+  /5r /otexan. Watcom rejects ES in the attempted helper clobber declaration
+  (E1122); revert and retain guarded segment-save bytes.
+- Keep 14-byte mc_tree_first.asm because a four-byte relative helper call
+  cannot map to the original short shared-tail displacement. Preserve all
+  2,628 bytes / 212 LE identities and shared entries. Evidence:
+  work/memcheck-tree-probe/profiles.log, interface-correction.log,
+  es-compile.log, qualification-final.log, negative-guard-probes.log,
+  negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
+  Whole assembly upper bound: 70.495264%; projected remaining time:
+  42.0 active hours, excluding the requested pause.

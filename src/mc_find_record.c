@@ -48,7 +48,7 @@ extern char *mc_msg_limit;
 extern char *mc_msg_pointer;
 extern char *mc_operation_names[];
 
-void mc_heap_trace(void);
+uint32 mc_heap_trace(void);
 #pragma aux mc_heap_trace modify exact [eax ebx ecx edx]
 void mc_stack_trace(void);
 #pragma aux mc_stack_trace modify exact [eax ebx ecx edx]
@@ -66,8 +66,8 @@ uint32 __pascal mc_check_access(uint8,uint32,const char *);
 uint32 __pascal mc_stack_boundary(uint32);
 uint16 __pascal mc_stack_overlap(uint32,uint32,uint8);
 #pragma aux (__pascal) mc_stack_overlap value [ax] modify exact [eax ebx ecx]
-void mc_raw_shutdown(void);
-#pragma aux mc_raw_shutdown modify exact [eax ebx ecx edx]
+uint32 mc_allocation_size(uint32);
+#pragma aux mc_allocation_size modify exact [eax]
 uint32 mc_raw_realloc(uint32,uint32);
 #pragma aux mc_raw_realloc modify exact [eax ebx ecx edx]
 uint32 mc_allocate(uint32);
@@ -105,8 +105,8 @@ uint32 __pascal mc_check_record_range(uint8,struct mc_allocation *,uint32,uint32
 #pragma aux (__pascal) mc_check_record_range modify exact [eax ebx ecx edx]
 uint32 __pascal mc_check_buffers(uint32,uint32,uint32,uint32,uint32,struct mc_allocation *);
 #pragma aux (__pascal) mc_check_buffers modify exact [eax ebx ecx edx]
-void mc_trace_shutdown(void);
-#pragma aux mc_trace_shutdown modify exact [eax ebx ecx edx]
+uint32 mc_checked_size(uint32);
+#pragma aux mc_checked_size modify exact [eax]
 uint32 mc_checked_realloc(uint32,uint32);
 #pragma aux mc_checked_realloc modify exact [eax edx]
 
@@ -148,8 +148,8 @@ uint8 mc_slow_active(void);
 uint32 __pascal mc_tree_insert(uint32,struct mc_allocation *);
 uint32 __pascal mc_tree_delete(uint32);
 uint32 __pascal mc_tree_find(uint32,struct mc_allocation *);
-uint32 mc_tree_at_end(void);
-#pragma aux mc_tree_at_end modify exact [eax ebx ecx edx]
+uint32 mc_tree_read_current(void);
+#pragma aux mc_tree_read_current modify exact [eax ebx ecx edx]
 uint32 mc_validate_heap(uint32,uint32);
 #pragma aux mc_validate_heap modify exact [eax ebx ecx edx]
 void mc_free(uint32);
@@ -207,6 +207,6 @@ int mc_format_arguments(char *,const char *,char **);
 
 uint32 __pascal mc_find_record(uint32 pointer,struct mc_allocation *record) {
  struct mc_allocation found;uint32 status,matched=0;mc_active_record=&found;status=mc_tree_find(pointer,mc_active_record);
- if(!status || (status==1 && !mc_tree_at_end() && mc_active_record->address<=pointer && mc_active_record->address+mc_active_record->size>pointer)) matched=1;
+ if(!status || (status==1 && !mc_tree_read_current() && mc_active_record->address<=pointer && mc_active_record->address+mc_active_record->size>pointer)) matched=1;
  if(matched) mc_copy_far(record,mc_active_record,22);return matched;
 }

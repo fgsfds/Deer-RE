@@ -48,7 +48,7 @@ extern char *mc_msg_limit;
 extern char *mc_msg_pointer;
 extern char *mc_operation_names[];
 
-void mc_heap_trace(void);
+uint32 mc_heap_trace(void);
 #pragma aux mc_heap_trace modify exact [eax ebx ecx edx]
 void mc_stack_trace(void);
 #pragma aux mc_stack_trace modify exact [eax ebx ecx edx]
@@ -66,8 +66,8 @@ uint32 __pascal mc_check_access(uint8,uint32,const char *);
 uint32 __pascal mc_stack_boundary(uint32);
 uint16 __pascal mc_stack_overlap(uint32,uint32,uint8);
 #pragma aux (__pascal) mc_stack_overlap value [ax] modify exact [eax ebx ecx]
-void mc_raw_shutdown(void);
-#pragma aux mc_raw_shutdown modify exact [eax ebx ecx edx]
+uint32 mc_allocation_size(uint32);
+#pragma aux mc_allocation_size modify exact [eax]
 uint32 mc_raw_realloc(uint32,uint32);
 #pragma aux mc_raw_realloc modify exact [eax ebx ecx edx]
 uint32 mc_allocate(uint32);
@@ -105,8 +105,8 @@ uint32 __pascal mc_check_record_range(uint8,struct mc_allocation *,uint32,uint32
 #pragma aux (__pascal) mc_check_record_range modify exact [eax ebx ecx edx]
 uint32 __pascal mc_check_buffers(uint32,uint32,uint32,uint32,uint32,struct mc_allocation *);
 #pragma aux (__pascal) mc_check_buffers modify exact [eax ebx ecx edx]
-void mc_trace_shutdown(void);
-#pragma aux mc_trace_shutdown modify exact [eax ebx ecx edx]
+uint32 mc_checked_size(uint32);
+#pragma aux mc_checked_size modify exact [eax]
 uint32 mc_checked_realloc(uint32,uint32);
 #pragma aux mc_checked_realloc modify exact [eax edx]
 
