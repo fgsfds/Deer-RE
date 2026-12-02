@@ -2214,3 +2214,29 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   negative-context-targets.log, acceptance.log, attribution.json, checkpoint.json.
   Whole assembly upper bound: 71.596154%; projected remaining time:
   41.3 active hours, excluding the requested pause.
+
+
+## 2026-12-02T16:31:21.027140+00:00 runtime handle tree mutations
+
+- Restore nine C entries, all 2,135 bytes / 42 LE sites. Erase wrapper matches
+  directly; eight retain 48 guards / 1,490 bytes, maximum 145. Three guards
+  fold repeated references; no copies. Credit 645 compiler bytes, no new
+  inline. All 96 guard and two shifted-target negative probes reject. Full
+  pinned executable size/SHA/LE acceptance and 42 tests pass; compiler exited,
+  gameplay smoke skipped.
+- Select /4r /otexan for insertion, /5r /otexan for node deletion, /os for
+  the rest, retaining /of+ /zp1. Base, /5r /os and /4r speed profiles are
+  bounded alternatives. Caching path pointers with int counters and short
+  indexing reduces path-shift guard bytes from 60 to 48.
+- Preserve split thresholds 54 and 24/30, leaf/internal widths 2/3, root depth
+  limit/error 5, 228-byte root copies, flags and generation/status updates.
+  Audit both borrowing directions and parent merge propagation against the
+  original instructions; preserve the left-merge parent-slot restoration,
+  right-sibling preference and early exits. Main deletion still needs 859
+  guarded bytes; do not credit its complete span as compiler-generated C.
+- Exhaust the mutation ASM unit and update CODE inventory; shared epilogues
+  retain original addresses. Evidence: work/handle-mutation-probe/profile
+  logs, shift-refine.log, qualification-final.log, negative-guard-probes.log,
+  negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
+  Whole assembly upper bound: 71.470655%; projected remaining time:
+  41.4 active hours, excluding the requested pause.
