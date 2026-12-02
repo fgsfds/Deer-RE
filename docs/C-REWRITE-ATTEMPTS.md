@@ -2240,3 +2240,31 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
   Whole assembly upper bound: 71.470655%; projected remaining time:
   41.4 active hours, excluding the requested pause.
+
+
+## 2026-12-02T16:46:14.278674+00:00 MemCheck settings and logging
+
+- Restore ten C entries / 2,131 bytes / 160 LE sites. Credit 1,544 compiler
+  bytes, no new inline. Two direct matches; eight retain 25 guards / 587 bytes,
+  maximum 91. No folds/copies. All 50 preimage and two shifted-target probes
+  reject. Final pinned executable size/SHA/LE acceptance and 42 tests pass;
+  compiler exited and gameplay smoke skipped.
+- Preserve Pascal ABI via #pragma aux (__pascal). A bare aux declaration
+  silently resets linkage/calling convention. /os produces the best reporter;
+  speed/base variants guard substantially more. Log open uses the base profile;
+  the three-byte empty entry omits /of+. Byte bitfield spelling generates the
+  same code; revert it. Keep the variadic formatter cursor and cleanup store.
+- Independently decode formatter argument order: 0x878f takes Search Heap
+  from DATA 0xd430 and Permit Code Writes from 0x14860. Correct initially
+  reversed descriptive bindings; the correction removes 49 guard bytes.
+  Settings now credits 1,188 of 1,462 bytes. Guard qualification alone cannot
+  prove a draft's semantic names or argument meanings.
+- Retain mc_log_detail.asm, 15 bytes / one LE site at 0x81758, because it
+  enters another function's frame at 0x81745. Independent C adds absent calls
+  and fails balancing. Preserve that shared entry and the normal flush tail
+  at 0x5aedd. Update the CODE inventory for all 2,146 original bytes.
+- Evidence: work/memcheck-settings-probe/profiles.log, bitfields.log,
+  qualification-final.log, semantic-audit.log, negative-guard-probes.log,
+  negative-targets.log, acceptance-final.log, attribution.json, checkpoint.json.
+  Whole assembly upper bound: 71.170235%; projected remaining time:
+  41.4 active hours, excluding the requested pause.
