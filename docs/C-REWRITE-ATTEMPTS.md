@@ -2401,3 +2401,24 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   interface-files.txt, negative logs, acceptance.log, attribution.json and
   checkpoint.json. Whole assembly upper bound
   70.107093%; ETA 42.6 active hours.
+
+### MemCheck allocation compatibility wrappers — 2026-12-02T18:16:57+00:00
+
+- Replace all five functions / 612 bytes / 14 LE sites from the misleading
+  memcheck_stack_walk unit. One direct, four mixed: 13 guards / 214 bytes,
+  maximum 64, compiler gain 398. Preserve shared epilogues 0x82742/0x82757.
+- Keep zero-initialized allocation scratch, original operation tags and
+  lookup status handling. The 0x88ebf realloc backend differs from the prior
+  0x73e4d backend; foreign/untracked pointers keep result zero here.
+- /of+ /os /zp1 is preferable to speed/base profiles. Top-level volatile
+  pointer parameters preserve original stack homes. Explicit byte-selection
+  branches reduce the free span from 86 guarded bytes initially to 49; the
+  volatile realloc pointer reduces 147 to 105. The allocation byte-local
+  alternative increases guards from 55 to 98; retain the wider operation
+  local. Preserve descriptor size 22 with the original rounded stack slots.
+- Twenty-six preimage and two shifted-target negative probes reject; pinned
+  executable and 42 tests pass. No new inline. Evidence:
+  work/memcheck-compat-probe/profiles.log, variants.py and variant logs,
+  qualification-final.log, negative logs, acceptance.log, attribution.json
+  and checkpoint.json. Whole assembly upper bound
+  70.029653%; ETA 42.8 active hours.

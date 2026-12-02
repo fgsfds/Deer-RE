@@ -4081,3 +4081,47 @@ Evidence: work/memcheck-register-probe/*-original.asm/.bin/.lst/.dis,
 .c/.pkl probes, profiles.log, 386-*.log, options.pkl, qualification-final.log,
 integrated-spans.pkl, negative-guard-probes.log, negative-targets.log,
 acceptance.log, attribution.json and checkpoint.json.
+
+## 2026-12-02T18:16:57+00:00 — MemCheck allocation compatibility wrappers
+
+Replace the misleadingly named memcheck_stack_walk.asm with five C spans
+covering all 612 bytes and 14 LE sites: Pascal allocation/free, their
+register-preserving adapters, and compatibility reallocation. One adapter
+compiles directly. Four mixed spans retain 13 complete-instruction guards
+covering 214 bytes (maximum 64), including the original shared epilogues
+at 0x82742 and 0x82757. Compiler attribution increases by 398 bytes to
+154,032 / 513,948. No new inline assembly.
+
+Preserve operations 0x24/0x4d, 0x1c/0x4c and 0x4b, the zero-initialized
+allocation scratch pointer, unsigned overflow threshold, guard adjustment,
+allocation-sequence increments, failure reporting/cleanup, and the exact
+foreign-pointer cases. Unlike the earlier realloc wrapper, this path leaves
+the zero result for lookup statuses other than 1. The raw realloc target is
+0x88ebf, distinct from the earlier 0x73e4d backend. Top-level volatile pointer
+parameters preserve the original stack homes; explicit byte-selection branches
+reduce free-wrapper guards. Retain /of+ /os /zp1 and precise helper clobbers.
+
+Full windowless DOSBox Staging acceptance verifies 833,363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and original LE loader/fixups. All 42 tests pass. Twenty-six altered or
+duplicated guard-preimage probes and two shifted data/call-target probes
+reject. Prior and acceptance compiler processes exited. Gameplay smoke skipped.
+
+Whole assembly upper bound, including guards, inline and unattributed pinned
+objects: 70.029653%. Standalone upper bound:
+19.776253%. Assembly source upper bound
+is 3,995 bytes; verified inline remains 2,083 bytes and declared C data
+excluded remains 2,201 bytes. Six assembly spans larger than 30 bytes remain:
+configuration selection, slow active check, stack metrics, runtime shutdown,
+operation-name formatting and low-level frame walking. Smaller padding and
+shared-tail spans also remain, together with pinned objects and guard bytes.
+
+Previous checkpoint: 153,634 compiler bytes at active second 64,627, projecting
+42.6 active hours. Current acceptance uses active second 65245; cumulative
+measured extrapolation from 1,993 compiler bytes at active second 134 gives
+about 42.8 active hours remaining, excluding the requested pause.
+Weekly usage was 29%, outside the below 1% or above 95% pause range.
+Evidence: work/memcheck-compat-probe/*-original.asm/.bin/.lst/.dis,
+raw-realloc.dis, .c/.pkl probes, profiles.log, variants.py and variant logs,
+qualification-final.log, integrated-spans.pkl, negative-guard-probes.log,
+negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
