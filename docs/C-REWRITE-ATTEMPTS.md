@@ -2377,3 +2377,27 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   work/memcheck-report-probe: probes, qualification-final.log, negative logs,
   acceptance.log, attribution.json and checkpoint.json. Whole assembly upper
   bound 70.401286%; ETA 42.7 active hours.
+
+### MemCheck register/exception reports and options — 2026-12-02T18:06:39+00:00
+
+- Restore the complete 1,717-byte / 108-LE-site unit as 16 C functions. Ten
+  direct, six mixed (nine guards / 205 bytes; maximum 41). Compiler gain
+  1,512 bytes; no new inline. Preserve all shared returns and callback stubs.
+- Give the 48-byte packed snapshot a volatile EFLAGS member rather than
+  making every register volatile. Whole-structure volatile forces MOV/PUSH
+  pairs for general registers (48 guarded bytes). The member qualifier
+  preserves original flag reads and makes the 570-byte register dump exact.
+- Explicit cdecl/Pascal clobbers remove GS saves: the selector description
+  and exception report become exact. Match the existing script-parser
+  evidence for the 0x5ac04 variadic printer's EAX-only clobber. Correct its
+  shared variadic declaration and the setting/report return signatures.
+- Keep /os, framed /of+, packed /zp1. /3r gives no scheduling improvement.
+  Reverse the tick-loop equality to reproduce CMP EDX,EAX directly. Separate
+  0x56/0x57 branches to obtain the original shared operation-assignment block.
+- Preserve the bad-magic loader's zero return status and other original
+  options/leak-report behavior. Eighteen preimage and two shifted-target
+  negative probes reject; full pinned executable and 42 tests pass. Evidence:
+  work/memcheck-register-probe/profiles.log, 386-*.log, qualification-final.log,
+  interface-files.txt, negative logs, acceptance.log, attribution.json and
+  checkpoint.json. Whole assembly upper bound
+  70.107093%; ETA 42.6 active hours.

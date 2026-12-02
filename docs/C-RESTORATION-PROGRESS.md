@@ -4030,3 +4030,54 @@ Evidence: work/memcheck-report-probe/*-original.asm/.bin/.lst/.dis,
 .c/.pkl probes, profiles.log, qualification-final.log, integrated-spans.pkl,
 negative-guard-probes.log, negative-targets.log, acceptance.log,
 attribution.json and checkpoint.json.
+
+## 2026-12-02T18:06:39+00:00 — MemCheck register/exception reports and options
+
+Restore all 16 functions / 1,717 bytes / 108 LE sites from
+memcheck_register_report.asm. Ten compile directly; six retain nine guards
+covering 205 original instruction bytes (maximum 41). Compiler attribution
+increases by 1,512 bytes to 153,634 / 513,948. No new inline assembly. The CODE
+inventory preserves every byte, relocation and reachable entry, including
+three one-byte callback stubs and the call to the shared RET at 0x75ec1.
+
+Represent the register snapshot as 48 packed bytes with a volatile EFLAGS
+union, preserving repeated byte reads and flag-argument order. The complete
+570-byte register dump and 273-byte exception reporter compile directly.
+Explicit cdecl/Pascal clobbers remove unnecessary GS saves. The 0x5ac04
+variadic printer preserves all registers except EAX, matching the already
+documented script parser ABI. Keep descriptor size 22 and configuration
+block size 56 under /zp1. Mostly /of+ /os; frameless reporters/stubs use /os.
+A /3r scheduling probe gives no advantage over the production /4r default.
+Reverse the equality expression in the tick loop to match CMP EDX,EAX.
+
+Preserve the original bad-configuration-signature behavior: report, wait for
+the next tick and return the zero read status. Keep FAST handling, filename
+punctuation checks, far string copy, low-byte operation classification,
+original leak bookkeeping and phase handling. Correct the shared declarations
+for the variadic diagnostic printer, previous-setting return value and
+byte-phase allocation reporter with a status result. Full acceptance covers
+all 32 affected existing C headers and their callers.
+
+Full windowless DOSBox Staging acceptance verifies 833,363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and original LE loader/fixups. All 42 tests pass. Eighteen altered or duplicated
+guard-preimage probes and two shifted data/call-target probes reject. Prior
+and acceptance compiler processes exited. Gameplay smoke skipped.
+
+Whole assembly upper bound, including guards, inline and unattributed pinned
+objects: 70.107093%. Standalone upper bound:
+19.983542%. Verified inline remains
+2,083 bytes; declared C data excluded: 2,201 bytes.
+
+Previous checkpoint: 152,122 compiler bytes at active second 63,955, projecting
+42.7 active hours. Current acceptance uses active second 64627; cumulative
+measured extrapolation from 1,993 compiler bytes at active second 134 gives
+about 42.6 active hours remaining, excluding the requested pause.
+Weekly usage was 29%, outside the below 1% or above 95% pause range. Next:
+the misleadingly named memcheck_stack_walk.asm actually contains allocation,
+free and realloc wrappers; restore these before the remaining configuration,
+stack metrics and low-level runtime/shutdown work, then pinned objects.
+Evidence: work/memcheck-register-probe/*-original.asm/.bin/.lst/.dis,
+.c/.pkl probes, profiles.log, 386-*.log, options.pkl, qualification-final.log,
+integrated-spans.pkl, negative-guard-probes.log, negative-targets.log,
+acceptance.log, attribution.json and checkpoint.json.

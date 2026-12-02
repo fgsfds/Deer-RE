@@ -241,15 +241,15 @@ uint32 mc_current_stack(void);
 void mc_bootstrap_reset(void);
 #pragma aux mc_bootstrap_reset modify exact [eax ebx ecx edx]
 void __cdecl mc_parse_options(void *);
-void __pascal mc_apply_runtime_setting(uint32);
+uint32 __pascal mc_apply_runtime_setting(uint32);
 void __pascal mc_install_exception_handler(uint32);
 void mc_fill_stack(void);
 #pragma aux mc_fill_stack modify exact [eax ebx ecx edx]
 void mc_post_start(void);
 #pragma aux mc_post_start modify exact [eax ebx ecx edx]
-void __cdecl mc_runtime_label(const char *);
+void __cdecl mc_runtime_label(const char *,...);
 void __pascal mc_set_source(const char *,uint32);
-void __pascal mc_report_allocations(uint32);
+uint32 __pascal mc_report_allocations(uint8);
 void mc_log_summary(void);
 int mc_log_close(void);
 void mc_restore_vectors(void);
