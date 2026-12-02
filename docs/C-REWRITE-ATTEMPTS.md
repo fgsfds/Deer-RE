@@ -1940,3 +1940,31 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   qualification.log, integrated-spans.pkl, *-remaining.bin,
   negative-guard-probes.log, negative-data-probes.log, acceptance.log and
   attribution.json.
+
+## Shotgun firing, pistol and bow: qualified C
+
+- Restore 17 C routines, 3,959 bytes / 204 LE sites, with Watcom 10.5
+  /4r /s /or /of+ /5r /otexan /zp1. Twelve match directly; five retain
+  52 instruction guards totaling 1,366 output bytes (maximum 119), plus
+  one guarded 36-byte dispatch-data adjustment. No operand copies/folds.
+  Credit 2,557 compiler bytes, no new inline instructions.
+- Keep all nine shotgun pellet cases, ammo spread, signed sector backup /
+  restore loops and hit processing. Compiler case labels move; validate its
+  36-byte prefix, unique case targets, public entry and local OMF contracts,
+  then guard/remap the table's raw addends to the original case entries.
+  All original LE site/class/target identities pass after linking. Each of
+  nine independently changed table targets rejects, as do all 106 changed /
+  duplicate guard preimages. Attribution verifies the exact table-patch
+  operands and mapping before excluding it as data; four negative probes pass.
+- Preserve pistol vertical RNG mask 0x2000 literally in the second branch.
+  The bow state machine matches directly with an explicit equal-state return.
+  Both ammo selectors match directly when loaded count is assigned zero,
+  avoiding an unnecessary old-state local. Combined-angle and short-spread
+  shotgun variants had larger guards; retain the baseline.
+- Keep 34 new layout bytes and exact 1,746-byte hunting-action remainder at
+  0x56cee; remove the exhausted shotgun_fire.asm. All 5,739 bytes across both
+  original groups retain placement and relocation identities. Full original
+  size/SHA/LE acceptance and all 42 regressions pass. Compiler exited;
+  gameplay smoke skipped. Evidence: work/hunt-weapons-probe/qualification.log,
+  integrated-spans.pkl, *-remaining.bin, negative-guard-probes.log,
+  negative-data-probes.log, acceptance.log and attribution.json.

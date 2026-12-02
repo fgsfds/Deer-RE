@@ -2781,3 +2781,84 @@ Evidence: work/hunt-actions-probe/original.asm/.bin/.lst, per-routine .c/.pkl,
 qualification.log, integrated-spans.pkl, *-remaining.bin,
 negative-guard-probes.log, negative-data-probes.log, acceptance.log,
 attribution.json and checkpoint.json.
+
+## 2026-12-02T00:15:45.978071+00:00 C shotgun firing, pistol and bow
+
+Restore seventeen remaining weapon routines:
+- fire_hunt_shotgun: 0x5534c, 1412 bytes, 53 LE sites.
+- set_pistol_state: 0x562e0, 229 bytes, 15 LE sites.
+- fire_hunt_pistol: 0x563c8, 800 bytes, 27 LE sites.
+- pistol_action_noop: 0x566e8, 7 bytes, 0 LE sites.
+- initialize_pistol: 0x566f0, 38 bytes, 2 LE sites.
+- get_pistol_ammo: 0x56718, 12 bytes, 1 LE sites.
+- switch_pistol_ammo: 0x56724, 91 bytes, 5 LE sites.
+- reload_pistol: 0x56780, 35 bytes, 2 LE sites.
+- display_pistol: 0x567a4, 398 bytes, 33 LE sites.
+- set_bow_state: 0x56940, 218 bytes, 16 LE sites.
+- fire_hunt_bow: 0x56a1c, 148 bytes, 7 LE sites.
+- bow_action_noop: 0x56ab0, 7 bytes, 0 LE sites.
+- initialize_bow: 0x56ab8, 31 bytes, 2 LE sites.
+- get_bow_ammo: 0x56ad8, 12 bytes, 1 LE sites.
+- switch_bow_ammo: 0x56ae4, 88 bytes, 5 LE sites.
+- reload_bow: 0x56b3c, 35 bytes, 2 LE sites.
+- display_bow: 0x56b60, 398 bytes, 33 LE sites.
+
+The C spans cover 3,959 original bytes / 204 LE sites. Twelve routines match
+directly using Watcom 10.5 /4r /s /or /of+ /5r /otexan /zp1. Keep 34 layout
+bytes separate. Remove the exhausted shotgun_fire.asm; the remaining
+hunt_actions.asm starts at 0x56cee and preserves its final 1,746 bytes exactly.
+All 5,739 combined original bytes and relocation identities remain contiguous
+within their two former groups. The earlier restored routines between those
+groups retain their original registration and addresses.
+
+Shotgun firing preserves nine pellet paths, ammo-dependent horizontal and
+vertical spread, per-pellet ceiling backup/restoration, hitscan, original
+checks/notices, trophy registration and damage. Pistol firing preserves both
+randomization branches, including the original 0x2000 bit mask in its second
+vertical spread branch, and signed sector loops. Bow firing preserves its
+state transition, player checks, sound and arrow dispatch. Keep the state
+machines, ammo selection, reload paths, bobbing and rendering of both weapons.
+Use the same shared Build hit-vector conventions checked in RR player1.c
+at the preceding checkpoint; Deer instructions determine weapon differences.
+
+Five routines retain 52 complete-instruction guards totaling 1,366 output
+bytes, maximum 119, plus one 36-byte dispatch-data adjustment. There are no
+operand copies/folds and no new inline assembly. Keep each shotgun table
+fixup at its original site/class while its guarded raw addend targets the
+corresponding original pellet-case entry. Validate the nine unique compiler
+case targets, public entry offset 36, local-target OMF contracts, complete
+instruction boundaries, and all linked original targets before integration.
+The final image verifies all 204 new LE identities.
+
+All 106 changed/duplicate guard probes and nine separate changed-case-target
+probes reject (115 total). Dispatch attribution verifies the pinned executable
+table and the exact old/new/mapping patch fields before excluding its 36 data
+bytes from instruction and instruction-patch counts. Four wrong-table/changed-
+patch attribution probes reject. Credit 2,557 compiler bytes. Combined-angle
+and narrow-spread experiments did not improve total guarded bytes; retain the
+smaller qualified baseline. Explicit equal-state return gives the bow state
+machine a direct match; zeroing loaded count directly gives both ammo-switch
+routines direct matches.
+
+Full windowless DOSBox Staging acceptance verifies 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and complete original loader relocations. All 42 regressions pass. Compiler
+process exited; gameplay smoke skipped.
+
+Compiler lower bound: 134,450 / 514,008 code-bearing bytes.
+Whole assembly upper bound, including guards, inline and unattributed
+pinned objects: 73.842820%.
+Standalone assembly upper bound: 29.996928%.
+Verified inline remains 1,844 bytes; declared C data excluded:
+2,141 bytes.
+
+Cumulative measured-rate projection from the actual 09:54:53 UTC /
+1,993-byte baseline is approximately 41.1 hours remaining if sustained through
+harder routines and pinned objects. Previous checkpoint: 00:03:10.248671 UTC /
+131,893 compiler bytes / approximately 41.6 hours. Weekly usage: 87% consumed,
+13% remaining, outside the requested pause range. Goal remains active.
+Next: remaining weather and animal-track routines, then hunting-world logic.
+Evidence: work/hunt-weapons-probe/original.bin, per-routine .c/.pkl files,
+qualification.log, integrated-spans.pkl, *-remaining.bin,
+negative-guard-probes.log, negative-data-probes.log, acceptance.log,
+attribution.json and checkpoint.json.

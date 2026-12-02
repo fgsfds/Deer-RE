@@ -213,11 +213,31 @@ def report(executable):
                 raise ValueError(f"Weapon state dispatch data no longer matches {name}")
             embedded_data = len(table)
             data += embedded_data
+        if name == "fire_hunt_shotgun":
+            targets = (
+                0x456e9, 0x456a3, 0x4565a, 0x45613, 0x455cc,
+                0x45586, 0x45540, 0x454fa, 0x454b4,
+            )
+            table = b"".join(target.to_bytes(4, "little") for target in targets)
+            start = image.file_offset(address)
+            if blob[start:start + len(table)] != table:
+                raise ValueError("Shotgun dispatch data no longer matches")
+            expected_patch = (
+                bytes.fromhex("b00300006a03000021030000da0200009302000048020000fd010000b201000067010000"),
+                b"".join((target - (address - 0x10000)).to_bytes(4, "little")
+                         for target in targets),
+                {site: site for site in range(0, 36, 4)}, {}, {},
+            )
+            patches = C_CODE_PATCHES.get(name, ())
+            if not patches or patches[0] != expected_patch:
+                raise ValueError("Shotgun table patch no longer matches")
+            embedded_data = len(table)
+            data += embedded_data
         code_size = size - padding - embedded_data
         replacement_bytes = sum(len(patch[1]) for patch in C_CODE_PATCHES.get(name, ()))
         replacement_bytes += sum(len(old) * count
                                  for old, _, count in C_FRAME_SLOT_PATCHES.get(name, ()))
-        if name in ("menus", "script_execute"):
+        if name in ("menus", "script_execute", "fire_hunt_shotgun"):
             # The separately verified first guard adjusts data, not instructions.
             replacement_bytes -= embedded_data
         # Counting entire replacements also covers overlaps and encoding-only
