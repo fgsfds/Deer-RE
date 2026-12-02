@@ -2019,3 +2019,27 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   integrated-spans.pkl, negative-guard-probes.log, acceptance.log,
   attribution.json and checkpoint.json. Remaining whole assembly upper
   bound: 73.141469%; projected remaining time: 40.8 hours.
+
+
+## 2026-12-02T00:47:30.369670+00:00 range targets, arrows and score
+
+- Restore five C routines, 1,510 bytes / 34 LE sites, with Watcom 10.5
+  /4r /s /or /of+ /5r /otexan /zp1. Score display matches directly.
+  Four routines retain 27 complete-instruction guards / 458 bytes, maximum
+  57; credit 1,052 compiler bytes. No operand copies/folds or new inline
+  assembly. All 54 changed/duplicate preimage probes reject.
+- Preserve statuses 808/809, signed sprite lists, position/sector rollback,
+  collision and trophy callbacks, velocity direction, target cstat updates,
+  arrow initialization, unsigned score rollover and five-digit rendering.
+  Widened target operands pick xvel at +0x20, yvel at +0x22 and sine1536.
+- Nonvolatile arrow stores reduce guards to 167 bytes; stepwise unsigned
+  score addition reduces them to 32. Volatile score/target variants are
+  worse. Reject the initial arrow-notice binding at 0x59304 via relative
+  call identity balancing; the original target is 0x5a250.
+- Preserve all 2,108 original bytes across C, four separate layout bytes
+  and 594 bytes of residual hit-target dispatch assembly. Full pinned
+  executable size/SHA/LE acceptance and all 42 tests pass. Compiler exited;
+  gameplay smoke skipped. Evidence: work/hunt-projectiles-probe/
+  qualification-final.log, negative-guard-probes.log, acceptance.log,
+  attribution.json and checkpoint.json. Whole assembly upper bound is
+  72.936803%; projected remaining time is 40.7 hours.

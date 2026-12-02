@@ -7705,7 +7705,9 @@ CODE = (
         0x581aa: (7, 16, 3, 2191236),
         0x581b1: (7, 16, 3, 2191240),
     }),
-    ('move_range_targets', 0x581ea, 378, {
+    ('move_range_targets_prefix_layout', 0x581ea, 2, {
+    }),
+    ('move_range_targets', 0x581ec, 376, {
         0x581fb: (7, 16, 3, 2192858),
         0x5821c: (7, 16, 3, 1625958),
         0x5822d: (7, 0, 3, 20080),
@@ -7758,7 +7760,7 @@ CODE = (
         0x5852a: (7, 16, 3, 1643388),
         0x58531: (7, 16, 3, 1643389),
     }),
-    ('hunt_projectiles', 0x5853e, 1730, {
+    ('hunt_projectiles', 0x5853e, 594, {
         0x58540: (7, 16, 1, 296604),
         0x58544: (7, 16, 1, 296607),
         0x58548: (7, 16, 1, 296612),
@@ -7797,12 +7799,18 @@ CODE = (
         0x58764: (7, 0, 3, 43776),
         0x5876e: (7, 0, 3, 43776),
         0x58778: (7, 0, 3, 43776),
+    }),
+    ('move_hunt_arrows', 0x58790, 319, {
         0x5879d: (7, 16, 3, 2192860),
         0x587af: (7, 16, 3, 1625958),
         0x587c0: (7, 0, 3, 20212),
         0x587c6: (7, 16, 3, 1643368),
         0x587e2: (7, 16, 3, 2195406),
         0x58896: (7, 16, 3, 786411),
+    }),
+    ('move_hunt_arrows_layout', 0x588cf, 1, {
+    }),
+    ('spawn_hunt_arrow', 0x588d0, 351, {
         0x588e3: (7, 0, 3, 20228),
         0x588ee: (7, 16, 3, 572944),
         0x588f3: (7, 0, 3, 20252),
@@ -7811,9 +7819,15 @@ CODE = (
         0x58947: (7, 0, 3, 20316),
         0x58999: (7, 16, 3, 1824102),
         0x589b4: (7, 16, 3, 1824102),
+    }),
+    ('spawn_hunt_arrow_layout', 0x58a2f, 1, {
+    }),
+    ('add_range_score', 0x58a30, 44, {
         0x58a36: (7, 0, 3, 43788),
         0x58a48: (7, 0, 3, 43784),
         0x58a52: (7, 0, 3, 43788),
+    }),
+    ('draw_range_score', 0x58a5c, 420, {
         0x58add: (7, 16, 3, 2191236),
         0x58ae4: (7, 16, 3, 2191240),
         0x58b15: (7, 16, 3, 2191236),
@@ -8490,6 +8504,62 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'move_range_targets': {
+        '_headspritestat': (3, 2191244),
+        '_level_number': (3, 786411),
+        '_moving_target_label': (3, 20080),
+        '_nextspritestat': (3, 1625960),
+        '_range_state': (3, 43772),
+        '_sintable': (3, 1824104),
+        '_sprites': (3, 1643368),
+        'change_sprite_sector_': (1, 200953),
+        'check_sprite_': (1, 267192),
+        'hunt_random_': (1, 266208),
+        'move_sprite_': (1, 81956),
+        'randomize_hunt_target_': (1, 296100),
+        'update_range_clock_': (1, 294868),
+    },
+    'move_hunt_arrows': {
+        '_headspritestat': (3, 2191244),
+        '_level_number': (3, 786411),
+        '_moving_arrow_label': (3, 20212),
+        '_nextspritestat': (3, 1625960),
+        '_numsectors': (3, 2195406),
+        '_sprites': (3, 1643368),
+        'arrow_notice_': (1, 303696),
+        'change_sprite_sector_': (1, 200953),
+        'check_sprite_': (1, 267192),
+        'delete_sprite_': (1, 200397),
+        'get_bow_ammo_': (1, 289496),
+        'get_global_z_': (1, 41144),
+        'hit_range_target_': (1, 296296),
+        'move_sprite_': (1, 81956),
+        'player_sound_': (1, 269416),
+        'record_trophy_hit_': (1, 276564),
+    },
+    'spawn_hunt_arrow': {
+        '_arrow_allocation_error': (3, 20276),
+        '_arrow_player_label': (3, 20228),
+        '_arrow_player_pointer': (3, 20252),
+        '_arrow_pointer_error': (3, 20316),
+        '_players': (3, 572944),
+        '_sintable': (3, 1824104),
+        '_sprites': (3, 1643368),
+        'check_player_': (1, 267272),
+        'check_player_pointer_': (1, 267340),
+        'insert_sprite_': (1, 200016),
+        'print_notice_': (1, 267020),
+    },
+    'add_range_score': {
+        '_range_score': (3, 43788),
+        '_range_score_flash': (3, 43784),
+    },
+    'draw_range_score': {
+        '_screen_height': (3, 2191236),
+        '_screen_width': (3, 2191240),
+        'rotate_sprite_': (1, 229251),
+    },
+
     'initialize_hunt_tracks': {
         '_boar_drop_count': (3, 43712),
         '_boar_track_count': (3, 43708),
@@ -13641,6 +13711,12 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'move_range_targets': ("/of+", "/5r", "/otexan", "/zp1"),
+    'move_hunt_arrows': ("/of+", "/5r", "/otexan", "/zp1"),
+    'spawn_hunt_arrow': ("/of+", "/5r", "/otexan", "/zp1"),
+    'add_range_score': ("/of+", "/5r", "/otexan", "/zp1"),
+    'draw_range_score': ("/of+", "/5r", "/otexan", "/zp1"),
+
     'initialize_hunt_tracks': ("/of+", "/5r", "/otexan", "/zp1"),
     'get_hunt_wind_angle': ("/of+", "/5r", "/otexan", "/zp1"),
     'is_upwind_of_player': ("/of+", "/5r", "/otexan", "/zp1"),
@@ -14265,6 +14341,73 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # move_range_targets: complete-instruction allocation, scheduling and stack layout.
+    'move_range_targets': (
+        (bytes.fromhex("8955dc8955d831d2c1ff10"),
+         bytes.fromhex("8955d88955dc31d2c1ff10"), {}, {}, {}),
+        (bytes.fromhex("0f8c2b0100008b047dfeffffff"),
+         bytes.fromhex("0f8c330100008b047dfeffffff"), {9: 9}, {}, {}),
+        (bytes.fromhex("8945e00fbfc76bf72c"),
+         bytes.fromhex("8945e40fbfc76bf72c"), {}, {}, {}),
+        (bytes.fromhex("8945e4e800000000"),
+         bytes.fromhex("8945e0e800000000"), {4: 4}, {}, {}),
+        (bytes.fromhex("8945dc8b46088945d8668b46188b15fe0b0000"),
+         bytes.fromhex("8945d88b46088945dc668b46188b15fe0b0000"), {15: 15}, {}, {}),
+        (bytes.fromhex("8b45e4c1fa0ee800000000"),
+         bytes.fromhex("8b45e0c1fa0ee800000000"), {7: 7}, {}, {}),
+        (bytes.fromhex("8b45e8663b46180f849c0000008b45d4"),
+         bytes.fromhex("8b5de8663b5e180f84a40000008b45d4"), {}, {}, {}),
+        (bytes.fromhex("8b45dc8b55e68946048b45d8c1fa10894608"),
+         bytes.fromhex("8b45d88b55e68946048b45dcc1fa10894608"), {}, {}, {}),
+        (bytes.fromhex("8d5a4066895e208b4620c1f81083f8ff7508"),
+         bytes.fromhex("89d383c34066895e208b4620c1f81083f8ff7508"), {}, {}, {}),
+        (bytes.fromhex("743c804e0d018a760d66c7462a0000"),
+         bytes.fromhex("74428a560d80ca0188560d88d666c7462a0000"), {}, {}, {}),
+        (bytes.fromhex("8d5a4066895e208b4620c1f81083f8ff7506"),
+         bytes.fromhex("89d383c34066895e208b4620c1f81083f8ff7506"), {}, {}, {}),
+        (bytes.fromhex("8b7de085ff0f8dd5feffff833d0000000003"),
+         bytes.fromhex("8b7de485ff0f8dcdfeffff833d0000000003"), {13: 13}, {}, {}),
+    ),
+    # move_hunt_arrows: complete-instruction allocation, scheduling and stack layout.
+    'move_hunt_arrows': (
+        (bytes.fromhex("8945e00fbfc66bfe2c"),
+         bytes.fromhex("8945d40fbfc66bfe2c"), {}, {}, {}),
+        (bytes.fromhex("8945d48b4704c1f910"),
+         bytes.fromhex("8945dc8b4704c1f910"), {}, {}, {}),
+        (bytes.fromhex("8945dc668b4718c1fa10"),
+         bytes.fromhex("8945e0668b4718c1fa10"), {}, {}, {}),
+        (bytes.fromhex("8b45d489078b45d8"),
+         bytes.fromhex("8b45dc89078b45d8"), {}, {}, {}),
+        (bytes.fromhex("8b45dcc1fa10894708"),
+         bytes.fromhex("8b45e0c1fa10894708"), {}, {}, {}),
+        (bytes.fromhex("0fbffb89c289f8e80000000089f8e800000000eb26"),
+         bytes.fromhex("0fbfdb89c289d8e80000000089d8e800000000eb26"), {8: 8, 15: 15}, {}, {}),
+        (bytes.fromhex("8b75e085f60f8de7feffff"),
+         bytes.fromhex("8b75d485f60f8de7feffff"), {}, {}, {}),
+    ),
+    # spawn_hunt_arrow: complete-instruction allocation, scheduling and stack layout.
+    'spawn_hunt_arrow': (
+        (bytes.fromhex("0fbfc889c869c923060000"),
+         bytes.fromhex("560fbfd889d869db23060000"), {}, {}, {}),
+        (bytes.fromhex("81c100000000ba0000000089c8e8000000008b8198020000ba29030000"),
+         bytes.fromhex("81c300000000ba0000000089d8e8000000008b8398020000ba29030000"), {2: 2, 7: 7, 14: 14}, {}, {}),
+        (bytes.fromhex("7512b800000000e8000000008d65f45a595b5dc38b911402000089108b91180200008950048b911c020000895008668b919402000083c203"),
+         bytes.fromhex("7513b800000000e8000000008d65f05e5a595b5dc38b931402000089108b93180200008950048b931c020000895008668b939402000083c203"), {3: 3, 8: 8}, {}, {}),
+        (bytes.fromhex("668b912002000066c7400e7a0d"),
+         bytes.fromhex("668b8b2002000066c7400e7a0d"), {}, {}, {}),
+        (bytes.fromhex("b96500000066c74026000029d166c74028000089ca66c7402a0000c1e20966895024668b500c"),
+         bytes.fromhex("66c74026000066c740280000ba6400000066c7402a000029ca"), {}, {}, {}),
+        (bytes.fromhex("81ca018000006689500c8d65f45a595b5dc3"),
+         bytes.fromhex("42668b700cc1e20981ce01800000668950246689700c8d65f05e5a595b5dc3"), {}, {}, {}),
+    ),
+    # add_range_score: complete-instruction allocation, scheduling and stack layout.
+    'add_range_score': (
+        (bytes.fromhex("89c2a10000000001d03d9f860100"),
+         bytes.fromhex("8b150000000001c281fa9f860100"), {3: 2}, {}, {}),
+        (bytes.fromhex("31c0ba80000000a300000000891500000000"),
+         bytes.fromhex("31d2c7050000000080000000891500000000"), {8: 14, 14: 4}, {}, {}),
+    ),
+
     # is_upwind_of_player: complete-instruction allocation, scheduling and stack layout.
     'is_upwind_of_player': (
         (bytes.fromhex("89c389d10fbfd80fbfcaba00000000"),

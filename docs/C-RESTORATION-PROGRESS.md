@@ -2981,3 +2981,58 @@ Next: hunting-map rendering, moving range targets and projectile routines.
 Evidence: work/hunt-world-probe/original.asm/.bin/.lst, baseline-spans.pkl,
 per-routine .c/.pkl, qualification-final.log, integrated-spans.pkl,
 negative-guard-probes.log, acceptance.log, attribution.json and checkpoint.json.
+
+
+## 2026-12-02T00:47:30.369670+00:00 range-target movement, arrows and score
+
+Restore move_range_targets (376), move_hunt_arrows (319), spawn_hunt_arrow
+(351), add_range_score (44), draw_range_score (420) in C. The 1,510 bytes
+and 34 LE sites qualify with Watcom 10.5 /4r /s /or /of+ /5r /otexan /zp1.
+Score display matches directly. The other four use 27 complete-instruction
+guards / 458 output bytes, maximum 57, preserving register allocation,
+stack layout, store scheduling, arithmetic encodings and branch distances.
+All 54 changed/duplicate preimage probes reject. No copies, folds or new
+inline instructions. Credit 1,052 compiler bytes.
+
+Preserve target status 808 and arrow status 809, signed next-list indices,
+position/sector rollback, collision masks, target reversal and randomization,
+arrow validation/deletion, bow-ammo trophy recording and target-hit callbacks.
+The widened target velocity read at offset 0x1e refers to xvel at 0x20;
+its direction check reads yvel at 0x22. The sine operand at 0x1be166 refers
+to sintable[1536]. Preserve the two separate cstat high-byte updates around
+extra reset. Arrow spawning retains the allocation/pointer diagnostics,
+angle offset, sine velocities, horizon-derived z velocity and cstat bits.
+Unsigned score wraps to zero above 99,999 and flashes for 128 ticks; the
+five digits retain original fixed-point coordinates, scale and flags.
+
+Nonvolatile arrow stores reduce its guards to 167 bytes. Stepwise score
+addition reduces its guards from 39 to 32; volatile score globals and
+volatile target stores were worse and rejected. The initial arrow notice
+binding to 0x59304 failed relative-call balancing and was corrected to the
+original 0x5a250 before integration. Shared sprite/layout and engine-call
+interfaces remain those already checked against pinned NBlood sources;
+the hunting behavior is restored from Deer instructions.
+
+The two prior assembly units retain all 2,108 bytes and LE identities:
+1,510 C bytes, four separate alignment bytes, and 594 bytes of residual
+hunt_projectiles.asm containing the hit-target routine and dispatch table.
+The separate hunting-map unit remains assembly for the next batch.
+
+Full windowless DOSBox Staging acceptance verifies 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and all original loader relocations. All 42 regressions pass; compiler
+process exited and gameplay smoke was skipped.
+
+Compiler lower bound: 139,107 / 514,008 code-bearing bytes.
+Whole assembly upper bound, including inline, guards and unattributed pinned
+objects: 72.936803%.
+Standalone assembly upper bound: 27.572203%.
+Verified inline remains 1,844 bytes; declared C data excluded: 2,141 bytes.
+Cumulative measured rate from the actual 09:54:53 UTC / 1,993-byte baseline
+projects approximately 40.7 hours remaining if sustained through harder
+routines and pinned objects. Previous checkpoint: 00:41:30.370194 UTC /
+138,055 compiler bytes / 40.8 hours. Goal remains active.
+Next: hunting-map drawing and the remaining hit-target dispatch routine.
+Evidence: work/hunt-projectiles-probe/*-original.asm/.bin/.lst, per-routine
+.c/.pkl, qualification-final.log, integrated-spans.pkl,
+negative-guard-probes.log, acceptance.log, attribution.json and checkpoint.json.
