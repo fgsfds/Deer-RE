@@ -4462,3 +4462,55 @@ C/OMF probes, profiles.log, 386.py, typed-reads.py, layouts.py,
 qualification-final.log, integrated-spans.pkl, negative-guard-probes.log,
 negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
 Continue object restoration and reduction of guarded instruction regions.
+
+### Sprite-list initializer — 2026-12-02T20:00:54+00:00
+
+Restore initspritelists at 0x40c6e: 226 bytes / 14 LE sites inside ENGINE.
+Adapt the pinned Ken Silverman ENGINE.C algorithm, retaining source and
+BUILDLIC.TXT attribution. Preserve 1,024 sector/status heads, 4,096 sprites,
+previous/next free-list links and -1 endpoints. EAX is the sole clobber.
+
+The original increments the head/next array index before stores and links
+through relocation bases two bytes before the arrays. Explicit before-array
+aliases use indices 1..1024 or 1..4096, mapping exactly into the real arrays.
+Sector/status field views bind at sprite+24/+26 with verified 44-byte stride.
+A cached volatile short destination pointer keeps previous-link stores at
+the original relocation base. Both packed sprite and field-view sizes are
+asserted. No inline assembly is added.
+
+Base /4r /s /or is best: 49 compiler bytes and 177 guarded bytes in six
+complete-instruction guards (maximum 59). Ordinary aliases still fold the
+previous-link base by two; volatile loop indices qualify but need 222
+guarded bytes. A volatile old index needs 184; volatile previous stores
+180; a cached volatile previous pointer reduces this to 177. Tested /os,
+/4r /ot, /5r /otexan, /of+ and /ox profiles do not improve this result.
+Further scheduling/register allocation work remains useful.
+
+All 56 tests, 12 altered/duplicate preimage negatives and six independently
+shifted alias/field targets reject as expected. Full windowless DOSBox
+Staging acceptance verifies 833,363 bytes and SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298
+including original LE loader/fixups. Compiler exited; gameplay smoke skipped.
+
+Registered pinned replacements 2464 bytes;
+remaining object code 319481. Whole
+denominator 513920; compiler lower bound
+156100; guarded upper bound 33586;
+verified inline 2085. Whole assembly upper bound
+including inline is 69.625623%.
+The legacy registered/standalone upper bound is
+19.717752% and its denominator
+includes object spans transferred into the C inventory.
+
+Previous checkpoint: 156,051 compiler bytes at active second 70,989,
+projected 45.7 active hours. Current active second 71483; cumulative
+linear projection from 1,993 compiler bytes at active second 134 gives
+46.0 active hours remaining, excluding the requested pause. Weekly
+usage 36%, outside the pause range. Previous 4a21bb9 passed CI run
+46957192726, attempt 1, build job 143734715121.
+Evidence: work/engine-sprite-init-probe/alias-initial.c, fields.py,
+normal/old_volatile/index_volatile source/logs, stores.py, profiles.log,
+separate_previous-base.log, integrated-spans.pkl, negative-guard-probes.log,
+negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
+Next candidates lastwall, sectorofwall and loopnumofsector have frozen
+369-byte / 13-LE-site probes in work/engine-wall-query-probe.

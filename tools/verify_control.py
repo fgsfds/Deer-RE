@@ -33,6 +33,9 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('initspritelists', 265326, 226, {265343: (7, 16, 3, 2193292), 265366: (7, 16, 3, 2195342), 265384: (7, 16, 3, 1597160), 265401: (7, 16, 3, 1617766), 265409: (7, 16, 3, 1643392), 265435: (7, 16, 3, 1597160), 265442: (7, 16, 3, 1625958), 265451: (7, 16, 3, 2191242), 265474: (7, 16, 3, 2193292), 265492: (7, 16, 3, 1634152), 265509: (7, 16, 3, 1625958), 265517: (7, 16, 3, 1643394), 265536: (7, 16, 3, 1634152), 265543: (7, 16, 3, 1634150)}),
+
+    # C replacements inside pinned Build modules.
     ('insertsprite', 265552, 21, {}),
     ('insertspritesect', 265573, 190, {265591: (7, 16, 3, 2195340), 265610: (7, 16, 3, 2195342), 265621: (7, 16, 3, 1617768), 265627: (7, 16, 3, 2195342), 265637: (7, 16, 3, 2195340), 265648: (7, 16, 3, 1597160), 265670: (7, 16, 3, 2193294), 265678: (7, 16, 3, 1597160), 265686: (7, 16, 3, 1617768), 265697: (7, 16, 3, 2193292), 265708: (7, 16, 3, 1597160), 265719: (7, 16, 3, 2193294), 265742: (7, 16, 3, 1643392)}),
     ('insertspritestat', 265763, 170, {265777: (7, 16, 3, 2193290), 265792: (7, 16, 3, 2193292), 265803: (7, 16, 3, 1625960), 265809: (7, 16, 3, 2193292), 265819: (7, 16, 3, 2193290), 265830: (7, 16, 3, 1634152), 265852: (7, 16, 3, 2191244), 265860: (7, 16, 3, 1634152), 265868: (7, 16, 3, 1625960), 265879: (7, 16, 3, 2191242), 265890: (7, 16, 3, 1634152), 265901: (7, 16, 3, 2191244), 265924: (7, 16, 3, 1643394)}),
@@ -9800,6 +9803,8 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'initspritelists': {'_headspritesect': [3, 2193294], '_headspritesect_before': [3, 2193292], '_headspritestat': [3, 2191244], '_headspritestat_before': [3, 2191242], '_nextspritesect': [3, 1617768], '_nextspritesect_before': [3, 1617766], '_nextspritestat': [3, 1625960], '_nextspritestat_before': [3, 1625958], '_prevspritesect': [3, 1597160], '_prevspritestat': [3, 1634152], '_sprite_sector_fields': [3, 1643392], '_sprite_status_fields': [3, 1643394]},
+
     'insertsprite': {'insertspritesect_': [1, 200037], 'insertspritestat_': [1, 200227]},
     'insertspritesect': {'_headspritesect': [3, 2193294], '_nextspritesect': [3, 1617768], '_prevspritesect': [3, 1597160], '_sprite': [3, 1643368]},
     'insertspritestat': {'_headspritestat': [3, 2191244], '_nextspritestat': [3, 1625960], '_prevspritestat': [3, 1634152], '_sprite': [3, 1643368]},
@@ -16670,6 +16675,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'initspritelists': (),
+
     'insertsprite': (),
     'insertspritesect': ('/ox',),
     'insertspritestat': ('/ox',),
@@ -17540,6 +17547,22 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # initspritelists: complete-instruction register allocation and branch layout.
+    'initspritelists': (
+        (bytes.fromhex("31c931c066890d00080000eb2989c38d140089c181c2000000004966890a6bd32c40bb00040000668904450000000066899a00000000"),
+         bytes.fromhex("be0004000031c931c066890d0008000089c289c1c1e2024929c266890c4500000000c1e20289c129c2404166890c45000000006689349500000000"), {7: 12, 22: 30, 43: 47, 50: 55}, {}, {}),
+        (bytes.fromhex("7cd0beffffffffb9ffffffff"),
+         bytes.fromhex("7ccebfffffffffbbffffffff"), {}, {}, {}),
+        (bytes.fromhex("66893500000000668935fe1f00004066890c4500000000"),
+         bytes.fromhex("66893d0000000066893dfe1f00004066891c4500000000"), {3: 3, 10: 10, 19: 19}, {}, {}),
+        (bytes.fromhex("bf0004000031f631c066893500080000eb2489c38d1400"),
+         bytes.fromhex("be0004000031c931c066890d0008000089c2"), {12: 12}, {}, {}),
+        (bytes.fromhex("81c2000000004966890a6bd32c4066890445000000006689ba00000000"),
+         bytes.fromhex("c1e2024929c266890c4500000000c1e20289c129c2404166890c45000000006689349500000000"), {2: 10, 18: 27, 25: 35}, {}, {}),
+        (bytes.fromhex("7cd5b8ffffffff66a30000000066a3fe1f00005f5e5a595bc3"),
+         bytes.fromhex("7ccebfffffffff66893d0000000066893dfe1f0000e9438cffff"), {9: 10, 15: 17}, {}, {}),
+    ),
+
     # insertsprite: complete-instruction register allocation and branch layout.
     'insertsprite': (
     ),

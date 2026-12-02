@@ -2570,3 +2570,20 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   work/engine-sprite-lists-probe/*.log and checkpoint.json. Whole assembly
   upper bound 69.635157%; projected
   remaining work 45.7 active hours.
+
+### Sprite-list initializer relocation bases — 2026-12-02T20:00:54+00:00
+
+- Restore 226 bytes / 14 LE sites at 0x40c6e: 49 compiler bytes, 177 guarded
+  in six guards (maximum 59), no inline. Use explicit head/next aliases at
+  real array minus two, accessed only at indices one through array length.
+- Field views at sprite+24/+26 retain stride 44. Ordinary old indices fold
+  previous-link bases by two. A cached volatile short destination pointer
+  preserves their original bases and beats volatile indices/direct stores
+  (177 guarded versus 184/180/222). Base /4r /s /or beats the other tested
+  profiles. Preserve all widths, counts, endpoints and EAX-only ABI.
+- All 56 tests, 12 preimage negatives, six shifted-alias negatives and full
+  executable/LE acceptance pass. Evidence: work/engine-sprite-init-probe
+  source/OMF candidates, separate_previous-base.log, integrated-spans.pkl,
+  negative-targets.log, acceptance.log and checkpoint.json. Whole assembly
+  upper bound 69.625623%; ETA 46.0
+  active hours. Next: improve native scheduling and pursue wall queries.
