@@ -2185,3 +2185,32 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   negative-guard-probes.log, negative-context-target.log, acceptance.log,
   attribution.json and checkpoint.json. Whole assembly upper bound:
   71.750839%; projected remaining time: 41.1 active hours.
+
+
+## 2026-12-02T16:22:19.138895+00:00 runtime handle search and storage
+
+- Restore seventeen C entries / 2,356 bytes / 47 LE identities, retaining
+  one alignment byte. Credit 795 compiler bytes; no new inline. All 48 guards
+  account for 1,561 instruction bytes, maximum 272 in search. Eleven guards
+  fold repeated references; no copies. All 96 preimage and two wrong shared
+  error target probes reject. Full pinned size/SHA/LE acceptance and 42 tests
+  pass; compiler exited, gameplay smoke skipped.
+- Select per-function /os, base, or /5r /otexan with /of+ /zp1. Int-wide search
+  locals with explicit short comparisons increase output/guards; revert.
+  Explicit store caching worsens node lookup; revert. Keep qualified profile
+  objects separate. Current search C still needs 395 guarded bytes out of 419.
+- Preserve packed 2,048-byte blocks, node owner at 240/free link at 8, cyclic
+  links and sorted record-block insertion, 2024/record_size capacity, eight
+  nodes per block and reserved-block flags 0x400/0x800. Preserve negative
+  search child slots and predecessor state on leaf misses.
+- Bind shared abort tail 0x8a3f9 to a context pointer and 0x8a98e to a store
+  pointer. Recognize only known unconditional jumps in the bounded qualifier;
+  reject conditional-tail speed/base variants instead of relaxing identities.
+  Original instructions remain authoritative; focused pinned NBlood source
+  search found no matching private pool implementation.
+- Exhaust search/storage assembly and update CODE inventory. Mutation remains
+  2,135 bytes. Evidence: work/handle-storage-probe/profiles.log,
+  qualification-final.log, negative-guard-probes.log,
+  negative-context-targets.log, acceptance.log, attribution.json, checkpoint.json.
+  Whole assembly upper bound: 71.596154%; projected remaining time:
+  41.3 active hours, excluding the requested pause.

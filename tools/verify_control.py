@@ -8360,7 +8360,7 @@ CODE = (
     }),
     ('handle_noop', 0x86b09, 1, {
     }),
-    ('library_handle_search', 0x8a22e, 419, {
+    ('find_handle_entry', 0x8a22e, 419, {
         0x8a23c: (7, 16, 3, 85316),
         0x8a27c: (7, 16, 3, 85316),
         0x8a299: (7, 16, 3, 85316),
@@ -8378,47 +8378,79 @@ CODE = (
         0x8a45e: (7, 16, 3, 85316),
         0x8a46b: (7, 16, 3, 85316),
     }),
-    ('library_handle_storage', 0x8a48a, 1938, {
+    ('store_handle_record', 0x8a48a, 195, {
         0x8a495: (7, 16, 3, 85316),
         0x8a4ea: (7, 16, 3, 85316),
         0x8a50a: (7, 16, 3, 85316),
         0x8a51f: (7, 16, 3, 85316),
+    }),
+    ('allocate_handle_record_block', 0x8a54d, 276, {
         0x8a553: (7, 16, 3, 85316),
         0x8a578: (7, 16, 3, 85316),
         0x8a591: (7, 16, 3, 85316),
         0x8a64a: (7, 16, 3, 85316),
+    }),
+    ('release_handle_record', 0x8a661, 87, {
         0x8a671: (7, 16, 3, 85316),
+    }),
+    ('release_handle_record_block', 0x8a6b8, 237, {
         0x8a6bf: (7, 16, 3, 85316),
         0x8a741: (7, 16, 3, 85316),
         0x8a76a: (7, 16, 3, 85316),
         0x8a786: (7, 16, 3, 85316),
+    }),
+    ('load_handle_record', 0x8a7a5, 53, {
         0x8a7b6: (7, 16, 3, 85316),
+    }),
+    ('replace_handle_record', 0x8a7da, 57, {
         0x8a7ec: (7, 16, 3, 85316),
+    }),
+    ('locate_handle_record', 0x8a813, 99, {
         0x8a81c: (7, 16, 3, 85316),
         0x8a85b: (7, 16, 3, 85316),
+    }),
+    ('insert_handle_words', 0x8a876, 123, {
         0x8a8bf: (7, 16, 3, 85316),
+    }),
+    ('remove_handle_words', 0x8a8f1, 71, {
+    }),
+    ('configure_handle_nodes', 0x8a938, 130, {
         0x8a93e: (7, 16, 3, 85316),
         0x8a94f: (7, 16, 3, 85316),
         0x8a983: (7, 16, 3, 85316),
         0x8a99e: (7, 16, 3, 85316),
+    }),
+    ('release_handle_nodes', 0x8a9ba, 59, {
         0x8a9c0: (7, 16, 3, 85316),
         0x8a9d7: (7, 16, 3, 85316),
         0x8a9e1: (7, 16, 3, 85316),
+    }),
+    ('allocate_handle_node', 0x8a9f5, 85, {
         0x8a9fc: (7, 16, 3, 85316),
         0x8aa10: (7, 16, 3, 85316),
         0x8aa27: (7, 16, 3, 85316),
+    }),
+    ('release_handle_node', 0x8aa4a, 87, {
         0x8aa5d: (7, 16, 3, 85316),
         0x8aa81: (7, 16, 3, 85316),
+    }),
+    ('release_handle_node_block', 0x8aaa1, 157, {
         0x8aaa9: (7, 16, 3, 85316),
         0x8aad1: (7, 16, 3, 85316),
         0x8ab08: (7, 16, 3, 85316),
         0x8ab21: (7, 16, 3, 85316),
+    }),
+    ('fetch_handle_node', 0x8ab3e, 52, {
         0x8ab4c: (7, 16, 3, 85316),
         0x8ab5e: (7, 16, 3, 85316),
+    }),
+    ('allocate_handle_node_block', 0x8ab72, 169, {
         0x8ab8b: (7, 16, 3, 85316),
         0x8ab9b: (7, 16, 3, 85316),
         0x8abac: (7, 16, 3, 85316),
         0x8abd3: (7, 16, 3, 85316),
+    }),
+    ('allocate_handle_node_block_layout', 0x8ac1b, 1, {
     }),
     ("memcheck_settings_code", 0x81735, 2146,
         {site: (7, 16 if target > 0xFFFF else 0, obj, target)
@@ -8973,6 +9005,81 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'find_handle_entry': {
+        '_active_handle': (3, 85316),
+        'fetch_handle_node_': (1, 502590),
+    },
+    'store_handle_record': {
+        '_active_handle': (3, 85316),
+        'allocate_handle_record_block_': (1, 501069),
+        'handle_copy_memory_': (1, 335419),
+        'restore_handle_context_': (1, 500177),
+    },
+    'allocate_handle_record_block': {
+        '_active_handle': (3, 85316),
+        'allocate_handle_memory_': (1, 504556),
+        'handle_record_allocation_error_': (1, 500729),
+    },
+    'release_handle_record': {
+        '_active_handle': (3, 85316),
+        'locate_handle_record_': (1, 501779),
+        'release_handle_record_block_': (1, 501432),
+    },
+    'release_handle_record_block': {
+        '_active_handle': (3, 85316),
+        'handle_clear_memory_': (1, 334101),
+        'release_handle_memory_': (1, 504579),
+    },
+    'load_handle_record': {
+        '_active_handle': (3, 85316),
+        'handle_copy_memory_': (1, 335419),
+        'locate_handle_record_': (1, 501779),
+    },
+    'replace_handle_record': {
+        '_active_handle': (3, 85316),
+        'handle_copy_memory_': (1, 335419),
+        'locate_handle_record_': (1, 501779),
+    },
+    'locate_handle_record': {
+        '_active_handle': (3, 85316),
+    },
+    'insert_handle_words': {
+        '_active_handle': (3, 85316),
+    },
+    'remove_handle_words': {
+    },
+    'configure_handle_nodes': {
+        '_active_handle': (3, 85316),
+        'allocate_handle_memory_': (1, 504556),
+        'allocate_handle_node_block_': (1, 502642),
+        'restore_handle_context_': (1, 500177),
+    },
+    'release_handle_nodes': {
+        '_active_handle': (3, 85316),
+        'release_handle_memory_': (1, 504579),
+    },
+    'allocate_handle_node': {
+        '_active_handle': (3, 85316),
+        'allocate_handle_node_block_': (1, 502642),
+    },
+    'release_handle_node': {
+        '_active_handle': (3, 85316),
+        'release_handle_node_block_': (1, 502433),
+    },
+    'release_handle_node_block': {
+        '_active_handle': (3, 85316),
+        'handle_clear_memory_': (1, 334101),
+        'release_handle_memory_': (1, 504579),
+    },
+    'fetch_handle_node': {
+        '_active_handle': (3, 85316),
+    },
+    'allocate_handle_node_block': {
+        '_active_handle': (3, 85316),
+        'allocate_handle_memory_': (1, 504556),
+        'handle_node_allocation_error_': (1, 502158),
+    },
+
     'mark_handle_store': {
     },
     'open_handle_store': {
@@ -14620,6 +14727,24 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'find_handle_entry': ('/of+', '/zp1'),
+    'store_handle_record': ('/of+', '/os', '/zp1'),
+    'allocate_handle_record_block': ('/of+', '/os', '/zp1'),
+    'release_handle_record': ('/of+', '/5r', '/otexan', '/zp1'),
+    'release_handle_record_block': ('/of+', '/os', '/zp1'),
+    'load_handle_record': ('/of+', '/zp1'),
+    'replace_handle_record': ('/of+', '/zp1'),
+    'locate_handle_record': ('/of+', '/os', '/zp1'),
+    'insert_handle_words': ('/of+', '/os', '/zp1'),
+    'remove_handle_words': ('/of+', '/5r', '/otexan', '/zp1'),
+    'configure_handle_nodes': ('/of+', '/5r', '/otexan', '/zp1'),
+    'release_handle_nodes': ('/of+', '/os', '/zp1'),
+    'allocate_handle_node': ('/of+', '/5r', '/otexan', '/zp1'),
+    'release_handle_node': ('/of+', '/5r', '/otexan', '/zp1'),
+    'release_handle_node_block': ('/of+', '/os', '/zp1'),
+    'fetch_handle_node': ('/of+', '/5r', '/otexan', '/zp1'),
+    'allocate_handle_node_block': ('/of+', '/os', '/zp1'),
+
     'mark_handle_store': ('/of+', '/os', '/zp1'),
     'open_handle_store': ('/of+', '/os', '/zp1'),
     'close_handle_store': ('/of+', '/os', '/zp1'),
@@ -15305,6 +15430,154 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # find_handle_entry: complete-instruction allocation, scheduling and stack layout.
+    'find_handle_entry': (
+        (bytes.fromhex("89c6bb030000008b1500000000895ddc668b5a0c8b7a506685db751189d1ff51446685c0750731d1e9a0010000a1000000006683780c08750ab901000000e98701000066837f0400751866c7400c0800a10000000066c74018feffa100000000ebd731db66c7400c0400895de0f64706047407c745dc02000000668b47040fbf4ddc0fbfd0"),
+         bytes.fromhex("508b15000000008b5a50c745e80300000066837a0c00750f89d7ff57446685c07519e96701000066837a0c08750d895a54b801000000e95301000066837b04007516a10000000066c7400c080066c74018feff895854ebd9c745e000000000a10000000066c7400c0400f64306047407c745e802000000668b4304"), {9: 3, 46: 67, 81: 96}, {92: 9}, {}),
+        (bytes.fromhex("89d0c1fa1ff7f9d1f80fafc18d570c89c398c1e0028b0d0000000001c289f0ff514489c26685c07505895de8eb4d7d128b45dc895de48945e8f7d831db8945e8eb088b4ddc895de801cb663b5de47d2b8b0d000000000fbfd38d470cc1e20201c289f0ff514489c26685c07f04750cebb88b45dc895de801c3ebcf0fbf45e089c1c1e10229c1a1000000008b5de866895c48186685d2753ca1000000006689500c0fbfc3c1e00201f88b0d000000008b700c89318b0d000000008b7010897104f647060475698b0d000000008b4014894108eb5bf647060474378b4de86685c97c4d663b4f047d47a10000000066c7400c00000fbfc18b0d000000008b74870c89318b0d000000008b448710894104eb1e8b5de00fbf45e8438b5487140fbfc3895de0e80000000089c7e9b6feffffa1000000008b5de066895812a10000000089d189785489c8"),
+         bytes.fromhex("980fbf7de899f7ffd1f80fafc789c18b3d0000000098c1e0028d530c01c28b45d8ff574489c76685c0750489ceeb1f7d0c8b75e8f7de894de431c9eb0589ce034de88d430c8945dc663b4de47c420fbf45e06bd006a10000000066897402186685ff75586689780c0fbfd6c1e20201da8b4a0c89088b4a10894804f64306040f857a0000008b5214895008e96f0000008b3d000000000fbfc1c1e0028b55dc01c28b45d8ff574489c76685c07f07759ee976ffffff89ce034de8eb8cf643060474236685f67c38663b73047d3266c7400c00000fbfd68b4c930c89088b549310895004eb1a0fbfc68b548314ff45e00fbf45e0e80000000089c3e9edfeffffa1000000008b55e06689501289585489f8"), {23: 17, 82: 86, 135: 146, 153: 256, 292: 244}, {171: 23, 182: 23, 200: 23, 233: 23, 248: 23, 260: 23, 304: 23, 316: 23}, {}),
+    ),
+    # store_handle_record: complete-instruction allocation, scheduling and stack layout.
+    'store_handle_record': (
+        (bytes.fromhex("ba0300000005a4000000e900000000e800000000"),
+         bytes.fromhex("05a4000000ba03000000e900000000e800000000"), {11: 11, 16: 16}, {}, {}),
+        (bytes.fromhex("66837908007518a1000000000fb7710a668b809800000001ce6601410aeb0d0fb7710801ce668b0666894108a10000000089fa0fb7989800000089f0e80000000066ff410ca100000000668b590c663b989a000000"),
+         bytes.fromhex("668b41086685c0751d668b590a0fb7f301cea100000000668b809800000001c36689590aeb0c0fb7f001ce668b0666894108a1000000000fb7989800000089fa89f0e800000000a10000000066ff410c668b590c663b989a000000"), {8: 19, 45: 51, 61: 67, 70: 72}, {}, {}),
+    ),
+    # allocate_handle_record_block: complete-instruction allocation, scheduling and stack layout.
+    'allocate_handle_record_block': (
+        (bytes.fromhex("85c075208b15000000008b8288000000c78288000000000000008b1500000000804a0f048b1500000000894278c740040000000066c7400810008b1500000000668b929800000083c2106689500a8b1d0000000083bb840000000075298980fc0700008980f80700008b150000000089828c0000008b1500000000898290000000"),
+         bytes.fromhex("89c285c07519a1000000008b9088000000c780880000000000000080480f04a100000000895078c742040000000066c742081000668b989800000083c31066895a0a83b88400000000751d8992fc0700008992f807000089908c000000899090000000"), {6: 7, 28: 32}, {38: 6, 60: 6, 80: 6, 107: 6, 119: 6}, {}),
+        (bytes.fromhex("3b8390000000760e8b9390000000898390000000"),
+         bytes.fromhex("3b9090000000760e8b9890000000899090000000"), {}, {}, {}),
+        (bytes.fromhex("3b838c000000730e8b939000000089838c000000"),
+         bytes.fromhex("3b908c000000730e8b989000000089908c000000"), {}, {}, {}),
+        (bytes.fromhex("8b938400000039d0"),
+         bytes.fromhex("8b988400000039da"), {}, {}, {}),
+        (bytes.fromhex("8b92f807000039c2"),
+         bytes.fromhex("8b9bf807000039d3"), {}, {}, {}),
+        (bytes.fromhex("3b82fc07000076088b92fc070000ebf08990f80700008b9afc0700008998fc0700008983f8070000"),
+         bytes.fromhex("3b93fc07000076088b9bfc070000ebf0899af80700008b83fc070000"), {}, {}, {}),
+        (bytes.fromhex("8b1500000000ff82940000008b15000000008982840000008d65f85a5b5dc3"),
+         bytes.fromhex("8990f80700008993fc070000a100000000ff809400000089908400000089d0e922feffff"), {2: 13}, {14: 2}, {}),
+    ),
+    # release_handle_record: complete-instruction allocation, scheduling and stack layout.
+    'release_handle_record': (
+        (bytes.fromhex("8b150000000089c38b8284000000668b480c66496689480c"),
+         bytes.fromhex("89c18b15000000008b828400000066ff480c"), {2: 4}, {}, {}),
+        (bytes.fromhex("eb3031c96689d98d3408668b480866890e31c966895808668b8a9a00000031db"),
+         bytes.fromhex("eb280fb7d9668b700866893403668948080fb78a9a0000000fb7580c"), {}, {}, {}),
+        (bytes.fromhex("668b580c39cb7509"),
+         bytes.fromhex("39cb7509"), {}, {}, {}),
+        (bytes.fromhex("8d65f05e5a595b5dc3"),
+         bytes.fromhex("8d65f0e98ffeffff"), {}, {}, {}),
+    ),
+    # release_handle_record_block: complete-instruction allocation, scheduling and stack layout.
+    'release_handle_record_block': (
+        (bytes.fromhex("a1000000008b8884000000ff88940000007540a100000000c7808400000000000000a100000000c7407800000000a100000000c7808c00000000000000a1000000008b908c000000"),
+         bytes.fromhex("a1000000008b8884000000ff8894000000752cc7808400000000000000c7407800000000c7808c000000000000008b908c000000"), {1: 1}, {20: 1, 35: 1, 47: 1, 62: 1}, {}),
+        (bytes.fromhex("e9780000008b81f80700008b91fc0700008990fc0700008982f80700008b15000000008982840000008b15000000008b427839c875088b4104894278eb1685c074123b480475088b5104895004eb058b4004ebeaa100000000"),
+         bytes.fromhex("e96c0000008b91f80700008b99fc070000899afc0700008993f80700008990840000008b507839ca75088b5104895078eb1685d274123b4a0475088b4104894204eb058b5204ebeaa100000000"), {31: 73}, {43: 31, 85: 31}, {}),
+        (bytes.fromhex("eb913b888c000000"),
+         bytes.fromhex("eb9d3b888c000000"), {}, {}, {}),
+        (bytes.fromhex("7524bb0008000089c831d2e800000000a100000000898888000000a10000000080600ffbeb0789c8e8000000008d65f45a595b5dc3"),
+         bytes.fromhex("7522bb0008000031d289c8e800000000a10000000089888800000080600ffbe99afcffff89c8e800000000e98efcffff"), {12: 12, 17: 17, 41: 39}, {28: 17}, {}),
+    ),
+    # load_handle_record: complete-instruction allocation, scheduling and stack layout.
+    'load_handle_record': (
+        (bytes.fromhex("31db668b989800000081e2ffff00008b808400000001c2"),
+         bytes.fromhex("0fb7da8b908400000001da0fb79898000000"), {}, {}, {}),
+    ),
+    # replace_handle_record: complete-instruction allocation, scheduling and stack layout.
+    'replace_handle_record': (
+        (bytes.fromhex("89c231f6a1000000006689d68b9884000000"),
+         bytes.fromhex("89c3a1000000000fb7db8bb084000000"), {5: 3}, {}, {}),
+        (bytes.fromhex("31db89ca668b989800000089f0"),
+         bytes.fromhex("0fb7989800000089ca89f0"), {}, {}, {}),
+    ),
+    # locate_handle_record: complete-instruction allocation, scheduling and stack layout.
+    'locate_handle_record': (
+        (bytes.fromhex("89d88d65f85a5b5dc3"),
+         bytes.fromhex("89d8e90dfcffff"), {}, {}, {}),
+    ),
+    # insert_handle_words: complete-instruction allocation, scheduling and stack layout.
+    'insert_handle_words': (
+        (bytes.fromhex("74340fbfca8d580cc1e10201cb"),
+         bytes.fromhex("74320fbfda"), {}, {}, {}),
+        (bytes.fromhex("c1e10201cb83eb0489df29cf29f289f94a0fbffa83ffff740c"),
+         bytes.fromhex("01cbc1e30283eb048d780c01fbc1e10289df29cf89f929f24a6683faff740c"), {}, {}, {}),
+        (bytes.fromhex("83e904893b83eb04ebeb0fbfd6c1e2028b1d0000000001c28b1b895a0c8b1d000000008b5b04895a10f6400604750c8b1d000000008b5b08"),
+         bytes.fromhex("893b83e90483eb04ebed8b1d000000000fbfd6c1e20201c28b0b894a0c8b4b04894a10f640060475068b5b08"), {18: 12}, {31: 18, 49: 18}, {}),
+    ),
+    # remove_handle_words: complete-instruction allocation, scheduling and stack layout.
+    'remove_handle_words': (
+        (bytes.fromhex("6689d6668b500429da6689500489d06639f2742b0fbfd683c10c0fbfdb"),
+         bytes.fromhex("89d6668b400429d8668941046639d074280fbfd2"), {}, {}, {}),
+        (bytes.fromhex("c1e30201ca29f001d3480fbfc883f9ff740d83c2048b0b83c304894afcebea8d65f85e595d"),
+         bytes.fromhex("83c10c01d10fbfd3c1e20201ca29f048663dffff740c8b1a891983c20483c104ebed8d65f85e595d"), {}, {}, {}),
+    ),
+    # configure_handle_nodes: complete-instruction allocation, scheduling and stack layout.
+    'configure_handle_nodes': (
+        (bytes.fromhex("5152a100000000c7404c40010000"),
+         bytes.fromhex("52a100000000c7404c40010000"), {3: 2}, {}, {}),
+        (bytes.fromhex("8a5306c7034000000080ca02885306895814"),
+         bytes.fromhex("804b0602c70340000000895814"), {}, {}, {}),
+        (bytes.fromhex("ba0400000005a4000000e900000000a100000000668b486c66c74074ffff6685c97504804b06048d65f45a595b5dc3"),
+         bytes.fromhex("05a4000000ba04000000e900000000a10000000066c74074ffff6683786c007504804b06048d65f85a5b5dc3"), {11: 11, 16: 16}, {}, {}),
+    ),
+    # release_handle_nodes: complete-instruction allocation, scheduling and stack layout.
+    'release_handle_nodes': (
+        (bytes.fromhex("8b150000000089d83b5a6075eba100000000"),
+         bytes.fromhex("89d88b15000000003b5a6075eba100000000"), {2: 4, 14: 14}, {}, {}),
+        (bytes.fromhex("74088b405ce8000000008d65f85a5b5dc3"),
+         bytes.fromhex("74c88b405ce800000000ebbe"), {6: 6}, {}, {}),
+    ),
+    # allocate_handle_node: complete-instruction allocation, scheduling and stack layout.
+    'allocate_handle_node': (
+        (bytes.fromhex("8b5a64438b4248895a6485c07512e800000000"),
+         bytes.fromhex("ff42648b424885c07512e800000000"), {15: 11}, {}, {}),
+        (bytes.fromhex("66c7400600008d65f85a5b5dc3"),
+         bytes.fromhex("66c740060000e969ffffff"), {}, {}, {}),
+    ),
+    # release_handle_node: complete-instruction allocation, scheduling and stack layout.
+    'release_handle_node': (
+        (bytes.fromhex("515266c740040000"),
+         bytes.fromhex("5266c740040000"), {}, {}, {}),
+        (bytes.fromhex("668b4b08664966894b08"),
+         bytes.fromhex("66ff4b08"), {}, {}, {}),
+        (bytes.fromhex("8b50644a895064750ac7404c400100008950488d65f45a595b5dc3"),
+         bytes.fromhex("ff48640f8525ffffffc7404800000000c7404c40010000e912ffffff"), {}, {}, {}),
+    ),
+    # release_handle_node_block: complete-instruction allocation, scheduling and stack layout.
+    'release_handle_node_block': (
+        (bytes.fromhex("8b0d000000008b49608b018b5104895004890239c1750ea100000000c7406000000000eb098b15000000008942608d512031f68b1d000000008b434839d0"),
+         bytes.fromhex("a1000000008b48608b198b5104895304891a39d97509c7406000000000eb038958608d592031f68b15000000008b424839d8"), {2: 1, 24: 41}, {39: 2, 53: 2}, {}),
+        (bytes.fromhex("8b4208894348eb16"),
+         bytes.fromhex("8b4308894248eb16"), {}, {}, {}),
+        (bytes.fromhex("3b500875088b5a08895808eb05"),
+         bytes.fromhex("3b580875088b5308895008eb05"), {}, {}, {}),
+        (bytes.fromhex("81c2fc0000006683fe08"),
+         bytes.fromhex("81c3fc0000006683fe08"), {}, {}, {}),
+        (bytes.fromhex("7521bb0008000089c831d2e800000000a10000000089485ca10000000080600ff7"),
+         bytes.fromhex("751cbb0008000031d289c8e800000000a10000000089485c80600ff7"), {12: 12, 17: 17}, {25: 17}, {}),
+    ),
+    # fetch_handle_node: complete-instruction allocation, scheduling and stack layout.
+    'fetch_handle_node': (
+        (bytes.fromhex("75098b15000000008b52500fbfc88d048d0000000029c88d0c00"),
+         bytes.fromhex("750b8b15000000008b4a50eb0289d10fbfd06bd206"), {4: 4}, {}, {}),
+        (bytes.fromhex("895c011489505489d0"),
+         bytes.fromhex("895c021489485489c8"), {}, {}, {}),
+    ),
+    # allocate_handle_node_block: complete-instruction allocation, scheduling and stack layout.
+    'allocate_handle_node_block': (
+        (bytes.fromhex("7525a1000000008b585c"),
+         bytes.fromhex("7520a1000000008b585c"), {3: 3}, {}, {}),
+        (bytes.fromhex("a10000000080480f088b1500000000"),
+         bytes.fromhex("80480f088b1500000000"), {1: 6}, {11: 1}, {}),
+        (bytes.fromhex("8b15000000008b4a4c8d43208db90008000031f6897a4c8d90fc0000008908468998f000000081c10001000089500889d06683fe0872e0c7820cffffff000000008d65ec5f5e5a595b5dc3"),
+         bytes.fromhex("8d43208b15000000008b4a4c31f68db900080000897a4c89088998f00000008d90fc00000089500881c1000100004689d06683fe0872e08d8204ffffffc74008000000008d65ec5fe91dffffff"), {2: 5}, {}, {}),
+    ),
+
     # open_handle_store: complete-instruction allocation, scheduling and stack layout.
     'open_handle_store': (
         (bytes.fromhex("0fb7d2530fb7d98b4d08e800000000"),
