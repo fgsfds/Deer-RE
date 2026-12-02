@@ -3987,3 +3987,46 @@ Evidence: work/memcheck-tree-probe/*-original.asm/.bin/.lst/.dis, per-routine
 interface-correction.log, qualification-final.log, integrated-spans.pkl,
 negative-guard-probes.log, negative-targets.log, acceptance.log,
 attribution.json and checkpoint.json.
+
+## 2026-12-02T17:55:26+00:00 — MemCheck banner, counters and trace formatting
+
+Restore 16 C functions covering 616 original bytes and 45 LE sites. Fourteen
+compile directly; the severity getter retains a two-byte shared-tail branch
+guard and the trace event formatter retains six complete-instruction guards
+(131 bytes, maximum 54). Compiler attribution increases by 483 bytes to
+152,122 / 513,948. No new inline assembly. The CODE inventory splits and
+preserves all 917 bytes of the two original units, including the seven-entry
+28-byte relocated jump table and the 273-byte stack-metrics routine. Correct
+the initially misdecoded getter boundary to 0x88cf4.
+
+Preserve signed depth/repeat counters, low-word event/selector comparisons,
+far-frame selector substitution, trace begin/end flushing, repeated-frame
+suppression, depth-limit warnings, original signed error-index comparison
+(including negative values), and the severity getter's shared return at
+0x88d19. A local frame selector keeps Watcom's original EBX/ESI allocation.
+Use /of+ /os for framed helpers and the formatter, /os for simple getters;
+the severity getter uses /5r /otexan. Guard uniqueness checks must include
+overlapping occurrences; non-overlapping bytes.count() is insufficient.
+
+Full windowless DOSBox Staging acceptance verifies 833,363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and original LE loader/fixups. All 42 regression tests pass. Fourteen altered
+or duplicated guard-preimage probes and two shifted data/call-target probes
+reject. Prior and acceptance compiler processes exited. Gameplay smoke skipped.
+
+Whole assembly upper bound, including guards, inline and unattributed pinned
+objects: 70.401286%. Standalone upper bound:
+20.771030%. Verified inline remains
+2,083 bytes; declared C data excluded: 2,201 bytes.
+
+Previous checkpoint: 151,639 compiler bytes at active second 62,596, projecting
+42.0 active hours. Current acceptance uses active second 63955; cumulative
+measured extrapolation from 1,993 compiler bytes at active second 134 gives
+about 42.7 active hours remaining, excluding the requested pause.
+Weekly usage is 28%, outside the below 1% or above 95% pause range. Next:
+register/exception reports, options parsing, stack walking and runtime shutdown,
+then the remaining pinned-object code.
+Evidence: work/memcheck-report-probe/*-original.asm/.bin/.lst/.dis,
+.c/.pkl probes, profiles.log, qualification-final.log, integrated-spans.pkl,
+negative-guard-probes.log, negative-targets.log, acceptance.log,
+attribution.json and checkpoint.json.

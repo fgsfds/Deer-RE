@@ -9276,25 +9276,79 @@ CODE = (
         (0x82831, 3, 0xB850), (0x82859, 3, 0xB810), (0x8289B, 3, 0xB810),
         (0x828B2, 3, 0xB850), (0x828BF, 3, 0xB767),
     )}),
-    ("memcheck_banner", 0x88B8D, 464,
-        {site: (7, 16 if target > 0xFFFF else 0, obj, target)
-                            for site, obj, target in (
-        (0x88B93, 3, 0x8D14), (0x88B98, 3, 0x8D20), (0x88BB3, 3, 0xB889),
-        (0x88BC7, 1, 0x78C22), (0x88BCB, 1, 0x78C31), (0x88BCF, 1, 0x78C40),
-        (0x88BD3, 1, 0x78C66), (0x88BD7, 1, 0x78C75), (0x88BDB, 1, 0x78CD7),
-        (0x88BDF, 1, 0x78CEE), (0x88BE8, 3, 0x22EE80), (0x88BF5, 3, 0xB806),
-        (0x88C1E, 1, 0x78BC7), (0x88C23, 3, 0x22EE6C), (0x88C29, 3, 0x22EE70),
-        (0x88C32, 3, 0x22EE6C), (0x88C38, 3, 0x22EE74), (0x88C47, 3, 0x22EE6C),
-        (0x88C54, 3, 0x22EE6C), (0x88C67, 3, 0x22EE6C), (0x88C6D, 3, 0x22EE78),
-        (0x88C7C, 3, 0x22EE6C), (0x88C89, 3, 0x22EE6C), (0x88C94, 3, 0x22EE6C),
-        (0x88C9A, 3, 0x22EE74), (0x88CA9, 3, 0x22EE6C), (0x88CB6, 3, 0x22EE6C),
-        (0x88CC1, 3, 0x22EE6C), (0x88CC7, 3, 0x22EE74), (0x88CD8, 3, 0x22EE78),
-        (0x88CDE, 3, 0x22EE70), (0x88CF5, 3, 0xB850), (0x88CFB, 3, 0xB83C),
-        (0x88D01, 3, 0xB840), (0x88D07, 3, 0xB854), (0x88D0D, 3, 0xB858),
-        (0x88D14, 3, 0xB890), (0x88D23, 3, 0xB872), (0x88D2A, 3, 0xB893),
-        (0x88D32, 3, 0xB877), (0x88D38, 3, 0xB85C), (0x88D4C, 3, 0x14CE4),
-        (0x88D55, 3, 0x8ED2),
-    )}),
+    ('mc_banner', 0x88b8d, 30, {
+        0x88b93: (7, 0, 3, 36116),
+        0x88b98: (7, 0, 3, 36128),
+    }),
+    ('mc_refresh_stack_metric', 0x88bab, 28, {
+        0x88bb3: (7, 0, 3, 47241),
+    }),
+    ('mc_stack_metric_table', 0x88bc7, 28, {
+        0x88bc7: (7, 16, 1, 494626),
+        0x88bcb: (7, 16, 1, 494641),
+        0x88bcf: (7, 16, 1, 494656),
+        0x88bd3: (7, 16, 1, 494694),
+        0x88bd7: (7, 16, 1, 494709),
+        0x88bdb: (7, 16, 1, 494807),
+        0x88bdf: (7, 16, 1, 494830),
+    }),
+    ('mc_stack_metric', 0x88be3, 273, {
+        0x88be8: (7, 16, 3, 2289280),
+        0x88bf5: (7, 0, 3, 47110),
+        0x88c1e: (7, 16, 1, 494535),
+        0x88c23: (7, 16, 3, 2289260),
+        0x88c29: (7, 16, 3, 2289264),
+        0x88c32: (7, 16, 3, 2289260),
+        0x88c38: (7, 16, 3, 2289268),
+        0x88c47: (7, 16, 3, 2289260),
+        0x88c54: (7, 16, 3, 2289260),
+        0x88c67: (7, 16, 3, 2289260),
+        0x88c6d: (7, 16, 3, 2289272),
+        0x88c7c: (7, 16, 3, 2289260),
+        0x88c89: (7, 16, 3, 2289260),
+        0x88c94: (7, 16, 3, 2289260),
+        0x88c9a: (7, 16, 3, 2289268),
+        0x88ca9: (7, 16, 3, 2289260),
+        0x88cb6: (7, 16, 3, 2289260),
+        0x88cc1: (7, 16, 3, 2289260),
+        0x88cc7: (7, 16, 3, 2289268),
+        0x88cd8: (7, 16, 3, 2289272),
+        0x88cde: (7, 16, 3, 2289264),
+    }),
+    ('mc_allocation_count', 0x88cf4, 6, {
+        0x88cf5: (7, 0, 3, 47184),
+    }),
+    ('mc_added_bytes', 0x88cfa, 6, {
+        0x88cfb: (7, 0, 3, 47164),
+    }),
+    ('mc_removed_bytes', 0x88d00, 6, {
+        0x88d01: (7, 0, 3, 47168),
+    }),
+    ('mc_allocation_calls', 0x88d06, 6, {
+        0x88d07: (7, 0, 3, 47188),
+    }),
+    ('mc_free_calls', 0x88d0c, 6, {
+        0x88d0d: (7, 0, 3, 47192),
+    }),
+    ('mc_logging_enabled', 0x88d12, 14, {
+        0x88d14: (7, 0, 3, 47248),
+    }),
+    ('mc_is_suppressed', 0x88d20, 8, {
+        0x88d23: (7, 0, 3, 47218),
+    }),
+    ('mc_has_severity', 0x88d28, 9, {
+        0x88d2a: (7, 0, 3, 47251),
+    }),
+    ('mc_error_bits', 0x88d31, 6, {
+        0x88d32: (7, 0, 3, 47223),
+    }),
+    ('mc_leak_bytes', 0x88d37, 6, {
+        0x88d38: (7, 0, 3, 47196),
+    }),
+    ('mc_error_name', 0x88d3d, 32, {
+        0x88d4c: (7, 16, 3, 85220),
+        0x88d55: (7, 0, 3, 36562),
+    }),
     ('create_handle_store', 0x89dd5, 110, {
         0x89de3: (7, 16, 3, 85316),
         0x89e02: (7, 16, 3, 85316),
@@ -9334,20 +9388,42 @@ CODE = (
         0x8a16c: (7, 16, 3, 85316),
         0x8a180: (7, 16, 3, 85316),
     }),
-    ("memcheck_trace_format", 0x8BD7A, 453,
-        {site: (7, 16 if target > 0xFFFF else 0, obj, target)
-                            for site, obj, target in (
-        (0x8BDDB, 3, 0xB895), (0x8BDE0, 3, 0x9014), (0x8BDFC, 3, 0x9017),
-        (0x8BE0A, 3, 0x23F1E4), (0x8BE0F, 3, 0x9026), (0x8BE1E, 3, 0x23F240),
-        (0x8BE27, 3, 0x23F23E), (0x8BE30, 3, 0x23F23C), (0x8BE38, 3, 0x23F238),
-        (0x8BE45, 3, 0xB8C6), (0x8BE4A, 3, 0x9014), (0x8BE65, 3, 0x23F240),
-        (0x8BE6C, 3, 0x23F240), (0x8BE72, 3, 0x14D38), (0x8BE7F, 3, 0x23F23C),
-        (0x8BE8A, 3, 0x23F238), (0x8BE93, 3, 0x23F23E), (0x8BE9C, 3, 0x23F23E),
-        (0x8BEA6, 3, 0x23F23E), (0x8BEAE, 3, 0xB8E6), (0x8BEB3, 3, 0x9034),
-        (0x8BEC2, 3, 0x23F23E), (0x8BECB, 3, 0x23F23E), (0x8BEED, 3, 0xB8DC),
-        (0x8BEF2, 3, 0x9045), (0x8BF03, 3, 0x23F240), (0x8BF0A, 3, 0x23F23C),
-        (0x8BF12, 3, 0x23F238), (0x8BF1E, 3, 0xB8F1), (0x8BF2F, 3, 0xB920),
-    )}),
+    ('mc_trace_walk', 0x8bd7a, 18, {
+    }),
+    ('mc_trace_free', 0x8bd8c, 12, {
+    }),
+    ('mc_trace_event', 0x8bd98, 423, {
+        0x8bddb: (7, 0, 3, 47253),
+        0x8bde0: (7, 0, 3, 36884),
+        0x8bdfc: (7, 0, 3, 36887),
+        0x8be0a: (7, 16, 3, 2355684),
+        0x8be0f: (7, 0, 3, 36902),
+        0x8be1e: (7, 16, 3, 2355776),
+        0x8be27: (7, 16, 3, 2355774),
+        0x8be30: (7, 16, 3, 2355772),
+        0x8be38: (7, 16, 3, 2355768),
+        0x8be45: (7, 0, 3, 47302),
+        0x8be4a: (7, 0, 3, 36884),
+        0x8be65: (7, 16, 3, 2355776),
+        0x8be6c: (7, 16, 3, 2355776),
+        0x8be72: (7, 16, 3, 85304),
+        0x8be7f: (7, 16, 3, 2355772),
+        0x8be8a: (7, 16, 3, 2355768),
+        0x8be93: (7, 16, 3, 2355774),
+        0x8be9c: (7, 16, 3, 2355774),
+        0x8bea6: (7, 16, 3, 2355774),
+        0x8beae: (7, 0, 3, 47334),
+        0x8beb3: (7, 0, 3, 36916),
+        0x8bec2: (7, 16, 3, 2355774),
+        0x8becb: (7, 16, 3, 2355774),
+        0x8beed: (7, 0, 3, 47324),
+        0x8bef2: (7, 0, 3, 36933),
+        0x8bf03: (7, 16, 3, 2355776),
+        0x8bf0a: (7, 16, 3, 2355772),
+        0x8bf12: (7, 16, 3, 2355768),
+        0x8bf1e: (7, 0, 3, 47345),
+        0x8bf2f: (7, 0, 3, 47392),
+    }),
     ("code_8c1ae", 0x8C1AE, 3, {}),
     ("library_shutdown", 0x8C1B1, 1149,
         {site: (7, 16 if target > 0xFFFF else 0, obj, target)
@@ -9555,6 +9631,79 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'mc_banner': {
+        '_mc_log_printf': (1, 466291),
+        '_mc_s_8d14': (3, 36116),
+        '_mc_s_8d20': (3, 36128),
+    },
+    'mc_refresh_stack_metric': {
+        '_mc_extra_flags': (3, 47241),
+        'mc_stack_trace_': (1, 407518),
+    },
+    'mc_allocation_count': {
+        '_mc_allocation_sequence': (3, 47184),
+    },
+    'mc_added_bytes': {
+        '_mc_total_added': (3, 47164),
+    },
+    'mc_removed_bytes': {
+        '_mc_total_removed': (3, 47168),
+    },
+    'mc_allocation_calls': {
+        '_mc_add_count': (3, 47188),
+    },
+    'mc_free_calls': {
+        '_mc_remove_count': (3, 47192),
+    },
+    'mc_logging_enabled': {
+        '_mc_enabled': (3, 47248),
+    },
+    'mc_is_suppressed': {
+        '_mc_suppressed': (3, 47218),
+    },
+    'mc_has_severity': {
+        '_mc_severity': (3, 47251),
+    },
+    'mc_error_bits': {
+        '_mc_error_bits_value': (3, 47223),
+    },
+    'mc_leak_bytes': {
+        '_mc_leaked_bytes': (3, 47196),
+    },
+    'mc_error_name': {
+        '_mc_error_names': (3, 85220),
+        '_mc_s_8ed2': (3, 36562),
+    },
+    'mc_trace_walk': {
+        'mc_walk_frames_': (1, 507940),
+    },
+    'mc_trace_free': {
+        'mc_free_': (1, 334756),
+    },
+    'mc_trace_event': {
+        '_mc_log_printf': (1, 466291),
+        '_mc_s_9014': (3, 36884),
+        '_mc_s_9017': (3, 36887),
+        '_mc_s_9026': (3, 36902),
+        '_mc_s_9034': (3, 36916),
+        '_mc_s_9045': (3, 36933),
+        '_mc_s_b895': (3, 47253),
+        '_mc_s_b8c6': (3, 47302),
+        '_mc_s_b8dc': (3, 47324),
+        '_mc_s_b8e6': (3, 47334),
+        '_mc_s_b8f1': (3, 47345),
+        '_mc_s_b920': (3, 47392),
+        '_mc_trace_comment': (3, 2355684),
+        '_mc_trace_depth': (3, 2355776),
+        '_mc_trace_last_offset': (3, 2355768),
+        '_mc_trace_last_selector': (3, 2355772),
+        '_mc_trace_limit': (3, 85304),
+        '_mc_trace_repeat_count': (3, 2355774),
+        'mc_context_': (1, 342415),
+        'mc_log_flush_': (1, 466520),
+        'mc_logging_enabled_': (1, 494866),
+    },
+
     'mc_reset_near_null': {
         '_mc_enabled': (3, 47248),
         '_mc_flags0': (3, 47110),
@@ -16088,6 +16237,23 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'mc_banner': ('/of+', '/os'),
+    'mc_refresh_stack_metric': ('/of+', '/os'),
+    'mc_allocation_count': ('/os',),
+    'mc_added_bytes': ('/os',),
+    'mc_removed_bytes': ('/os',),
+    'mc_allocation_calls': ('/os',),
+    'mc_free_calls': ('/os',),
+    'mc_logging_enabled': ('/os',),
+    'mc_is_suppressed': ('/os',),
+    'mc_has_severity': ('/5r', '/otexan'),
+    'mc_error_bits': ('/os',),
+    'mc_leak_bytes': ('/os',),
+    'mc_error_name': ('/of+', '/os'),
+    'mc_trace_walk': ('/of+', '/os'),
+    'mc_trace_free': ('/of+', '/os'),
+    'mc_trace_event': ('/of+', '/os'),
+
     'mc_reset_near_null': ('/of+', '/os', '/zp1'),
     'mc_reset_far_null': ('/of+', '/os', '/zp1'),
     'mc_heap_trace': ('/of+', '/zp1', '/5r', '/otexan'),
@@ -16890,6 +17056,27 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # mc_has_severity: complete-instruction allocation, scheduling and stack layout.
+    'mc_has_severity': (
+        (bytes.fromhex("0f95c025ff000000c3"),
+         bytes.fromhex("ebe8"), {}, {}, {}),
+    ),
+    # mc_trace_event: complete-instruction allocation, scheduling and stack layout.
+    'mc_trace_event': (
+        (bytes.fromhex("0f86b40000006681fe80000f8273010000761f6681fe81000f847e000000e9610100006683fe010f848a000000e9520100006800000000"),
+         bytes.fromhex("0f86b30000006681fe80000f8274010000761e6681fe81000f847d000000e9620100006685f60f8659010000e9850000006800000000"), {51: 50}, {}, {}),
+        (bytes.fromhex("66c70500000000000066c70500000000000066c705000000000000"),
+         bytes.fromhex("83c40866c70500000000000066c70500000000000066c705000000000000"), {3: 6, 12: 15, 21: 24}, {}, {}),
+        (bytes.fromhex("83c4085e5b5dc36800000000"),
+         bytes.fromhex("5e5b5dc36800000000"), {8: 5}, {}, {}),
+        (bytes.fromhex("8b451466891d00000000a3000000005e5b5d"),
+         bytes.fromhex("66891d000000008b4514a3000000005e5b5d"), {6: 3, 11: 11}, {}, {}),
+        (bytes.fromhex("751d506800000000"),
+         bytes.fromhex("751f506800000000"), {4: 4}, {}, {}),
+        (bytes.fromhex("e911ffffff6800000000"),
+         bytes.fromhex("83c4085e5b5dc36800000000"), {6: 8}, {}, {}),
+    ),
+
     # mc_heap_trace: complete-instruction allocation, scheduling and stack layout.
     'mc_heap_trace': (
         (bytes.fromhex("0fa88a250000000031f684e40f8494000000f6050000000010"),

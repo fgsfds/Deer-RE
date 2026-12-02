@@ -2355,3 +2355,25 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
   Whole assembly upper bound: 70.495264%; projected remaining time:
   42.0 active hours, excluding the requested pause.
+
+### MemCheck banner and trace formatting — 2026-12-02T17:55:26+00:00
+
+- Restore 16 functions / 616 bytes / 45 LE sites from memcheck_banner and
+  memcheck_trace_format. Fourteen direct, two mixed (seven guards / 133 bytes;
+  maximum 54). Compiler gain 483 bytes; no inline assembly. Preserve the
+  28-byte relocated switch table and 273-byte stack metric in assembly. The
+  table obscured the initial disassembly; next getter starts at 0x88cf4.
+- Prefer a switch with case 1 selector substitution falling through to case 2,
+  with a separate local frame selector. Mutating the argument instead loses
+  original EBX/ESI allocation; the initial if-chain guards 259 bytes. Final
+  /of+ /os formatter guards 131 bytes. Simple getters use /os; severity uses
+  /5r /otexan with a two-byte jump to the existing shared Boolean tail.
+- Scratch qualifier uniqueness must reject overlapping pattern occurrences.
+  Use find(pattern, first+1), matching production apply_c_code_patches, rather
+  than non-overlapping bytes.count(). Fourteen preimage and two shifted-target
+  negative probes reject. Full pinned executable and all 42 tests pass.
+- Preserve signed short depth/repeat comparisons and signed error-index upper
+  bound. Keep the original lack of a negative-index check. Evidence lives in
+  work/memcheck-report-probe: probes, qualification-final.log, negative logs,
+  acceptance.log, attribution.json and checkpoint.json. Whole assembly upper
+  bound 70.401286%; ETA 42.7 active hours.
