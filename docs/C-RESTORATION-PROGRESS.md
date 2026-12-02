@@ -2927,3 +2927,57 @@ Next: hunt_world.asm, including track initialization and hunting-world logic.
 Evidence: work/hunt-tracks-probe/original.asm/.bin, per-routine .c/.pkl files,
 qualification.log, integrated-spans.pkl, negative-guard-probes.log,
 acceptance.log, attribution.json and checkpoint.json.
+
+
+## 2026-12-02T00:41:30.370194+00:00 hunting-world setup and range timing
+
+Restore twenty C routines from hunt_world.asm: track/drop initialization,
+wind direction and upwind checks, deer/boar droppings, track/drop dispatch,
+hunt clock, four timer acquisition helpers, automap reset/toggle, target
+speed, range countdown/display/setup, target initialization and randomization.
+The shared Build layouts and interfaces were checked against pinned NBlood
+Redneck-Rampage-RE BUILD.H at 4109fb04260eaaddf9ccfcd5ef42bcd355b5f353;
+the hunting rules come from Deer's measured original instructions.
+
+All 2,927 bytes and 156 LE sites qualify with Watcom 10.5 /4r /s /or
+/of+ /5r /otexan /zp1. Fourteen routines match directly; six retain
+33 unique complete-instruction guards totaling 705 output bytes, maximum
+114. Credit 2,222 compiler bytes. No new inline assembly or operand folds.
+One absolute counter operand is copied only from its identical retained
+OMF identity; no relative calls are copied. All 66 changed/duplicate guard
+preimage probes reject. Explicit long index locals avoid repeated sprite
+address calculations; intrinsic abs and long wind-angle arithmetic reduce
+guards. Wide-formal/pointer variants that changed original LE targets were
+rejected. Alternate hunt-clock orderings were worse and were not retained.
+
+Preserve unsigned timers, countdown state transitions and quote 145,
+map bit fills, level-specific droppings and target sizes/status 808.
+The upwind comparison uses the original unwrapped absolute angle difference.
+Boar droppings retain the original level read/comparison despite constant
+983 tile selection. The insertion call's second argument is not explicitly
+set at this site; the compiled call context and original bytes are verified.
+
+Replace the old monolithic unit with these C spans, 27 separate layout
+bytes, and three byte-verified residual assembly units: draw_hunt_map
+(1,146 bytes), move_range_targets (378), hunt_projectiles (1,730).
+All 6,208 original bytes and relocation identities remain registered.
+
+Full windowless DOSBox Staging acceptance verifies 833,363 bytes and
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including complete original loader relocations. All 42 regression tests pass;
+compiler process exited and gameplay smoke was skipped.
+
+Compiler lower bound: 138,055 / 514,008 code-bearing bytes.
+Whole assembly upper bound, including inline, guards and unattributed pinned
+objects: 73.141469%.
+Standalone assembly upper bound: 28.119940%.
+Verified inline remains 1,844 bytes; declared C data excluded: 2,141 bytes.
+Cumulative rate from the actual 09:54:53 UTC / 1,993-byte baseline projects
+approximately 40.8 hours remaining if sustained through harder routines and
+pinned objects. Previous checkpoint: 00:27:40.477294 UTC / 135,833 compiler
+bytes / 41.1 hours. Weekly usage is 89% consumed, 11% remaining, outside the
+requested pause range. The overall goal remains active.
+Next: hunting-map rendering, moving range targets and projectile routines.
+Evidence: work/hunt-world-probe/original.asm/.bin/.lst, baseline-spans.pkl,
+per-routine .c/.pkl, qualification-final.log, integrated-spans.pkl,
+negative-guard-probes.log, acceptance.log, attribution.json and checkpoint.json.

@@ -1993,3 +1993,29 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   gameplay smoke skipped. Evidence: work/hunt-tracks-probe/qualification.log,
   integrated-spans.pkl, negative-guard-probes.log, acceptance.log and
   attribution.json.
+
+
+## 2026-12-02T00:41:30.370194+00:00 hunting-world setup and timing
+
+- Restore twenty C routines, 2,927 bytes / 156 LE sites, with Watcom 10.5
+  /4r /s /or /of+ /5r /otexan /zp1. Fourteen match directly; six need
+  33 complete-instruction guards / 705 bytes, maximum 114. Credit 2,222
+  compiler bytes. One identical absolute counter operand copy; no folds
+  or new inline instructions. All 66 negative guard probes reject.
+- Explicit long index locals retain address calculations. Intrinsic abs
+  and long wind-angle arithmetic reduce guards to 54 upwind bytes and
+  151 bytes per track/drop dispatcher. Wide-formal/pointer variants change
+  original word/DWORD LE targets and are rejected; alternate hunt-clock
+  ordering increases the guard to 140 bytes and is rejected.
+- Preserve the unwrapped wind-angle test, unsigned timers, original range
+  states, target status/sizes, map bit fills and constant boar tile with
+  its redundant level comparison. Keep droppings insertion's observed
+  callsite register contract and verify its complete compiled context.
+- Split residual source into draw_hunt_map (1,146), move_range_targets
+  (378), hunt_projectiles (1,730), plus 27 layout bytes. NASM reproduces
+  every residual byte; the original 6,208-byte unit remains contiguous.
+- Full pinned size/SHA/LE acceptance and all 42 tests pass. Compiler exited;
+  gameplay smoke skipped. See work/hunt-world-probe/qualification-final.log,
+  integrated-spans.pkl, negative-guard-probes.log, acceptance.log,
+  attribution.json and checkpoint.json. Remaining whole assembly upper
+  bound: 73.141469%; projected remaining time: 40.8 hours.
