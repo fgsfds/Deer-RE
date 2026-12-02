@@ -33,6 +33,13 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('clipinsidebox', 240657, 248, {240678: (7, 16, 3, 1828200), 240702: (7, 16, 3, 1828200)}),
+    ('clipinsideboxline', 240905, 229, {}),
+    ('krand', 290720, 20, {290722: (7, 16, 3, 2191208), 290732: (7, 16, 3, 2191208)}),
+    ('flushperms', 294770, 17, {294775: (7, 0, 3, 41334), 294781: (7, 0, 3, 41330)}),
+    ('uninitengine', 238064, 192, {238072: (7, 16, 3, 2195550), 238085: (7, 0, 3, 41522), 238103: (7, 0, 3, 41084), 238119: (7, 0, 3, 41309), 238138: (7, 0, 3, 41309), 238144: (7, 0, 3, 41148), 238163: (7, 0, 3, 41148), 238168: (7, 0, 3, 41096), 238185: (7, 16, 3, 1642344), 238204: (7, 16, 3, 1642344), 238234: (7, 0, 3, 41527), 238250: (7, 0, 3, 41096)}),
+
+    # C replacements inside pinned Build modules.
     ('reportandexit', 200061, 215, {200082: (7, 0, 3, 40529), 200090: (7, 0, 3, 40516), 200096: (7, 0, 3, 15262), 200110: (7, 0, 3, 40529), 200116: (7, 0, 3, 15279), 200130: (7, 0, 3, 15293), 200144: (7, 0, 3, 15317), 200175: (7, 0, 3, 15221), 200189: (7, 16, 3, 849892), 200200: (7, 0, 3, 15227), 200215: (7, 16, 3, 849896), 200221: (7, 0, 3, 15239), 200233: (7, 16, 3, 849900), 200249: (7, 0, 3, 15251), 200262: (7, 16, 3, 849896)}),
 
     # C replacements inside pinned Build modules.
@@ -9836,6 +9843,12 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'clipinsidebox': {'_wall': [3, 1828200]},
+    'clipinsideboxline': {},
+    'krand': {'_randomseed': [3, 2191208]},
+    'flushperms': {'_permhead': [3, 41330], '_permtail': [3, 41334]},
+    'uninitengine': {'_artfil': [3, 41522], '_palookup': [3, 1642344], '_pic': [3, 41148], '_screen': [3, 41096], '_screenalloctype': [3, 41527], '_stereomode': [3, 41084], '_transluc': [3, 41309], '_vidoption': [3, 2195550], 'engine_free_': [1, 145069], 'kclose_': [1, 136132], 'setstereo_': [1, 264132], 'uninitvesa_': [1, 144300]},
+
     'reportandexit': {'_cac': [3, 849892], '_cache_printf': [1, 306180], '_cache_report_count': [3, 15279], '_cache_report_error': [3, 15317], '_cache_report_index': [3, 15221], '_cache_report_length': [3, 15239], '_cache_report_lock': [3, 15251], '_cache_report_pointer': [3, 15227], '_cache_report_size': [3, 15262], '_cache_report_sum': [3, 15293], '_cachesize': [3, 40516], '_cacnum': [3, 40529], 'cache_exit_': [1, 321917]},
 
     'cache_transfers': {'_lzwbuf1': [3, 961292], '_lzwbuf2': [3, 961300], '_lzwbuf3': [3, 961296], '_lzwbuf4': [3, 961288], '_lzwbuf5': [3, 961284], '_lzwbuflock': [3, 961312], 'allocache_': [1, 133212], 'compress_': [1, 137952], 'fread_': [1, 333626], 'fwrite_': [1, 328270], 'kread_': [1, 135681], 'uncompress_': [1, 138510]},
@@ -16732,6 +16745,12 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'clipinsidebox': ('/5r', '/otexan'),
+    'clipinsideboxline': ('/ox',),
+    'krand': (),
+    'flushperms': (),
+    'uninitengine': (),
+
     'reportandexit': ('/od',),
 
     'cache_transfers': (),
@@ -17628,6 +17647,58 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # clipinsidebox: complete-instruction register allocation and branch layout.
+    'clipinsidebox': (
+        (bytes.fromhex("0fbfc3c1e00505000000008b188b78048b4006"),
+         bytes.fromhex("89d889cb98c1e00505000000008d34098b088b78048b4006"), {7: 9}, {}, {}),
+        (bytes.fromhex("8d344d00000000c1e00501cf050000000001cb29d78b1029eb01ca8b400401c829ea2b44240885db7d0b85d27d0731c0e9b3000000"),
+         bytes.fromhex("c1e00501df050000000001d929d78b1029e901da8b400401d829ea2b44240885c90f8c5e000000"), {13: 6}, {}, {}),
+        (bytes.fromhex("7d0d85c07d0931c083c40c5d5f5ec339f37c0d39f27c0931c083c40c5d5f5ec339f77c0d39f07c0931c083c40c5d5f5ec389cd"),
+         bytes.fromhex("0f8c6300000039f17c0439f27d5239f77c0439f07d4a89dd"), {}, {}, {}),
+        (bytes.fromhex("29da0fafea29f829d9892c2489c50fafe989f129f90fafca"),
+         bytes.fromhex("29ca0fafea29f829cb892c2489c50fafeb89f329fb0fafda"), {}, {}, {}),
+        (bytes.fromhex("7c2e85d27e07f7df0fafd7eb0289ca85c07e0729de0fafc6eb05f7db0fafc339c20f9cc025ff000000"),
+         bytes.fromhex("7c3b85d27e2cf7df0fafd785c07e2729ce0fafc639c27d0bb801000000eb0685d27d9e31c0"), {}, {}, {}),
+        (bytes.fromhex("85d27e0489caeb05f7df0fafd785c07e07f7db0fafc3eb0529de0fafc639c20f9dc025ff00000001c083c40c5d5f5ec3"),
+         bytes.fromhex("85c07d99ebf189daebd5f7d90fafc1ebd785d27e1889da85c07e19f7d90fafc139c27c17b80100000001c0ebccf7df0fafd7ebe329ce0fafc6ebe531c0ebea"), {}, {}, {}),
+    ),
+    # clipinsideboxline: complete-instruction register allocation and branch layout.
+    'clipinsideboxline': (
+        (bytes.fromhex("7d0b85d27d0731c0e99e000000"),
+         bytes.fromhex("0f8c68000000"), {}, {}, {}),
+        (bytes.fromhex("7c0439f27df189fd2b6c240c"),
+         bytes.fromhex("7c0839f20f8d6000000089fd2b6c240c"), {}, {}, {}),
+        (bytes.fromhex("7d0485c07cdf39f17c0439f07dd789fd29cd29da"),
+         bytes.fromhex("7c5d39f17c0439f07d4a89fd29cd29da"), {}, {}, {}),
+        (bytes.fromhex("896c240489c50fafef"),
+         bytes.fromhex("892c2489c50fafef"), {}, {}, {}),
+        (bytes.fromhex("892c248b6c24043b2c247c2885d27e19f7d90fafd185c07e1429de0fafc639c27d98b801000000eb3689faebe8f7db0fafc3ebea85d27e1989fa85c07e1af7db0fafc339c20f9dc025ff000000"),
+         bytes.fromhex("896c24048b2c243b6c24047c3d85d27e2ef7d90fafd185c07e2929de0fafc639c27d0bb801000000eb0685d27d9431c083c4105d5f5ec20c0085c07d9febef89faebd3f7db0fafc3ebd585d27e1889fa85c07e19f7db0fafc339c27c17b801000000"), {}, {}, {}),
+        (bytes.fromhex("eb0ef7d90fafd1ebe229de0fafc6ebe483c4105d5f5ec20c00"),
+         bytes.fromhex("ebcaf7d90fafd1ebe329de0fafc6ebe531c0ebea"), {}, {}, {}),
+    ),
+    # krand: complete-instruction register allocation and branch layout.
+    'krand': (
+    ),
+    # flushperms: complete-instruction register allocation and branch layout.
+    'flushperms': (
+    ),
+    # uninitengine: complete-instruction register allocation and branch layout.
+    'uninitengine': (
+        (bytes.fromhex("0f848a0000008b1500000000"),
+         bytes.fromhex("0f848b0000008b1500000000"), {8: 8}, {}, {}),
+        (bytes.fromhex("8b0d0000000085c9"),
+         bytes.fromhex("8b1d0000000085db"), {2: 2}, {}, {}),
+        (bytes.fromhex("89c831f6e800000000893500000000"),
+         bytes.fromhex("89d831f6e800000000893500000000"), {5: 5, 11: 11}, {}, {}),
+        (bytes.fromhex("753731dbeb1f89dac1e2028b8a0000000085c9"),
+         bytes.fromhex("753831c989cac1e2028b9a0000000085db"), {13: 11}, {}, {}),
+        (bytes.fromhex("89c831f6e80000000089b2000000004381fb000100007cd9eb22e800000000e96cffffff803d0000000000"),
+         bytes.fromhex("89d831f6e80000000089b2000000004181f9000100007cd9e904f7ffffe800000000e96bffffff803d0000000000"), {5: 5, 11: 11, 27: 30, 38: 41}, {}, {}),
+        (bytes.fromhex("ebb15d5f5e5a595bc3"),
+         bytes.fromhex("ebb0"), {}, {}, {}),
+    ),
+
     # reportandexit: complete-instruction register allocation and branch layout.
     'reportandexit': (
         (bytes.fromhex("0fa85589e581ec0c0000008945f4"),

@@ -2771,3 +2771,24 @@ Source and disassembly probes remain under work/level-helpers-probe/.
 - Whole assembly upper bound including inline 69.260974%;
   ETA 50.4 active hours for the full goal. Continue engine/library and
   guarded-byte restoration; complete source registration is not completion.
+
+### Engine collision and cleanup C phase layouts - 2026-12-02T22:34:07+00:00
+
+- Restore five ENGINE helpers, 706 bytes / 18 LE sites: 231 compiler bytes,
+  475 guarded, no inline. krand (20) and flushperms (17) are entirely exact
+  compiler output at base /4r /s /or; queue reset preserves all registers.
+- clipinsidebox uses original wide point2 read and /5r /otexan: 211 guarded
+  (six regions, max 63), down from 220 ordinary base. clipinsideboxline uses
+  explicit product/front/back phases and /ox: 164 (six, max 98), versus 198
+  ordinary /ox. Unsigned exposed products tie; other tested layouts lose.
+- uninitengine explicit video/screen/palette phases reduce guards 179->100
+  (six, max 46). Preserve original screen ownership and palette/free order.
+  Inspect native helper preservation before narrowing clobbers to EAX.
+  A standalone uninitvesa probe guards 31/32 bytes and is not integrated.
+- All 70 tests, 36 guard negatives, 16 shifted targets, 100000 wall/line
+  differential collision cases, 576 cleanup state/call-order cases, 100000
+  modulo generator steps and full exact executable/LE acceptance pass.
+  Evidence: work/engine-helper-probe sources/frozen rows, profile/layout/
+  product logs, host-collision.log, host-state.log, negative logs,
+  acceptance.log and checkpoint.json. Assembly upper bound including inline
+  69.216026%; ETA 50.9 active hours for the full goal.

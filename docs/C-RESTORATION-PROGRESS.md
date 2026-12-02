@@ -4995,3 +4995,64 @@ control-forms.log, host-test.log, negative logs, acceptance.log,
 attribution.json and checkpoint.json. Next engine inventory is frozen in
 work/engine-next-probe/remaining-publics.txt. Cache guards, engine/library
 objects and hardware boundaries remain in scope; completion is unproven.
+
+### Engine collision, generator, queue reset and cleanup C helpers - 2026-12-02T22:34:07+00:00
+
+Restore clipinsidebox (0x3ac11, 248 bytes), clipinsideboxline (0x3ad09, 229),
+krand (0x46fa0, 20), flushperms (0x47f72, 17) and uninitengine (0x3a1f0,
+192): 706 bytes / 18 LE sites inside ENGINE. Adapt pinned Ken Silverman
+ENGINE.C with revision and BUILDLIC.TXT attribution. No inline assembly.
+
+Both collision helpers retain AABB rejection order, front/back tests and
+0/1/2 results with target 32-bit arithmetic. Keep 32-byte wall layout and
+original signed high-half DWORD read of point2. Wall-box uses /5r /otexan:
+37 compiler / 211 guarded bytes in six guards (max 63). Plain base source
+guards 220; original wide field read gives 217; speed gives 211. Explicit
+products/phases and volatile products do not improve it. Line-box explicit
+product/front/back phases with /ox give 65 compiler / 164 guarded bytes in
+six guards (max 98), versus 212 ordinary base and 198 ordinary /ox. Unsigned
+multiplication for the three exposed products ties the selected result.
+Other phase/volatile layouts are worse. Retained native instructions still
+have to match the original bytes regardless of the selected CPU profile.
+
+krand is exactly 20 compiler bytes: unsigned 32-bit recurrence modulo 2^32
+and high-half result. flushperms is exactly 17 compiler bytes: clear both
+32-bit queue positions and preserve all registers (empty public clobber set).
+Both select base /4r /s /or, without any code guards.
+
+uninitengine selects base explicit video/screen/palette phases: 92 compiler /
+100 guarded bytes in six guards (max 46), versus 179 guarded ordinary source.
+Preserve conditional video teardown, open art-file close, stereo disable,
+translucency/picture frees, screen ownership behavior, all 256 palette slots
+and pointer clearing. Public clobber is EAX only. Inspect uninitvesa/setstereo
+save/restore conventions before narrowing their helper clobbers to EAX;
+keep kclose and the established kfree wrapper EAX-only too. Do not free
+cache-owned screen storage merely because its pointer is nonzero. The
+uninitvesa standalone probe guards 31/32 bytes and remains unintegrated.
+
+All 70 regression tests, 36 changed/duplicate guard preimages and 16 shifted
+targets pass. Host differential checks pass 100000 paired wall/line collision
+cases (77508 zero, 13568 front, 8924 back), including degenerate/boundary and
+wrapping arithmetic cases; 576 cleanup state/call-order combinations;
+100000 generator steps against a 64-bit modulo reference; and queue reset.
+Host uses unsigned char, 32-bit long and -fwrapv/-fno-strict-aliasing for the
+pinned target arithmetic/memory model; widen only cleanup pointers naturally
+on the host. Full windowless DOSBox Staging acceptance verifies 833363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including original LE loader/fixups. Compiler exited; gameplay smoke skipped.
+
+Registered pinned replacements now 9021 bytes; remaining object code 312924.
+Whole denominator 513920; compiler lower bound 158205; guarded upper bound
+37973; verified inline 2150; uncertain inline-containing bytes 56. Whole
+assembly upper bound including inline is 69.216026%.
+Previous checkpoint: 157974 compiler bytes at active second 79694, ETA 50.4
+active hours. Current active second 80588; cumulative linear projection
+from 1993 compiler bytes at active second 134 gives 50.9 active hours
+remaining for the entire goal, excluding the requested pause. Weekly usage
+45%, outside the pause range. Parent 3d62c9b passed CI run 46983754105,
+attempt 1, build job 143831705250.
+Evidence: work/engine-helper-probe sources/frozen rows and disassemblies,
+phases.log, layouts.log, wide-products.log, cpu-video.log, unsigned-products.log,
+host-collision.log, host-state.log, negative logs, acceptance.log,
+attribution.json and checkpoint.json. Next: engine board I/O/color helpers,
+other pinned objects and existing guards. Completion remains unproven.
