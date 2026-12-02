@@ -2831,3 +2831,23 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   layouts.log, clobber-microprobe.log, negative logs, acceptance.log and
   checkpoint.json. Attribution unchanged at 69.098498% assembly upper
   bound including inline; ETA 52.3 active hours for the whole goal.
+
+### Palette grid and weighted nearest color - 2026-12-02T23:32:47+00:00
+
+- Restore initfastcolorlookup/getclosestcol, 975 bytes / 42 LE sites,
+  preserving pinned ENGINE.C semantics and unsigned byte types. Ordinary C
+  memset replaces source clearbufbyte, with original clears still counted
+  as guarded assembly. No new inline assembly. Net 141 compiler bytes.
+- Initializer /os: 439 guarded (eight ranges, max 163); base 444, /3r 467.
+  Speed/frame/all profiles reassociate distance-table fixup targets and fail
+  strict identity; reject. Lookup /5r /otexan: 395 guarded (ten, max 74);
+  base 398, /ox 430, /os 480, frame 454. Explicit minimum phases are worse.
+- Pass 32 host table initializations, 131072 reference-index and independent
+  exhaustive-distance queries, 72 regression tests, 36 guard negatives,
+  19 shifted targets and full original-image/LE acceptance. Check grid and
+  fallback paths, corner queries, ties, zero/positive weights, uniform and
+  random palettes. Evidence: work/engine-color-probe sources, frozen rows,
+  profile logs, host-test.log, negative logs, acceptance.log and checkpoint.
+- Whole assembly upper bound including inline 69.071062%;
+  cumulative whole-goal ETA 52.8 active hours. Next inspect palette/table
+  loading or further renderer routines against the pinned reference.

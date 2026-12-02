@@ -5172,3 +5172,55 @@ negative logs, acceptance.log, attribution.json and checkpoint.json;
 native ABI evidence and caller audit remain in work/engine-board-probe.
 Next: engine fast-color lookup, table/palette loading, remaining pinned
 objects and guard reduction. Completion remains unproven.
+
+### Palette lookup initialization and nearest color in verified C - 2026-12-02T23:32:47+00:00
+
+Restore initfastcolorlookup at 0x4a65b (484 bytes / 23 LE sites) and
+getclosestcol at 0x4a83f (491 / 19), totaling 975 bytes / 42 sites.
+Adapt Ken Silverman's ENGINE.C from pinned NBlood/Redneck-Rampage-RE
+4109fb04260eaaddf9ccfcd5ef42bcd355b5f353 with upstream/license attribution.
+Preserve weighted symmetric distance tables, 8-cell grid addressing with
+border offset 73, 125-byte occupancy and 1000-byte head arrays, unsigned
+palette/head bytes, signed long next links, reverse palette insertion,
+27-neighbor scan with swapped slots 13/26, strict distance comparisons and
+descending exhaustive fallback. Public entries preserve ECX/ESI/EDI/EBP.
+Use void for the initializer and ordinary C memset for its two buffer clears;
+use a side-effect-free C minimum expression instead of a runtime call.
+
+Select /os for initializer: 45 compiler bytes and 439 guarded in eight ranges
+(max 163). Base guards 444; /3r guards 467. /ox and speed/frame variants
+fail strict relocation identity after reassociation of distance-table
+addresses; reject them without changing qualification. Select /5r /otexan
+for lookup: 96 compiler bytes and 395 guarded in ten ranges (max 74).
+Base guards 398, /ox 430, /os 480, /3r 445, frame 454. Explicit minimum
+locals give 432-467 guarded and do not improve selection. The original
+inline buffer-clear instructions remain conservatively guarded assembly;
+no inline assembly is added. Net compiler increase is 141 bytes.
+
+Host checks pass 32 palette/table initializations and 131072 queries against
+both the source reference and an independent all-256-colors weighted-distance
+oracle. Check exact returned index against reference (including ties), RGB
+corners, uniform black/white palettes, zero weights, standard 30/59/11 and
+random weights/palettes. Both nearby-grid and exhaustive fallback paths run.
+Host uses 32-bit long, unsigned char, wrapping arithmetic and independent
+reference/candidate global storage. All 72 regression tests, 36 altered or
+duplicate guard preimages and 19 shifted external targets pass.
+Full windowless DOSBox Staging acceptance passes at 833363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including the original loader and LE fixups. Compiler process has exited.
+No gameplay smoke is run.
+
+Whole denominator 513920; compiler lower bound 158950; guarded upper bound
+39074; verified inline 2150; uncertain inline-containing bytes 56; assembly
+source upper bound 2612; remaining pinned code 311078. Registered pinned
+replacements total 10867. Whole assembly upper bound including inline is
+69.071062%, down from 69.098498%.
+Previous acceptance: active second 83322, 158809 compiler bytes, ETA 52.3
+active hours. Current active second 84148; cumulative linear projection from
+1993 compiler bytes at active second 134 gives 52.8 active hours
+remaining for the entire goal, excluding the explicit pause. Weekly usage
+49%, outside the pause range. Parent 528bcd90 passed CI run 46993824672,
+attempt 1, build job 143867689999. Entire-goal completion remains unproven.
+Evidence: work/engine-color-probe frozen spans/rows/disassemblies, selected
+sources and profile logs, host-test.c/log, negative logs, acceptance.log,
+attribution.json and checkpoint.json.

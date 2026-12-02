@@ -33,6 +33,10 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('initfastcolorlookup', 304731, 484, {304768: (7, 16, 3, 2180384), 304775: (7, 16, 3, 2180384), 304787: (7, 16, 3, 2179352), 304794: (7, 16, 3, 2179352), 304806: (7, 16, 3, 2179868), 304816: (7, 16, 3, 2179868), 304835: (7, 16, 3, 2195410), 304908: (7, 16, 3, 980904), 304981: (7, 16, 3, 2138213), 305031: (7, 16, 3, 2195410), 305043: (7, 0, 3, 41160), 305062: (7, 16, 3, 995928), 305076: (7, 16, 3, 980904), 305088: (7, 0, 3, 41160), 305094: (7, 16, 3, 2195410), 305106: (7, 16, 3, 2195410), 305145: (7, 16, 3, 2179232), 305171: (7, 16, 3, 2179340), 305177: (7, 16, 3, 2179288), 305182: (7, 16, 3, 2179288), 305188: (7, 16, 3, 2179340), 305200: (7, 16, 3, 980904), 305206: (7, 16, 3, 995928)}),
+    ('getclosestcol', 305215, 491, {305272: (7, 0, 3, 41314), 305288: (7, 0, 3, 41314), 305302: (7, 16, 3, 2179640), 305308: (7, 16, 3, 2180672), 305329: (7, 0, 3, 41314), 305343: (7, 16, 3, 2180156), 305416: (7, 16, 3, 2179236), 305434: (7, 16, 3, 2195410), 305445: (7, 0, 3, 41160), 305460: (7, 16, 3, 980904), 305476: (7, 16, 3, 2137448), 305498: (7, 16, 3, 2180384), 305514: (7, 16, 3, 2179352), 305536: (7, 16, 3, 2179868), 305553: (7, 16, 3, 995928), 305616: (7, 16, 3, 2138213), 305639: (7, 16, 3, 2180384), 305671: (7, 16, 3, 2179352), 305690: (7, 16, 3, 2179868)}),
+
+    # C replacements inside pinned Build modules.
     ('loadboard', 234805, 483, {234874: (7, 16, 3, 2185232), 234902: (7, 16, 3, 2185232), 234915: (7, 16, 3, 2185232), 234937: (7, 16, 3, 1479912), 234951: (7, 16, 3, 1519208), 234968: (7, 16, 3, 1480040), 235052: (7, 16, 3, 2195406), 235065: (7, 16, 3, 2195404), 235082: (7, 16, 3, 2138216), 235100: (7, 16, 3, 2195404), 235113: (7, 16, 3, 2195402), 235118: (7, 16, 3, 1828200), 235173: (7, 16, 3, 1643368), 235216: (7, 16, 3, 1643392), 235223: (7, 16, 3, 1643390)}),
     ('saveboard', 235288, 388, {235343: (7, 16, 3, 2185232), 235435: (7, 16, 3, 2195406), 235448: (7, 16, 3, 2195404), 235465: (7, 16, 3, 2138216), 235483: (7, 16, 3, 2195404), 235496: (7, 16, 3, 2195402), 235501: (7, 16, 3, 1828200), 235533: (7, 16, 3, 2191244), 235552: (7, 16, 3, 1625960), 235596: (7, 16, 3, 2191244), 235621: (7, 16, 3, 1643368), 235647: (7, 16, 3, 1625960)}),
 
@@ -9847,6 +9851,9 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'initfastcolorlookup': {'_bdist': [3, 2179868], '_colhead': [3, 980904], '_colhere': [3, 2195410], '_colnext': [3, 995928], '_colscan': [3, 2179236], '_gdist': [3, 2180384], '_palette': [3, 2137448], '_pow2char': [3, 41160], '_rdist': [3, 2179352]},
+    'getclosestcol': {'_bdist': [3, 2179868], '_coldist': [3, 41314], '_colhead': [3, 980904], '_colhere': [3, 2195410], '_colnext': [3, 995928], '_colscan': [3, 2179236], '_gdist': [3, 2180384], '_palette': [3, 2137448], '_pow2char': [3, 41160], '_rdist': [3, 2179352]},
+
     'loadboard': {'_mapversion': [3, 2185232], '_numsectors': [3, 2195406], '_numwalls': [3, 2195404], '_sector': [3, 2138216], '_show2dsector': [3, 1479912], '_show2dsprite': [3, 1519208], '_show2dwall': [3, 1480040], '_sprite': [3, 1643368], '_wall': [3, 1828200], 'board_open_group_': [1, 135359], 'engine_strlen_': [1, 334890], 'initspritelists_': [1, 199790], 'insertsprite_': [1, 200016], 'kclose_': [1, 136132], 'kread_': [1, 135681], 'updatesector_': [1, 217103]},
     'saveboard': {'_engine_open': [1, 332608], '_headspritestat': [3, 2191244], '_mapversion': [3, 2185232], '_nextspritestat': [3, 1625960], '_numsectors': [3, 2195406], '_numwalls': [3, 2195404], '_sector': [3, 2138216], '_sprite': [3, 1643368], '_wall': [3, 1828200], 'engine_close_': [1, 333485], 'engine_write_': [1, 334915]},
 
@@ -16752,6 +16759,9 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'initfastcolorlookup': ('/os',),
+    'getclosestcol': ('/5r', '/otexan'),
+
     'loadboard': (),
     'saveboard': (),
 
@@ -17657,6 +17667,49 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # initfastcolorlookup: complete-instruction register allocation and branch layout.
+    'initfastcolorlookup': (
+        (bytes.fromhex("c808000089c78955fc895df8"),
+         bytes.fromhex("555089d789dd"), {}, {}, {}),
+        (bytes.fromhex("31c9eb4f89cb0fafdf8b75fc0faff1b88000000029d089348500000000"),
+         bytes.fromhex("31c08b1c240fafd889c60faff7b98000000029d189348d00000000"), {25: 23}, {}, {}),
+        (bytes.fromhex("8b75f80faff1891c8500000000"),
+         bytes.fromhex("89c60faff5891c8d00000000"), {9: 8}, {}, {}),
+        (bytes.fromhex("893485000000008d0412"),
+         bytes.fromhex("89348d000000008d0c12"), {3: 3}, {}, {}),
+        (bytes.fromhex("29c34a01d985d27dadb97d000000bf0000000030c057f2aa5fb9e8030000"),
+         bytes.fromhex("29cb4a01d885d27daeb97d000000bf0000000031c083f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e90289cbc1e902f3abf6c302740266abf6c3017401aab9e8030000"), {15: 15}, {}, {}),
+        (bytes.fromhex("baff00000057f2aa5fb8fd020000e97b0000000fb648010fb618c1f903c1fb03c1e103c1e30601d90fb65802c1fb0301d983c14989cbc1fb030fb6bb0000000089cb"),
+         bytes.fromhex("31c0baff00000083f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e90289cbc1e902f3abf6c302740266abf6c3017401aab9fd02000031c08a410189c331c08a01c1fb03c1f803c1e303c1e00601c331c08a4102c1f80301d883c04989c3c1fb030fb6b30000000089c3"), {10: 69, 60: 119}, {}, {}),
+        (bytes.fromhex("0fb6b30000000089d3"),
+         bytes.fromhex("0fb6bb0000000089d3"), {3: 3}, {}, {}),
+        (bytes.fromhex("85f7740f0fb6b10000000089b300000000eb0ac78300000000ffffffff89cb89ce83e80388910000000083e607c1fb038a8e000000004a088b0000000085d27d81bbc0ffffff31d2eb2cb8f8ffffffeb1db9ffffffffeb0e8d3c034201cf41893c95fcffffff83f9017eed83c00883f8087ede83c34083fb407ecfa1680000008b1534000000a334000000891568000000c95f5e59c3"),
+         bytes.fromhex("85fe0f8589000000c78300000000ffffffff89c389c688900000000083e607c1fb038a86000000008aa30000000083e90308c44a88a30000000085d20f8d7bffffffbfc0ffffff31d2bef8ffffffb8ffffffff8d1c374201c340891c95fcffffff83f8017eed83c60883fe087ee083c74083ff407ed3a1680000008b1534000000a334000000891568000000e969fffeff0fb6b00000000089b300000000e96fffffff"), {7: 24, 13: 10, 21: 154, 38: 148, 50: 36, 57: 54, 98: 93, 124: 119, 130: 130, 135: 125, 141: 136}, {}, {42: 57}),
+    ),
+    # getclosestcol: complete-instruction register allocation and branch layout.
+    'getclosestcol': (
+        (bytes.fromhex("894424088954240c89df89c28b44240c"),
+         bytes.fromhex("89c78954240c89dd89c28b44240c"), {}, {}, {}),
+        (bytes.fromhex("8b54240883c04983e2078904248a92000000008b44240c81e2ff00000083e007"),
+         bytes.fromhex("83c04989042489f883e00731d28a90000000008b44240c83e007"), {15: 15}, {}, {}),
+        (bytes.fromhex("8b9a200100008b882001000039cb7d0489d8eb0289c889fa83e2078a920000000081e2ff000000c1e2028bb22001000039f07c0289f08d58018b6c2408"),
+         bytes.fromhex("8b8a200100008b982001000039d90f8d1401000089ca89e883e0078a800000000025ff000000c1e0028bb02001000039f20f8df8000000"), {2: 2, 8: 8, 29: 29, 44: 43}, {}, {}),
+        (bytes.fromhex("29e88b54240c89442408b84000000029d0b9ffffffff8944240cb840000000894c240429f8bd6800000089c78b04248b950000000001c289d0"),
+         bytes.fromhex("8d5a0129f88b54240c89c7b840000000b9ffffffff29d0be1a0000008944240cb840000000894c240829e88974240489c58b4424048b0c85000000008b042401c189c8"), {49: 56}, {}, {}),
+        (bytes.fromhex("8a800000000089d183e10725ff0000008a890000000081e1ff00000085c874648a920000000081e2ff0000008d0c5281c100000000"),
+         bytes.fromhex("31d28a900000000089c883e0078a800000000025ff00000085c274678a890000000081e1ff00000089c8c1e002ba0000000029c801c2"), {2: 4, 18: 15, 34: 30, 49: 46}, {}, {}),
+        (bytes.fromhex("8a410101f08b048500000000"),
+         bytes.fromhex("8a420101f08b048500000000"), {8: 8}, {}, {}),
+        (bytes.fromhex("7d2e0fb631037424080304b500000000"),
+         bytes.fromhex("7d2c0fb63201fe0304b500000000"), {12: 10}, {}, {}),
+        (bytes.fromhex("8a490281e1ff00000001f903048d00000000"),
+         bytes.fromhex("8a520281e2ff00000001ea03049500000000"), {14: 14}, {}, {}),
+        (bytes.fromhex("895424048b14950000000085d27da883ed0483fdfc0f8560ffffff8b74240485f67c0489f0eb5cbbffffff7fbafd020000"),
+         bytes.fromhex("894c24088b0c8d0000000085c97da58b442404488944240485c00f8d57ffffff8b4c240885c97c1889c883c4105d5f5e59c389dae9e7feffff89f2e901ffffffbbffffff7fbafd020000"), {7: 7, 45: 70}, {}, {}),
+        (bytes.fromhex("7d2b8b6c24080fb63201ee0304b50000000039d87d170fb6720201fe0304b50000000039d87d0689c3894c24044983ea0385c97db78b44240483c4105d5f5e59c3"),
+         bytes.fromhex("7c0e4983ea0385c97de28b442408ebb70fb63201fec1e60203860000000039d87de00fb6720201eec1e60203860000000039d87dcd89c3894c2408ebc5"), {14: 26, 31: 45}, {}, {}),
+    ),
+
     # loadboard: complete-instruction register allocation and branch layout.
     'loadboard': (
         (bytes.fromhex("750ac60300bb01000000eb02"),
