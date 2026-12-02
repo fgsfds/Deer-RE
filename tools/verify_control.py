@@ -33,6 +33,11 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('lastwall', 274589, 86, {274608: (7, 16, 3, 1828174), 274637: (7, 16, 3, 1828206)}),
+    ('sectorofwall', 318761, 192, {318774: (7, 16, 3, 2195402), 318791: (7, 16, 3, 1828208), 318807: (7, 16, 3, 1828210), 318830: (7, 16, 3, 2195404), 318862: (7, 16, 3, 2138214), 318886: (7, 16, 3, 2138214), 318917: (7, 16, 3, 2138216), 318924: (7, 16, 3, 2138214)}),
+    ('loopnumofsector', 330958, 91, {330978: (7, 16, 3, 2138214), 330985: (7, 16, 3, 2138216), 331017: (7, 16, 3, 1828206)}),
+
+    # C replacements inside pinned Build modules.
     ('initspritelists', 265326, 226, {265343: (7, 16, 3, 2193292), 265366: (7, 16, 3, 2195342), 265384: (7, 16, 3, 1597160), 265401: (7, 16, 3, 1617766), 265409: (7, 16, 3, 1643392), 265435: (7, 16, 3, 1597160), 265442: (7, 16, 3, 1625958), 265451: (7, 16, 3, 2191242), 265474: (7, 16, 3, 2193292), 265492: (7, 16, 3, 1634152), 265509: (7, 16, 3, 1625958), 265517: (7, 16, 3, 1643394), 265536: (7, 16, 3, 1634152), 265543: (7, 16, 3, 1634150)}),
 
     # C replacements inside pinned Build modules.
@@ -9803,6 +9808,10 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'lastwall': {'_previous_point2': [3, 1828174], '_wall': [3, 1828200]},
+    'sectorofwall': {'_numsectors': [3, 2195406], '_numwalls': [3, 2195404], '_sector': [3, 2138216], '_wall': [3, 1828200]},
+    'loopnumofsector': {'_sector': [3, 2138216], '_wall': [3, 1828200]},
+
     'initspritelists': {'_headspritesect': [3, 2193294], '_headspritesect_before': [3, 2193292], '_headspritestat': [3, 2191244], '_headspritestat_before': [3, 2191242], '_nextspritesect': [3, 1617768], '_nextspritesect_before': [3, 1617766], '_nextspritestat': [3, 1625960], '_nextspritestat_before': [3, 1625958], '_prevspritesect': [3, 1597160], '_prevspritestat': [3, 1634152], '_sprite_sector_fields': [3, 1643392], '_sprite_status_fields': [3, 1643394]},
 
     'insertsprite': {'insertspritesect_': [1, 200037], 'insertspritestat_': [1, 200227]},
@@ -16675,6 +16684,10 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'lastwall': (),
+    'sectorofwall': (),
+    'loopnumofsector': (),
+
     'initspritelists': (),
 
     'insertsprite': (),
@@ -17547,6 +17560,48 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # lastwall: complete-instruction register allocation and branch layout.
+    'lastwall': (
+        (bytes.fromhex("0fbfde0fbfce89dac1e2058b9206000000"),
+         bytes.fromhex("0fbfce0fbfde89cac1e2058b9206000000"), {13: 13}, {}, {}),
+        (bytes.fromhex("39ca74144889d385c07fe789c85e5a595bc348"),
+         bytes.fromhex("39da74144889d185c07fe789d85e5a595bc348"), {}, {}, {}),
+        (bytes.fromhex("c389d85e5a595bc3"),
+         bytes.fromhex("c389c85e5a595bc3"), {}, {}, {}),
+    ),
+    # sectorofwall: complete-instruction register allocation and branch layout.
+    'sectorofwall': (
+        (bytes.fromhex("89c16685c07c2f8b15feffffffc1fa109839d07d21c1e0058b8008000000"),
+         bytes.fromhex("89c36685c07c318b15feffffff98c1fa1039d07d23c1e0058b8008000000"), {9: 9, 26: 26}, {}, {}),
+        (bytes.fromhex("7c1bc1e0058b900a000000"),
+         bytes.fromhex("7c1ac1e0058b900a000000"), {7: 7}, {}, {}),
+        (bytes.fromhex("e988000000baffffffffe97e000000a1feffffffc1f8108b1dfeffffffc1fb110fbff189d883fb01"),
+         bytes.fromhex("89d05e5a595bc3baffffffffebf28b0dfeffffffc1f910d1f90fbff389c883f901"), {16: 16}, {25: 16}, {}),
+        (bytes.fromhex("0fbfd989c2c1e202"),
+         bytes.fromhex("0fbfcb89c2c1e202"), {}, {}, {}),
+        (bytes.fromhex("39da7e2248ebe889c2"),
+         bytes.fromhex("39ca7e2248ebe889c2"), {}, {}, {}),
+        (bytes.fromhex("d1fb39f27d0401d8ebc529d8ebc189c2c1e202"),
+         bytes.fromhex("d1f939f27d0401c8ebc529c8ebc189c2c1e202"), {}, {}, {}),
+        (bytes.fromhex("8b1cd500000000c1fb10"),
+         bytes.fromhex("8b0cd500000000"), {3: 3}, {}, {}),
+        (bytes.fromhex("c1fa1001da0fbfd939da7f03"),
+         bytes.fromhex("c1f910c1fa1001d10fbfd339d17f03"), {}, {}, {}),
+        (bytes.fromhex("89c289d05e5a595bc3"),
+         bytes.fromhex("89c2e975ffffff"), {}, {}, {}),
+    ),
+    # loopnumofsector: complete-instruction register allocation and branch layout.
+    'loopnumofsector': (
+        (bytes.fromhex("89d10fbfd089d0c1e002"),
+         bytes.fromhex("89d30fbfd089d0c1e002"), {}, {}, {}),
+        (bytes.fromhex("31db8b14c5feffffff"),
+         bytes.fromhex("31c98b14c5feffffff"), {5: 5}, {}, {}),
+        (bytes.fromhex("eb1f0fbfd139d0750489daeb1d89c2"),
+         bytes.fromhex("39f07d270fbfd339d0741589c2"), {}, {}, {}),
+        (bytes.fromhex("7d01434039f07cddbaffffffff89d05e595bc3"),
+         bytes.fromhex("7c0b40ebe089ca89d05e595bc341ebf2baffffffffebf0"), {}, {}, {}),
+    ),
+
     # initspritelists: complete-instruction register allocation and branch layout.
     'initspritelists': (
         (bytes.fromhex("31c931c066890d00080000eb2989c38d140089c181c2000000004966890a6bd32c40bb00040000668904450000000066899a00000000"),

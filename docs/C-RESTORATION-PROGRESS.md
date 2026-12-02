@@ -4514,3 +4514,59 @@ separate_previous-base.log, integrated-spans.pkl, negative-guard-probes.log,
 negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
 Next candidates lastwall, sectorofwall and loopnumofsector have frozen
 369-byte / 13-LE-site probes in work/engine-wall-query-probe.
+
+### Wall topology and sector queries — 2026-12-02T20:13:28+00:00
+
+Restore lastwall (0x4309d, 86 bytes / 2 LE sites), sectorofwall (0x4dd29,
+192 / 8), and loopnumofsector (0x50cce, 91 / 3), inside ENGINE. Adapt
+Ken Silverman's ENGINE.C from pinned NBlood/Redneck-Rampage-RE revision
+4109fb04260eaaddf9ccfcd5ef42bcd355b5f353, retaining BUILDLIC.TXT attribution.
+
+Preserve the 8,192-step last-wall bound and previous-element shortcut,
+invalid wall return, adjacent-sector shortcut, binary/linear sector search,
+and loop count based on backward point2 links. Lastwall/sectorofwall clobber
+EAX only; loopnumofsector clobbers EAX and EDX, matching its original returns.
+Assert 32-byte wall and 40-byte sector descriptors. Promoted short fields
+and counts retain original DWORD reads and signed high-half extraction.
+The lastwall previous-point2 view begins at wall-26 with stride 32 and is
+used only when point>0, reading the previous wall's point2 exactly.
+
+Explicit cold return/search tails reduce branch differences. Reorder the
+two independent sector end-range field reads to match the original schedule;
+addition is unchanged and neither read writes memory. Keep volatile wide
+reads where necessary. The plain nonvolatile wide expressions in the loop
+query retain every original fixup and reduce guards from 72 to 55 bytes.
+All selected options are base /4r /s /or. Size/speed/frame/register-keyword/
+local-order alternatives do not improve the selected qualified output.
+
+Of 369 restored bytes / 13 LE sites, 131 are compiler generated: 42 lastwall,
+53 sectorofwall and 36 loopnumofsector. Remaining 238 bytes are guarded in
+16 complete-instruction regions, maximum 33. No inline assembly is added.
+All 56 regression tests, 32 altered/duplicate guard-preimage negatives and
+six shifted alias/data-target negatives pass. The final full windowless
+DOSBox Staging rebuild verifies 833,363 bytes and SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298
+including original LE loader/fixups. Compiler exited; gameplay smoke skipped.
+
+Registered object replacements 2833 bytes;
+remaining object code 319112. Whole
+denominator 513920; compiler lower bound
+156231; guarded upper bound 33824;
+verified inline 2085. Whole assembly upper bound
+including inline is 69.600132%.
+Registered/standalone upper bound 19.802575%
+uses a changing denominator as object spans transfer into the C inventory.
+
+Previous checkpoint: 156,100 compiler bytes at active second 71,483,
+ETA 46.0 active hours. Current active second 72237; cumulative linear
+projection from 1,993 compiler bytes at active second 134 gives 46.4
+active hours remaining, excluding the requested pause. Weekly usage 37%,
+outside the pause range. Previous 9b26a91 passed CI run 46958764813,
+attempt 1, build job 143740466243.
+Evidence: work/engine-wall-query-probe/frozen source/OMF/expected bytes,
+*-original.dis, profiles.log, layouts.log, sum-variants.log, nonvolatile.log,
+batch-counts.json, update-loop.py, negative-guard-probes.log,
+negative-targets.log, acceptance-final.log, attribution-final.json, checkpoint.json.
+Next: apply the proven plain wide-load hypothesis to already restored sprite
+routines in isolated work/engine-sprite-wide-opt-probe, then continue engine
+restoration and guarded-layout reduction.

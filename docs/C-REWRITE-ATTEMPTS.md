@@ -2587,3 +2587,30 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   negative-targets.log, acceptance.log and checkpoint.json. Whole assembly
   upper bound 69.625623%; ETA 46.0
   active hours. Next: improve native scheduling and pursue wall queries.
+
+### Wall queries and wide-load representations — 2026-12-02T20:13:28+00:00
+
+- Restore lastwall/sectorofwall/loopnumofsector: 369 bytes / 13 LE sites,
+  131 compiler bytes, 238 guarded in 16 regions, maximum 33, no inline.
+  Preserve the 8,192 walk bound, sector search/shortcut and loop counting.
+- Ordinary short loads move original fixup targets by two bytes. Wide
+  high-half expressions preserve the targets; a wall-26 / stride-32 view
+  matches the previous-wall point2 read. Preserve EDX clobber on loop query.
+- Explicit return/search tails reduce lastwall guards 49->44 and sector
+  guards 155->143. Swapping independent end-range field reads gives 139.
+  Plain nonvolatile wide expressions reduce loop-query guards 72->55.
+  Other tested size/speed/frame/register/local-order alternatives do not
+  improve these selected base /4r /s /or candidates.
+- Six small C load probes (ordinary/volatile DWORD, signed bit-field,
+  volatile bit-field/member and union views) all generate a DWORD load and
+  SAR16 for an unknown pointer. In full queries, bit-field variants do not
+  improve output; plain reads improve only the loop query. Keep actual
+  target verification rather than generalizing from the small idiom.
+  Evidence: work/engine-wide-load-research/results.log and
+  work/engine-wall-query-probe/nonvolatile.log. Isolated sprite candidates
+  are prepared to test the same hypothesis without touching production.
+- All 56 tests, 32 preimage and six target negatives, and the final exact
+  executable/LE gate pass. Evidence: work/engine-wall-query-probe/*.log,
+  integrated-spans.pkl, update-loop.py, batch-counts.json and checkpoint.json.
+  Whole assembly upper bound 69.600132%;
+  projected remaining work 46.4 active hours.
