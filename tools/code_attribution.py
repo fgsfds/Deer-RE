@@ -190,6 +190,29 @@ def report(executable):
                 raise ValueError(f"Trophy dispatch data no longer matches {name}")
             embedded_data = len(table)
             data += embedded_data
+        if name == "set_shotgun_state":
+            targets = (
+                0x45325, 0x452e3, 0x4532d, 0x4532d, 0x45319,
+                0x452e3, 0x4532d, 0x4532d, 0x45319,
+            )
+            table = b"".join(target.to_bytes(4, "little") for target in targets)
+            start = image.file_offset(address)
+            if blob[start:start + len(table)] != table:
+                raise ValueError(f"Weapon state dispatch data no longer matches {name}")
+            embedded_data = len(table)
+            data += embedded_data
+        if name == "set_rifle_state":
+            targets = (
+                0x45c6d, 0x45c2b, 0x45c75, 0x45c75, 0x45c75,
+                0x45c61, 0x45c2b, 0x45c75, 0x45c75, 0x45c75,
+                0x45c61,
+            )
+            table = b"".join(target.to_bytes(4, "little") for target in targets)
+            start = image.file_offset(address)
+            if blob[start:start + len(table)] != table:
+                raise ValueError(f"Weapon state dispatch data no longer matches {name}")
+            embedded_data = len(table)
+            data += embedded_data
         code_size = size - padding - embedded_data
         replacement_bytes = sum(len(patch[1]) for patch in C_CODE_PATCHES.get(name, ()))
         replacement_bytes += sum(len(old) * count

@@ -1914,3 +1914,29 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   exited; gameplay smoke skipped. Evidence: work/trophy-display-probe/
   qualification.log, integrated-spans.pkl, negative-guard-probes.log,
   negative-data-probes.log, acceptance.log and attribution.json.
+
+## Water animation and shotgun/rifle controls: qualified C
+
+- Restore 19 routines, 2,987 bytes / 197 LE sites, using Watcom 10.5
+  /4r /s /or /of+ /5r /otexan /zp1. Fourteen match directly. Five retain
+  36 complete-instruction guards, 842 output bytes, maximum 174, two
+  unchanged external operand copies, no duplicate folds. Credit 2,065
+  compiler bytes after excluding 80 verified state-table data bytes.
+- Reload logic writes frame.next (offset 16), not frame.duration. The first
+  candidate differed at precisely the two field operands; correcting that
+  field yields direct matches for both reload routines. A local short rifle
+  angle preserves the original word add/mask/sign-extension sequence.
+- Preserve unsigned rifle ceiling backup/restore loops around hitscan,
+  shared Build sine-vector conventions, original checks, notices, trophy
+  recording and damage. Water animation and both ammo-switch controls
+  match directly. Explicit shotgun x/y temporaries reduce its guard output
+  from 128 to 110 bytes. Volatile rifle parameters worsen allocation to
+  near-whole-span guards; keep ordinary parameters and locals.
+- All 72 mutated/duplicate guard probes and both wrong-table probes reject.
+  Preserve 38 separate layout bytes and exact remaining shotgun/tail ASM;
+  all 8,764 aggregate bytes and original relocation identities stay registered
+  and contiguous. Full size/SHA/LE acceptance and all 42 regressions pass.
+  Compiler exited; gameplay smoke skipped. Evidence: work/hunt-actions-probe/
+  qualification.log, integrated-spans.pkl, *-remaining.bin,
+  negative-guard-probes.log, negative-data-probes.log, acceptance.log and
+  attribution.json.

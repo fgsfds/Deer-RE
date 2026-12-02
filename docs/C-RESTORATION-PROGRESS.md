@@ -2703,3 +2703,81 @@ Next: hunt_actions.asm, beginning with water-sprite maintenance.
 Evidence: work/trophy-display-probe/original.bin, per-routine .c/.pkl files,
 qualification.log, integrated-spans.pkl, negative-guard-probes.log,
 negative-data-probes.log, acceptance.log and attribution.json.
+
+## 2026-12-02T00:03:10.248671+00:00 C water animation and shotgun/rifle controls
+
+Restore nineteen routines from the original hunting-action unit:
+- initialize_water_sprites: 0x55184, 12 bytes, 0 LE sites.
+- animate_water_sprites: 0x55190, 178 bytes, 12 LE sites.
+- water_action_noop1: 0x55244, 7 bytes, 0 LE sites.
+- water_action_noop2: 0x5524c, 7 bytes, 0 LE sites.
+- set_shotgun_state: 0x55260, 235 bytes, 23 LE sites.
+- toggle_shotgun: 0x558d0, 33 bytes, 1 LE sites.
+- initialize_shotgun: 0x558f4, 51 bytes, 3 LE sites.
+- get_shotgun_ammo: 0x55928, 12 bytes, 1 LE sites.
+- switch_shotgun_ammo: 0x55934, 83 bytes, 4 LE sites.
+- reload_shotgun: 0x55988, 97 bytes, 6 LE sites.
+- display_shotgun: 0x559ec, 433 bytes, 35 LE sites.
+- set_rifle_state: 0x55ba0, 243 bytes, 25 LE sites.
+- fire_hunt_rifle: 0x55c94, 722 bytes, 26 LE sites.
+- toggle_rifle: 0x55f68, 33 bytes, 1 LE sites.
+- initialize_rifle: 0x55f8c, 51 bytes, 3 LE sites.
+- get_rifle_ammo: 0x55fc0, 12 bytes, 1 LE sites.
+- switch_rifle_ammo: 0x55fcc, 83 bytes, 4 LE sites.
+- reload_rifle: 0x56020, 97 bytes, 6 LE sites.
+- display_rifle: 0x56084, 598 bytes, 46 LE sites.
+
+The C spans cover 2,987 bytes / 197 LE sites. Fourteen match directly with
+Watcom 10.5 /4r /s /or /of+ /5r /otexan /zp1. Preserve the first 38 separate
+layout bytes, the 1,413-byte shotgun_fire.asm at 0x5534b (including its leading
+alignment/table), and the 4,326-byte hunt_actions.asm remainder at 0x562da.
+All 8,764 original aggregate bytes and relocation identities remain registered
+and contiguous; both remaining assembly bodies compare exactly against the
+frozen unit.
+
+Water animation retains its tick gate, sprite/phase validation, packed
+three-byte records and six-phase width adjustment. Restore both weapons'
+state timers, toggles, initialization, ammo selection and reload transitions.
+The reload controls write frame.next, not frame.duration: the original fields
+are 16 bytes into each 20-byte state record. Preserve both ordinary/scoped
+rifle rendering, movement-dependent bobbing, reticles and state advancement.
+
+Rifle firing retains its unsigned sector loops, original ceiling backups and
+restoration around hitscan, wall/sprite/sector reporting, rest-area checks,
+trophy registration, damage and notices. A short angle temporary preserves
+the original word arithmetic and signed extension. RR player1.c hitawall
+confirms the shared Build sine-table/hitscan ordering; Deer supplies the
+weapon logic and its additional ceiling handling. Compile-time checks verify
+0x623/44/40/3/20-byte player, sprite, sector, water and weapon-frame layouts.
+
+Five routines retain 36 complete-instruction guards: 842 output bytes,
+maximum 174, with two additional unchanged absolute external operands and
+no duplicate folds. All 72 changed/duplicate preimage probes reject.
+Two verified state tables contain 80 data bytes, excluded from instruction
+coverage; both wrong-table probes reject. Credit 2,065 compiler bytes.
+No new inline assembly; guarded output remains in the assembly upper bound.
+Bounded volatile/coordinate variants did not improve the rifle renderer;
+keep the smaller qualified ordinary-C form.
+
+Full windowless DOSBox Staging acceptance verifies all 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and the complete original loader relocations. All 42 regressions pass.
+Compiler process exited; gameplay smoke skipped.
+
+Compiler lower bound: 131,893 / 514,044 code-bearing bytes.
+Whole assembly upper bound, including guards, inline and unattributed
+pinned objects: 74.342080%.
+Standalone assembly upper bound: 31.341131%.
+Verified inline remains 1,844 bytes; declared C data excluded:
+2,105 bytes.
+
+Cumulative measured-rate projection from the actual 09:54:53 UTC /
+1,993-byte baseline is approximately 41.6 hours remaining if sustained through
+harder routines and pinned objects. Previous checkpoint: 23:51:42.497836 UTC /
+129,828 compiler bytes / approximately 41.9 hours. Weekly usage: 86% consumed,
+14% remaining, outside the requested pause range. Goal remains active.
+Next: shotgun firing, then remaining pistol/bow/track routines.
+Evidence: work/hunt-actions-probe/original.asm/.bin/.lst, per-routine .c/.pkl,
+qualification.log, integrated-spans.pkl, *-remaining.bin,
+negative-guard-probes.log, negative-data-probes.log, acceptance.log,
+attribution.json and checkpoint.json.
