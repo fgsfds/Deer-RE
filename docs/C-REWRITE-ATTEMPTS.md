@@ -2268,3 +2268,31 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   negative-targets.log, acceptance-final.log, attribution.json, checkpoint.json.
   Whole assembly upper bound: 71.170235%; projected remaining time:
   41.4 active hours, excluding the requested pause.
+
+
+## 2026-12-02T16:58:04.016053+00:00 MemCheck operation tracing and validation
+
+- Restore seventeen C entries / 1,972 bytes / 103 LE sites. Six match directly;
+  eleven retain 50 guards / 1,098 bytes, maximum 65. Two realloc guards fold
+  repeated references; no copies. Credit 874 compiler bytes, no new inline.
+  All 100 preimage and two shifted-target probes reject. Full pinned
+  executable size/SHA/LE acceptance and 42 tests pass; compiler exited and
+  gameplay smoke skipped.
+- Preserve frameless /os callback/activity entries and exit; framed /of+ /os
+  wrappers and validators; /of+ /5r /otexan entry/realloc. AL-return predicates
+  and Pascal stack order/cleanup are explicit. Keep the 24-byte descriptor,
+  unsigned range arithmetic, signed overlap test, zero-length exception,
+  source -6 sentinel, reentrancy guard and original callback state.
+- 0x6398f builds context text with no explicit arguments. Arguments pushed
+  before its call belong to the enclosing variadic diagnostic; retain the
+  original role/pointer/length order. Do not invent a number-format API.
+- Checked realloc preserves null-pointer suppression restoration, margins,
+  unsigned overflow threshold, lookup cases, record removal/registration,
+  pointer adjustment, trace bit, count and failure diagnostics.
+- Keep 37-byte mc_slow_active.asm at 0x6211f, referencing original shared
+  predicate interiors 0x6211c/0x620fa. Update CODE inventory for all 2,009
+  original bytes / 106 LE identities. Evidence: work/memcheck-trace-probe/
+  profiles.log, qualification-final.log, negative-guard-probes.log,
+  negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
+  Whole assembly upper bound: 71.000179%; projected remaining time:
+  41.6 active hours, excluding the requested pause.
