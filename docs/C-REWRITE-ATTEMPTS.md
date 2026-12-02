@@ -2614,3 +2614,29 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   integrated-spans.pkl, update-loop.py, batch-counts.json and checkpoint.json.
   Whole assembly upper bound 69.600132%;
   projected remaining work 46.4 active hours.
+
+### Placement/containment ABI and plain wide reads — 2026-12-02T20:25:37+00:00
+
+- Restore setsprite/updatesector/dragpoint/inside: 690 bytes / 27 LE sites,
+  222 compiler bytes, 468 guarded in 16 regions (maximum 153), no inline.
+  Preserve placement/list updates, neighbor/fallback containment, bounded
+  point dragging and the original parity/cross-product arithmetic.
+- Verify register contracts rather than treating stack argument spills as
+  saved registers. Inside clobbers EAX/EBX/EDX and preserves ECX; updatesector
+  uses that preserved index. Setsprite also clobbers ECX. Match the same
+  contracts on helper declarations. Packed descriptors stay 40/32/44 bytes.
+- Plain DWORD high-half C reads reduce setsprite 92->43 guarded bytes and
+  inside 174->106, preserving every original target. Select /5r /otexan,
+  /4r /ot, /os and base /4r /s /or respectively for the four routines.
+  Explicit cold tails, volatile-pointer-only tails and other profiles do
+  not improve the selected output. Large drag/search guards remain.
+- Apply four prepared sprite-list improvements: insert helpers gain nine
+  compiler bytes each, delete helpers five each. Keep the old change-helper
+  source because its plain-read variant regresses. Net compiler gain 250.
+- All 56 tests, 64 preimage negatives, 12 shifted data/call targets and full
+  executable/LE acceptance pass. Evidence: work/engine-placement-probe
+  ABI/disassembly, profiles/layouts, qualification-final.log, batch-counts.json,
+  negative logs, acceptance.log and checkpoint.json, plus
+  work/engine-sprite-wide-opt-probe/results.json and qualified candidates.
+  Whole assembly upper bound 69.551487%;
+  projected remaining work 46.8 active hours.

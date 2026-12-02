@@ -33,6 +33,12 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('setsprite', 265069, 118, {265100: (7, 16, 3, 1643368), 265107: (7, 16, 3, 1643392), 265113: (7, 16, 3, 1643376), 265127: (7, 16, 3, 1643372), 265145: (7, 16, 3, 1643390)}),
+    ('updatesector', 282639, 202, {282682: (7, 16, 3, 2195404), 282698: (7, 16, 3, 2195404), 282731: (7, 16, 3, 1828200), 282738: (7, 16, 3, 2138214), 282745: (7, 16, 3, 2138216)}),
+    ('dragpoint', 274405, 184, {274421: (7, 16, 3, 1828200), 274427: (7, 16, 3, 1828204), 274445: (7, 16, 3, 1828210), 274454: (7, 16, 3, 1828208), 274467: (7, 16, 3, 1828208), 274481: (7, 16, 3, 1828200), 274487: (7, 16, 3, 1828204), 274527: (7, 16, 3, 1828210), 274547: (7, 16, 3, 1828210), 274561: (7, 16, 3, 1828200), 274567: (7, 16, 3, 1828204)}),
+    ('inside', 242754, 186, {242774: (7, 16, 3, 2195404), 242800: (7, 16, 3, 2138214), 242811: (7, 16, 3, 2138216), 242822: (7, 16, 3, 1828200), 242852: (7, 16, 3, 1828204), 242904: (7, 16, 3, 1828200)}),
+
+    # C replacements inside pinned Build modules.
     ('lastwall', 274589, 86, {274608: (7, 16, 3, 1828174), 274637: (7, 16, 3, 1828206)}),
     ('sectorofwall', 318761, 192, {318774: (7, 16, 3, 2195402), 318791: (7, 16, 3, 1828208), 318807: (7, 16, 3, 1828210), 318830: (7, 16, 3, 2195404), 318862: (7, 16, 3, 2138214), 318886: (7, 16, 3, 2138214), 318917: (7, 16, 3, 2138216), 318924: (7, 16, 3, 2138214)}),
     ('loopnumofsector', 330958, 91, {330978: (7, 16, 3, 2138214), 330985: (7, 16, 3, 2138216), 331017: (7, 16, 3, 1828206)}),
@@ -9808,6 +9814,11 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'setsprite': {'_sprite': [3, 1643368], 'changespritesect_': [1, 200953], 'updatesector_': [1, 217103]},
+    'updatesector': {'_numsectors': [3, 2195406], '_sector': [3, 2138216], '_wall': [3, 1828200], 'inside_': [1, 177218]},
+    'dragpoint': {'_wall': [3, 1828200], 'lastwall_': [1, 209053]},
+    'inside': {'_numsectors': [3, 2195406], '_sector': [3, 2138216], '_wall': [3, 1828200]},
+
     'lastwall': {'_previous_point2': [3, 1828174], '_wall': [3, 1828200]},
     'sectorofwall': {'_numsectors': [3, 2195406], '_numwalls': [3, 2195404], '_sector': [3, 2138216], '_wall': [3, 1828200]},
     'loopnumofsector': {'_sector': [3, 2138216], '_wall': [3, 1828200]},
@@ -16684,6 +16695,11 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'setsprite': ('/5r', '/otexan'),
+    'updatesector': ('/4r', '/ot'),
+    'dragpoint': ('/os',),
+    'inside': (),
+
     'lastwall': (),
     'sectorofwall': (),
     'loopnumofsector': (),
@@ -17560,6 +17576,51 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # setsprite: complete-instruction register allocation and branch layout.
+    'setsprite': (
+        (bytes.fromhex("8d04bd0000000029f8c1e00229f88d0c8500000000"),
+         bytes.fromhex("89f9c1e10229f9c1e10229f9c1e102"), {}, {}, {}),
+        (bytes.fromhex("7d07b8ffffffffeb24"),
+         bytes.fromhex("7c1c"), {}, {}, {}),
+        (bytes.fromhex("740e8b5424fe89f8c1fa10e80000000031c083c4045f5ec3"),
+         bytes.fromhex("750f31c083c4045f5ec3b8ffffffffebf389f8e800000000ebe8"), {12: 20}, {}, {}),
+    ),
+    # updatesector: complete-instruction register allocation and branch layout.
+    'updatesector': (
+        (bytes.fromhex("0f84910000008b0424668338000f8c6e000000a1feffffff8b1c24c1f8100fbf1b39c37d5c8d049d0000000001d88b1cc5feffffffc1fb10bd00000000c1e30501dd8b04c500000000c1f810894424048b4d0ac1f91085c97c190fbfd989f289f8e80000000083f80175088b0424668908eb248b54240483c5204a8954240475cf8b0dfeffffffc1f9104985c97d10"),
+         bytes.fromhex("0f84c28e00008b0424668b106685d27c0fa1feffffff0fbfcac1f81039c17c1b8b0dfeffffffc1f9104985c97d6c8b042466c700ffffe98d8e000089c8c1e00201c8bd000000008b0cc5feffffff8b04c500000000c1f910c1f810c1e1058944240401cd8b4d0ac1f91085c97c110fbfd989f289f8e80000000083f80174108b54240483c5204a8954240475d7eb91"), {20: 18, 49: 74, 57: 67, 69: 81, 98: 118, 131: 34}, {}, {}),
+        (bytes.fromhex("66c700ffff83c4085d5f5e59c3"),
+         bytes.fromhex("668908e92e8e0000"), {}, {}, {}),
+        (bytes.fromhex("75da8b042466890883c4085d5f5e59c3"),
+         bytes.fromhex("0f857affffffebde"), {}, {}, {}),
+    ),
+    # dragpoint: complete-instruction register allocation and branch layout.
+    'dragpoint': (
+        (bytes.fromhex("c804000089c189d689df"),
+         bytes.fromhex("5589c689d789dd"), {}, {}, {}),
+        (bytes.fromhex("89c898c1e0056683b80a000000007d4c89c8988945fce800000000c1e0056683b80a000000007c668b45fce800000000c1e005668b800a0000000fbfd8c1e30589b3000000004a89bb040000006639c8743c6685d27fbbc95f5e59c30fbf800a000000c1e005668b80080000000fbfd8c1e30589b3000000004a89bb040000006639c874096685d20f8f74ffffffc95f5e59c3"),
+         bytes.fromhex("89f098c1e0056683b80a000000007c398b8008000000c1f810c1e005668b80080000000fbfd889d9c1e10589b90000000089a9040000000fbfce4a39cb74056685d27fbe5d5f5e59c389f00fbfc889c8e800000000c1e0056683b80a000000007ce289c8e800000000c1e005668b800a0000000fbfd889d9c1e10589b90000000089a9040000000fbfce4a39cb74b56685d27fb75d5f5e59c3"), {9: 9, 23: 81, 33: 91, 44: 101, 54: 111, 66: 45, 73: 51, 105: 31, 117: 125, 124: 131}, {95: 9}, {18: 105}),
+    ),
+    # inside: complete-instruction register allocation and branch layout.
+    'inside': (
+        (bytes.fromhex("7c108b15feffffff"),
+         bytes.fromhex("0f8c750000008b15feffffff"), {4: 8}, {}, {}),
+        (bytes.fromhex("7c0abaffffffffe985000000"),
+         bytes.fromhex("7d65"), {}, {}, {}),
+        (bytes.fromhex("31dbc1f8108bbf00000000"),
+         bytes.fromhex("31c9c1f8108bbf00000000"), {7: 7}, {}, {}),
+        (bytes.fromhex("8b0c248b500429ca895424088b5006"),
+         bytes.fromhex("8b1c248b500429da895424088b5006"), {}, {}, {}),
+        (bytes.fromhex("8b8a0400000029f1"),
+         bytes.fromhex("8b9a0400000029f3"), {2: 2}, {}, {}),
+        (bytes.fromhex("31ce85f67d2a8b6c24048b30"),
+         bytes.fromhex("31de85f67c1c83c0204f75d089cac1ea1f89d083c40c5d5f5e59c3baffffffffebef8b6c24048b30"), {}, {}, {}),
+        (bytes.fromhex("31f3eb0e0faff10faf542408"),
+         bytes.fromhex("31f1ebc80faff30faf542408"), {}, {}, {}),
+        (bytes.fromhex("31f131cb83c0204f75a689dac1ea1f89d083c40c5d5f5e59c3"),
+         bytes.fromhex("31f331d9ebb8"), {}, {}, {}),
+    ),
+
     # lastwall: complete-instruction register allocation and branch layout.
     'lastwall': (
         (bytes.fromhex("0fbfde0fbfce89dac1e2058b9206000000"),
@@ -17625,10 +17686,8 @@ C_CODE_PATCHES = {
     'insertspritesect': (
         (bytes.fromhex("7d0da1fe070000c1f810"),
          bytes.fromhex("0f8da3000000a1fe070000c1f810"), {3: 7}, {}, {}),
-        (bytes.fromhex("750ab8ffffffffe986000000"),
+        (bytes.fromhex("750ab8ffffffffe981000000"),
          bytes.fromhex("0f8492000000"), {}, {}, {}),
-        (bytes.fromhex("66a30008000066833d0008000000"),
-         bytes.fromhex("66a3000800006685c0"), {2: 2}, {9: 2}, {}),
         (bytes.fromhex("0fbfc26bc82c668999180000005f5e5a595bc3"),
          bytes.fromhex("0fbfd289d0c1e00229d0c1e00229d066891c851800000089d0e97a8bffffb8ffffffffe9708bffff"), {9: 19}, {}, {}),
     ),
@@ -17636,10 +17695,8 @@ C_CODE_PATCHES = {
     'insertspritestat': (
         (bytes.fromhex("7d0da1fe070000c1f810"),
          bytes.fromhex("7de9a1fe070000c1f810"), {3: 3}, {}, {}),
-        (bytes.fromhex("750ab8ffffffffe986000000"),
+        (bytes.fromhex("750ab8ffffffffe981000000"),
          bytes.fromhex("74dc"), {}, {}, {}),
-        (bytes.fromhex("66a30008000066833d0008000000"),
-         bytes.fromhex("66a3000800006685c0"), {2: 2}, {9: 2}, {}),
         (bytes.fromhex("0fbfc26bc82c6689991a0000005f5e5a595bc3"),
          bytes.fromhex("0fbfd289d0c1e00229d0c1e00229d066891c851a000000e945ffffff"), {9: 19}, {}, {}),
     ),
@@ -17648,24 +17705,28 @@ C_CODE_PATCHES = {
     ),
     # deletespritesect: complete-instruction register allocation and branch layout.
     'deletespritesect': (
-        (bytes.fromhex("0fbfd06bda2c6681bb1800000000040f84bc0000008b9b16000000c1fb1001db8b8bfeffffff"),
+        (bytes.fromhex("0fbfd06bda2c6681bb1800000000040f84bf0000008b9b16000000c1fb1001db8b8bfeffffff"),
          bytes.fromhex("89c20fbfd889d8c1e00229d8c1e00229d8c1e0026681b81800000000040f84c90000008b8016000000c1f81001c08b88feffffff"), {9: 23, 23: 37, 34: 48}, {}, {}),
-        (bytes.fromhex("39d10f84a90000000fbfd001d26683ba00000000007c188b9afeffffffc1fb10668b92000000006689145d000000000fbfd001d26683ba0000000000"),
+        (bytes.fromhex("39d10f84ac0000000fbfd001d26683ba00000000007c188b9afeffffffc1fb10668b92000000006689145d000000000fbfd001d26683ba0000000000"),
          bytes.fromhex("39d90f84b60000000fbfc201c06683b800000000007c188b88feffffffc1f910668b80000000006689044d000000000fbfc201c06683b80000000000"), {16: 16, 25: 25, 35: 35, 43: 43, 55: 55}, {}, {}),
-        (bytes.fromhex("8b9afeffffffc1fb10668b92000000006689145d0000000066833d00080000007c118b15fe070000c1fa1066890455000000000fbfd066c7045500000000ffff668b0d0008000066890c550000000066a3000800006bd22cb90004000031c066898a180000005a"),
-         bytes.fromhex("8b88feffffffc1f910668b80000000006689044d0000000066833d00080000007c10a1fe070000c1f81066891445000000000fbfca89c8bbffffffffc1e00266891c4d0000000029c8668b1d00080000c1e00266891c4d0000000029c8b9000400006689150008000066890c851800000031c05a"), {2: 2, 12: 12, 20: 20, 27: 27, 36: 35, 47: 46, 58: 67, 67: 76, 75: 87, 81: 101, 98: 109}, {}, {}),
-        (bytes.fromhex("668b14550000000066899300000000e943ffffff"),
+        (bytes.fromhex("8b9afeffffffc1fb10668b92000000006689145d0000000066833d00080000007c118b15fe070000c1fa106689045500000000"),
+         bytes.fromhex("8b88feffffffc1f910668b80000000006689044d0000000066833d00080000007c10a1fe070000c1f81066891445000000000fbfca89c8"), {2: 2, 12: 12, 20: 20, 27: 27, 36: 35, 47: 46}, {}, {}),
+        (bytes.fromhex("0fbfd0668b0d0008000066891c550000000066890c55000000006bd22c66a300080000b90004000031c066898a180000005a"),
+         bytes.fromhex("c1e00266891c4d0000000029c8668b1d00080000c1e00266891c4d0000000029c8b9000400006689150008000066890c851800000031c05a"), {6: 16, 14: 7, 22: 27, 31: 41, 45: 49}, {}, {}),
+        (bytes.fromhex("668b14550000000066899300000000e940ffffff"),
          bytes.fromhex("668b1c5d0000000066899800000000e936ffffff"), {4: 4, 11: 11}, {}, {}),
     ),
     # deletespritestat: complete-instruction register allocation and branch layout.
     'deletespritestat': (
-        (bytes.fromhex("0fbfd06bda2c6681bb1a00000000040f84bc0000008b9b18000000c1fb1001db8b8bfeffffff"),
+        (bytes.fromhex("0fbfd06bda2c6681bb1a00000000040f84bf0000008b9b18000000c1fb1001db8b8bfeffffff"),
          bytes.fromhex("89c20fbfd889d8c1e00229d8c1e00229d8c1e0026681b81a00000000040f84c90000008b8018000000c1f81001c08b88feffffff"), {9: 23, 23: 37, 34: 48}, {}, {}),
-        (bytes.fromhex("39d10f84a90000000fbfd001d26683ba00000000007c188b9afeffffffc1fb10668b92000000006689145d000000000fbfd001d26683ba0000000000"),
+        (bytes.fromhex("39d10f84ac0000000fbfd001d26683ba00000000007c188b9afeffffffc1fb10668b92000000006689145d000000000fbfd001d26683ba0000000000"),
          bytes.fromhex("39d90f84b60000000fbfc201c06683b800000000007c188b88feffffffc1f910668b80000000006689044d000000000fbfc201c06683b80000000000"), {16: 16, 25: 25, 35: 35, 43: 43, 55: 55}, {}, {}),
-        (bytes.fromhex("8b9afeffffffc1fb10668b92000000006689145d0000000066833d00080000007c118b15fe070000c1fa1066890455000000000fbfd066c7045500000000ffff668b0d0008000066890c550000000066a3000800006bd22cb90004000031c066898a1a0000005a"),
-         bytes.fromhex("8b88feffffffc1f910668b80000000006689044d0000000066833d00080000007c10a1fe070000c1f81066891445000000000fbfca89c8bbffffffffc1e00266891c4d0000000029c8668b1d00080000c1e00266891c4d0000000029c8b9000400006689150008000066890c851a00000031c05a"), {2: 2, 12: 12, 20: 20, 27: 27, 36: 35, 47: 46, 58: 67, 67: 76, 75: 87, 81: 101, 98: 109}, {}, {}),
-        (bytes.fromhex("668b14550000000066899300000000e943ffffff"),
+        (bytes.fromhex("8b9afeffffffc1fb10668b92000000006689145d0000000066833d00080000007c118b15fe070000c1fa106689045500000000"),
+         bytes.fromhex("8b88feffffffc1f910668b80000000006689044d0000000066833d00080000007c10a1fe070000c1f81066891445000000000fbfca89c8"), {2: 2, 12: 12, 20: 20, 27: 27, 36: 35, 47: 46}, {}, {}),
+        (bytes.fromhex("0fbfd0668b0d0008000066891c550000000066890c55000000006bd22c66a300080000b90004000031c066898a1a0000005a"),
+         bytes.fromhex("c1e00266891c4d0000000029c8668b1d00080000c1e00266891c4d0000000029c8b9000400006689150008000066890c851a00000031c05a"), {6: 16, 14: 7, 22: 27, 31: 41, 45: 49}, {}, {}),
+        (bytes.fromhex("668b14550000000066899300000000e940ffffff"),
          bytes.fromhex("668b1c5d0000000066899800000000e936ffffff"), {4: 4, 11: 11}, {}, {}),
     ),
     # changespritesect: complete-instruction register allocation and branch layout.

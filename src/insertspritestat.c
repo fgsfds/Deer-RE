@@ -3,8 +3,8 @@
  * See BUILDLIC.TXT and docs/EXACT-BUILD.md for source and license provenance. */
 /* Preserve the original wide loads and their relocation bases. The signed
  * short occupies the high half of the loaded DWORD; stores remain 16-bit. */
-#define list_read_short(a,i) ((*(volatile long *)((char *)&(a)[i]-2))>>16)
-#define sprite_field(i,f) ((*(volatile long *)((char *)&sprite[i].f-2))>>16)
+#define list_read_short(a,i) ((*(long *)((char *)&(a)[i]-2))>>16)
+#define sprite_field(i,f) ((*(long *)((char *)&sprite[i].f-2))>>16)
 #define MAXSECTORS 1024
 #define MAXSTATUS 1024
 #define MAXSPRITES 4096

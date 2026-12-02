@@ -4570,3 +4570,75 @@ negative-targets.log, acceptance-final.log, attribution-final.json, checkpoint.j
 Next: apply the proven plain wide-load hypothesis to already restored sprite
 routines in isolated work/engine-sprite-wide-opt-probe, then continue engine
 restoration and guarded-layout reduction.
+
+### Sprite placement, containment and sector updates — 2026-12-02T20:25:37+00:00
+
+Restore four ENGINE routines from the pinned Ken Silverman ENGINE.C reference,
+retaining NBlood/Redneck-Rampage-RE revision and BUILDLIC.TXT attribution.
+
+| Routine | Address | Bytes | LE sites | Compiler bytes | Guarded bytes |
+| --- | --- | --- | --- | --- | --- |
+| setsprite | 0x40b6d | 118 | 5 | 75 | 43 |
+| updatesector | 0x4500f | 202 | 5 | 43 | 159 |
+| dragpoint | 0x42fe5 | 184 | 11 | 24 | 160 |
+| inside | 0x3b442 | 186 | 6 | 80 | 106 |
+
+New coverage totals 690 bytes / 27 LE sites and 222 compiler bytes. Preserve
+sprite coordinate stores and sector-list changes, current/adjacent/fallback
+sector searches, the bounded clockwise/counterclockwise point drag, and
+inside's parity test with original low-32-bit cross products. Keep original
+invalid-sector returns and no added geometry checks. Packed sector/wall/
+sprite descriptors remain 40/32/44 bytes with compile-time size assertions.
+
+Verify actual register contracts from original instructions: setsprite may
+change EAX/EBX/ECX/EDX; updatesector, dragpoint and inside EAX/EBX/EDX.
+Inside's pushed EAX/EDX values are stack arguments discarded at exit, not
+restored registers. It preserves ECX, which updatesector relies on across
+its calls. Lastwall and changespritesect retain EAX-only helper declarations.
+Preserve original DWORD high-half reads, including setsprite's stack sector
+temporary and the promoted sector/wall short fields. Plain nonvolatile
+wide C reads reduce setsprite guards from 92 to 43 and inside from 174
+to 106. Selected options: /5r /otexan setsprite; /4r /ot updatesector; /os
+dragpoint; base /4r /s /or inside. Explicit cold tails and other tested
+profiles do not improve these selected results. Large guarded branch and
+register-layout regions remain and require further work.
+
+Also integrate four qualified plain-wide-read improvements in existing
+sprite list functions. Insert sector/status guards shrink 69->60 and 49->40;
+delete sector/status guards 248->243 each. This transfers 28 guarded bytes
+to compiler coverage. Their 896 bytes / 68 LE sites keep the same placement,
+bindings, helper ABI and compiler flags; change helpers' regressing variants
+are not selected. No inline assembly is added anywhere in this batch.
+
+Net compiler increase 250. The new spans contain 468 guarded bytes in
+16 guards, maximum 153. The four improved existing spans contain 586 guarded
+bytes in 16 guards, maximum 60. All 56 tests, 64 altered/duplicate guard
+preimages and 12 shifted data/call targets pass their checks. Full windowless
+DOSBox Staging acceptance verifies 833,363 bytes and SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298
+including original LE loader/fixups. Compiler exited; gameplay smoke skipped.
+
+Registered object replacements 3523 bytes;
+remaining object code 318422. Whole
+denominator 513920; compiler lower bound
+156481; guarded upper bound 34264;
+verified inline 2085. Whole assembly upper bound
+including inline is 69.551487%.
+The registered/standalone upper bound is
+19.957749%, with object spans
+transferred into that inventory and no change to the whole denominator.
+
+Previous checkpoint: 156,231 compiler bytes at active second 72,237,
+ETA 46.4 active hours. Current active second 72965; cumulative linear
+projection from 1,993 compiler bytes at active second 134 gives 46.8
+active hours remaining, excluding the requested pause. Weekly usage 37%,
+outside the pause range. Parent 88a73f7 passed CI run 46961163438, attempt 1,
+build job 143749276735.
+Evidence: work/engine-placement-probe/inside-original.dis and frozen
+source/OMF/expected bytes, abi.py, profiles-initial.log, profiles.log,
+layouts.log, qualification-final.log, integrated-spans.pkl, batch-counts.json,
+negative-guard-probes.log, negative-targets.log, acceptance.log, attribution.json
+and checkpoint.json; work/engine-sprite-wide-opt-probe/results.json,
+qualified sources/OMFs/patches and negative-guard-probes.log. Next: animation
+offsets (139-byte frozen candidate), larger engine/cache routines and reduction
+of guarded layout regions.
