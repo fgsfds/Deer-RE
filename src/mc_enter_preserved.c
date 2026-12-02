@@ -2,8 +2,8 @@
 typedef unsigned char uint8;
 typedef unsigned short uint16;
 typedef unsigned uint32;
-struct mc_allocation {uint32 address;uint16 flags;uint32 tag,size;char tail[10];};
-typedef char allocation_size_check[sizeof(struct mc_allocation)==24?1:-1];
+struct mc_allocation {uint32 address;uint16 flags;uint32 tag,size;const char *file;uint32 line;};
+typedef char allocation_size_check[sizeof(struct mc_allocation)==22?1:-1];
 typedef void mc_operation_callback(void);
 #pragma aux mc_operation_callback modify exact [eax ebx ecx edx]
 typedef void __cdecl mc_buffer_callback(uint32,uint32,uint32);
@@ -60,7 +60,7 @@ char *mc_context(void);
 #pragma aux mc_context modify exact [eax ebx ecx edx]
 char *__pascal mc_record_text(struct mc_allocation *);
 void __cdecl mc_report(const char *,...);
-void __pascal mc_check_guards(struct mc_allocation *,const char *,uint8);
+uint32 __pascal mc_check_guards(struct mc_allocation *,const char *,uint8);
 uint32 __pascal mc_find_record(uint32,struct mc_allocation *);
 uint32 __pascal mc_check_access(uint8,uint32,const char *);
 uint32 __pascal mc_stack_boundary(uint32);

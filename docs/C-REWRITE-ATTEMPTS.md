@@ -2280,7 +2280,7 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   gameplay smoke skipped.
 - Preserve frameless /os callback/activity entries and exit; framed /of+ /os
   wrappers and validators; /of+ /5r /otexan entry/realloc. AL-return predicates
-  and Pascal stack order/cleanup are explicit. Keep the 24-byte descriptor,
+  and Pascal stack order/cleanup are explicit. Keep the 22-byte descriptor (24-byte stack reservation),
   unsigned range arithmetic, signed overlap test, zero-length exception,
   source -6 sentinel, reentrancy guard and original callback state.
 - 0x6398f builds context text with no explicit arguments. Arguments pushed
@@ -2296,3 +2296,33 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
   Whole assembly upper bound: 71.000179%; projected remaining time:
   41.6 active hours, excluding the requested pause.
+
+
+## 2026-12-02T17:14:20.698419+00:00 MemCheck allocation and heap hooks
+
+- Restore twenty-six C entries / 2,413 bytes / 102 LE sites. Three match
+  directly; twenty-three retain 70 guards / 1,242 bytes, maximum 48. Two folds,
+  no copies. Credit 1,171 compiler bytes; no new inline. All 140 preimage and
+  two shifted-target probes reject. Full pinned size/SHA/LE acceptance and
+  42 tests pass; compiler exited, gameplay smoke skipped.
+- Correct descriptor size: 22 packed bytes, rounded to 24 on the stack.
+  Constructor clears 0x16 and lookup copies 0x16; filename/line are at 14/18.
+  Fix previous trace declarations and notes, plus guard-check return type.
+  Recompile all seventeen existing trace spans: unchanged bytes/fixups/guards.
+- Preserve raw allocation/free ABI, overflow failure scratch behavior,
+  record callbacks, original adjustment masks, guarded/unguarded operations,
+  two-byte vs far guard checks, zero-argument context builder and diagnostic
+  argument order. Basename length is byte-truncated; do not normalize paths.
+  Location formatter returns its call result. Far interfaces use C __far,
+  not hand-written segment/loop bodies.
+- Mostly /of+ /os /zp1; checked formatting, marking and end-guard writer use
+  /5r /otexan; origin-prefix omits /of+. Constructor retains only 19 guarded
+  bytes out of 106. Probe size/base/speed before selecting the final objects.
+- Preserve 11 thunk/alignment bytes at 0x635bf: db 0 plus two near jumps. The
+  next true function begins 0x635ca inside the old misdecoded listing.
+  Update CODE inventory for all 2,424 original bytes and shared return targets.
+- Evidence: work/memcheck-heap-probe/profiles.log, qualification-final.log,
+  descriptor-correction.log, negative-guard-probes.log, negative-targets.log,
+  acceptance.log, attribution.json and checkpoint.json. Whole assembly upper
+  bound: 70.772335%; projected remaining time: 41.8 active hours,
+  excluding the requested pause.
