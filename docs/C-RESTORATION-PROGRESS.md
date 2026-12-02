@@ -4873,3 +4873,65 @@ negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
 Next CACHE1D scope: kdfread, dfread, dfwrite and reportandexit (1990 bytes).
 The remaining engine/library objects and existing guards also remain in scope;
 completion remains unproven.
+
+### Shared-tail cache file transfers in C - 2026-12-02T22:06:50+00:00
+
+Restore kdfread (0x313f1, 537 bytes), dfread (0x3160a, 555) and dfwrite
+(0x31835, 683) together as cache_transfers: 1775 bytes / 92 LE sites.
+Keep all three entries in one C translation unit because the two readers
+branch to the writer's original unlock/return tail. Preserve their original
+entry bytes and public EAX/EBX/ECX/EDX clobbers. Compare native fread/fwrite
+prologues before declaring their four-register clobbers; these are register
+interfaces, not stack-based stdio calls. allocache/kread/compress/uncompress
+retain their established EAX/EBX/EDX contracts.
+
+Adapt pinned Ken Silverman CACHE1D.C with revision/license attribution.
+Keep five buffers and their allocation sizes, lock transitions 200 to 1,
+the readers' distinct lock addresses, and the writer's original use of
+lock[0] for all allocations. Preserve unsigned size/count comparisons,
+oversized-record normalization, initial transfer even at zero count,
+signed 16-bit block lengths, delta addition/subtraction, block boundaries,
+read/write ordering and final partial-block flush. All initial copies use
+forward C loops. No inline assembly is added.
+
+Ordinary C at base /4r /s /or guards 1763 bytes; /ox gives 1732 and /os
+1773. Moving reader allocation/normalization/refill and delta paths into
+explicit phases reduces base guards to 1497. The equivalent writer phases
+reduce this to the selected 1276 in 20 regions (maximum 168): 499 compiler
+bytes. /ox and /os guard 1369/1412. First-flush expression variants tie;
+volatile spill/length/explicit-pointer and reference-copy alternatives do
+not improve the selected result. Keep shared-tail scheduling/frame/guard
+work visible; a C source file alone does not make its guarded bytes C.
+
+All 64 regression tests, 40 changed/duplicate guard preimages and 12 shifted
+external targets pass. Host differential checks pass 60 writer streams and
+120 file/archive-reader round trips across four patterns and 15 size/count
+pairs, including zero count, block boundaries and record sizes above 16384.
+Compare output bytes, decoded bytes, allocation lock addresses, I/O call
+counts and final positions. Host adaptations preserve unsigned char and
+32-bit sizes/longs, widening only the allocation-handle write for host
+pointers; actual Watcom output is checked by the production acceptance gate.
+
+The first compiler run terminated at its three-minute execution limit;
+confirm its process exited and keep acceptance-timeout.log. With unchanged
+sources the retry passes full windowless DOSBox Staging acceptance:
+833363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including original LE loader/fixups. Compiler exited; gameplay smoke skipped.
+
+Registered pinned replacements now 8100 bytes; remaining object code 313845.
+Whole denominator 513920; compiler lower bound 157935; guarded upper bound
+37324; verified inline 2148; uncertain inline-containing bytes 56. Whole
+assembly upper bound including inline is 69.268563%.
+Previous checkpoint: 157436 compiler bytes at active second 77866, ETA 49.5
+active hours. Current active second 78962; cumulative linear projection
+from 1993 compiler bytes at active second 134 gives 50.0 active hours
+remaining for the entire goal, excluding the requested pause. Weekly usage
+43%, outside the pause range. Parent 0903610 passed CI run 46978341838,
+attempt 1, build job 143812081769.
+Evidence: work/cache-transfer-probe original bytes/disassemblies, source/
+OMF/frozen qualification rows, cache_transfers-*-*.log, alternatives.log,
+spill-layouts.log, write-phases.log, host-test.log, integrated-spans.pkl,
+negative-guard-probes.log, negative-targets.log, acceptance.log, attribution.json
+and checkpoint.json. Next: 215-byte reportandexit, existing cache guards,
+remaining engine/library objects. Completion remains unproven.

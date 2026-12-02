@@ -2727,3 +2727,25 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   phases.log, extra.log, pointers.log, host-test.log, negative logs,
   acceptance.log and checkpoint.json. Assembly upper bound including inline
   69.365660%; ETA 49.5 active hours for the whole goal.
+
+### Cache transfer shared tail and C phase layout - 2026-12-02T22:06:50+00:00
+
+- Restore kdfread/dfread/dfwrite together as cache_transfers, 1775 bytes /
+  92 LE sites. Preserve the readers' cross-function branches to the writer's
+  unlock/return tail. Select base /4r /s /or: 499 compiler bytes and 1276
+  guarded in 20 regions (max 168), with no inline assembly.
+- Ordinary source base guards 1763 bytes. Reader cold allocation, size
+  normalization, refill and delta phases yield 1497; matching writer phases
+  yield 1276. /ox and /os give 1369/1412. First-flush, spill, length/pointer
+  and reference-copy alternatives do not improve it. Native stdio helpers
+  clobber four registers; public transfer entries preserve ESI/EDI/EBP.
+- Preserve zero-count initial processing, unsigned size/count normalization,
+  block I/O/delta order, signed length promotion and final partial flush.
+  Keep writer allocations on lock[0]; reader allocations use separate locks.
+- All 64 tests, 40 guard negatives, 12 shifted targets, 60 host writer streams
+  and 120 reader round trips pass. Initial full compiler run hit its actual
+  three-minute limit and exited; unchanged-source retry passes the complete
+  executable/LE gate. Evidence: work/cache-transfer-probe sources/frozen rows,
+  per-variant logs, host-test.log, negative logs, acceptance-timeout.log,
+  acceptance.log and checkpoint.json. Assembly upper bound including inline
+  69.268563%; ETA 50.0 active hours for the whole goal.
