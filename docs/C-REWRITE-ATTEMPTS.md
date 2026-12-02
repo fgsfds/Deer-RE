@@ -2073,3 +2073,31 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   negative-attribution-data-probes.log, acceptance.log, attribution.json
   and checkpoint.json. Whole assembly upper bound:
   72.790135%; projected remaining time: 40.8 hours.
+
+
+## 2026-12-02T01:06:43.516901+00:00 hunt statistics and feedback
+
+- Restore thirteen C routines, 2,119 bytes / 104 LE sites, with Watcom 10.5
+  /4r /s /or /of+ /5r /otexan /zp1. Eight match directly. Five retain
+  nineteen complete-instruction guards / 475 bytes, maximum 67; one identical
+  absolute operand copy, no folds or new inline. All 38 negative probes
+  reject. Credit 1,644 compiler bytes.
+- Use ordinary short kill_icon only in draw_kill_info: its original promoted
+  read is a DWORD at 0xab0e plus SAR16. Volatile reads target 0xab10 and fail
+  balancing. The corrected renderer matches all 554 bytes directly.
+  Registration retains volatile dead icon reads. Explicit flag/aggregate
+  locals and alternate reset forms do not improve the accepted guards.
+- Preserve feedback call topology with seven distinct helper declarations,
+  all bound to 0x59fbc. Three source paths share their original common call.
+  The initial single-declaration form merges two original calls and fails
+  relative-call balancing; nine independent aliases add two unwanted calls
+  and also fail. Nine source calls must emit the original seven calls.
+- Preserve kill mappings/digits, status bits, decoys, unwrapped wind checks,
+  game-mode byte 0x53c, signed elapsed clocks, speech probability and event
+  priority. All 7,024 original bytes / 320 LE identities remain registered
+  across C, four residual source units and 24 separate alignment bytes.
+- Full pinned executable size/SHA/LE acceptance and all 42 tests pass;
+  compiler exited and gameplay smoke skipped. See work/hunt-status-probe/
+  qualification.log, negative-guard-probes.log, acceptance.log,
+  attribution.json and checkpoint.json. Whole assembly upper bound:
+  72.470271%; projected remaining time: 40.6 hours.

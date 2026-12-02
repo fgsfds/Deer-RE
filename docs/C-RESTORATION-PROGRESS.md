@@ -3102,3 +3102,65 @@ Evidence: work/hunt-map-hit-probe/*-original.asm/.bin/.lst, per-routine
 .c/.pkl, qualification-final.log, integrated-spans.pkl,
 negative-guard-probes.log, negative-attribution-data-probes.log,
 acceptance.log, attribution.json and checkpoint.json.
+
+
+## 2026-12-02T01:06:43.516901+00:00 hunt statistics and speech feedback
+
+Restore thirteen C routines: register_kill_info (273), draw_kill_info (554),
+draw_decoy_count (152), redraw_hunt_status (17), flag_hunt_status (13),
+reset_hunt_status (50), is_upwind_of_sprite (154), get_decoy_count (12),
+reset_hunt_decoys (31), initialize_hunt_feedback (57), phrase_hunt_feedback
+(112), flag_hunt_feedback (146), update_hunt_feedback (548).
+All 2,119 bytes and 104 LE sites qualify with Watcom 10.5 /4r /s /or
+/of+ /5r /otexan /zp1. Eight routines match directly; five retain nineteen
+complete-instruction guards / 475 output bytes, maximum 67. One identical
+absolute operand copy, no folds or new inline assembly. All 38 changed and
+duplicate guard-preimage probes reject. Credit 1,644 compiler bytes.
+
+Preserve all kill-tile/icon mappings, validation and redundant icon reads,
+weight/distance digits and level gate, decoy count/spacing/weapon selection,
+status-bit operations and reset state, unwrapped wind-angle threshold 512,
+feedback flags/mode/clocks, random-sound thresholds, game-mode gate, event
+priority and signed elapsed-time tests. The measured player game-mode byte
+is at offset 0x53c. Shared Build layouts/interfaces remain those checked
+against the pinned NBlood reference; the hunting behavior comes from Deer.
+
+The drawing routine must use an ordinary short kill-icon declaration:
+volatile forces a word LE target at 0xab10, whereas its original promoted
+read uses 0xab0e plus SAR16. Correcting only that declaration makes all 554
+bytes compile exactly. Registration retains volatile icon reads because
+its original input/output reads are otherwise unused. A separate flag
+local, aggregate decoy display locals, volatile status globals and an
+explicit reset return did not improve the accepted candidates.
+
+The feedback update initially merged original calls and failed relative
+call balancing. Use distinct C declarations for the original separate
+call sites, all bound to the same verified helper at 0x59fbc. Retain one
+shared declaration for the original common call path; nine source calls
+compile into the original seven machine calls. This preserves exact call
+identity and placement without copying/folding relative calls.
+
+Split remaining source into hunt_status_render (792 bytes), hunt_bait_world
+(1,882), hunt_decoy_effects (1,041), hunt_cdrom (1,166), plus 24 separate
+layout bytes. NASM independently reproduces every residual byte. All 7,024
+bytes and 320 original LE identities remain contiguous and registered.
+
+Full windowless DOSBox Staging acceptance verifies 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and complete original loader relocations. All 42 regression tests pass;
+compiler process exited and gameplay smoke was skipped.
+
+Compiler lower bound: 141,494 / 513,968 code-bearing bytes.
+Whole assembly upper bound, including inline, guards and unattributed pinned
+objects: 72.470271%.
+Standalone assembly upper bound: 26.314035%.
+Verified inline remains 2,007 bytes; declared C data excluded: 2,181 bytes.
+Cumulative rate from the actual 09:54:53 UTC / 1,993-byte baseline projects
+approximately 40.6 hours remaining if sustained through harder routines and
+pinned objects. Previous checkpoint: 00:57:13.876935 UTC / 139,850 compiler
+bytes / 40.8 hours. Weekly usage: 90% consumed, 10% remaining; pause condition
+is strictly above 90% or below 2%. The overall goal remains active.
+Next: remaining status rendering, bait/decoy handling and CD/DPMI helpers.
+Evidence: work/hunt-status-probe/original.asm/.bin/.lst, per-routine .c/.pkl,
+qualification.log, integrated-spans.pkl, negative-guard-probes.log,
+acceptance.log, attribution.json and checkpoint.json.
