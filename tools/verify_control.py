@@ -32,6 +32,12 @@ ACTION_NAMES = (
     "Next_Weapon", "Previous_Weapon",
 )
 CODE = (
+    # C replacements inside pinned Build modules.
+    ('kread', 201217, 261, {201235: (7, 0, 3, 40813), 201247: (7, 16, 3, 849524), 201274: (7, 0, 3, 40797), 201291: (7, 16, 3, 849508), 201304: (7, 16, 3, 849620), 201317: (7, 16, 3, 849604), 201325: (7, 16, 3, 849876), 201342: (7, 0, 3, 40797), 201356: (7, 16, 3, 849604), 201374: (7, 16, 3, 849508), 201388: (7, 16, 3, 849620), 201408: (7, 0, 3, 40797), 201424: (7, 16, 3, 849620), 201431: (7, 16, 3, 849604), 201442: (7, 16, 3, 849620), 201449: (7, 16, 3, 849604)}),
+    ('klseek', 201478, 125, {201486: (7, 16, 3, 849524), 201506: (7, 0, 3, 40797), 201526: (7, 16, 3, 849620), 201533: (7, 16, 3, 849620), 201545: (7, 0, 3, 40813), 201562: (7, 16, 3, 849620), 201575: (7, 0, 3, 40813), 201581: (7, 16, 3, 849508)}),
+    ('kmalloc', 210600, 5, {}),
+    ('kfree', 210605, 5, {}),
+
     # C replacements inside the pinned CACHE1D module.
     ('suckcache', 199627, 307, {199639: (7, 0, 3, 40529), 199661: (7, 16, 3, 849892), 199675: (7, 16, 3, 849900), 199698: (7, 0, 3, 40524), 199709: (7, 16, 3, 849900), 199715: (7, 16, 3, 849892), 199738: (7, 16, 3, 849900), 199749: (7, 0, 3, 40529), 199773: (7, 16, 3, 849900), 199791: (7, 0, 3, 40529), 199800: (7, 16, 3, 849896), 199806: (7, 16, 3, 849896), 199818: (7, 16, 3, 849896), 199826: (7, 16, 3, 849892), 199835: (7, 16, 3, 849892), 199856: (7, 0, 3, 40529), 199862: (7, 16, 3, 849896), 199868: (7, 16, 3, 849896), 199879: (7, 0, 3, 40529), 199887: (7, 16, 3, 849896), 199894: (7, 16, 3, 849892), 199916: (7, 16, 3, 849892)}),
     ('uninitgroupfile', 200817, 78, {200822: (7, 0, 3, 40793), 200843: (7, 0, 3, 40797), 200852: (7, 16, 3, 849588), 200863: (7, 16, 3, 849508), 200874: (7, 0, 3, 40797), 200885: (7, 0, 3, 40797)}),
@@ -9784,6 +9790,11 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'kread': {'_filegrp': [3, 849524], '_filehan': [3, 40813], '_filepos': [3, 849620], '_gfileoffs': [3, 849508], '_gnumfiles': [3, 849876], '_groupfil': [3, 40797], '_groupfilpos': [3, 849604], 'cache_lseek_': [1, 333490], 'cache_min_': [1, 333557], 'cache_read_': [1, 333234]},
+    'klseek': {'_filegrp': [3, 849524], '_filehan': [3, 40813], '_filepos': [3, 849620], '_gfileoffs': [3, 849508], '_groupfil': [3, 40797], 'cache_lseek_': [1, 333490]},
+    'kmalloc': {'engine_alloc_': [1, 334542]},
+    'kfree': {'engine_free_': [1, 334756]},
+
     'suckcache': {'_cac': (3, 849892), '_cacnum': (3, 40529), '_zerochar': (3, 40524)},
     'uninitgroupfile': {'_gfilelist': (3, 849588), '_gfileoffs': (3, 849508), '_groupfil': (3, 40797), '_numgroupfiles': (3, 40793), 'cache_close_': (1, 333485), 'cache_free_': (1, 145069)},
 
@@ -16640,6 +16651,11 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'kread': (),
+    'klseek': (),
+    'kmalloc': (),
+    'kfree': (),
+
     'suckcache': ('/4r', '/ot'),
     'uninitgroupfile': ('/4r', '/ot'),
 
@@ -17496,6 +17512,31 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # kread: complete-instruction register allocation and branch layout.
+    'kread': (
+        (bytes.fromhex("0f84c000000089d1"),
+         bytes.fromhex("0f84c200000089d1"), {}, {}, {}),
+        (bytes.fromhex("0f84aa0000008b542408"),
+         bytes.fromhex("0f84bd0000008b542408"), {}, {}, {}),
+        (bytes.fromhex("eb0f31c0eb0b8b44240889eae80000000083c40c5d5f5e59c3"),
+         bytes.fromhex("83c40c5d5f5e59c38b44240889eae800000000ebeb31c0ebe7"), {13: 15}, {}, {}),
+    ),
+    # klseek: complete-instruction register allocation and branch layout.
+    'klseek': (
+        (bytes.fromhex("7429c1e6028bbe00000000"),
+         bytes.fromhex("742ac1e6028bbe00000000"), {7: 7}, {}, {}),
+        (bytes.fromhex("745383fb01732585db750789148d000000008b048d00000000"),
+         bytes.fromhex("745483fb01732685db75068990000000008b1c8d0000000089d8"), {14: 13, 21: 20}, {}, {}),
+        (bytes.fromhex("5f5e59c37708019000000000ebdc83fb0275d78b9800000000c1e3028b860000000001d88b58042b1801daebb689f85f5e59c3"),
+         bytes.fromhex("89c3ebeb7708019000000000ebda83fb0275d58bb8000000008b9e00000000c1e7028b741f042b341f01f2ebb589fbebbe"), {8: 8, 21: 21, 30: 27}, {}, {}),
+    ),
+    # kmalloc: complete-instruction register allocation and branch layout.
+    'kmalloc': (
+    ),
+    # kfree: complete-instruction register allocation and branch layout.
+    'kfree': (
+    ),
+
     # suckcache: complete-instruction register allocation and branch layout.
     'suckcache': (
         (bytes.fromhex("7c075d5f5e5a595bc38d148500000000"),

@@ -2518,3 +2518,19 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   qualification-final.log, inline-coverage.py, acceptance.log, attribution.json
   and checkpoint.json. Whole assembly upper bound
   69.753074%; ETA 45.0 active hours.
+
+### Grouped-file I/O and allocation wrappers — 2026-12-02T19:39:10+00:00
+
+- Restore kread/klseek/kmalloc/kfree: 396 bytes / 24 LE sites, 267 compiler
+  bytes and 129 guarded bytes in six guards (maximum 49); no new inline.
+- Direct reference bodies initially require 331 guarded bytes. Moving
+  native-file returns into explicit tails and reversing kread local order
+  reduces its guards from 227 to 43. Explicit unsigned whence branches
+  reduce klseek from 104 to 86. Keep invalid whence and missing-file results.
+- Base /4r /s /or beats tested size/speed/frame profiles. Both five-byte
+  engine wrappers are direct compiler-generated tail jumps.
+- All 56 tests, 12 preimage negatives, six target negatives and full
+  executable/LE acceptance pass. Evidence: work/cache-io-probe/*.log,
+  original-rows.pkl, integrated-spans.pkl and checkpoint.json. Whole
+  assembly upper bound 69.701121%;
+  projected remaining work 45.3 active hours.

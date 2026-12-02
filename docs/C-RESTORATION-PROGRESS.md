@@ -4347,3 +4347,53 @@ Evidence: work/cache-next-probe/*-original.bin/.dis, original-rows.pkl,
 register probes, suckcache-return-value.log, inline-coverage.py,
 qualification-final.log, integrated-spans.pkl, negative-guard-probes.log,
 negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
+
+### Grouped-file reads/seeks and engine allocation wrappers — 2026-12-02T19:39:10+00:00
+
+Restore kread (0x31201, 261 bytes / 16 LE sites), klseek (0x31306,
+125 / 8), kmalloc (0x336a8, 5 / 0) and kfree (0x336ad, 5 / 0)
+inside pinned CACHE1D/ENGINE objects. Source algorithms come from Ken
+Silverman's Build sources in NBlood/Redneck-Rampage-RE revision
+4109fb04260eaaddf9ccfcd5ef42bcd355b5f353; retain BUILDLIC.TXT attribution.
+Native allocation/free tail jumps compile directly to 0x61ace/0x61ba4.
+
+Preserve unsigned file-group 255 routing, signed native read results and
+position updates, archive-header seek displacement, external min call,
+missing archive return values and invalid-whence behavior. Native read,
+seek and minimum helpers preserve all registers except EAX; public read/seek
+may change EAX/EBX/EDX. Explicit native-file tails and reversed kread local
+declaration order retain the original spill slots. Explicit unsigned seek
+branches reduce remaining branch/register layout differences. Plain /4r /s
+/or produces the best qualified output; /os, /4r /ot, /5r /otexan and /of+
+profiles do not improve it.
+
+Of 396 restored bytes, 267 are compiler generated, 129 remain conservatively
+guarded (six complete-instruction guards, maximum 49 bytes), and no new
+inline assembly is introduced. kread contributes 218 compiler / 43 guarded;
+klseek 39 / 86; wrappers ten compiler bytes. Twelve changed/duplicate guard
+preimages and six shifted data/call targets reject. All 56 regression tests
+pass. Full windowless DOSBox Staging acceptance verifies 833,363 bytes and
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298
+including original LE loader/fixups; compiler exited, gameplay smoke skipped.
+
+Registered pinned replacements: 1111 bytes;
+remaining pinned object code: 320834.
+Whole denominator remains 513920; compiler lower
+bound 155712; guarded upper bound
+32621; verified inline 2085.
+Whole assembly upper bound including inline is
+69.701121%. The legacy registered/standalone
+ratio is 19.356142% and includes
+new spans transferred from pinned objects; its denominator changes while
+the whole-image denominator remains constant.
+
+Previous checkpoint: 155,445 compiler bytes at active second 69,498 and
+45.0 active hours projected. Current checkpoint: active second 70179;
+using the measured baseline of 1,993 compiler bytes at active second 134,
+cumulative linear extrapolation gives 45.3 active hours remaining.
+Weekly usage 35%, outside the requested pause range. Parent bfb1237 CI
+passed run 46949382992, attempt 1, build job 143706167570.
+Evidence: work/cache-io-probe/source and OMF probes, profiles.log,
+layouts.log, explicit.log, qualification-final.log, negative-guard-probes.log,
+negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
+Continue compression/cache/engine restoration and reduction of guarded code.
