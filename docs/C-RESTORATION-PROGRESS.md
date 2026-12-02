@@ -4705,3 +4705,60 @@ work/engine-animation-probe/source/OMF/qualified patches and negative logs.
 Next: 541-byte initgroupfile, frozen with original fixups, signature checks,
 allocation/error paths and its failed-open group-count behavior in
 work/cache-group-init-probe; continue other engine/cache routines and guards.
+
+### Grouped-file archive initialization — 2026-12-02T20:51:10+00:00
+
+Restore initgroupfile at 0x30e54: 541 bytes / 31 LE sites inside CACHE1D.
+Adapt the pinned Ken Silverman CACHE1D.C reference, retaining upstream
+revision and BUILDLIC.TXT attribution. Public ABI clobbers EAX only.
+
+Preserve the four-group cap, stack-based open(filename,0x202,0x100),
+16-byte header read, twelve KenSilverman signature bytes, signed 32-bit
+entry count, directory/offset allocations, entry+12 filename terminators,
+cumulative offsets and final offset entry. Invalid signatures close the
+file, set its sentinel and return -1. Preserve the original group-count
+increment when native open fails. Allocation-failure paths keep their
+original continuation if the exit helper returns. Use original native
+read/close/allocator/printf/exit interfaces and bind the fatal memory string
+to CACHE1D CONST+315 instead of emitting new string data.
+
+The ordinary reference body under /os yielded only 17 compiler bytes.
+Moving successful initialization to an explicit cold block, with the early
+count increment/return before it, resolves the strict groupfil return-target
+mapping issue and yields 67 compiler bytes. Explicit directory/error phases
+raise that to 308. Retaining original parenthesized allocation assignment
+and test expressions yields the selected 386 compiler bytes / 155 guarded
+bytes in ten complete-instruction guards, maximum 22. Base /4r /s /or is
+best; size/speed/frame/all profiles and other tested layouts do not improve
+it. No inline assembly is added. Keep the guarded regions visible for
+further scheduling/register-allocation work.
+
+All 56 regression tests, 20 altered/duplicate guard preimages and all 13
+shifted external data/call targets pass their checks. Full windowless DOSBox
+Staging acceptance verifies 833,363 bytes and SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298
+including original LE loader/fixups. Compiler exited; gameplay smoke skipped.
+
+Registered object replacements 4525 bytes;
+remaining object code 317420. Whole
+denominator 513920; compiler lower bound
+157043; guarded upper bound 34704;
+verified inline 2085. Whole assembly upper bound
+including inline is 69.442131%.
+Registered/standalone upper bound 20.079898%
+uses the changing inventory of transferred object spans; the whole
+denominator remains unchanged.
+
+Previous checkpoint: 156,657 compiler bytes at active second 73,774,
+ETA 47.3 active hours. Current active second 74499; cumulative linear
+projection from 1,993 compiler bytes at active second 134 gives 47.5
+active hours remaining, excluding the requested pause. Weekly usage 39%,
+outside the pause range. Parent d88f4bb passed CI run 46966046519, attempt 1,
+build job 143767147498.
+Evidence: work/cache-group-init-probe/reference-body.c and original bytes/
+fixups/disassembly, profiles-initial.log, layouts.log, phases.log,
+phases_old_assignment-base.log, profiles.log, qualification-final.log,
+integrated-spans.pkl, negative-guard-probes.log, negative-targets.log,
+acceptance.log, attribution.json and checkpoint.json. Next: remaining cache
+allocation/LZW/file transfer routines, other pinned engine/library code and
+reduction of existing guards. Completion remains unproven.

@@ -2664,3 +2664,24 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   bytes, public EAX-only clobber, open flags 0x202 and read permission 0x100.
   Keep the original group-count increment even when open fails, 12-byte
   signature checks, entry+12 truncation and cumulative/final offsets.
+
+### Archive initialization branch/assignment layout — 2026-12-02T20:51:10+00:00
+
+- Restore initgroupfile, 541 bytes / 31 LE sites: 386 compiler bytes and
+  155 guarded in ten regions, maximum 22; no inline. Keep original header,
+  allocation, directory/offset and error behavior, including the failed-open
+  group-count increment. Stack open flags are 0x202/0x100; fatal string
+  stays at CONST+315; public EAX-only ABI matches original saves.
+- Ordinary source /os gives 17 compiler bytes; default profiles fail strict
+  groupfil target placement around the shared return. Moving initialization
+  after the early count/return fixes mapping and yields 67 compiler bytes.
+  Explicit directory/error phases yield 308; original parenthesized
+  allocation assignment/tests yield 386. Select base /4r /s /or.
+  Preserve continuations after fatal helpers rather than changing source
+  control flow merely to make relocation qualification easier.
+- All 56 tests, 20 preimage negatives, 13 shifted data/call targets and full
+  exact executable/LE acceptance pass. Evidence: work/cache-group-init-probe
+  source/OMF/frozen rows, phases_old_assignment-base.log, profiles.log,
+  qualification-final.log, negative logs, acceptance.log and checkpoint.json.
+  Whole assembly upper bound 69.442131%;
+  projected remaining work 47.5 active hours.

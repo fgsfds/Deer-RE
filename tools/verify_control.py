@@ -33,6 +33,9 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('initgroupfile', 200276, 541, {200287: (7, 0, 3, 40793), 200328: (7, 0, 3, 40793), 200342: (7, 0, 3, 40797), 200353: (7, 0, 3, 40793), 200361: (7, 0, 3, 40793), 200367: (7, 0, 3, 40793), 200377: (7, 16, 3, 849604), 200529: (7, 0, 3, 40793), 200540: (7, 16, 3, 849876), 200555: (7, 0, 3, 40793), 200562: (7, 16, 3, 849588), 200573: (7, 0, 3, 15327), 200593: (7, 0, 3, 40793), 200600: (7, 16, 3, 849876), 200616: (7, 0, 3, 40793), 200623: (7, 16, 3, 849508), 200638: (7, 0, 3, 40793), 200645: (7, 16, 3, 849876), 200652: (7, 16, 3, 849588), 200662: (7, 0, 3, 40797), 200676: (7, 0, 3, 40793), 200685: (7, 16, 3, 849876), 200697: (7, 16, 3, 849588), 200714: (7, 0, 3, 40793), 200723: (7, 16, 3, 849508), 200736: (7, 0, 3, 40793), 200743: (7, 0, 3, 40797), 200753: (7, 0, 3, 40793), 200765: (7, 0, 3, 40797), 200777: (7, 0, 3, 15327), 200805: (7, 16, 3, 849508)}),
+
+    # C replacements inside pinned Build modules.
     ('animateoffs', 265187, 139, {265199: (7, 16, 3, 1520232), 265208: (7, 16, 3, 2179188), 265219: (7, 16, 3, 1520232), 265234: (7, 16, 3, 1520232)}),
 
     # C replacements inside pinned Build modules.
@@ -9820,6 +9823,8 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'initgroupfile': {'_cache_group_memory_error': [3, 15327], '_cache_open': [1, 332608], '_cache_printf': [1, 306180], '_gfilelist': [3, 849588], '_gfileoffs': [3, 849508], '_gnumfiles': [3, 849876], '_groupfil': [3, 40797], '_groupfilpos': [3, 849604], '_numgroupfiles': [3, 40793], 'cache_alloc_': [1, 145064], 'cache_close_': [1, 333485], 'cache_exit_': [1, 321917], 'cache_read_': [1, 333234]},
+
     'animateoffs': {'_picanm': [3, 1520232], '_totalclocklock': [3, 2179188]},
 
     'kopen4load': {'_cache_many_files': [3, 15371], '_cache_open': [1, 332608], '_cache_printf': [1, 306180], '_filegrp': [3, 849524], '_filehan': [3, 40813], '_filepos': [3, 849620], '_gfilelist': [3, 849588], '_gnumfiles': [3, 849876], '_groupfil': [3, 40797], '_numgroupfiles': [3, 40793], '_toupperlookup': [3, 40537], 'cache_exit_': [1, 321917]},
@@ -16705,6 +16710,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'initgroupfile': (),
+
     'animateoffs': (),
 
     'kopen4load': (),
@@ -17590,6 +17597,30 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # initgroupfile: complete-instruction register allocation and branch layout.
+    'initgroupfile': (
+        (bytes.fromhex("7c0ab8ffffffffe9fc0100006800010000"),
+         bytes.fromhex("7c0fb8ffffffff83c4105d5f5e5a595bc36800010000"), {}, {}, {}),
+        (bytes.fromhex("89d389900000000083fbff75198b2d00000000"),
+         bytes.fromhex("89d189900000000083f9ff75168b2d00000000"), {4: 4, 15: 15}, {}, {}),
+        (bytes.fromhex("e9b901000031c989e289880000000089d8"),
+         bytes.fromhex("ebb631db899800000000"), {11: 6}, {}, {}),
+        (bytes.fromhex("e800000000803c244b"),
+         bytes.fromhex("89d089e2e800000000803c244b"), {1: 5}, {}, {}),
+        (bytes.fromhex("0f8488000000a100000000"),
+         bytes.fromhex("0f848b000000a100000000"), {7: 7}, {}, {}),
+        (bytes.fromhex("e80000000031db31d2a100000000"),
+         bytes.fromhex("31c9e80000000031d2a100000000"), {1: 3, 10: 10}, {}, {}),
+        (bytes.fromhex("7d6989d18b8000000000c1e10401c88b480c"),
+         bytes.fromhex("7d6c89d38b8000000000c1e30401d88b580c"), {6: 6}, {}, {}),
+        (bytes.fromhex("891cb001cbebc4a100000000"),
+         bytes.fromhex("890cb001d9ebc4a100000000"), {8: 8}, {}, {}),
+        (bytes.fromhex("eb296800000000e800000000"),
+         bytes.fromhex("e923feffff6800000000e800000000"), {3: 6, 8: 11}, {}, {}),
+        (bytes.fromhex("e95fffffff89fa8b8000000000891c90e92efeffff83c4105d5f5e5a595bc3"),
+         bytes.fromhex("e95cffffff89fa8b8000000000890c90e92efeffff"), {9: 9}, {}, {}),
+    ),
+
     # animateoffs: complete-instruction register allocation and branch layout.
     'animateoffs': (
         (bytes.fromhex("7e5b8b9b00000000"),
