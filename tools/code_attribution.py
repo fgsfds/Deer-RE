@@ -233,11 +233,29 @@ def report(executable):
                 raise ValueError("Shotgun table patch no longer matches")
             embedded_data = len(table)
             data += embedded_data
+        if name == "hit_range_target":
+            targets = (0x4869c, 0x4869f, 0x486a4, 0x486a9, 0x486ae,
+                       0x486de, 0x486e1, 0x486f0, 0x486e6, 0x486ed)
+            table = b"".join(target.to_bytes(4, "little") for target in targets)
+            start = image.file_offset(address)
+            if blob[start:start + len(table)] != table:
+                raise ValueError("Range target dispatch data no longer matches")
+            expected_patch = (
+                bytes.fromhex("55010000580100005d0100006201000067010000970100009a010000a90100009f010000a6010000"),
+                b"".join((target - (address - 0x10000)).to_bytes(4, "little")
+                         for target in targets),
+                {site: site for site in range(0, 40, 4)}, {}, {},
+            )
+            patches = C_CODE_PATCHES.get(name, ())
+            if not patches or patches[0] != expected_patch:
+                raise ValueError("Range target table patch no longer matches")
+            embedded_data = len(table)
+            data += embedded_data
         code_size = size - padding - embedded_data
         replacement_bytes = sum(len(patch[1]) for patch in C_CODE_PATCHES.get(name, ()))
         replacement_bytes += sum(len(old) * count
                                  for old, _, count in C_FRAME_SLOT_PATCHES.get(name, ()))
-        if name in ("menus", "script_execute", "fire_hunt_shotgun"):
+        if name in ("menus", "script_execute", "fire_hunt_shotgun", "hit_range_target"):
             # The separately verified first guard adjusts data, not instructions.
             replacement_bytes -= embedded_data
         # Counting entire replacements also covers overlaps and encoding-only
@@ -266,6 +284,34 @@ def report(executable):
                     or blob[start:start + size].count(sequence) != count):
                 raise ValueError(f"Sector helper inline attribution no longer matches {name}")
             inline_bytes = len(sequence) * count
+            instruction_body = False
+        if name == "draw_hunt_map" and instruction_body:
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            expected_bodies = ["imul edx", "shrd eax,edx,16", "imul edx",
+                               "mov ebx,eax", "mov eax,esi", "mov esi,edx",
+                               "imul edi", "add eax,ebx", "adc edx,esi",
+                               "shrd eax,edx,16"]
+            kernels = (("mulscale16", "f7ea0facd010", 2),
+                       ("dmulscale16", "f7ea89c389f089d6f7ef01d811f20facd010", 8))
+            start = image.file_offset(address)
+            if (bodies != expected_bodies
+                    or any(len(re.findall(r"\b" + helper + r"\s*\(", text)) != count + 1
+                           or blob[start:start + size].count(bytes.fromhex(sequence)) != count
+                           for helper, sequence, count in kernels)):
+                raise ValueError("Hunting map inline attribution no longer matches")
+            inline_bytes = sum(len(bytes.fromhex(sequence)) * count
+                               for _, sequence, count in kernels)
+            instruction_body = False
+        if name == "hit_range_target" and instruction_body:
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            expected_bodies = ["cwde", "test eax,eax", "jns abs_done", "neg eax", "abs_done:"]
+            instructions = bytes.fromhex("9885c07902f7d8")
+            start = image.file_offset(address)
+            if (bodies != expected_bodies
+                    or len(re.findall(r"\btarget_abs\s*\(", text)) != 2
+                    or blob[start:start + size].count(instructions) != 1):
+                raise ValueError("Range target absolute-value inline attribution no longer matches")
+            inline_bytes = len(instructions)
             instruction_body = False
         if name == "draw_overhead_map" and instruction_body:
             bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))

@@ -3036,3 +3036,69 @@ Next: hunting-map drawing and the remaining hit-target dispatch routine.
 Evidence: work/hunt-projectiles-probe/*-original.asm/.bin/.lst, per-routine
 .c/.pkl, qualification-final.log, integrated-spans.pkl,
 negative-guard-probes.log, acceptance.log, attribution.json and checkpoint.json.
+
+
+## 2026-12-02T00:57:13.876935+00:00 hunting-map drawing and target-hit dispatch
+
+Restore draw_hunt_map at 0x57b38 (1,131 bytes / 30 LE sites) and
+hit_range_target at 0x58540 (587 bytes including two 20-byte dispatch
+tables / 38 LE sites). Watcom 10.5 /4r /s /or /of+ /5r /otexan /zp1
+qualifies all 1,718 bytes and 68 LE identities. Preserve 22 alignment bytes
+as separate spans; remove exhausted draw_hunt_map.asm and hunt_projectiles.asm.
+
+The map algorithm adapts the previously restored NBlood menus3.c/PRAGMAS.H
+overhead-map flow, retaining attribution and GPL notice. Deer draws only
+eligible visible single-sided walls in color 74, four animal icon mappings,
+and a viewed-player marker, using its measured window dimensions and fixed
+origin. The original map-enabled gate, wall endpoint cache, tile-size
+checks, sine/aspect transforms, icon scales/angles/flags and clip bounds
+remain. Keep the zero-origin locals materialized for icon/player reads;
+wall coordinates already have zero origin. This reduces guarded bytes
+from 902 to 623, maximum 106. A pointer-loop variant changes LE identities
+and is rejected. Two mulscale16 and eight dmulscale16 kernels retain 156
+verified inline bytes. Credit 352 compiler-generated map bytes.
+
+Target-hit logic is restored from Deer instructions: ignore finished ranges,
+handle tile1076 separately, accept status808/tiles7110..7112, register kill
+information, add velocity and sector bonuses, apply weapon modifiers, set
+cstat/extra, sound/randomization, update range totals and the score display.
+The player's measured range-weapon field is at offset 0x61f. Preserve
+unsigned counter accesses and separate cstat high-byte stores to prevent
+cross-path merging. These reduce the qualified body guards from 487 to
+149 instruction bytes, maximum 47. Three absolute operands are copied only
+from identical retained OMF identities; no folds or relative-call copies.
+A seven-byte signed-short absolute-value kernel preserves -32768 correctly.
+The ordinary-C volatile-read alternative requires 233 instruction guard
+bytes and was rejected as retaining more assembly overall. Credit 391
+compiler-generated target-hit bytes.
+
+The ten table operands are checked independently against pinned targets.
+The first guarded transformation adjusts only the 40 bytes of dispatch
+data; attribution checks its exact old/new bytes and operand map before
+excluding it from instruction/patch counts. All 50 changed/duplicate guard
+preimage probes reject. All ten changed dispatch-target probes reject;
+three table-guard mutations and four inline-body/call mutations also reject.
+Inline attribution verifies quoted bodies, source call counts and machine
+kernel counts. No new runtime tests or gameplay smoke were added.
+
+Full windowless DOSBox Staging acceptance verifies 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and complete loader relocations. All 42 regression tests pass; compiler
+process exited and gameplay smoke was skipped.
+
+Compiler lower bound: 139,850 / 513,968 code-bearing bytes.
+Whole assembly upper bound, including guards, inline and unattributed pinned
+objects: 72.790135%.
+Standalone assembly upper bound: 27.170183%.
+Verified inline: 2,007 bytes; declared C data excluded:
+2,181 bytes. This batch adds 743 compiler bytes.
+
+Cumulative rate from the actual 09:54:53 UTC / 1,993-byte baseline projects
+approximately 40.8 hours remaining if sustained through harder routines and
+pinned objects. Previous checkpoint: 00:47:30.369670 UTC / 139,107 compiler
+bytes / 40.7 hours. The overall goal remains active.
+Next: hunt_status.asm, including kill information, status rendering and messages.
+Evidence: work/hunt-map-hit-probe/*-original.asm/.bin/.lst, per-routine
+.c/.pkl, qualification-final.log, integrated-spans.pkl,
+negative-guard-probes.log, negative-attribution-data-probes.log,
+acceptance.log, attribution.json and checkpoint.json.

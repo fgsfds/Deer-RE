@@ -2043,3 +2043,33 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   qualification-final.log, negative-guard-probes.log, acceptance.log,
   attribution.json and checkpoint.json. Whole assembly upper bound is
   72.936803%; projected remaining time is 40.7 hours.
+
+
+## 2026-12-02T00:57:13.876935+00:00 hunting map and target-hit dispatch
+
+- Restore two C spans, 1,718 bytes / 68 LE sites, with Watcom 10.5
+  /4r /s /or /of+ /5r /otexan /zp1. Map guards: 623 instruction bytes,
+  19 regions, maximum 106. Target-hit guards: 149 instruction bytes,
+  five regions, maximum 47, plus one 40-byte dispatch-data guard.
+  Credit 743 compiler bytes after conservative attribution. Preserve 22
+  separate alignment bytes. Remove both exhausted assembly sources.
+- Map fixed-origin locals remain materialized only for icons/player;
+  direct wall coordinates reduce guards from 902 to 623. Pointer-loop
+  variants change original LE targets and fail balancing. Retain the
+  previously attributed NBlood menus3.c/PRAGMAS.H source/license notice.
+  Preserve two six-byte mulscale16 and eight eighteen-byte dmulscale16
+  kernels, 156 inline bytes total.
+- Indexed sprite accesses, volatile hit counters and separate flag writes
+  reduce target-hit guards from 487 to 149 bytes. Three identical absolute
+  operand copies, no folds. Keep signed-short abs with CWDE to preserve
+  -32768; the ordinary-C volatile-read alternative increases body guards
+  to 233. Its seven-byte inline kernel is counted as assembly.
+- Verify all ten original dispatch targets and exact first data guard
+  before excluding 40 table bytes from instruction attribution. All 50
+  negative guard probes and 17 independent table/inline probes reject.
+- Full pinned executable size/SHA/LE acceptance and all 42 tests pass.
+  Compiler exited; gameplay smoke skipped. Evidence: work/hunt-map-hit-probe/
+  qualification-final.log, negative-guard-probes.log,
+  negative-attribution-data-probes.log, acceptance.log, attribution.json
+  and checkpoint.json. Whole assembly upper bound:
+  72.790135%; projected remaining time: 40.8 hours.

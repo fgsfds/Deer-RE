@@ -7633,7 +7633,9 @@ CODE = (
     ('reset_hunt_map', 0x57b24, 18, {
         0x57b2c: (7, 0, 3, 43756),
     }),
-    ('draw_hunt_map', 0x57b36, 1146, {
+    ('draw_hunt_map_prefix_layout', 0x57b36, 2, {
+    }),
+    ('draw_hunt_map', 0x57b38, 1131, {
         0x57b48: (7, 0, 3, 43756),
         0x57b63: (7, 16, 3, 1824102),
         0x57b81: (7, 16, 3, 1824102),
@@ -7664,6 +7666,8 @@ CODE = (
         0x57f4d: (7, 16, 3, 2186376),
         0x57f54: (7, 16, 3, 2186384),
         0x57f6a: (7, 16, 3, 573602),
+    }),
+    ('draw_hunt_map_layout', 0x57fa3, 13, {
     }),
     ('random_target_speed', 0x57fb0, 36, {
     }),
@@ -7760,7 +7764,9 @@ CODE = (
         0x5852a: (7, 16, 3, 1643388),
         0x58531: (7, 16, 3, 1643389),
     }),
-    ('hunt_projectiles', 0x5853e, 594, {
+    ('hunt_projectiles_prefix_layout', 0x5853e, 2, {
+    }),
+    ('hit_range_target', 0x58540, 587, {
         0x58540: (7, 16, 1, 296604),
         0x58544: (7, 16, 1, 296607),
         0x58548: (7, 16, 1, 296612),
@@ -7799,6 +7805,8 @@ CODE = (
         0x58764: (7, 0, 3, 43776),
         0x5876e: (7, 0, 3, 43776),
         0x58778: (7, 0, 3, 43776),
+    }),
+    ('hit_range_target_layout', 0x5878b, 5, {
     }),
     ('move_hunt_arrows', 0x58790, 319, {
         0x5879d: (7, 16, 3, 2192860),
@@ -8504,6 +8512,49 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'draw_hunt_map': {
+        '_map_enabled': (3, 43756),
+        '_map_walls': (3, 1480040),
+        '_numsectors': (3, 2195406),
+        '_players': (3, 572944),
+        '_screenpeek': (3, 783714),
+        '_sectors': (3, 2138216),
+        '_sintable': (3, 1824104),
+        '_sprites': (3, 1643368),
+        '_tile_height': (3, 1578728),
+        '_tile_width': (3, 1560296),
+        '_walls': (3, 1828200),
+        '_windowx1': (3, 2186384),
+        '_windowx2': (3, 2186380),
+        '_windowy1': (3, 2186376),
+        '_windowy2': (3, 2186372),
+        '_yxaspect': (3, 2191212),
+        'draw_line_': (1, 217559),
+        'rotate_sprite_': (1, 229251),
+    },
+    'hit_range_target': {
+        '_myconnectindex': (3, 849502),
+        '_players': (3, 572944),
+        '_range_hits': (3, 43776),
+        '_range_state': (3, 43772),
+        '_sectors': (3, 2138216),
+        '_sprites': (3, 1643368),
+        '_target_hit_player_label': (3, 20140),
+        '_target_hit_sector_error': (3, 20172),
+        '_target_hit_sector_label': (3, 20156),
+        '_target_hit_sprite_label': (3, 20124),
+        'add_range_score_': (1, 297520),
+        'arrow_notice_': (1, 303696),
+        'check_player_': (1, 267272),
+        'check_sector_': (1, 267456),
+        'check_sprite_': (1, 267192),
+        'player_sound_': (1, 269416),
+        'print_notice_': (1, 267020),
+        'randomize_hunt_target_': (1, 296100),
+        'register_kill_info_': (1, 297984),
+        'set_current_hunt_score_': (1, 276552),
+    },
+
     'move_range_targets': {
         '_headspritestat': (3, 2191244),
         '_level_number': (3, 786411),
@@ -13711,6 +13762,9 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'draw_hunt_map': ("/of+", "/5r", "/otexan", "/zp1"),
+    'hit_range_target': ("/of+", "/5r", "/otexan", "/zp1"),
+
     'move_range_targets': ("/of+", "/5r", "/otexan", "/zp1"),
     'move_hunt_arrows': ("/of+", "/5r", "/otexan", "/zp1"),
     'spawn_hunt_arrow': ("/of+", "/5r", "/otexan", "/zp1"),
@@ -14341,6 +14395,63 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # draw_hunt_map: complete-instruction allocation, scheduling and stack layout.
+    'draw_hunt_map': (
+        (bytes.fromhex("8945948955ac833d00000000000f844b0400000fbfc1"),
+         bytes.fromhex("8945a48955a0833d00000000000f84490400000fbfc1"), {8: 8}, {}, {}),
+        (bytes.fromhex("8945b4a100000000"),
+         bytes.fromhex("8945a8a100000000"), {4: 4}, {}, {}),
+        (bytes.fromhex("8945b0897d8c897d908b45b4c1e00b8945c88b45b0897dc0c1e00b897d988945cce9ab0100008b45988b55988b80feffffff"),
+         bytes.fromhex("8945ac8b45a8897db8c1e00b897db48945c88b45ac897dbcc1e00b897dc08945cce9ab0100008b45c08b55c08b80feffffff"), {46: 46}, {}, {}),
+        (bytes.fromhex("895dc489c2bb00000000"),
+         bytes.fromhex("895d9089c2bb00000000"), {6: 6}, {}, {}),
+        (bytes.fromhex("8b55c4895df439d0"),
+         bytes.fromhex("8b5590895df439d0"), {}, {}, {}),
+        (bytes.fromhex("8b45e08975e88945e4eb59"),
+         bytes.fromhex("8b45e88975e08945e4eb59"), {}, {}, {}),
+        (bytes.fromhex("8945a0f7de89c8f7ea89c389f089d6f7ef01d811f20facd0108b55c88b7dd089ce01c28b45a08955e48b55d4"),
+         bytes.fromhex("894594f7de89c8f7ea89c389f089d6f7ef01d811f20facd0108b55c88b7dd089ce01c28b45948955e48b55d4"), {}, {}, {}),
+        (bytes.fromhex("8955e88b45f48b4006"),
+         bytes.fromhex("8955e08b45f48b4006"), {}, {}, {}),
+        (bytes.fromhex("8945a0f7de89c8f7ea89c389f089d6f7ef01d811f20facd0108b55c88b7dd089ce01c28b45a08955e08b55d4f7ea"),
+         bytes.fromhex("894594f7de89c8f7ea89c389f089d6f7ef01d811f20facd0108b55c88b7dd089ce01c28b45948955e88b55d4f7ea"), {}, {}, {}),
+        (bytes.fromhex("8b5de08b55e801c68b45e4"),
+         bytes.fromhex("8b5de88b55e001c68b45e4"), {}, {}, {}),
+        (bytes.fromhex("8b55c44183c720894df0"),
+         bytes.fromhex("8b55904183c720894df0"), {}, {}, {}),
+        (bytes.fromhex("8b5d988b4dc083c32841895d98894dc0a1feffffff8b4dc0c1f81039c8"),
+         bytes.fromhex("8b5dc08b4dbc83c32841895dc0894dbca1feffffff8b4dbcc1f81039c8"), {17: 17}, {}, {}),
+        (bytes.fromhex("8b45b0c1e00f8945b88b45b431f6c1e00f89759c8945bc8b459c31c9668b800e000000"),
+         bytes.fromhex("8b45acc1e00f8945b08b45a831f6c1e00f8975c489458c8b45c431c9668b800e000000"), {31: 31}, {}, {}),
+        (bytes.fromhex("8b459c8b80000000008b7d8c29f88945a48b459c8b80040000008b55908b7ddc29d08b55d88945a089c68b45a4f7def7ea89c389f089d6f7ef01d811f20facd0108b7dd08b75a48b55d48945a88b45a0f7ea89c389f089d6f7ef01d811f20facd0108b1d00000000"),
+         bytes.fromhex("8b45c48b7db88b800000000029f88945988b45c48b55b48b80040000008b7ddc29d08b55d889459489c68b4598f7def7ea89c389f089d6f7ef01d811f20facd0108b7dd08b75988b55d489459c8b4594f7ea89c389f089d6f7ef01d811f20facd0108b1d00000000"), {5: 8, 22: 25, 100: 100}, {}, {}),
+        (bytes.fromhex("8b5dbc8b55b86a0001c28b45a86a00c1e004"),
+         bytes.fromhex("8b5d8c8b55b06a0001c28b459c6a00c1e004"), {}, {}, {}),
+        (bytes.fromhex("8b5d9c83c32c895d9c81fb00c00200"),
+         bytes.fromhex("8b5dc483c32c895dc481fb00c00200"), {}, {}, {}),
+        (bytes.fromhex("8b45948b758c29f08945a48b45ac8b7d908b55d829f8"),
+         bytes.fromhex("8b45a42b45b88b7db48945988b45a08b55d829f8"), {}, {}, {}),
+        (bytes.fromhex("8945a089c68b45a4f7def7ea89c389f089d6f7ef01d811f20facd0108b7dd08b75a48b55d48945a88b45a0f7ea89c389f089d6f7ef01d811f20facd0108b1500000000"),
+         bytes.fromhex("89459489c68b4598f7def7ea89c389f089d6f7ef01d811f20facd0108b7dd08b75988b55d489459c8b4594f7ea89c389f089d6f7ef01d811f20facd0108b1500000000"), {63: 63}, {}, {}),
+        (bytes.fromhex("8b1d00000000538b0d00000000518b0dfeffffffc1f91069c9230600008b3500000000c1e0048b55b08b5da8c1e20f56c1e3046a0001c28b45b46a00c1e00f6a008b899202000001d8c1f91068941b000081c100020000bb0000010081e1ff070000e8000000008d65f8"),
+         bytes.fromhex("8b15feffffffc1fa1069d2230600008b1d00000000538b0d00000000518b3500000000566a00c1e0048b5d9c6a00c1e3046a008b8a920200008b55ac68941b0000c1e20fc1f91001c28b45a881c100020000c1e00f81e1ff07000001d8bb00000100e8000000008d65f8"), {2: 17, 9: 24, 16: 2, 31: 31, 67: 53, 99: 99}, {}, {}),
+    ),
+    # hit_range_target: complete-instruction allocation, scheduling and stack layout.
+    'hit_range_target': (
+        (bytes.fromhex("55010000580100005d0100006201000067010000970100009a010000a90100009f010000a6010000"),
+         bytes.fromhex("5c0100005f01000064010000690100006e0100009e010000a1010000b0010000a6010000ad010000"), {0: 0, 4: 4, 8: 8, 12: 12, 16: 16, 20: 20, 24: 24, 28: 28, 32: 32, 36: 36}, {}, {}),
+        (bytes.fromhex("0f85c50100008d0c9d00000000"),
+         bytes.fromhex("0f85e10100008d0c9d00000000"), {}, {}, {}),
+        (bytes.fromhex("7510ff0500000000b901000000e9850100006681b91a00000028030f858701000089d1"),
+         bytes.fromhex("75178b0d0000000041b801000000890d00000000e99c0100006681b91a00000028030f859c01000089d1"), {4: 4, 21: 28}, {}, {16: 4}),
+        (bytes.fromhex("e9700100006681fac61b0f8565010000b901000000"),
+         bytes.fromhex("e9850100006681fac61b0f857a010000b901000000"), {}, {}, {}),
+        (bytes.fromhex("808b0d0000008080a30d000000fea1feffffffc1f81069c0230600008b90f6020000"),
+         bytes.fromhex("8aa30d00000080cc8088e288a30d00000080e2fe88930d0000008b15feffffffc1fa1069d2230600008b92f6020000"), {2: 2, 9: 13, 15: 28, 30: 43}, {}, {22: 9}),
+        (bytes.fromhex("010d0000000089c8e800000000a100000000"),
+         bytes.fromhex("8b1d0000000001cb89c8891d00000000e800000000a100000000"), {2: 2, 9: 17, 14: 12}, {}, {22: 14}),
+    ),
+
     # move_range_targets: complete-instruction allocation, scheduling and stack layout.
     'move_range_targets': (
         (bytes.fromhex("8955dc8955d831d2c1ff10"),
