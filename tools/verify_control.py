@@ -33,6 +33,10 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside the pinned CACHE1D module.
+    ('suckcache', 199627, 307, {199639: (7, 0, 3, 40529), 199661: (7, 16, 3, 849892), 199675: (7, 16, 3, 849900), 199698: (7, 0, 3, 40524), 199709: (7, 16, 3, 849900), 199715: (7, 16, 3, 849892), 199738: (7, 16, 3, 849900), 199749: (7, 0, 3, 40529), 199773: (7, 16, 3, 849900), 199791: (7, 0, 3, 40529), 199800: (7, 16, 3, 849896), 199806: (7, 16, 3, 849896), 199818: (7, 16, 3, 849896), 199826: (7, 16, 3, 849892), 199835: (7, 16, 3, 849892), 199856: (7, 0, 3, 40529), 199862: (7, 16, 3, 849896), 199868: (7, 16, 3, 849896), 199879: (7, 0, 3, 40529), 199887: (7, 16, 3, 849896), 199894: (7, 16, 3, 849892), 199916: (7, 16, 3, 849892)}),
+    ('uninitgroupfile', 200817, 78, {200822: (7, 0, 3, 40793), 200843: (7, 0, 3, 40797), 200852: (7, 16, 3, 849588), 200863: (7, 16, 3, 849508), 200874: (7, 0, 3, 40797), 200885: (7, 0, 3, 40797)}),
+
+    # C replacements inside the pinned CACHE1D module.
     ('initcache', 198655, 93, {198691: (7, 16, 3, 960480), 198704: (7, 0, 3, 40524), 198715: (7, 0, 3, 40525), 198721: (7, 0, 3, 40516), 198727: (7, 16, 3, 849896), 198733: (7, 16, 3, 849900), 198739: (7, 0, 3, 40529)}),
     ('agecache', 199934, 127, {199938: (7, 0, 3, 40533), 199944: (7, 0, 3, 40529), 199954: (7, 0, 3, 40529), 199971: (7, 0, 3, 40533), 199985: (7, 16, 3, 849900), 200014: (7, 0, 3, 40533), 200021: (7, 0, 3, 40533), 200036: (7, 0, 3, 40533), 200049: (7, 0, 3, 40529), 200055: (7, 0, 3, 40533)}),
     ('kfilelength', 201603, 65, {201610: (7, 16, 3, 849524), 201627: (7, 0, 3, 40813), 201634: (7, 16, 3, 849508), 201655: (7, 0, 3, 40813)}),
@@ -9780,6 +9784,9 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'suckcache': {'_cac': (3, 849892), '_cacnum': (3, 40529), '_zerochar': (3, 40524)},
+    'uninitgroupfile': {'_gfilelist': (3, 849588), '_gfileoffs': (3, 849508), '_groupfil': (3, 40797), '_numgroupfiles': (3, 40793), 'cache_close_': (1, 333485), 'cache_free_': (1, 145069)},
+
     'initcache': {'_cac': (3, 849892), '_cachesize': (3, 40516), '_cachestart': (3, 40525), '_cacnum': (3, 40529), '_lockrecip': (3, 960484), '_zerochar': (3, 40524)},
     'agecache': {'_agecount': (3, 40533), '_cac': (3, 849892), '_cacnum': (3, 40529)},
     'kfilelength': {'_filegrp': (3, 849524), '_filehan': (3, 40813), '_gfileoffs': (3, 849508), 'cache_filelength_': (1, 333565)},
@@ -16633,6 +16640,9 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'suckcache': ('/4r', '/ot'),
+    'uninitgroupfile': ('/4r', '/ot'),
+
     'initcache': ('/ox',),
     'agecache': ('/ox',),
     'kfilelength': (),
@@ -17486,6 +17496,29 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # suckcache: complete-instruction register allocation and branch layout.
+    'suckcache': (
+        (bytes.fromhex("7c075d5f5e5a595bc38d148500000000"),
+         bytes.fromhex("0f8d8d02000089c2c1e202"), {}, {}, {}),
+        (bytes.fromhex("8d1495000000008b9a000000003b2b0f851e0100008b9208000000"),
+         bytes.fromhex("c1e2028b8a000000003b290f85af0000008b9208000000"), {9: 5, 23: 19}, {}, {}),
+        (bytes.fromhex("c703000000008d0c8500000000"),
+         bytes.fromhex("c7010000000089c1c1e102"), {}, {}, {}),
+        (bytes.fromhex("8d0c8d00000000be0000000031ff89b10800000089b90000000085c07e708d58ff8d149d0000000029da8d1495000000008b9a08000000803b0075528b9904000000019a040000008b15000000004a89d3bf0000000029c38915000000008d149d0000000001cf29da8d48018d1c95000000008d148d0000000029cabe000000008d14950000000089d901d6eb748b1d000000004b39d87d6b8d48018d148d0000000029ca8d0c95000000008b9108000000803a00754d8d3c850000000029c7891d000000008d3cbd000000008bb104000000"),
+         bytes.fromhex("be00000000c1e10231ff89b10800000089b90000000085c07e188d58ff89dac1e20229dac1e2028b9a08000000803b00746b8b1d000000004b39d87d5a8d500189d1c1e10229d1c1e1028b9108000000803a00754289c6c1e60229c6891d00000000c1e6028bb9040000008b9604000000"), {8: 1, 16: 12, 22: 18, 51: 41, 62: 103, 68: 109, 74: 94, 90: 52, 174: 76}, {82: 22, 125: 22, 144: 74, 194: 74, 207: 62}, {}),
+        (bytes.fromhex("8b970400000081c70000000001d68d149d0000000089b10400000029dabe000000008d14950000000001ce89d1f3a5403b05000000000f8cb7feffff5d5f5e5a595bc3"),
+         bytes.fromhex("01d789da89b904000000c1e202bf0000000029da01f7be00000000c1e20201ce89d1f3a540e927ffffff8b3d000000008b99040000008bb2040000004f01de89fb893d0000000029c389b20400000089dabf00000000c1e20201cf29da8d480189d389cac1e202be0000000029cac1e302c1e20289d901d6eba8"), {2: 6, 8: 14, 23: 50, 30: 23, 50: 44}, {}, {56: 23, 67: 50, 75: 23, 82: 30, 104: 30}),
+    ),
+    # uninitgroupfile: complete-instruction register allocation and branch layout.
+    'uninitgroupfile': (
+        (bytes.fromhex("535256beffffffff8b1d000000004b85db7d045e5a5bc38d149d00000000"),
+         bytes.fromhex("5152568b0d00000000beffffffff4985c97c3789cac1e202"), {10: 5}, {}, {}),
+        (bytes.fromhex("74278b8200000000"),
+         bytes.fromhex("74ed8b8200000000"), {4: 4}, {}, {}),
+        (bytes.fromhex("4b85db7dc45e5a5bc3"),
+         bytes.fromhex("ebc45e5a59c3"), {}, {}, {}),
+    ),
+
     # initcache: complete-instruction register allocation and branch layout.
     'initcache': (
         (bytes.fromhex("bb04000000b9c7000000"),

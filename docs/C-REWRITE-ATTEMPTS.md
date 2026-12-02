@@ -2495,3 +2495,26 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   check-registration.py, negative logs, acceptance-final.log, attribution.json
   and checkpoint.json. Whole assembly upper bound
   69.766111%; ETA 44.2 active hours.
+
+### Cache removal / grouped-file shutdown — 2026-12-02T19:27:49+00:00
+
+- Restore 385 bytes / 28 LE sites as suckcache and uninitgroupfile. Eight
+  guards cover 318 bytes, maximum 122. Reclassify the shared two-byte REP
+  MOVSD from guarded coverage into verified inline; distinct totals are
+  67 compiler bytes, 316 guarded and two inline. No double counting.
+- Keep the reference's DWORD count (cacnum-i)*sizeof(cactype), including its
+  oversized forward copy. The C loop alternative needs 301 guarded bytes;
+  the original minimal inline primitive under /4r /ot reduces this to 280.
+  CPU/optimization-disable/register-keyword/explicit-return alternatives do
+  not improve it. Large register/branch-layout guards remain and should be
+  revisited; do not disguise these bytes as compiler-generated code.
+- Preserve shared return targets in reportandexit, original cache scanning
+  and merge order. Keep grouped-file reverse iteration and EAX-only kfree /
+  close helpers; verify kfree's 0x336ad -> 0x61ba4 jump. Descriptor size is 12.
+- Validate inline body/registers/call count, unique pinned instruction and
+  guarded non-relocation coverage before reclassification. All 56 tests,
+  16 guard-preimage and four shifted-target negative probes pass. Whole exact
+  executable accepted. Evidence: work/cache-next-probe/*probes/logs,
+  qualification-final.log, inline-coverage.py, acceptance.log, attribution.json
+  and checkpoint.json. Whole assembly upper bound
+  69.753074%; ETA 45.0 active hours.

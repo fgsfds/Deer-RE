@@ -10,6 +10,31 @@ from rdh import Image, ROOT, TARGET
 from verify_control import CODE, C_CODE_PATCHES, C_FRAME_SLOT_PATCHES, C_PADDING_SYMBOLS
 
 
+def cache_copy_inline_bytes(text, payload, patches):
+    """Verify the shared REP MOVSD and its existing guarded coverage."""
+    pragmas = re.findall(r"#pragma\s+aux\s+[^;]*;", text)
+    bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+    identity = (r'#pragma\s+aux\s+cache_copy_dwords\s*=\s*"rep movsd"\s*'
+                r'parm\s*\[esi\]\s*\[edi\]\s*\[ecx\]\s*'
+                r'modify\s+exact\s*\[ecx\s+esi\s+edi\]')
+    sequence = bytes.fromhex("f3a5")
+    if (bodies != ["rep movsd"] or not re.search(identity, text)
+            or len(re.findall(r"\bcache_copy_dwords\s*\(", text)) != 3
+            or len(payload) != 307 or payload[0xdb:0xdd] != sequence
+            or payload.count(sequence) != 1):
+        raise ValueError("Cache copy inline attribution no longer matches")
+    occurrences = [(patch, offset) for patch in patches
+                   for offset in range(len(patch[1]) - 1)
+                   if patch[1][offset:offset + 2] == sequence]
+    if len(occurrences) != 1:
+        raise ValueError("Cache inline instruction is not uniquely guarded")
+    patch, offset = occurrences[0]
+    fields = list(patch[2].values()) + list(patch[4])
+    if any(field < offset + 2 and offset < field + 4 for field in fields):
+        raise ValueError("Cache inline instruction overlaps a relocation field")
+    return len(sequence)
+
+
 def report(executable):
     blob = executable.read_bytes()
     if sha256(blob).hexdigest() != TARGET:
@@ -284,6 +309,13 @@ def report(executable):
         if re.search(r"\b(?:__asm|_asm)\b", text):
             instruction_body = True
         inline_bytes = 0
+        if name == "suckcache" and instruction_body:
+            start = image.file_offset(address)
+            inline_bytes = cache_copy_inline_bytes(
+                text, blob[start:start + size], C_CODE_PATCHES[name])
+            # Reclassify these already-guarded bytes; do not count them twice.
+            replacement_bytes -= inline_bytes
+            instruction_body = False
         if name in ("find_player_distance", "find_other_player_distance", "palette_fade") and instruction_body:
             bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
             start = image.file_offset(address)

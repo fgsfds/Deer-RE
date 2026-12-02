@@ -4290,3 +4290,60 @@ Evidence: work/cache-core-probe/*-original.bin/.dis, original-rows.pkl,
 qualification-final.log, integrated-spans.pkl, fix-registration.py,
 check-registration.py, negative-guard-probes.log, negative-targets.log,
 acceptance-final.log, attribution.json and checkpoint.json.
+
+## 2026-12-02T19:27:49+00:00 — Cache block removal and grouped-file shutdown
+
+Restore suckcache (307 bytes) and uninitgroupfile (78), covering 385 bytes
+and 28 LE sites in CACHE1D. Preserve Ken Silverman's CACHE1D.C / PRAGMAS.H
+reference revision 4109fb04260eaaddf9ccfcd5ef42bcd355b5f353 and BUILDLIC.TXT
+attribution. Both compile with /4r /ot, with eight complete-instruction guards
+covering 318 bytes (maximum 122). Two guarded bytes are the original shared
+REP MOVSD inline primitive: attribution reclassifies them rather than counting
+them twice. Final distinct attribution is 67 compiler instruction bytes,
+316 guarded bytes and two verified inline bytes.
+
+Preserve the original copy count: (cacnum-i)*sizeof(cactype) is a DWORD count
+for REP MOVSD, including its oversized forward-copy behavior. A C forward-copy
+loop needs 301 guarded bytes; the two-byte reference primitive reduces this
+to 280, including the primitive itself. Architecture, optimization-disable,
+register-keyword and explicit-return probes do not improve the final result.
+Keep the original cache scan and previous/next block merging, unchecked hand
+loads, original scan continuation and shared return in reportandexit. Do not
+change the copy count to bytes or add defensive checks absent in the original.
+
+Grouped-file shutdown preserves descending iteration, -1 sentinels, two kfree
+calls, native close and final sentinel store. The engine kfree wrapper at
+0x336ad is a direct jump to the EAX-only MemCheck free entry at 0x61ba4.
+Keep the index and byte offset live across calls. A sizeof assertion checks
+the 12-byte cache descriptor in both new sources.
+
+Add strict inline-copy attribution: validate the primitive body, registers,
+two source invocations, unique original instruction at offset 0xdb, guarded
+coverage and absence of relocation-field overlap. Six new negative/positive
+tests exercise these conditions. All 56 tests pass. Sixteen changed/duplicate
+guard-preimage probes and four shifted data/call-target probes reject.
+Full windowless DOSBox Staging acceptance verifies 833,363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and original LE loader/fixups. Compiler processes exited; gameplay smoke skipped.
+
+Registered pinned-object replacements now cover 715 bytes; remaining pinned
+object code is 321,230 bytes. Whole denominator stays 513,920. Compiler lower
+bound 155,445; guarded upper bound 32,492; verified inline 2,085 bytes. The
+legacy standalone field includes registered object replacements and totals
+192,690 bytes; its upper bound is 19.328974%.
+Whole assembly upper bound, including inline, guards and unattributed objects,
+is 69.753074%. Assembly-source upper bound
+2,612 and excluded C data 2,229 are unchanged.
+
+Previous checkpoint: 155,378 compiler bytes at active second 68,179, projecting
+44.2 active hours. Current acceptance uses active second 69498; cumulative
+measured extrapolation from 1,993 compiler bytes at active second 134 gives
+about 45.0 active hours remaining, excluding the requested pause.
+Weekly usage was 33%, outside the below 1% or above 95% pause range. Next:
+continue pinned cache/engine/library restoration and reduce guarded instruction
+regions; low-level runtime assembly remains in scope.
+Evidence: work/cache-next-probe/*-original.bin/.dis, original-rows.pkl,
+.c/.pkl probes, profiles.log, arch-profiles.log, disabled-profiles.log,
+register probes, suckcache-return-value.log, inline-coverage.py,
+qualification-final.log, integrated-spans.pkl, negative-guard-probes.log,
+negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
