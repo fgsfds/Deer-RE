@@ -8096,7 +8096,9 @@ CODE = (
         0x59ca5: (7, 16, 3, 2195406),
         0x59cb1: (7, 16, 3, 2222616),
     }),
-    ('render_hunt_mirrors', 0x59cbf, 705, {
+    ('render_hunt_mirrors_prefix_layout', 0x59cbf, 1, {
+    }),
+    ('render_hunt_mirrors', 0x59cc0, 700, {
         0x59cd6: (7, 16, 3, 1482074),
         0x59ceb: (7, 16, 3, 2222614),
         0x59d05: (7, 16, 3, 2222478),
@@ -8127,6 +8129,8 @@ CODE = (
         0x59f0a: (7, 16, 3, 2186380),
         0x59f31: (7, 16, 3, 2186380),
         0x59f6e: (7, 16, 3, 1482074),
+    }),
+    ('render_hunt_mirrors_layout', 0x59f7c, 4, {
     }),
     ('initialize_hunt_feedback', 0x59f80, 57, {
         0x59f89: (7, 16, 3, 2222624),
@@ -8190,16 +8194,36 @@ CODE = (
         0x5a2cf: (7, 0, 3, 43948),
         0x5a2d7: (7, 16, 3, 2222624),
     }),
-    ('hunt_cdrom', 0x5a2e2, 1166, {
+    ('hunt_cdrom_prefix_layout', 0x5a2e2, 14, {
+    }),
+    ('cd_error_handler', 0x5a2f0, 20, {
         0x5a2f1: (7, 0, 3, 21076),
         0x5a2fb: (7, 0, 3, 21088),
+    }),
+    ('initialize_cd_handler', 0x5a304, 24, {
         0x5a30b: (7, 16, 1, 303856),
+    }),
+    ('initialize_cd_handler_layout', 0x5a31c, 4, {
+    }),
+    ('cd_real_interrupt', 0x5a320, 113, {
+    }),
+    ('cd_real_interrupt_layout', 0x5a391, 3, {
+    }),
+    ('cd_allocate_dos', 0x5a394, 99, {
         0x5a3d5: (7, 16, 3, 2222746),
         0x5a3de: (7, 16, 3, 2222742),
+    }),
+    ('cd_allocate_dos_layout', 0x5a3f7, 1, {
+    }),
+    ('cd_free_dos', 0x5a3f8, 94, {
         0x5a41b: (7, 16, 3, 2222744),
         0x5a43d: (7, 16, 3, 2222746),
         0x5a444: (7, 16, 3, 2222742),
         0x5a44b: (7, 16, 3, 2222744),
+    }),
+    ('cd_free_dos_layout', 0x5a456, 2, {
+    }),
+    ('detect_cdrom', 0x5a458, 151, {
         0x5a465: (7, 16, 3, 2222692),
         0x5a46f: (7, 0, 3, 43960),
         0x5a47e: (7, 16, 3, 2222692),
@@ -8211,6 +8235,10 @@ CODE = (
         0x5a4c3: (7, 16, 3, 2222720),
         0x5a4cd: (7, 16, 3, 2222708),
         0x5a4de: (7, 0, 3, 43960),
+    }),
+    ('detect_cdrom_layout', 0x5a4ef, 1, {
+    }),
+    ('is_cd_drive', 0x5a4f0, 165, {
         0x5a515: (7, 16, 3, 2222692),
         0x5a52b: (7, 16, 3, 2222716),
         0x5a531: (7, 16, 3, 2222746),
@@ -8222,20 +8250,36 @@ CODE = (
         0x5a55c: (7, 16, 3, 2222712),
         0x5a56d: (7, 16, 3, 2222724),
         0x5a576: (7, 16, 3, 2222720),
+    }),
+    ('is_cd_drive_layout', 0x5a595, 3, {
+    }),
+    ('enumerate_cd_drives', 0x5a598, 101, {
         0x5a5a1: (7, 0, 3, 43960),
         0x5a5ad: (7, 16, 3, 2222692),
         0x5a5cd: (7, 16, 3, 2222716),
         0x5a5d5: (7, 16, 3, 2222720),
         0x5a5e0: (7, 16, 3, 2222720),
         0x5a5e6: (7, 16, 3, 2222663),
+    }),
+    ('enumerate_cd_drives_layout', 0x5a5fd, 3, {
+    }),
+    ('find_cd_file', 0x5a600, 119, {
         0x5a622: (7, 16, 3, 2222664),
+    }),
+    ('find_cd_file_layout', 0x5a677, 1, {
+    }),
+    ('check_game_cd', 0x5a678, 130, {
         0x5a686: (7, 0, 3, 21152),
         0x5a6a6: (7, 0, 3, 21168),
         0x5a6b3: (7, 0, 3, 21184),
         0x5a6c0: (7, 0, 3, 21240),
         0x5a6cd: (7, 0, 3, 21276),
         0x5a6e8: (7, 0, 3, 21300),
+    }),
+    ('cd_file_dispatch', 0x5a6fa, 105, {
         0x5a720: (7, 0, 3, 46875),
+    }),
+    ('cd_file_dispatch_layout', 0x5a763, 13, {
     }),
     ("audio_init_flags", 0x79133, 13, {0x79135: (7, 16, 3, 0x149B8)}),
     ("select_random", 0x50FE0, 72, {
@@ -8792,6 +8836,109 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'render_hunt_mirrors': {
+        '_frameplace': (3, 2186316),
+        '_gotpic': (3, 1481192),
+        '_lockclock': (3, 2191204),
+        '_mirror_count': (3, 2222616),
+        '_mirror_sectors': (3, 2222480),
+        '_mirror_shades': (3, 1642352),
+        '_sectors': (3, 2138216),
+        '_sintable': (3, 1824104),
+        '_walls': (3, 1828200),
+        '_windowx1': (3, 2186384),
+        '_windowx2': (3, 2186380),
+        '_windowy1': (3, 2186376),
+        '_windowy2': (3, 2186372),
+        '_ylookup': (3, 2186400),
+        'animate_sprites_': (1, 26460),
+        'draw_masks_': (1, 178325),
+        'draw_rooms_': (1, 145074),
+    },
+    'cd_error_handler': {
+        '_cd_failure_exit': (3, 21088),
+        '_cd_failure_notice': (3, 21076),
+        'game_exit_': (1, 20264),
+        'print_notice_': (1, 267020),
+    },
+    'initialize_cd_handler': {
+        'ENABLE_RUNTIME_HANDLER': (1, 335585),
+        'cd_error_handler_': (1, 303856),
+    },
+    'cd_real_interrupt': {
+        'fill_bytes_': (1, 334101),
+        'int386x_': (1, 332408),
+        'read_segments_': (1, 334175),
+    },
+    'cd_allocate_dos': {
+        '_cd_dos_offset': (3, 2222742),
+        '_cd_dos_segment': (3, 2222746),
+        'int386_': (1, 332379),
+    },
+    'cd_free_dos': {
+        '_cd_dos_offset': (3, 2222742),
+        '_cd_dos_segment': (3, 2222746),
+        '_cd_dos_selector': (3, 2222744),
+        'fill_bytes_': (1, 334101),
+        'int386_': (1, 332379),
+    },
+    'detect_cdrom': {
+        '_cd_available': (3, 43960),
+        '_cd_request': (3, 2222692),
+        'cd_real_interrupt_': (1, 303904),
+        'fill_bytes_': (1, 334101),
+    },
+    'is_cd_drive': {
+        '_cd_dos_offset': (3, 2222742),
+        '_cd_dos_segment': (3, 2222746),
+        '_cd_request': (3, 2222692),
+        'cd_allocate_dos_': (1, 304020),
+        'cd_free_dos_': (1, 304120),
+        'cd_real_interrupt_': (1, 303904),
+        'fill_bytes_': (1, 334101),
+    },
+    'enumerate_cd_drives': {
+        '_cd_available': (3, 43960),
+        '_cd_drives': (3, 2222664),
+        '_cd_request': (3, 2222692),
+        'cd_real_interrupt_': (1, 303904),
+        'fill_bytes_': (1, 334101),
+    },
+    'find_cd_file': {
+        '_cd_drives': (3, 2222664),
+        '_open_cd_file': (1, 332608),
+        'close_cd_file_': (1, 333485),
+        'get_drive_': (1, 335772),
+        'is_cd_drive_': (1, 304368),
+        'set_drive_': (1, 335792),
+    },
+    'check_game_cd': {
+        '_cd_name': (3, 21152),
+        '_cd_prompt1': (3, 21168),
+        '_cd_prompt2': (3, 21184),
+        '_cd_prompt3': (3, 21240),
+        '_cd_prompt4': (3, 21276),
+        '_cd_prompt_end': (3, 21300),
+        '_print_cd_text': (1, 306180),
+        'detect_cdrom_': (1, 304216),
+        'enumerate_cd_drives_': (1, 304536),
+        'find_cd_file_': (1, 304640),
+        'flush_keys_': (1, 335533),
+        'key_available_': (1, 335812),
+        'read_key_': (1, 335835),
+    },
+    'cd_file_dispatch': {
+        'ENTER_FILE_CALL': (1, 336224),
+        'REPORT_FILE_ARGUMENT': (1, 336749),
+        'SETUP_FILE_CALL': (1, 317609),
+        'VALIDATE_FILE_ARGUMENT': (1, 336460),
+        '_file_argument_state': (3, 46875),
+        'dispatch_file_call_': (1, 337538),
+        'file_checks_enabled_': (1, 336159),
+        'file_path_length_': (1, 334890),
+        'leave_file_call_': (1, 336326),
+    },
+
     'draw_hunt_ammo': {
         '_ammo_player_label': (3, 20440),
         '_myconnectindex': (3, 849502),
@@ -14260,6 +14407,19 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'render_hunt_mirrors': ('/of+', '/5r', '/otexan', '/zp1'),
+    'cd_error_handler': ('/5r', '/otexan', '/zp1'),
+    'initialize_cd_handler': ('/of+', '/5r', '/otexan', '/zp1'),
+    'cd_real_interrupt': ('/of+', '/5r', '/otexan', '/zp1'),
+    'cd_allocate_dos': ('/of+', '/5r', '/otexan', '/zp1'),
+    'cd_free_dos': ('/of+', '/5r', '/otexan', '/zp1'),
+    'detect_cdrom': ('/of+', '/5r', '/otexan', '/zp1'),
+    'is_cd_drive': ('/of+', '/5r', '/otexan', '/zp1'),
+    'enumerate_cd_drives': ('/of+', '/5r', '/otexan', '/zp1'),
+    'find_cd_file': ('/of+', '/5r', '/otexan', '/zp1'),
+    'check_game_cd': ('/of+', '/5r', '/otexan', '/zp1'),
+    'cd_file_dispatch': ('/of+', '/5r', '/otexan', '/zp1'),
+
     'draw_hunt_ammo': ("/of+", "/5r", "/otexan", "/zp1"),
     'render_hunt_status': ("/of+", "/5r", "/otexan", "/zp1"),
     'aim_at_nearest_bait': ("/of+", "/5r", "/otexan", "/zp1"),
@@ -14915,6 +15075,54 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # render_hunt_mirrors: complete-instruction allocation, scheduling and stack layout.
+    'render_hunt_mirrors': (
+        (bytes.fromhex("83ec348945d08955cc895dc466894df0f60572030000080f848d020000"),
+         bytes.fromhex("83ec308945d88955d4895dc866894df4a072030000240884c00f868f020000"), {18: 17}, {}, {}),
+        (bytes.fromhex("8955c88b15feffffff"),
+         bytes.fromhex("8955d08b15feffffff"), {5: 5}, {}, {}),
+        (bytes.fromhex("8b7dd08b8000000000"),
+         bytes.fromhex("8b7dd88b8000000000"), {5: 5}, {}, {}),
+        (bytes.fromhex("8b7dcc8b8004000000"),
+         bytes.fromhex("8b7dd48b8004000000"), {5: 5}, {}, {}),
+        (bytes.fromhex("8955c84a83e90285d2"),
+         bytes.fromhex("8955d04a83e90285d2"), {}, {}, {}),
+        (bytes.fromhex("8b55c88b1455feffffffc1fa108b7dee0fbfc2c1ff1050b8c900000029f88b7506508d0495000000008b4dc401d0c1fe10"),
+         bytes.fromhex("8b55d08b7df28b1455feffffffb8c9000000c1fa10c1ff105229f88b7506508d0495000000008b4dc801d0c1fe10"), {6: 9}, {}, {}),
+        (bytes.fromhex("8b55cc01db8b45d029cb89f1e800000000"),
+         bytes.fromhex("8b55d401db8b45d829cb89f1e800000000"), {13: 13}, {}, {}),
+        (bytes.fromhex("8b55cc8b45d089f383ef64e800000000"),
+         bytes.fromhex("8b55d48b45d889f3e800000000"), {12: 9}, {}, {}),
+        (bytes.fromhex("89f801f3f7eaf7f9"),
+         bytes.fromhex("8d479c01f3f7eaf7f9"), {}, {}, {}),
+        (bytes.fromhex("8955dc8b1500000000"),
+         bytes.fromhex("8955e08b1500000000"), {5: 5}, {}, {}),
+        (bytes.fromhex("8b55dc29c28955e08b55e88b5de829c28b45dc8955e439d80f8d43010000c1e0028d3c9d000000008945d8a1000000008b55d88b920000000001c28955d48b1500000000039700000000a1000000008945ec8b45e085c07902f7d8c1f80283f81f7d0e8b45e085c07902f7d8c1f802eb05"),
+         bytes.fromhex("8b55e08b5de839da0f8d5a01000089c28b45e0f7da01d08d3c9d000000008945e48b45e001dac1e0028955cc8945dc8b55dc8b3500000000a1000000008b9f000000008945ec8b8a000000008b45e401ce8b0d0000000085c07902f7d8c1f80201d983f81f7d0e8b45e485c07902f7d8c1f802eb05"), {44: 52, 53: 63, 64: 83, 70: 72, 75: 57}, {}, {}),
+        (bytes.fromhex("8b4decc1e00801c1894dec8b35000000008b45e485c07902f7d8c1f80283f81f7d0e8b45e485c07902f7d8c1f802eb05"),
+         bytes.fromhex("8b55ecc1e00801c2a1000000008945f08b45cc85c07902f7d8c1f8028955ec83f81f7d0e8b45cc85c07902f7d8c1f802eb05"), {13: 9}, {}, {}),
+        (bytes.fromhex("c1e0088b1d0000000001c6"),
+         bytes.fromhex("8b5df0c1e0088b150000000001c3"), {5: 8}, {}, {}),
+        (bytes.fromhex("01d8c1e00725ff0700008b0d000000008b1c45feffffff8b45e829c8c1e00825ff0700008b0445feffffffc1fb10c1f81001d8c1f80e8b1d0000000001c23b1d000000007f328b45d401da01d88a0a8a28886df481e1ff000000034dec8a09880831c98a4df4"),
+         bytes.fromhex("895df08b1d0000000001d08b55e829dac1e007c1e20825ff07000081e2ff0700008b0445feffffff8b1455feffffffc1f810c1fa1001d0c1f80e8b1d0000000001c13b1d000000007f2c8d040b8d14330fb6300375ec8a0a8a2e0fb6f1882a8b4df0"), {12: 5, 19: 36, 39: 43, 56: 60, 64: 68}, {}, {}),
+        (bytes.fromhex("8a0c3143880a8b0d000000004239cb7ed58b45d88b55dc8b5de88b4de08b75e483ef0483c004424b414e8945d88955dc895de8894de08975e439da0f8ccafeffff802572030000f7"),
+         bytes.fromhex("01ce42438a0e8b35000000008848ff39f37eda8b45e48b55dc8b5de08b4dcc8b75e883ef044083c20443494e8945e48955dc895de0894dcc8975e839f30f8cc7feffff802572030000f7"), {8: 8, 67: 69}, {}, {}),
+    ),
+    # cd_real_interrupt: complete-instruction allocation, scheduling and stack layout.
+    'cd_real_interrupt': (
+        (bytes.fromhex("8c5de8894de066c7412e0000"),
+         bytes.fromhex("668955e8894de066c7412e0000"), {}, {}, {}),
+    ),
+    # cd_file_dispatch: complete-instruction allocation, scheduling and stack layout.
+    'cd_file_dispatch': (
+        (bytes.fromhex("0fa889c789d6518b55085253e800000000"),
+         bytes.fromhex("89c789d651ff750853e800000000"), {13: 10}, {}, {}),
+        (bytes.fromhex("742c568b1d00000000536a00"),
+         bytes.fromhex("742b56ff35000000006a00"), {5: 5}, {}, {}),
+        (bytes.fromhex("8d65f40fa95f5e5dc20400"),
+         bytes.fromhex("8d65f85f5e5dc20400"), {}, {}, {}),
+    ),
+
     # render_hunt_status: complete-instruction allocation, scheduling and stack layout.
     'render_hunt_status': (
         (bytes.fromhex("0f8413020000a1feffffff"),

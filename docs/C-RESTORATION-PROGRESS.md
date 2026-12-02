@@ -3233,3 +3233,81 @@ Next: mirror rendering and the remaining CD/DPMI helpers.
 Evidence: work/hunt-bait-probe/*-original.asm/.bin/.lst, per-routine .c/.pkl,
 qualification-final.log, integrated-spans.pkl, negative-guard-probes.log,
 negative-data-inline-probes.log, acceptance.log, attribution.json and checkpoint.json.
+
+
+## 2026-12-02T15:50:19.657589+00:00 mirror rendering and remaining CD helpers
+
+Restore all instruction bodies in render_hunt_mirrors.asm and hunt_cdrom.asm
+as twelve C spans: mirror rendering, error callback, callback installation,
+real-mode interrupt, DOS allocation/free, CD detection/drive probing and
+enumeration, file search, game-CD prompt and instrumented file dispatch.
+All 1,821 bytes and 75 LE sites qualify; preserve the remaining 50 alignment
+bytes as separate spans. Nine functions compile directly. Three use nineteen
+complete-instruction guards / 561 output bytes, maximum 117. No operand
+copies/folds. All 38 changed/duplicate preimage probes reject.
+Credit 1,220 compiler bytes after conservative inline attribution.
+
+Use Watcom 10.5 /4r /s /or /of+ /5r /otexan /zp1 except the error callback,
+which omits /of+ and declares game_exit as aborting. Its frame-free notice
+and tail jump compile exactly, all 20 bytes. The callback's original code
+object offset 0x4a2f0 denotes logical address 0x5a2f0; the initial wrong
+binding to logical 0x4a2f0 fails identity balancing and is rejected.
+
+CD register layouts and helper idioms adapt the existing attributed NBlood
+Redneck-Rampage-RE dpmi.c restoration; retain source and GPL notice. The
+CD path preserves its own allocation formula (size+16)/16, AX segment,
+DS-based far-pointer return, global state and selector read, plus its
+original EDX selector for freeing. No generic-DPMI behavior is substituted.
+Real-mode request size/offsets remain 50 bytes. MSCDEX drive numbers occupy
+ECX and version information comes from EBX. Field-by-field inspection fixed
+initial ECX/EDX and EAX/EBX hypotheses before production integration.
+
+Accurate call contracts remove unnecessary ECX/GS saves: int386 preserves
+ECX; segment read preserves EDX; the segment-selection declaration contains
+no hand-written instructions. This makes DOS allocation/free direct matches
+and leaves only a 13-byte segment-store encoding guard in cd_real_interrupt.
+Restore the full callback-install clobber set and the check_game_cd return
+clobber set. Reordering initial request stores and comparing the version as
+an unsigned byte makes detect_cdrom match directly. Drive probe/enumeration,
+file search and game-CD prompting also match exactly. File dispatch retains
+Pascal argument order, validation/context hooks and the original return/stack
+contract with 34 guarded bytes, maximum 14.
+
+Mirror rendering preserves the gotpic gate, reverse nearest-sector search,
+mirrored floor-plane draw, sprite/mask calls, horizon scaling, opposite-row
+palette mapping, animated horizontal distortion, inclusive pixel bounds,
+and gotpic clear. The pinned NBlood game3.c mirror flow confirms shared Build
+interfaces, but Deer's floor/palette transformation comes from its executable.
+Explicit shade/frame pointer reads and initialization order remove an operand
+copy and bound guards to 117 bytes; 514 instruction bytes remain guarded.
+Six absolute-value kernels and one signed scale kernel total 40 verified
+inline bytes. Quoted bodies, source calls and machine counts match; all four
+changed-body/call attribution probes reject.
+
+Full windowless DOSBox Staging acceptance verifies 833,363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and all original loader relocations. All 42 regression tests pass; compiler
+process exited and gameplay smoke was skipped. The branch was pulled with
+--ff-only and was already current before integration.
+
+Compiler lower bound: 144,501 / 513,948 code-bearing bytes.
+Whole assembly upper bound, including guards, inline and unattributed pinned
+objects: 71.884121%.
+Standalone assembly upper bound: 24.740238%.
+Verified inline: 2,083 bytes; declared C data excluded:
+2,201 bytes.
+
+Previous checkpoint: 2026-12-02T01:15:49.368257 UTC / 143,281 compiler bytes /
+40.3 hours projected. Preserve that measured baseline/rate, excluding the
+requested pause: goal active time at acceptance is 56,365 seconds, with the
+09:54:53 UTC / 1,993-byte baseline at active second 134. The resulting
+56,231 active seconds project about 40.5 active hours remaining if the
+rate continues through harder routines and pinned objects. The paused wall
+interval is approximately 14.3 hours and is excluded. Updated requested
+pause range is below 1% or above 95% weekly usage; last observed usage was
+21%, outside that range. Goal remains active.
+Next: remaining runtime, handle dispatch and MemCheck support assembly.
+Evidence: work/hunt-mirror-cd-probe/*-original.asm/.bin/.lst, per-routine
+.c/.pkl, qualification-final.log, integrated-spans.pkl,
+negative-guard-probes.log, negative-inline-probes.log, acceptance.log,
+attribution.json and checkpoint.json.

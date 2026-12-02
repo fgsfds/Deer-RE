@@ -293,6 +293,21 @@ def report(executable):
                 raise ValueError(f"Sector helper inline attribution no longer matches {name}")
             inline_bytes = len(sequence) * count
             instruction_body = False
+        if name == "render_hunt_mirrors" and instruction_body:
+            bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+            expected_bodies = ["test eax,eax", "jns abs_done", "neg eax", "abs_done:",
+                               "imul edx", "idiv ecx"]
+            kernels = (("mirror_abs", "85c07902f7d8", 6),
+                       ("mirror_scale", "f7eaf7f9", 1))
+            start = image.file_offset(address)
+            if (bodies != expected_bodies
+                    or any(len(re.findall(r"\b" + helper + r"\s*\(", text)) != count + 1
+                           or blob[start:start + size].count(bytes.fromhex(sequence)) != count
+                           for helper, sequence, count in kernels)):
+                raise ValueError("Hunt mirror inline attribution no longer matches")
+            inline_bytes = sum(len(bytes.fromhex(sequence)) * count
+                               for _, sequence, count in kernels)
+            instruction_body = False
         if name == "aim_at_nearest_bait" and instruction_body:
             bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
             expected_bodies = ["test eax,eax", "jns abs_done", "neg eax", "abs_done:"]

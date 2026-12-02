@@ -2129,3 +2129,34 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   qualification-final.log, negative-guard-probes.log,
   negative-data-inline-probes.log, acceptance.log, attribution.json and checkpoint.json.
   Whole assembly upper bound: 72.121499%; projected remaining time: 40.3 hours.
+
+
+## 2026-12-02T15:50:19.657589+00:00 mirror and CD/DPMI helpers
+
+- Restore twelve C routines, 1,821 bytes / 75 LE sites. Nine match directly;
+  three need nineteen complete-instruction guards / 561 bytes, maximum 117.
+  Preserve 50 alignment bytes. No copies/folds; all 38 negative guards pass.
+  Credit 1,220 compiler bytes. Full pinned executable size/SHA/LE acceptance
+  and all 42 tests pass. Compiler exited; gameplay smoke skipped.
+- Default per-file flags /of+ /5r /otexan /zp1; cd_error_handler omits /of+
+  and marks game_exit aborting, yielding its exact 20-byte tail-jump body.
+  The callback object offset 0x4a2f0 means logical 0x5a2f0, not 0x4a2f0.
+- Reuse attributed NBlood dpmi.c register layouts, retaining Deer's different
+  size+16 rounding, far-pointer/segment globals and EDX free-selector field.
+  MSCDEX takes drive in request ECX and version in EBX. Audit source field
+  semantics independently of byte-guard qualification; fix initial wrong
+  ECX/EDX and EAX/EBX hypotheses before integration.
+- Declare int386 preserving ECX, segment read preserving EDX, and the empty
+  pointer-segment pragma modifying no registers. This removes unnecessary
+  ECX/GS saves and makes allocation/free exact. Callback-install clobbers
+  and game-CD return clobbers restore direct output. Correct request-store
+  order and unsigned-byte version comparison make detection exact.
+- Mirror explicit pointer reads remove a copied operand and reduce the
+  largest guard from 258 to 117; keep 514 guarded bytes plus six abs and one
+  scale kernels (40 inline bytes). All four changed inline body/call probes
+  reject. Preserve floor-plane draw, shade mapping and animated row swap.
+- Evidence: work/hunt-mirror-cd-probe/qualification-final.log,
+  negative-guard-probes.log, negative-inline-probes.log, acceptance.log,
+  attribution.json and checkpoint.json. Whole assembly upper bound:
+  71.884121%; projected remaining time: 40.5 active hours,
+  excluding the approximately 14.3-hour requested pause.
