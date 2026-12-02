@@ -33,6 +33,12 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('animateoffs', 265187, 139, {265199: (7, 16, 3, 1520232), 265208: (7, 16, 3, 2179188), 265219: (7, 16, 3, 1520232), 265234: (7, 16, 3, 1520232)}),
+
+    # C replacements inside pinned Build modules.
+    ('kopen4load', 200895, 322, {200921: (7, 0, 3, 40813), 200936: (7, 0, 3, 15371), 200965: (7, 0, 3, 40793), 201002: (7, 0, 3, 40797), 201015: (7, 16, 3, 849876), 201041: (7, 16, 3, 849588), 201092: (7, 0, 3, 40813), 201098: (7, 16, 3, 849524), 201108: (7, 16, 3, 849620), 201156: (7, 0, 3, 40537), 201162: (7, 0, 3, 40537), 201181: (7, 0, 3, 40813), 201187: (7, 16, 3, 849524), 201194: (7, 16, 3, 849620)}),
+
+    # C replacements inside pinned Build modules.
     ('setsprite', 265069, 118, {265100: (7, 16, 3, 1643368), 265107: (7, 16, 3, 1643392), 265113: (7, 16, 3, 1643376), 265127: (7, 16, 3, 1643372), 265145: (7, 16, 3, 1643390)}),
     ('updatesector', 282639, 202, {282682: (7, 16, 3, 2195404), 282698: (7, 16, 3, 2195404), 282731: (7, 16, 3, 1828200), 282738: (7, 16, 3, 2138214), 282745: (7, 16, 3, 2138216)}),
     ('dragpoint', 274405, 184, {274421: (7, 16, 3, 1828200), 274427: (7, 16, 3, 1828204), 274445: (7, 16, 3, 1828210), 274454: (7, 16, 3, 1828208), 274467: (7, 16, 3, 1828208), 274481: (7, 16, 3, 1828200), 274487: (7, 16, 3, 1828204), 274527: (7, 16, 3, 1828210), 274547: (7, 16, 3, 1828210), 274561: (7, 16, 3, 1828200), 274567: (7, 16, 3, 1828204)}),
@@ -9814,6 +9820,10 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'animateoffs': {'_picanm': [3, 1520232], '_totalclocklock': [3, 2179188]},
+
+    'kopen4load': {'_cache_many_files': [3, 15371], '_cache_open': [1, 332608], '_cache_printf': [1, 306180], '_filegrp': [3, 849524], '_filehan': [3, 40813], '_filepos': [3, 849620], '_gfilelist': [3, 849588], '_gnumfiles': [3, 849876], '_groupfil': [3, 40797], '_numgroupfiles': [3, 40793], '_toupperlookup': [3, 40537], 'cache_exit_': [1, 321917]},
+
     'setsprite': {'_sprite': [3, 1643368], 'changespritesect_': [1, 200953], 'updatesector_': [1, 217103]},
     'updatesector': {'_numsectors': [3, 2195406], '_sector': [3, 2138216], '_wall': [3, 1828200], 'inside_': [1, 177218]},
     'dragpoint': {'_wall': [3, 1828200], 'lastwall_': [1, 209053]},
@@ -16695,6 +16705,10 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'animateoffs': (),
+
+    'kopen4load': (),
+
     'setsprite': ('/5r', '/otexan'),
     'updatesector': ('/4r', '/ot'),
     'dragpoint': ('/os',),
@@ -17576,6 +17590,40 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # animateoffs: complete-instruction register allocation and branch layout.
+    'animateoffs': (
+        (bytes.fromhex("7e5b8b9b00000000"),
+         bytes.fromhex("7e298b9b00000000"), {4: 4}, {}, {}),
+        (bytes.fromhex("72144181fb80000000762781fbc0000000742b595bc3"),
+         bytes.fromhex("7318"), {}, {}, {}),
+        (bytes.fromhex("752e89d08d1c09c1fa1f"),
+         bytes.fromhex("751089d08d1c09c1fa1f"), {}, {}, {}),
+        (bytes.fromhex("7c1e89d829d0595b"),
+         bytes.fromhex("7d22595bc34181fb80000000761d81fbc000000075ec89d0c1fa1ff7f989d0f7d8595bc389d829d0595b"), {}, {}, {}),
+        (bytes.fromhex("c389d0c1fa1ff7f989d0f7d8595bc3"),
+         bytes.fromhex("c3"), {}, {}, {}),
+    ),
+
+    # kopen4load: complete-instruction register allocation and branch layout.
+    'kopen4load': (
+        (bytes.fromhex("8b9a0000000083fbff"),
+         bytes.fromhex("8b8a0000000083f9ff"), {2: 2}, {}, {}),
+        (bytes.fromhex("0f8470000000a100000000"),
+         bytes.fromhex("746aa100000000"), {7: 3}, {}, {}),
+        (bytes.fromhex("7d0ab8ffffffffe9d6000000"),
+         bytes.fromhex("0f8ce3000000"), {}, {}, {}),
+        (bytes.fromhex("0f857c0000008b3c24"),
+         bytes.fromhex("0f857f0000008b3c24"), {}, {}, {}),
+        (bytes.fromhex("0f84c10000008bbf00000000"),
+         bytes.fromhex("0f84bd0000008bbf00000000"), {8: 8}, {}, {}),
+        (bytes.fromhex("0f8cb200000089fa8b0424c1e2048b0c850000000030c001d188442408"),
+         bytes.fromhex("0f8cae0000008b042489fb30c9c1e3048b048500000000884c240801c3"), {17: 19}, {}, {}),
+        (bytes.fromhex("754b807c24080075cfeb64680002000056"),
+         bytes.fromhex("754e807c2408007469ebcd680002000056"), {}, {}, {}),
+        (bytes.fromhex("39d80f847affffffb1ff898200000000888d0000000031c989e8898a00000000eb4f31c0890424e97affffff4083f80d7cafebb531db8a1a8a140181e2ff0000008a9b000000003a9a0000000074ddc644240801eb938a042431db893cad00000000888500000000891cad0000000089e883c40c5d5f5e595bc3ff0c24e909ffffff"),
+         bytes.fromhex("39c87484b3ff898200000000889d0000000031db89e8899a0000000083c40c5d5f5e595bc331c0890424e977ffffff4083f80d7cacebb231c98a0a8d14038a1281e2ff0000008a89000000003a8a0000000074dbe966ffffff8a042431c9893cad00000000888500000000890cad0000000089e8eba6ff0c24e913ffffffb8ffffffffeb97"), {12: 8, 18: 14, 28: 24, 67: 72, 73: 78, 94: 97, 100: 103, 107: 110}, {}, {}),
+    ),
+
     # setsprite: complete-instruction register allocation and branch layout.
     'setsprite': (
         (bytes.fromhex("8d04bd0000000029f8c1e00229f88d0c8500000000"),

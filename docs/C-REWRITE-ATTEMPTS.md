@@ -2640,3 +2640,27 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   work/engine-sprite-wide-opt-probe/results.json and qualified candidates.
   Whole assembly upper bound 69.551487%;
   projected remaining work 46.8 active hours.
+
+### Cache file opening and tile animation — 2026-12-02T20:39:05+00:00
+
+- Restore kopen4load/animateoffs: 461 bytes / 18 LE sites, 176 compiler
+  bytes and 285 guarded bytes in 13 regions, maximum 133, no inline.
+- Preserve 64 handles, archive/native priorities, forced group zero, unsigned
+  case-table bytes and the original 13-byte prefix match. Match stack-based
+  open/printf, observed open flag 0x200, exit(0), and existing CONST+359
+  error string. Wrapper/formatter register-save evidence is saved in
+  work/cache-open-probe/helper disassemblies.
+- Moving native open to an explicit tail reduces guarded bytes 292->242;
+  explicit group/file/byte phases reduce them to 222 (100 compiler bytes).
+  Other tested profiles/local/store/flag variants do not improve it.
+- Animation uses original clock/frame masks and signed remainders. Base
+  /4r /s /or gives 76 compiler / 63 guarded bytes, best of tested profiles.
+- All 56 tests, 26 preimage negatives, eight shifted targets and complete
+  executable/LE acceptance pass. Evidence: work/cache-open-probe and
+  work/engine-animation-probe sources, OMFs, profile/qualification/negative
+  logs, acceptance.log and checkpoint.json. Whole assembly upper bound
+  69.517240%; ETA 47.3 active hours.
+- Next initgroupfile probe is frozen at work/cache-group-init-probe: 541
+  bytes, public EAX-only clobber, open flags 0x202 and read permission 0x100.
+  Keep the original group-count increment even when open fails, 12-byte
+  signature checks, entry+12 truncation and cumulative/final offsets.

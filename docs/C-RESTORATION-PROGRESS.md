@@ -4642,3 +4642,66 @@ and checkpoint.json; work/engine-sprite-wide-opt-probe/results.json,
 qualified sources/OMFs/patches and negative-guard-probes.log. Next: animation
 offsets (139-byte frozen candidate), larger engine/cache routines and reduction
 of guarded layout regions.
+
+### Grouped-file opening and tile animation — 2026-12-02T20:39:05+00:00
+
+Restore kopen4load at 0x310bf (322 bytes / 14 LE sites) inside CACHE1D and
+animateoffs at 0x40be3 (139 / 4) inside ENGINE. Adapt the pinned Ken Silverman
+CACHE1D.C/ENGINE.C reference, retaining upstream revision and BUILDLIC.TXT
+attribution. Both entries clobber EAX/EDX and preserve the other general
+registers. The animation fakevar parameter is unused, as in the reference.
+
+Kopen4load preserves 64-handle reverse allocation, native-file-first routing,
+archive search order, searchfirst's group-zero behavior, case-table indices,
+13-byte prefix comparison, group/file handle stores, zero positions and
+original missing/fatal paths. Assert unsigned plain char for filename/table
+indices. Keep stack-based variadic open/printf declarations, open mode
+0x200|0 (observed in Deer), register-based exit(0), and the existing
+fatal string at CACHE1D CONST+359. No string data is duplicated.
+Original printf/open wrappers at 0x5ac04/0x61340 save EBX/EDX; printf's
+formatter at 0x62aa0 saves ECX/ESI/EDI/EBP. Preserve the cached registers
+used after open. Keep exit's original possible backedge in emitted code.
+
+An ordinary reference body requires 292 guarded bytes. An explicit native
+file tail reduces this to 242; explicit group/file/byte search phases reduce
+it to 222. Selected base /4r /s /or yields 100 compiler bytes, eight guards,
+maximum 133. Size/speed/frame, local-order, store-order and volatile flag
+variants do not improve it. Keep the large layout guards visible for future
+register-allocation and branch-scheduling work.
+
+Animateoffs preserves the signed clock shift, low-six-bit frame count and
+ping-pong/forward/backward modes with original signed remainder arithmetic.
+Base /4r /s /or yields 76 compiler bytes, 63 guarded in five regions,
+maximum 42; size/speed/frame/all profiles do not improve this result.
+No inline assembly is added. Total new coverage 461 bytes / 18 LE sites,
+176 compiler bytes and 285 guarded bytes in 13 regions.
+
+All 56 regression tests, 26 altered/duplicate guard preimages and eight
+shifted data/call targets pass their checks. Full windowless DOSBox Staging
+acceptance verifies 833,363 bytes and SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298
+including original LE loader/fixups. Compiler exited; gameplay smoke skipped.
+
+Registered object replacements 3984 bytes;
+remaining object code 317961. Whole
+denominator 513920; compiler lower bound
+156657; guarded upper bound 34549;
+verified inline 2085. Whole assembly upper bound
+including inline is 69.517240%.
+Registered/standalone upper bound 20.056236%
+includes transferred object spans; the whole denominator remains unchanged.
+
+Previous checkpoint: 156,481 compiler bytes at active second 72,965,
+ETA 46.8 active hours. Current active second 73774; cumulative linear
+projection from 1,993 compiler bytes at active second 134 gives 47.3
+active hours remaining, excluding the requested pause. Weekly usage 38%,
+outside the pause range. Parent bd37032 passed CI run 46963486483, attempt 1,
+build job 143757783291.
+Evidence: work/cache-open-probe/original fixups/bytes/disassembly, source.py,
+helper ABI disassemblies, profiles.log, layouts.log, phases.log,
+qualification-final.log, integrated-spans.pkl, negative-guard-probes.log,
+negative-targets.log, acceptance.log, attribution.json and checkpoint.json;
+work/engine-animation-probe/source/OMF/qualified patches and negative logs.
+Next: 541-byte initgroupfile, frozen with original fixups, signature checks,
+allocation/error paths and its failed-open group-count behavior in
+work/cache-group-init-probe; continue other engine/cache routines and guards.
