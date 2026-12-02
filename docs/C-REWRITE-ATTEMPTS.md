@@ -2792,3 +2792,24 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   product logs, host-collision.log, host-state.log, negative logs,
   acceptance.log and checkpoint.json. Assembly upper bound including inline
   69.216026%; ETA 50.9 active hours for the full goal.
+
+### Board I/O packed fields and accurate native write ABI - 2026-12-02T22:56:24+00:00
+
+- Restore loadboard/saveboard, 871 bytes / 27 LE sites: 604 compiler bytes,
+  267 guarded, no inline. Select base /4r /s /or for both. Preserve wire
+  sizes, filename marker, version/open behavior, sprite order and native I/O.
+- Strict packed count/sprite high-half reads resolve initial field-target
+  failures. Native write_ clobbers EAX/EBX/EDX; initial EAX-only experiments
+  are superseded and ineligible. Corrected loader guards 251, then promoted
+  group-open flag gives 199 (ten guards, max 76). Saver guards 126, phases
+  give 123, explicit 44-byte addressing gives 68 (five, max 24). Other tested
+  profiles/layouts do not improve these selections.
+- All 70 tests, 30 guard negatives, 27 shifted targets, 21 writer and 98
+  loader host stream/state/I/O comparisons, and full exact executable/LE
+  acceptance pass. Evidence: work/engine-board-probe sources/frozen rows,
+  corrected-abi/layout logs, native ABI dumps, host-test.log, negative logs,
+  acceptance.log and checkpoint.json. Assembly upper bound including inline
+  69.098498%; ETA 51.4 active hours for the full goal.
+- Next requalify read_/lseek_ callers with their EAX/EBX/EDX clobbers:
+  initgroupfile, kread, klseek and both score I/O helpers. Audit saved in
+  native-io-callers.json; current original-image identity remains verified.

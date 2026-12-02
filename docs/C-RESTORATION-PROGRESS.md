@@ -5056,3 +5056,71 @@ phases.log, layouts.log, wide-products.log, cpu-video.log, unsigned-products.log
 host-collision.log, host-state.log, negative logs, acceptance.log,
 attribution.json and checkpoint.json. Next: engine board I/O/color helpers,
 other pinned objects and existing guards. Completion remains unproven.
+
+### Engine board loading and saving in verified C - 2026-12-02T22:56:24+00:00
+
+Restore loadboard at 0x39535 (483 bytes / 15 LE sites) and saveboard at
+0x39718 (388 / 12), totaling 871 bytes / 27 sites. Adapt pinned Ken Silverman
+ENGINE.C with revision and BUILDLIC.TXT attribution. Preserve 40-byte sectors,
+32-byte walls and 44-byte sprites, signed 16-bit counts and slots, native
+header/payload field order, bitmap clears, sprite-list initialization and
+reconstruction, player-sector update and linked status-list serialization.
+Do not write inactive sprites or change per-record I/O granularity.
+
+Preserve the trailing filename byte 255 marker and its removal before group
+open, the full promoted 0/1 search flag, failed-open mapversion reset to 7,
+version-7 acceptance and original unsupported-version return without closing
+the handle. The caller-view board_open_group alias passes its full register
+flag while the pinned kopen4load consumes DL. Save open remains stack cdecl
+with flags 0x261 and mode 0x80. Both public entries clobber EAX/EBX/ECX/EDX.
+Inspect native helpers: strlen/open/close preserve other general registers;
+write preserves ECX/ESI/EDI/EBP but clobbers EAX/EBX/EDX. The initial EAX-only
+write hypothesis is explicitly superseded; no such candidate was integrated.
+
+Original DWORD high-half views of packed count and sprite fields resolve
+strict field-target mismatches in ordinary source. With corrected helper
+ABIs, the loader guards 251 bytes; explicit promoted group-open flag reduces
+that to the selected 199 in ten guards (max 76), 284 compiler bytes. Full
+phase/cold-marker, local short-word and explicit sprite-address variants are
+worse. Saver corrected ordinary C guards 126 bytes; count/write list phases
+give 123, and spelling out the original 44-byte sprite address arithmetic
+gives the selected 68 in five guards (max 24), 320 compiler bytes. Both use
+base /4r /s /or; tested size/speed/all profiles do not improve the selection.
+Use C memset intrinsics for bitmap clears. No inline assembly is added.
+
+All 70 regression tests, 30 changed/duplicate guard preimages and 27 shifted
+external targets pass. Host differential comparisons pass 21 writer and 98
+loader stream/state/I/O-trace scenarios. Cover 0/1/2/17/256/1025/4096 active
+sprites, linked status ordering, successful handles 3/63 and failed opens,
+filename markers, supported version 7 and unsupported 6/8, byte-exact streams,
+bitmap/state/list effects and native open flags. The host models adjacent
+short-count storage explicitly and retains 32-bit long, unsigned char and
+packed wire sizes. No game/DOSBox gameplay smoke is run.
+Full windowless DOSBox Staging acceptance verifies 833363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including original LE loader/fixups. Compiler process exited.
+
+Registered pinned replacements now 9892 bytes; remaining object code 312053.
+Whole denominator 513920; compiler lower bound 158809; guarded upper bound
+38240; verified inline 2150; uncertain inline-containing bytes 56. Whole
+assembly upper bound including inline is 69.098498%.
+Previous checkpoint: 158205 compiler bytes at active second 80588, ETA 50.9
+active hours. Current active second 81876; cumulative linear projection
+from 1993 compiler bytes at active second 134 gives 51.4 active hours
+remaining for the entire goal, excluding the requested pause. Weekly usage
+46%, outside the pause range. Parent 7f47208 passed CI run 46986328604,
+attempt 1, build job 143840953648.
+Evidence: work/engine-board-probe sources/frozen rows/disassemblies,
+corrected-abi.log, load-layouts.log, locals-save-layouts.log,
+load-byte-layouts.log, superseded-write-abi.txt, host-test.log, native helper
+ABI dumps, negative logs, acceptance.log, attribution.json and checkpoint.json.
+
+Native helper audit follow-up: read_ and lseek_ also clobber EAX/EBX/EDX.
+The current cache_read/cache_lseek declarations in initgroupfile/kread/klseek
+and seek_scores in load_best_scores/save_best_scores require requalification
+with accurate clobber sets. Existing read_scores/write_scores/mc_io_read are
+already declared correctly. The rebuilt image remains original byte for byte;
+correct source contracts and reduce their guards next. Evidence is frozen in
+native-io-callers.json, read-abi-full.dis and close-abi-full.dis (lseek starts
+after the five-byte close thunk). Engine/color/library and other guarded
+restoration remain in scope; completion is unproven.

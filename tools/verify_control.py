@@ -33,6 +33,10 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('loadboard', 234805, 483, {234874: (7, 16, 3, 2185232), 234902: (7, 16, 3, 2185232), 234915: (7, 16, 3, 2185232), 234937: (7, 16, 3, 1479912), 234951: (7, 16, 3, 1519208), 234968: (7, 16, 3, 1480040), 235052: (7, 16, 3, 2195406), 235065: (7, 16, 3, 2195404), 235082: (7, 16, 3, 2138216), 235100: (7, 16, 3, 2195404), 235113: (7, 16, 3, 2195402), 235118: (7, 16, 3, 1828200), 235173: (7, 16, 3, 1643368), 235216: (7, 16, 3, 1643392), 235223: (7, 16, 3, 1643390)}),
+    ('saveboard', 235288, 388, {235343: (7, 16, 3, 2185232), 235435: (7, 16, 3, 2195406), 235448: (7, 16, 3, 2195404), 235465: (7, 16, 3, 2138216), 235483: (7, 16, 3, 2195404), 235496: (7, 16, 3, 2195402), 235501: (7, 16, 3, 1828200), 235533: (7, 16, 3, 2191244), 235552: (7, 16, 3, 1625960), 235596: (7, 16, 3, 2191244), 235621: (7, 16, 3, 1643368), 235647: (7, 16, 3, 1625960)}),
+
+    # C replacements inside pinned Build modules.
     ('clipinsidebox', 240657, 248, {240678: (7, 16, 3, 1828200), 240702: (7, 16, 3, 1828200)}),
     ('clipinsideboxline', 240905, 229, {}),
     ('krand', 290720, 20, {290722: (7, 16, 3, 2191208), 290732: (7, 16, 3, 2191208)}),
@@ -9843,6 +9847,9 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'loadboard': {'_mapversion': [3, 2185232], '_numsectors': [3, 2195406], '_numwalls': [3, 2195404], '_sector': [3, 2138216], '_show2dsector': [3, 1479912], '_show2dsprite': [3, 1519208], '_show2dwall': [3, 1480040], '_sprite': [3, 1643368], '_wall': [3, 1828200], 'board_open_group_': [1, 135359], 'engine_strlen_': [1, 334890], 'initspritelists_': [1, 199790], 'insertsprite_': [1, 200016], 'kclose_': [1, 136132], 'kread_': [1, 135681], 'updatesector_': [1, 217103]},
+    'saveboard': {'_engine_open': [1, 332608], '_headspritestat': [3, 2191244], '_mapversion': [3, 2185232], '_nextspritestat': [3, 1625960], '_numsectors': [3, 2195406], '_numwalls': [3, 2195404], '_sector': [3, 2138216], '_sprite': [3, 1643368], '_wall': [3, 1828200], 'engine_close_': [1, 333485], 'engine_write_': [1, 334915]},
+
     'clipinsidebox': {'_wall': [3, 1828200]},
     'clipinsideboxline': {},
     'krand': {'_randomseed': [3, 2191208]},
@@ -16745,6 +16752,9 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'loadboard': (),
+    'saveboard': (),
+
     'clipinsidebox': ('/5r', '/otexan'),
     'clipinsideboxline': ('/ox',),
     'krand': (),
@@ -17647,6 +17657,43 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # loadboard: complete-instruction register allocation and branch layout.
+    'loadboard': (
+        (bytes.fromhex("750ac60300bb01000000eb02"),
+         bytes.fromhex("742e"), {}, {}, {}),
+        (bytes.fromhex("8944240883feff7512bb0700000089f0891d00000000e985010000bb04000000"),
+         bytes.fromhex("668944240883feff751fb90700000089f0890d0000000083c410e92aa9ffffc60300bb01000000ebcabb04000000"), {18: 19}, {}, {}),
+        (bytes.fromhex("740ab8ffffffffe961010000"),
+         bytes.fromhex("0f853b010000"), {}, {}, {}),
+        (bytes.fromhex("b980000000bf0000000030c05788c4d1e9f266ab11c9f2aa5fb900020000"),
+         bytes.fromhex("b920000000bf0000000031c0f3abb980000000"), {6: 6}, {}, {}),
+        (bytes.fromhex("5788c4d1e9f266ab11c9f2aa5fb900040000"),
+         bytes.fromhex("f3abb900010000"), {}, {}, {}),
+        (bytes.fromhex("5788c4d1e9f266ab11c9f2aa5f89f0"),
+         bytes.fromhex("f3ab89f0"), {}, {}, {}),
+        (bytes.fromhex("0fbf5c240c6bdb2cba0000000089f0e80000000031dbeb220fbfc36bc02c8b90180000008b8016000000"),
+         bytes.fromhex("8b54240ac1fa1089d3c1e30229d3c1e30289f029d3ba00000000c1e302e80000000031db8b54240a0fbfc3c1fa1039d07d3289c2c1e00229d0c1e00229d08b1485180000008b048516000000"), {9: 22, 16: 30, 32: 65, 38: 72}, {}, {}),
+        (bytes.fromhex("0fbfd29843e800000000663b5c240c7cd78b442404"),
+         bytes.fromhex("43e800000000ebcab8ffffffffe98bfeffff8b442404"), {6: 2}, {}, {}),
+        (bytes.fromhex("0fbf442408e800000000"),
+         bytes.fromhex("8b442406c1f810e800000000"), {6: 8}, {}, {}),
+        (bytes.fromhex("83c4105d5f5ec20800"),
+         bytes.fromhex("e966feffff"), {}, {}, {}),
+    ),
+    # saveboard: complete-instruction register allocation and branch layout.
+    'saveboard': (
+        (bytes.fromhex("83ec045289df89cd68800000006861020000"),
+         bytes.fromhex("83ec0889d589df890c2468800000006861020000"), {}, {}, {}),
+        (bytes.fromhex("e94e010000bb04000000"),
+         bytes.fromhex("e964a7ffffbb04000000"), {}, {}, {}),
+        (bytes.fromhex("8b142489c8e800000000"),
+         bytes.fromhex("89ea89c8e800000000"), {6: 5}, {}, {}),
+        (bytes.fromhex("89fa89c8e800000000bb0400000089ea89c8e800000000"),
+         bytes.fromhex("89fa89c8e800000000bb040000008b142489c8e800000000"), {5: 5, 19: 20}, {}, {}),
+        (bytes.fromhex("83c4085d5f5ec20800"),
+         bytes.fromhex("e911a6ffff"), {}, {}, {}),
+    ),
+
     # clipinsidebox: complete-instruction register allocation and branch layout.
     'clipinsidebox': (
         (bytes.fromhex("0fbfc3c1e00505000000008b188b78048b4006"),
