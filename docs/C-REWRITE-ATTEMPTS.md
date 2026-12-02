@@ -2813,3 +2813,21 @@ Source and disassembly probes remain under work/level-helpers-probe/.
 - Next requalify read_/lseek_ callers with their EAX/EBX/EDX clobbers:
   initgroupfile, kread, klseek and both score I/O helpers. Audit saved in
   native-io-callers.json; current original-image identity remains verified.
+
+### Native read/seek clobbers and unchanged current code - 2026-12-02T23:20:44+00:00
+
+- Correct 14 declarations across 13 sources to EAX/EBX/EDX for native read/
+  seek, including unused shared score declarations. Native save/restore
+  evidence is in work/engine-board-probe. Open/close/strlen remain EAX-only.
+- A two-call microprobe demonstrates unsafe outgoing-argument reuse with
+  the narrower declaration: 25 bytes versus 29 with both argument reloads.
+  The five actual callers still qualify with identical existing guards:
+  initgroupfile 155, kread 43, klseek 86, save_best_scores 0, load_best_scores
+  35. Cold-return/shared-result/score layout and profile variants do not
+  improve them. Integrate no algorithm, profile or guard changes.
+- Both new ABI regression checks, all 72 tests, 38 guard negatives, 55
+  shifted targets and full exact executable/LE acceptance pass. Evidence:
+  work/native-io-abi-probe corrected sources, frozen rows, current.log,
+  layouts.log, clobber-microprobe.log, negative logs, acceptance.log and
+  checkpoint.json. Attribution unchanged at 69.098498% assembly upper
+  bound including inline; ETA 52.3 active hours for the whole goal.

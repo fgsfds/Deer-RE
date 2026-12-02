@@ -12,7 +12,7 @@ extern const char score_file[],save_open_error[],save_write_error[],load_open_er
 int __cdecl open_scores(const char *,int,...);
 #pragma aux (__cdecl) open_scores modify exact [eax]
 long seek_scores(int,long,int);
-#pragma aux seek_scores modify exact [eax]
+#pragma aux seek_scores modify exact [eax ebx edx]
 int write_scores(int,void *,unsigned);
 #pragma aux write_scores modify exact [eax ebx edx]
 int read_scores(int,void *,unsigned);

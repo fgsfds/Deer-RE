@@ -14,7 +14,7 @@ long __cdecl cache_open(const char *,int,...);
 int __cdecl cache_printf(const char *,...);
 #pragma aux (__cdecl) cache_printf modify exact [eax]
 long cache_read(long,void *,long);
-#pragma aux cache_read modify exact [eax]
+#pragma aux cache_read modify exact [eax ebx edx]
 long cache_close(long);
 #pragma aux cache_close modify exact [eax]
 void *cache_alloc(unsigned long);

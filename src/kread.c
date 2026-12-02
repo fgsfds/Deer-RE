@@ -5,9 +5,9 @@ extern unsigned char filegrp[];
 extern long filehan[],filepos[],groupfil[],groupfilpos[],gnumfiles[];
 extern long *gfileoffs[];
 long cache_read(long,void *,long);
-#pragma aux cache_read modify exact [eax]
+#pragma aux cache_read modify exact [eax ebx edx]
 long cache_lseek(long,long,long);
-#pragma aux cache_lseek modify exact [eax]
+#pragma aux cache_lseek modify exact [eax ebx edx]
 long cache_min(long,long);
 #pragma aux cache_min modify exact [eax]
 #define SEEK_SET 0

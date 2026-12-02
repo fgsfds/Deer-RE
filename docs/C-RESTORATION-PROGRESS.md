@@ -5124,3 +5124,51 @@ correct source contracts and reduce their guards next. Evidence is frozen in
 native-io-callers.json, read-abi-full.dis and close-abi-full.dis (lseek starts
 after the five-byte close thunk). Engine/color/library and other guarded
 restoration remain in scope; completion is unproven.
+
+### Accurate native I/O register contracts and regression coverage - 2026-12-02T23:20:44+00:00
+
+Correct 14 read/seek declarations in 13 C sources, including unused copies
+of the shared score declarations. Native read_ (0x615b2), lseek_ (0x616b2)
+and write_ (0x61c43) may change EAX/EBX/EDX and preserve ECX/ESI/EDI/EBP.
+The earlier EAX-only cache_read/cache_lseek/seek_scores declarations were
+incomplete. Keep the existing accurate read_scores/write_scores/mc_io_read
+contracts and verified EAX-only open/close/strlen interfaces.
+
+A controlled two-call compiler probe is 25 bytes with the narrow EAX-only
+seek declaration and 29 with the observed clobbers. The latter reloads both
+outgoing zero arguments in EBX/EDX before the second call. This demonstrates
+why these declarations must describe the actual helper rather than merely
+fit a current caller's live values. Neither probe is production code.
+
+Requalify initgroupfile, kread, klseek, save_best_scores and load_best_scores
+using their current profiles. All five existing guard specifications remain
+identical: 155/43/86/0/35 guarded bytes respectively. Alternative cold-return,
+shared-result, score else/public-declaration and profile layouts do not
+reduce these guards. Integrate only the contract corrections, leaving
+algorithms, profiles, registration and all code/fixup guards unchanged.
+There is no measured assembly reduction in this batch.
+
+Add two regression checks against native symbol bindings and copied foreign
+declarations, preventing narrower or inconsistent register contracts from
+returning. All 72 tests, 38 changed/duplicate guard preimages and 55 shifted
+targets pass. Full windowless DOSBox Staging acceptance verifies 833363 bytes,
+SHA-256 6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including original LE loader/fixups. Compiler exited; gameplay smoke skipped.
+
+Attribution is exactly equal to the preceding board checkpoint: compiler
+lower bound 158809, guarded upper bound 38240, verified inline 2150,
+uncertain inline-containing 56, registered pinned replacements 9892,
+remaining pinned code 312053, whole denominator 513920. Whole assembly upper
+bound including inline remains 69.098498%.
+Previous checkpoint: active second 81876, ETA 51.4 active hours. Current
+active second 83322; cumulative linear projection from 1993 compiler
+bytes at active second 134 gives 52.3 active hours remaining for the
+entire goal, excluding the requested pause. Weekly usage 47%, outside the
+pause range. Parent 8044879 passed CI run 46989964560, attempt 1, build job
+143853946594.
+Evidence: work/native-io-abi-probe frozen original rows/disassemblies,
+changed-declarations.json, current.log, layouts.log, clobber-microprobe.log,
+negative logs, acceptance.log, attribution.json and checkpoint.json;
+native ABI evidence and caller audit remain in work/engine-board-probe.
+Next: engine fast-color lookup, table/palette loading, remaining pinned
+objects and guard reduction. Completion remains unproven.
