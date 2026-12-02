@@ -4169,3 +4169,60 @@ Evidence: work/config-select-probe/config_select-original.asm/.bin/.lst/.dis,
 helper .dis files, config_select.c/.pkl, profiles.log, options.pkl,
 qualification-final.log, integrated-spans.pkl, negative-targets.log,
 acceptance.log, attribution.json and checkpoint.json.
+
+## 2026-12-02T18:40:52+00:00 — MemCheck operation names, stack metrics and calloc
+
+Restore three C spans / 610 original bytes / 39 LE sites, replacing four
+assembly sources. Stack metrics includes its exact seven-entry 28-byte CODE
+pointer table and 273-byte body, both compiler-generated without patches.
+The 77-byte operation-name formatter retains one 43-byte guard; the 232-byte
+calloc wrapper retains six guards / 124 bytes (maximum 39). No new inline.
+Compiler instruction attribution increases by 415 bytes to 155,220.
+
+An explicit disabled Boolean preserves the original SETE/MOVZX/TEST sequence
+before switch dispatch. The initial combined flag condition shortened the
+body by eight bytes and moved every internal table target; reject that form.
+/of+ /os /zp1 now reproduces all 301 bytes and 28 LE identities directly.
+Keep all repeated current-stack queries, unsigned comparisons, zero clamps,
+shared subtraction tail, and default case behavior. Verify the table's seven
+pointers before classifying its 28 bytes as C data in code_attribution.py.
+This increases excluded data from 2,201 to 2,229 and changes the whole
+code-bearing denominator from 513,948 to 513,920; table bytes are not counted
+as compiler instructions. Standalone code-bearing denominator is 191,975.
+
+The routine at 0x8c024 is calloc, not frame walking: multiply count by size,
+allocate, clear, and register the allocation when enabled. Preserve modulo
+32-bit multiplication, original allocation/overflow flags, guard adjustment,
+registration-failure behavior and active-only diagnostics. Local declaration
+order with /of+ /5r /otexan /zp1 reduces initial 152 guarded bytes to 124.
+Rename the existing 0x8bd7a/0x8bd8c adapters from trace-walk/free to mc_calloc16
+and mc_free_forward, and correct the shared calloc and byte operation-name
+interfaces. Both existing adapters remain direct C (18 and 12 bytes), and
+full acceptance covers all other affected existing sources. The operation
+formatter keeps far length/copy calls, 19-character cap, terminator and buffer;
+its /os profile is preferable to the probed speed/base forms.
+
+Full windowless DOSBox Staging acceptance verifies 833,363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and original LE loader/fixups. All 42 tests pass. Fourteen changed/duplicate
+guard-preimage probes, four shifted data/call-target probes and one shifted
+internal table-target probe reject. Prior and acceptance compiler processes
+exited. Gameplay smoke skipped.
+
+Whole assembly upper bound, including guards, inline and unattributed pinned
+objects: 69.796856%. Standalone upper bound:
+19.145722%. Assembly source upper bound
+is 2,612 bytes. Verified inline remains 2,083 bytes.
+
+Previous checkpoint: 154,805 compiler bytes at active second 65,914, projecting
+42.9 active hours. Current acceptance uses active second 66681; cumulative
+measured extrapolation from 1,993 compiler bytes at active second 134 gives
+about 43.3 active hours remaining, excluding the requested pause.
+The corrected data denominator is used above. Weekly usage was 30%, outside
+the below 1% or above 95% pause range. Next: runtime shutdown and small shared
+tails, followed by retained guards/inline and pinned object code.
+Evidence: work/memcheck-metric-probe/*-original.asm/.bin/.lst/.dis,
+original-rows.pkl, .c/.pkl probes, profiles.log, calloc-variants.py and variant
+logs, qualification-final.log, interface-files.txt, integrated-spans.pkl,
+negative-guard-probes.log, negative-targets.log, acceptance.log, attribution.json
+and checkpoint.json.

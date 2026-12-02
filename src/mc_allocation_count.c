@@ -23,8 +23,8 @@ uint32 mc_logging_enabled(void);
 #pragma aux mc_logging_enabled modify exact [eax]
 char *mc_context(void);
 #pragma aux mc_context modify exact [eax ebx ecx edx]
-uint32 mc_walk_frames(uint32,uint32);
-#pragma aux mc_walk_frames modify exact [eax ebx ecx edx]
+uint32 mc_calloc(uint32,uint32);
+#pragma aux mc_calloc modify exact [eax ebx ecx edx]
 void mc_free(uint32);
 #pragma aux mc_free modify exact [eax]
 uint32 mc_allocation_count(void);

@@ -142,7 +142,7 @@ void mc_write_bytes(void *,const void *,uint32);
 int __cdecl mc_format_text(char *,const char *,...);
 uint8 mc_current_operation(void);
 #pragma aux mc_current_operation value [al] modify exact [eax]
-char *__pascal mc_operation_name(uint32);
+char *__pascal mc_operation_name(uint8);
 uint8 mc_slow_active(void);
 #pragma aux mc_slow_active value [al] modify exact [eax]
 uint32 __pascal mc_tree_insert(uint32,struct mc_allocation *);

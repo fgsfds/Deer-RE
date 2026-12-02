@@ -9425,7 +9425,7 @@ CODE = (
     ('mc_refresh_stack_metric', 0x88bab, 28, {
         0x88bb3: (7, 0, 3, 47241),
     }),
-    ('mc_stack_metric_table', 0x88bc7, 28, {
+    ('mc_stack_metric', 0x88bc7, 301, {
         0x88bc7: (7, 16, 1, 494626),
         0x88bcb: (7, 16, 1, 494641),
         0x88bcf: (7, 16, 1, 494656),
@@ -9433,8 +9433,6 @@ CODE = (
         0x88bd7: (7, 16, 1, 494709),
         0x88bdb: (7, 16, 1, 494807),
         0x88bdf: (7, 16, 1, 494830),
-    }),
-    ('mc_stack_metric', 0x88be3, 273, {
         0x88be8: (7, 16, 3, 2289280),
         0x88bf5: (7, 0, 3, 47110),
         0x88c1e: (7, 16, 1, 494535),
@@ -9530,9 +9528,9 @@ CODE = (
         0x8a16c: (7, 16, 3, 85316),
         0x8a180: (7, 16, 3, 85316),
     }),
-    ('mc_trace_walk', 0x8bd7a, 18, {
+    ('mc_calloc16', 0x8bd7a, 18, {
     }),
-    ('mc_trace_free', 0x8bd8c, 12, {
+    ('mc_free_forward', 0x8bd8c, 12, {
     }),
     ('mc_trace_event', 0x8bd98, 423, {
         0x8bddb: (7, 0, 3, 47253),
@@ -9598,12 +9596,13 @@ CODE = (
     ("code_5ab68", 0x5AB68, 6, {0x5AB69: (7, 0, 3, 0xB864)}),
     ("code_5ab6e", 0x5AB6E, 6, {0x5AB6F: (7, 0, 3, 0xB868)}),
     ("code_5ab74", 0x5AB74, 6, {0x5AB75: (7, 0, 3, 0xB873)}),
-    ("code_5ab7a", 0x5AB7A, 77,
-        {site: (7, 16 if target > 0xFFFF else 0, obj, target)
-                            for site, obj, target in (
-        (0x5AB87, 3, 0xBCC5), (0x5ABA6, 3, 0xBCC5), (0x5ABAD, 3, 0x21EABC),
-        (0x5ABB8, 3, 0x21EABC), (0x5ABBE, 3, 0x21EABC),
-    )}),
+    ('mc_operation_name', 0x5ab7a, 77, {
+        0x5ab87: (7, 0, 3, 48325),
+        0x5aba6: (7, 0, 3, 48325),
+        0x5abad: (7, 16, 3, 2222780),
+        0x5abb8: (7, 16, 3, 2222780),
+        0x5abbe: (7, 16, 3, 2222780),
+    }),
     ("code_5abc7", 0x5ABC7, 34, {
         0x5ABCB: (7, 0, 3, 0xBE48), 0x5ABD6: (7, 16, 1, 0x52A8E),
         0x5ABE1: (7, 0, 3, 0xBE48),
@@ -9761,18 +9760,52 @@ CODE = (
                             for site, obj, target in (
         (0x8B350, 3, 0x900C),
     )}),
-    ("code_8c024", 0x8C024, 232,
-        {site: (7, 16 if target > 0xFFFF else 0, obj, target)
-                            for site, obj, target in (
-        (0x8C042, 3, 0xB888), (0x8C067, 3, 0xB810), (0x8C06F, 3, 0xB850),
-        (0x8C0CE, 3, 0xB810), (0x8C0DF, 3, 0xB850), (0x8C0EE, 3, 0xB767),
-    )}),
+    ('mc_calloc', 0x8c024, 232, {
+        0x8c042: (7, 0, 3, 47240),
+        0x8c067: (7, 0, 3, 47120),
+        0x8c06f: (7, 0, 3, 47184),
+        0x8c0ce: (7, 0, 3, 47120),
+        0x8c0df: (7, 0, 3, 47184),
+        0x8c0ee: (7, 0, 3, 46951),
+    }),
     ("code_8c189", 0x8C189, 6, {}),
 )
 
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'mc_operation_name': {
+        '_mc_operation_buffer': (3, 2222780),
+        '_mc_operation_names': (3, 48325),
+        'mc_far_copy_count_': (1, 338534),
+        'mc_far_length_': (1, 338509),
+    },
+    'mc_stack_metric': {
+        '_mc_flags0': (3, 47110),
+        '_mc_stack_bottom': (3, 2289264),
+        '_mc_stack_danger': (3, 2289268),
+        '_mc_stack_minimum': (3, 2289272),
+        '_mc_stack_state': (3, 2289280),
+        '_mc_stack_top': (3, 2289260),
+        'mc_current_stack_': (1, 508787),
+        'mc_refresh_stack_metric_': (1, 494507),
+    },
+    'mc_calloc': {
+        'MC_ADD_ALLOCATION': (1, 341697),
+        'MC_ENTER': (1, 336224),
+        'MC_RAISE': (1, 342684),
+        '_mc_allocation_sequence': (3, 47184),
+        '_mc_guard_width': (3, 47120),
+        '_mc_msg_nomemory': (3, 46951),
+        '_mc_report': (1, 406743),
+        '_mc_trace_flags': (3, 47240),
+        'mc_context_': (1, 342415),
+        'mc_is_active_': (1, 335985),
+        'mc_leave_': (1, 336326),
+        'mc_raw_allocate_': (1, 406445),
+        'mc_raw_fill_': (1, 406384),
+    },
+
     'config_select': {
         'CONFIG_SET_SOURCE': (1, 305970),
         '_config_argv': (3, 43976),
@@ -10026,10 +10059,10 @@ C_SYMBOL_BINDINGS = {
         '_mc_error_names': (3, 85220),
         '_mc_s_8ed2': (3, 36562),
     },
-    'mc_trace_walk': {
-        'mc_walk_frames_': (1, 507940),
+    'mc_calloc16': {
+        'mc_calloc_': (1, 507940),
     },
-    'mc_trace_free': {
+    'mc_free_forward': {
         'mc_free_': (1, 334756),
     },
     'mc_trace_event': {
@@ -16589,6 +16622,10 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'mc_operation_name': ('/of+', '/os', '/zp1'),
+    'mc_stack_metric': ('/of+', '/os', '/zp1'),
+    'mc_calloc': ('/of+', '/5r', '/otexan', '/zp1'),
+
     'config_select': ('/of+', '/5r', '/otexan'),
 
     'mc_pascal_allocate': ('/of+', '/os', '/zp1'),
@@ -16627,8 +16664,8 @@ C_COMPILE_OPTIONS = {
     'mc_error_bits': ('/os',),
     'mc_leak_bytes': ('/os',),
     'mc_error_name': ('/of+', '/os'),
-    'mc_trace_walk': ('/of+', '/os'),
-    'mc_trace_free': ('/of+', '/os'),
+    'mc_calloc16': ('/of+', '/os'),
+    'mc_free_forward': ('/of+', '/os'),
     'mc_trace_event': ('/of+', '/os'),
 
     'mc_reset_near_null': ('/of+', '/os', '/zp1'),
@@ -17433,6 +17470,27 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # mc_operation_name: complete-instruction allocation, scheduling and stack layout.
+    'mc_operation_name': (
+        (bytes.fromhex("0fb64508568cd98cda8b1c8500000000b800000000e800000000b800000000c68600000000005e5dc20400"),
+         bytes.fromhex("560fb645088cd98b1c85000000008cdab800000000e800000000c6860000000000b8000000005e5dc20400"), {12: 10, 17: 17, 22: 22, 27: 28, 33: 34}, {}, {}),
+    ),
+    # mc_calloc: complete-instruction allocation, scheduling and stack layout.
+    'mc_calloc': (
+        (bytes.fromhex("0fafc231f68945e030d289c78855e430e48a35000000008865ecf6c6207406c645e824eb04c645e80e31c08a45e8"),
+         bytes.fromhex("31f60fafc28945e089c7c645ec00c645e800f60500000000207404b024eb02b00e8845e40fb6c0"), {19: 20}, {}, {}),
+        (bytes.fromhex("742831c08b7de0a0000000008b150000000001c04201c7891500000000"),
+         bytes.fromhex("741f0fb63d0000000001ffff0500000000037de0"), {8: 5, 14: 13}, {25: 14}, {}),
+        (bytes.fromhex("c645e401807dec00"),
+         bytes.fromhex("c645e801807dec00"), {}, {}, {}),
+        (bytes.fromhex("807de4017555807dec00751531c08a45e8505657"),
+         bytes.fromhex("807de8017551807dec0075140fb645e4505657"), {}, {}, {}),
+        (bytes.fromhex("31c0a00000000001c6eb296a0de8000000008b1d00000000538b4de051"),
+         bytes.fromhex("0fb6050000000001c6eb266a0de800000000ff3500000000ff75e0"), {3: 3, 14: 14, 20: 20}, {}, {}),
+        (bytes.fromhex("8b350000000056e800000000"),
+         bytes.fromhex("ff3500000000e800000000"), {2: 2, 8: 7}, {}, {}),
+    ),
+
 
     # mc_pascal_allocate: complete-instruction allocation, scheduling and stack layout.
     'mc_pascal_allocate': (

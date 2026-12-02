@@ -36,6 +36,16 @@ def report(executable):
             continue
         data += padding
         embedded_data = 0
+        if name == "mc_stack_metric":
+            # The seven-way compiler dispatch table precedes the metric body.
+            table = b"".join(target.to_bytes(4, "little") for target in
+                             (0x78c22, 0x78c31, 0x78c40, 0x78c66,
+                              0x78c75, 0x78cd7, 0x78cee))
+            start = image.file_offset(address)
+            if blob[start:start + len(table)] != table:
+                raise ValueError("MemCheck stack metric dispatch data no longer matches")
+            embedded_data = len(table)
+            data += embedded_data
         if name == "animate_sprites":
             # Watcom places its seven-way switch table before the function.
             table = b"".join(target.to_bytes(4, "little") for target in

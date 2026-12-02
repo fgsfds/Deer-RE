@@ -2441,3 +2441,30 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   qualification-final.log, negative-targets.log, acceptance.log, attribution.json
   and checkpoint.json. Whole assembly upper bound
   69.879248%; ETA 42.9 active hours.
+
+### MemCheck names, stack metrics and calloc — 2026-12-02T18:40:52+00:00
+
+- Restore 610 bytes / 39 LE sites in three C spans. The combined 301-byte
+  metric table/body compiles directly. Operation name retains 43 guarded
+  bytes; calloc retains 124 (seven guards total / 167 bytes). Compiler gain
+  is 415 instruction bytes; separately exclude 28 verified table bytes.
+- Initial combined flag test makes metrics 293 instead of 301 bytes, shifting
+  every internal switch target by eight. An explicit local disabled Boolean
+  preserves SETE/MOVZX/TEST and all 301 bytes / 28 LE identities under
+  /of+ /os /zp1. Speed/base still move table targets and are rejected.
+- Operation-name /os retains one scheduling guard. Volatile operation
+  parameter worsens guards from 43 to 61; revert. Preserve far pointer ABI,
+  19-character cap and terminator.
+- Correct 0x8c024 to calloc and rename its existing adapter mc_calloc16,
+  plus the unrelated free forwarding adapter mc_free_forward. Preserve
+  modulo multiplication and original active/error behavior. Declaration
+  order with /of+ /5r /otexan /zp1 reduces calloc guards from 152 to 124;
+  volatile flags and reverse declaration alternatives are worse. Correct
+  shared calloc and byte operation-name interfaces; the full build verifies
+  all affected callers and the unchanged 18/12-byte adapters.
+- Add exact-table validation to attribution before excluding its 28 data bytes.
+  Whole denominator is now 513,920, standalone 191,975. Fourteen preimage,
+  four external target and one internal table-target negative probes reject.
+  Full pinned executable and all 42 tests pass. Evidence lives in
+  work/memcheck-metric-probe. Whole assembly upper bound
+  69.796856%; ETA 43.3 active hours.
