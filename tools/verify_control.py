@@ -7403,8 +7403,12 @@ CODE = (
         0x56ccb: (7, 0, 3, 43468),
         0x56cdb: (7, 0, 3, 43500),
     }),
-    ('hunt_actions', 0x56cee, 1746, {
+    ('hunt_weather_prefix_layout', 0x56cee, 2, {
+    }),
+    ('valid_hunt_sector', 0x56cf0, 36, {
         0x56cfa: (7, 16, 3, 2195404),
+    }),
+    ('move_hunt_snow', 0x56d14, 401, {
         0x56d20: (7, 16, 3, 783712),
         0x56d2e: (7, 0, 3, 19144),
         0x56d33: (7, 16, 3, 572944),
@@ -7420,15 +7424,31 @@ CODE = (
         0x56e3f: (7, 16, 3, 2195404),
         0x56e55: (7, 16, 3, 2195406),
         0x56e84: (7, 0, 3, 19188),
+    }),
+    ('move_hunt_snow_layout', 0x56ea5, 3, {
+    }),
+    ('update_hunt_weather', 0x56ea8, 12, {
+    }),
+    ('update_hunt_weather_layout', 0x56eb4, 12, {
+    }),
+    ('age_deer_tracks', 0x56ec0, 47, {
         0x56ec6: (7, 16, 3, 2192848),
         0x56ed6: (7, 16, 3, 1625960),
         0x56ee0: (7, 16, 3, 1643410),
+    }),
+    ('age_deer_tracks_layout', 0x56eef, 1, {
+    }),
+    ('oldest_deer_track', 0x56ef0, 110, {
         0x56eff: (7, 16, 3, 2192848),
         0x56f11: (7, 16, 3, 1625960),
         0x56f1b: (7, 16, 3, 1643410),
         0x56f30: (7, 16, 3, 1643408),
         0x56f36: (7, 0, 3, 43704),
         0x56f42: (7, 0, 3, 19212),
+    }),
+    ('oldest_deer_track_layout', 0x56f5e, 2, {
+    }),
+    ('leave_deer_track', 0x56f60, 480, {
         0x56f92: (7, 16, 3, 1643368),
         0x56f9b: (7, 0, 3, 43704),
         0x56fa3: (7, 0, 3, 43696),
@@ -7445,15 +7465,25 @@ CODE = (
         0x57056: (7, 0, 3, 19376),
         0x570a5: (7, 16, 3, 2138224),
         0x570ef: (7, 16, 3, 786411),
+    }),
+    ('age_boar_tracks', 0x57140, 47, {
         0x57146: (7, 16, 3, 2192852),
         0x57156: (7, 16, 3, 1625960),
         0x57160: (7, 16, 3, 1643410),
+    }),
+    ('age_boar_tracks_layout', 0x5716f, 1, {
+    }),
+    ('oldest_boar_track', 0x57170, 110, {
         0x5717f: (7, 16, 3, 2192852),
         0x57191: (7, 16, 3, 1625960),
         0x5719b: (7, 16, 3, 1643410),
         0x571b0: (7, 16, 3, 1643408),
         0x571b6: (7, 0, 3, 43716),
         0x571c2: (7, 0, 3, 19396),
+    }),
+    ('oldest_boar_track_layout', 0x571de, 2, {
+    }),
+    ('leave_boar_track', 0x571e0, 480, {
         0x57212: (7, 16, 3, 1643368),
         0x5721b: (7, 0, 3, 43716),
         0x57223: (7, 0, 3, 43708),
@@ -8225,6 +8255,98 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'valid_hunt_sector': {
+        '_numsectors': (3, 2195406),
+    },
+    'move_hunt_snow': {
+        '_headspritestat': (3, 2191244),
+        '_nextspritestat': (3, 1625960),
+        '_numsectors': (3, 2195406),
+        '_players': (3, 572944),
+        '_screenpeek': (3, 783714),
+        '_sectors': (3, 2138216),
+        '_snow_change_error': (3, 19188),
+        '_snow_player_label': (3, 19144),
+        '_snow_sector_error': (3, 19156),
+        '_sprites': (3, 1643368),
+        'change_sprite_sector_': (1, 200953),
+        'check_player_pointer_': (1, 267340),
+        'hunt_random_': (1, 266208),
+        'inside_': (1, 177218),
+        'print_notice_': (1, 267020),
+    },
+    'update_hunt_weather': {
+        'move_hunt_snow_': (1, 290068),
+    },
+    'age_deer_tracks': {
+        '_headspritestat': (3, 2191244),
+        '_nextspritestat': (3, 1625960),
+        '_sprites': (3, 1643368),
+    },
+    'oldest_deer_track': {
+        '_deer_oldest_label': (3, 19212),
+        '_deer_track_limit': (3, 43704),
+        '_headspritestat': (3, 2191244),
+        '_nextspritestat': (3, 1625960),
+        '_sprites': (3, 1643368),
+        'log_number_': (1, 267088),
+    },
+    'leave_deer_track': {
+        '_deer_insert_error': (3, 19256),
+        '_deer_invalid_track': (3, 19332),
+        '_deer_limit_label': (3, 19296),
+        '_deer_track_count': (3, 43696),
+        '_deer_track_limit': (3, 43704),
+        '_deer_track_pointer': (3, 19376),
+        '_headspritestat': (3, 2191244),
+        '_level_number': (3, 786411),
+        '_nextspritestat': (3, 1625960),
+        '_sectors': (3, 2138216),
+        '_sprites': (3, 1643368),
+        'change_sprite_status_': (1, 201048),
+        'check_sprite_pointer_': (1, 267236),
+        'get_z_range_': (1, 225204),
+        'insert_sprite_': (1, 200016),
+        'log_number_': (1, 267088),
+        'oldest_deer_track_': (1, 290544),
+        'print_notice_': (1, 267020),
+        'set_sprite_': (1, 199533),
+    },
+    'age_boar_tracks': {
+        '_headspritestat': (3, 2191244),
+        '_nextspritestat': (3, 1625960),
+        '_sprites': (3, 1643368),
+    },
+    'oldest_boar_track': {
+        '_boar_oldest_label': (3, 19396),
+        '_boar_track_limit': (3, 43716),
+        '_headspritestat': (3, 2191244),
+        '_nextspritestat': (3, 1625960),
+        '_sprites': (3, 1643368),
+        'log_number_': (1, 267088),
+    },
+    'leave_boar_track': {
+        '_boar_insert_error': (3, 19440),
+        '_boar_invalid_track': (3, 19516),
+        '_boar_limit_label': (3, 19480),
+        '_boar_track_count': (3, 43708),
+        '_boar_track_limit': (3, 43716),
+        '_boar_track_pointer': (3, 19560),
+        '_headspritestat': (3, 2191244),
+        '_level_number': (3, 786411),
+        '_nextspritestat': (3, 1625960),
+        '_sectors': (3, 2138216),
+        '_sprites': (3, 1643368),
+        'change_sprite_status_': (1, 201048),
+        'check_sprite_pointer_': (1, 267236),
+        'get_z_range_': (1, 225204),
+        'insert_sprite_': (1, 200016),
+        'log_number_': (1, 267088),
+        'oldest_boar_track_': (1, 291184),
+        'print_notice_': (1, 267020),
+        'set_sprite_': (1, 199533),
+    },
+
     'fire_hunt_shotgun': {
         '_numsectors': (3, 2195406),
         '_players': (3, 572944),
@@ -13119,6 +13241,16 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'valid_hunt_sector': ("/of+", "/5r", "/otexan", "/zp1"),
+    'move_hunt_snow': ("/of+", "/5r", "/otexan", "/zp1"),
+    'update_hunt_weather': ("/of+", "/5r", "/otexan", "/zp1"),
+    'age_deer_tracks': ("/of+", "/5r", "/otexan", "/zp1"),
+    'oldest_deer_track': ("/of+", "/5r", "/otexan", "/zp1"),
+    'leave_deer_track': ("/of+", "/5r", "/otexan", "/zp1"),
+    'age_boar_tracks': ("/of+", "/5r", "/otexan", "/zp1"),
+    'oldest_boar_track': ("/of+", "/5r", "/otexan", "/zp1"),
+    'leave_boar_track': ("/of+", "/5r", "/otexan", "/zp1"),
+
     'fire_hunt_shotgun': ("/of+", "/5r", "/otexan", "/zp1"),
     'set_pistol_state': ("/of+", "/5r", "/otexan", "/zp1"),
     'fire_hunt_pistol': ("/of+", "/5r", "/otexan", "/zp1"),
@@ -13712,6 +13844,60 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # move_hunt_snow: complete-instruction allocation, scheduling and stack layout.
+    'move_hunt_snow': (
+        (bytes.fromhex("8945e085c00f8c380100008b45e08b0445feffffff"),
+         bytes.fromhex("8945d485c00f8c340100008b45d48b0445feffffff"), {17: 17}, {}, {}),
+        (bytes.fromhex("8b4de08945d46bc12cba00000000"),
+         bytes.fromhex("8b4dd48945e06bc12cba00000000"), {10: 10}, {}, {}),
+        (bytes.fromhex("8955e489d08b52088b4de481c200030000668b4018895108"),
+         bytes.fromhex("8b72088955e481c600030000668b4218897208"), {}, {}, {}),
+        (bytes.fromhex("e9d80000000fbfd0"),
+         bytes.fromhex("e9d90000000fbfd0"), {}, {}, {}),
+        (bytes.fromhex("8b41083b82080000000f8ec80000008b55dc"),
+         bytes.fromhex("8b45e48b40083b82080000000f8ec60000008b55dc"), {5: 8}, {}, {}),
+        (bytes.fromhex("bbffffffff8db800e0ffff31c9e80000000025ff3f00008bb21802000066895de801c6b80070feff81ee002000008945d889f2eb3189cb89f8e80000000085c0"),
+         bytes.fromhex("8db800e0ffffe80000000025ff3f0000038218020000bbffffffff8db000e0ffff66895de8b80070feff31c98945d8eb3389cb89f289f8e80000000085c0"), {14: 7, 58: 56}, {}, {}),
+        (bytes.fromhex("7cc38b4de86685c9"),
+         bytes.fromhex("7cc18b4de86685c9"), {}, {}, {}),
+        (bytes.fromhex("8b45e0c1fa10e8000000008b55e4663b4a18740a"),
+         bytes.fromhex("8b45d4c1fa10e8000000008b45e4663b4818740a"), {7: 7}, {}, {}),
+        (bytes.fromhex("8b45d48945e085c00f8dc8feffff8d65ec"),
+         bytes.fromhex("8b45e08945d485c00f8dccfeffff8d65ec"), {}, {}, {}),
+    ),
+    # age_deer_tracks: complete-instruction allocation, scheduling and stack layout.
+    'age_deer_tracks': (
+        (bytes.fromhex("668b15440600006685d2"),
+         bytes.fromhex("66a1440600006685c0"), {3: 2}, {}, {}),
+        (bytes.fromhex("0fbfc2668b1445000000006bc02c66ff802a0000006685d2"),
+         bytes.fromhex("0fbfd0668b0455000000006bd22c66ff822a0000006685c0"), {7: 7, 17: 17}, {}, {}),
+    ),
+    # leave_deer_track: complete-instruction allocation, scheduling and stack layout.
+    'leave_deer_track': (
+        (bytes.fromhex("e92201000066a144060000"),
+         bytes.fromhex("e92401000066a144060000"), {7: 7}, {}, {}),
+        (bytes.fromhex("6689461e833d00000000030f95c0"),
+         bytes.fromhex("8b3d000000006689461e83ff030f95c0"), {6: 2}, {}, {}),
+        (bytes.fromhex("c646122030e405a81b00006689460e"),
+         bytes.fromhex("30e4c646122005a81b00006689460e"), {}, {}, {}),
+    ),
+    # age_boar_tracks: complete-instruction allocation, scheduling and stack layout.
+    'age_boar_tracks': (
+        (bytes.fromhex("668b15480600006685d2"),
+         bytes.fromhex("66a1480600006685c0"), {3: 2}, {}, {}),
+        (bytes.fromhex("0fbfc2668b1445000000006bc02c66ff802a0000006685d2"),
+         bytes.fromhex("0fbfd0668b0455000000006bd22c66ff822a0000006685c0"), {7: 7, 17: 17}, {}, {}),
+    ),
+    # leave_boar_track: complete-instruction allocation, scheduling and stack layout.
+    'leave_boar_track': (
+        (bytes.fromhex("e92201000066a148060000"),
+         bytes.fromhex("e92401000066a148060000"), {7: 7}, {}, {}),
+        (bytes.fromhex("6689461e833d00000000030f95c0"),
+         bytes.fromhex("8b3d000000006689461e83ff030f95c0"), {6: 2}, {}, {}),
+        (bytes.fromhex("c646122030e405ac1b00006689460e"),
+         bytes.fromhex("30e4c646122005ac1b00006689460e"), {}, {}, {}),
+    ),
+
     # fire_hunt_shotgun: guarded complete instructions and original layout.
     'fire_hunt_shotgun': (
         (bytes.fromhex("b00300006a03000021030000da0200009302000048020000fd010000b201000067010000"),

@@ -1968,3 +1968,28 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   gameplay smoke skipped. Evidence: work/hunt-weapons-probe/qualification.log,
   integrated-spans.pkl, *-remaining.bin, negative-guard-probes.log,
   negative-data-probes.log, acceptance.log and attribution.json.
+
+## Snow and animal tracks: qualified C
+
+- Restore nine C routines, 1,723 bytes / 66 LE sites, using Watcom 10.5
+  /4r /s /or /of+ /5r /otexan /zp1. Four match directly; five retain
+  19 guarded instruction regions totaling 340 output bytes, maximum 62.
+  No operand copies/folds or new inline instructions. Credit 1,383 compiler
+  bytes. All 38 mutated/duplicate guard preimages reject.
+- The widened snow head-list read at 0x2175cc refers to the short at
+  0x2175ce: status 801. The index-800 candidate failed relocation balancing
+  and was corrected before integration. Explicit sector/position locals and
+  materialized validation reduce the snow guard to 190 bytes. A combined
+  helper-context probe retained an unwanted call and was not integrated.
+- Preserve statuses 802/804, short track ages, capacity/reuse and original
+  error paths, z-range placement, field initialization and level-dependent
+  tiles. Volatile destination stores preserve original initialization order,
+  reducing each creation guard from 80 to 42 bytes. Keep the smaller void
+  aging-loop form; explicit returns and post-increment loops were worse.
+- Keep 23 layout bytes; remove exhausted hunt_actions.asm. Together with the
+  prior weapon restorations all 8,764 original bytes and 467 LE identities
+  remain registered across 45 C spans plus 95 layout bytes. Full original
+  size/SHA/LE acceptance and all 42 regressions pass. Compiler exited;
+  gameplay smoke skipped. Evidence: work/hunt-tracks-probe/qualification.log,
+  integrated-spans.pkl, negative-guard-probes.log, acceptance.log and
+  attribution.json.
