@@ -4935,3 +4935,63 @@ spill-layouts.log, write-phases.log, host-test.log, integrated-spans.pkl,
 negative-guard-probes.log, negative-targets.log, acceptance.log, attribution.json
 and checkpoint.json. Next: 215-byte reportandexit, existing cache guards,
 remaining engine/library objects. Completion remains unproven.
+
+### Cache diagnostics C source and complete CACHE1D registration - 2026-12-02T22:18:59+00:00
+
+Restore reportandexit at 0x30d7d, 215 bytes / 15 LE sites. Adapt pinned Ken
+Silverman CACHE1D.C with revision and BUILDLIC.TXT attribution. Keep the
+12-byte cache descriptor, original formatting and error strings bound to
+CONST, signed descriptor iteration, unsigned lock promotion, length sum,
+text-mode request and exit(0). Public clobber is EAX only; printf is stack
+cdecl and EAX-only; the exit helper is register-based and EAX-only.
+Preserve the branch to initgroupfile's shared register-restore tail if the
+exit helper returns; do not mark the helper as nonreturning to simplify code.
+
+Explicit test/summary/entry C phases with /od select 39 compiler bytes and
+174 guarded bytes in five intervals (maximum 79), plus the two-byte BIOS
+INT 10 at original offset 0xd. Keep the mode argument setup in C. Strict
+attribution pins the instruction body/ABI, helper call count, opcode position
+and complete guard maps; the interrupt lies outside every guard. Six new
+regression tests reject changed ABI/opcodes, extra assembly/calls, moved
+instructions, changed guards/masks and missing guards.
+
+Ordinary/phase base /4r /s /or guards 200 bytes; /os gives 211. Reversed
+initialization yields 196, while /od preserves the original broad layout
+with 174 despite different stack/register allocation. Reenabling reorder,
+loop or intrinsic passes after /od ties 174; speed/size restore the worse
+optimized layout. Explicit register hints, loop/control forms and volatile
+count do not improve it. Cached descriptor pointers and /ox violate strict
+field-target identity and are rejected. /or- and /ol- are unsupported by the
+pinned compiler; do not treat them as valid optimization profiles. Keep the
+remaining counter-register/loop-layout mismatch visible for future reduction.
+
+All 70 regression tests, ten guard preimage negatives, 13 shifted targets and
+20 host reference-output/mode/exit cases pass. Host cases cover descriptor
+counts -1/0/1/3/17 and lock values 0/1/200/255, including a returning exit
+stub. Widen host descriptor pointers and remove only its 12-byte layout
+assertion; actual descriptor layout and instructions are checked by Watcom.
+Full windowless DOSBox Staging acceptance verifies 833363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including original LE loader/fixups. Compiler exited; gameplay smoke skipped.
+
+All 5754 CACHE1D code bytes now lie in 15 registered C intervals: 1899
+compiler bytes, 3788 guarded assembly bytes and 67 verified inline bytes.
+Registration of the complete module does not mean its guards are C. The
+whole-image gate still verifies the pinned object and all original coverage.
+Registered pinned replacements now 8315 bytes; remaining object code 313630.
+Whole denominator 513920; compiler lower bound 157974; guarded upper bound
+37498; verified inline 2150; uncertain inline-containing bytes 56. Whole
+assembly upper bound including inline is 69.260974%.
+
+Previous checkpoint: 157935 compiler bytes at active second 78962, ETA 50.0
+active hours. Current active second 79694; cumulative linear projection
+from 1993 compiler bytes at active second 134 gives 50.4 active hours
+remaining for the entire goal, excluding the requested pause. Weekly usage
+44%, outside the pause range. Parent 03b04ac passed CI run 46981617758,
+attempt 1, build job 143823959113.
+Evidence: work/cache-report-probe frozen original bytes/fields and CONST,
+source/OMF rows, phases.log, register-layouts.log, optimizer-passes.log,
+control-forms.log, host-test.log, negative logs, acceptance.log,
+attribution.json and checkpoint.json. Next engine inventory is frozen in
+work/engine-next-probe/remaining-publics.txt. Cache guards, engine/library
+objects and hardware boundaries remain in scope; completion is unproven.

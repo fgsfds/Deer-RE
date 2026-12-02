@@ -2749,3 +2749,25 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   per-variant logs, host-test.log, negative logs, acceptance-timeout.log,
   acceptance.log and checkpoint.json. Assembly upper bound including inline
   69.268563%; ETA 50.0 active hours for the whole goal.
+
+### Cache diagnostic phases and BIOS attribution - 2026-12-02T22:18:59+00:00
+
+- Restore reportandexit, 215 bytes / 15 LE sites: 39 compiler bytes,
+  174 guarded in five regions (max 79), two inline bytes (BIOS INT 10).
+  Select /od after base /4r /s /or; retain original shared-return transfer
+  if exit returns. Bind format strings to original CONST addresses.
+- Base ordinary/phased C guards 200; reversed initialization gives 196;
+  size gives 211; /od phases give 174. Other register/control/pass variants
+  do not improve it. Cached pointers and /ox fail field-target identity;
+  /or- and /ol- are invalid pinned-compiler options. Remaining mismatch is
+  loop placement, counter registers and stack allocation.
+- Strict inline attribution pins source/ABI/opcode and disjoint guard maps.
+  All 70 tests, ten preimage negatives, 13 shifted targets, 20 host diagnostic
+  cases (including returning exit stub) and complete exact executable/LE
+  acceptance pass. Evidence: work/cache-report-probe sources/frozen rows,
+  profile/control/pass logs, host-test.log, negative logs, acceptance.log
+  and checkpoint.json. All 5754 CACHE1D bytes are registered as C sources;
+  only 1899 are compiler-attributed, with 3788 guarded and 67 inline.
+- Whole assembly upper bound including inline 69.260974%;
+  ETA 50.4 active hours for the full goal. Continue engine/library and
+  guarded-byte restoration; complete source registration is not completion.

@@ -87,6 +87,39 @@ def cache_allocation_inline_bytes(text, payload, patches):
     return sum(len(sequence) for _, sequence in ALLOCACHE_INLINE)
 
 
+
+CACHE_REPORT_GUARD_RANGES = ((5, 8), (15, 73), (81, 87), (102, 181), (187, 215))
+
+
+def cache_report_inline_bytes(text, payload, patches):
+    """Pin the text-mode BIOS instruction and its disjoint guard coverage."""
+    pragmas = re.findall(r"#pragma\s+aux\s+[^;]*;", text)
+    bodies = re.findall(r'"([^"]*)"', " ".join(pragmas))
+    identity = (r'#pragma\s+aux\s+cache_text_mode\s*=\s*"int 0x10"\s*'
+                r'parm\s*\[eax\]\s*modify\s+exact\s*\[eax\]')
+    canonical = tuple((a, b, tuple(sorted(c.items())), tuple(sorted(d.items())),
+                       tuple(sorted(e.items()))) for a, b, c, d, e in patches)
+    if (bodies != ["int 0x10"] or not re.search(identity, text)
+            or re.search(r"\b(?:__asm|_asm)\b", text)
+            or len(re.findall(r"\bcache_text_mode\s*\(", text)) != 2
+            or len(payload) != 215 or payload[13:15] != b"\xcd\x10"
+            or payload.count(b"\xcd\x10") != 1
+            or sha256(repr(canonical).encode()).hexdigest() !=
+            "cf1b110c1dd9ea12002917e6f720fb817ae4dddb13cac6d848358b821b52d037"):
+        raise ValueError("Cache report inline source/opcode/guard identity changed")
+    # Pin full guard specifications before masking their linked operand bytes.
+    # These ranges leave the two-byte interrupt outside guarded attribution.
+    for (start, end), patch in zip(CACHE_REPORT_GUARD_RANGES, patches):
+        if len(patch[1]) != end - start or (start < 15 and 13 < end):
+            raise ValueError("Cache report guard overlaps BIOS instruction")
+        fields = list(patch[2].values()) + list(patch[4])
+        mask = {i for off in fields for i in range(off, off + 4)}
+        if any(payload[start + i] != value for i, value in enumerate(patch[1])
+               if i not in mask):
+            raise ValueError("Cache report guard position changed")
+    return 2
+
+
 def report(executable):
     blob = executable.read_bytes()
     if sha256(blob).hexdigest() != TARGET:
@@ -361,6 +394,12 @@ def report(executable):
         if re.search(r"\b(?:__asm|_asm)\b", text):
             instruction_body = True
         inline_bytes = 0
+        if name == "reportandexit" and instruction_body:
+            start = image.file_offset(address)
+            inline_bytes = cache_report_inline_bytes(
+                text, blob[start:start + size], C_CODE_PATCHES[name])
+            # The BIOS instruction is outside all guarded intervals.
+            instruction_body = False
         if name == "allocache" and instruction_body:
             start = image.file_offset(address)
             inline_bytes = cache_allocation_inline_bytes(
