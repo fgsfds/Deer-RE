@@ -5282,3 +5282,56 @@ range. Parent 2b86b00 passed CI run 46995644482, attempt 1, job 143874162272.
 Evidence: work/engine-palette-io-probe frozen rows/disassemblies, source and
 profile logs, abi-and-path-audit.json, host-test.c/log, negative logs,
 acceptance.log, attribution.json and checkpoint.json. Goal remains incomplete.
+
+### Tile loading and permanent allocation in verified C - 2026-12-02T23:52:51+00:00
+
+Restore loadtile at 0x3a5f3 (380 bytes / 25 LE sites) and
+allocatepermanenttile at 0x3a76f (204 / 12), totaling 584 bytes / 37 sites.
+Adapt pinned Ken Silverman ENGINE.C from NBlood/Redneck-Rampage-RE revision
+4109fb04260eaaddf9ccfcd5ef42bcd355b5f353 with attribution/BUILDLIC.TXT reference.
+Preserve Deer's 9216-tile bound, signed dimensions, byte file numbers,
+filename digits, failed-open continuation, debug printing, cache reuse and
+locks 199/255, relative seek, timer callback order, final position update,
+short size truncation and two-nibble power-of-two encoding. Use original
+high-half DWORD views for loaded short dimensions. Preserve loadtile's
+shared return entry 0x39992. Verify timer helper's shared epilogue 0x11fa5
+restores EBP/EBX/ECX/EDX/ESI/EDI. Loadtile modifies EAX; allocation modifies
+EAX/EBX/EDX. No inline assembly added.
+
+Select base /4r /s /or for both. Loader: 109 compiler bytes, 271 guarded in
+11 ranges (max 97). Size/speed/frame/386 profiles guard 303/281/339/287;
+/ox ties base. Allocation: original loop guards 123; checking pow2long[j]
+before the j<=1 exit matches native comparison order and reduces to 107 in
+four ranges (max 57), 97 compiler bytes. This remains within the valid
+pow2long array and preserves j's minimum 1. Ordered speed/frame candidates
+fail strict target identity; ordered /3r guards 175. Net C increase 206 bytes.
+
+Pass 3456 host tile state/I/O/cache/callback cases and 1710 permanent-tile
+state/allocation/size-encoding cases. Cover signed/out-of-range indices,
+zero and negative dimensions (including positive products of two negatives),
+large dimensions and wrapping products, file switches, failed/successful
+opens, cache hits/misses, debug output, relative seeks and callback mutations
+that test later global reloads. Host keeps 32-bit long/unsigned char and
+explicit adjacent short storage. Stub I/O records synthetic 32-bit buffer
+addresses without dereferencing them. All 72 regression tests, 30 altered/
+duplicate guards and 27 shifted targets pass. Full windowless DOSBox Staging
+acceptance verifies 833363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including original loader/LE fixups. Compiler exited; no gameplay smoke run.
+
+Whole denominator 513920; compiler lower bound 159525;
+guarded upper bound 39892; verified inline 2150;
+uncertain inline-containing bytes 56; assembly source upper bound 2612;
+remaining pinned code 309685; registered
+pinned replacements 12260. Whole assembly upper
+bound including inline 68.959177%, down from 68.999261%.
+Previous checkpoint: 159319 compiler bytes at active second 84752, ETA 53.0
+active hours. Current active second 85378; cumulative whole-goal projection
+from 1993 compiler bytes at active second 134 gives 53.3 active hours,
+excluding explicit pauses. Weekly usage 50%, outside the limit pause range.
+Parent 2855140 passed CI run 46997129929, attempt 1, job 143879471477.
+User requested wrap-up and pause during acceptance; finish this batch and CI,
+then pause without starting another restoration. Completion remains unproven.
+Evidence: work/engine-tile-probe frozen rows/disassemblies, source/profile
+logs, abi-and-path-audit.json, host-test.c/log, negative logs, acceptance.log,
+attribution.json and checkpoint.json.

@@ -2873,3 +2873,21 @@ Source and disassembly probes remain under work/level-helpers-probe/.
 - Assembly upper bound including inline 68.999261%; whole-goal
   cumulative ETA 53.0 active hours. Next inspect tile loading/allocation
   or additional engine routines against the pinned source.
+
+### Tile I/O and permanent tile sizing - 2026-12-02T23:52:51+00:00
+
+- Restore loadtile/allocatepermanenttile, 584 bytes / 37 LE sites. Base flags
+  for both: loader 109 compiler / 271 guarded (11 ranges, max 97), allocation
+  97 compiler / 107 guarded (four, max 57). No new inline assembly.
+- Ordered power-table comparison reduces allocation guards from 123 to 107.
+  Other qualified profiles are worse or tie; ordered speed/frame profiles
+  alter strict table targets and are rejected. Preserve shared return code,
+  signed size loads, MAXTILES 9216, cache and file behavior, timer callbacks,
+  wrapping/truncated dimensions and size encoding.
+- Pass 72 tests, 30 guard negatives, 27 shifted targets, 3456 loader host
+  scenarios, 1710 allocator host scenarios and full original-image/LE gate.
+  Evidence under work/engine-tile-probe: frozen rows, profiles, native ABI
+  audits, host-test.log, negative logs, acceptance.log and checkpoint.json.
+- Whole assembly upper bound including inline 68.959177%; cumulative
+  whole-goal ETA 53.3 active hours. User requested wrap-up and pause;
+  pause after this batch's push and exact-SHA CI observation.
