@@ -2534,3 +2534,39 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   original-rows.pkl, integrated-spans.pkl and checkpoint.json. Whole
   assembly upper bound 69.701121%;
   projected remaining work 45.3 active hours.
+
+### Sprite lists and cache LZW compiler probes — 2026-12-02T19:52:40+00:00
+
+- Restore eight sprite-list routines: 1,127 bytes / 72 LE sites, 339
+  compiler bytes, 788 guarded bytes in 22 guards, maximum 116; no inline.
+  The two top-level wrappers compile directly.
+- Plain short-array source changes relocation bases by two bytes because
+  it uses word loads where the original extracts the high half of a DWORD.
+  Preserve wide reads only for promoted comparisons/indexing, retaining
+  native short loads/stores elsewhere. Volatile wide C expressions prevent
+  Watcom from folding them back into word loads. Preserve packed sprite
+  size 44 and original read/store widths. Do not weaken target matching.
+- /ox minimizes insert helpers to 69/49 guarded bytes; explicit deletion
+  head-unlink/error tails under /4r /ot reduce them to 248 each. Change
+  helpers still need 87 each with /5r /otexan; attempted explicit tails do
+  not improve them. Base wrappers are exact. Further register-allocation
+  and common-epilogue work remains useful.
+- Leave initspritelists in the original object: original loops increment
+  the index before writing with next/head array relocation bases minus two.
+  Plain C writes use the unshifted bases. Next bounded hypothesis: explicit
+  before-array aliases, post-incremented indices and retained old-index
+  sprite pointers. Verify every new alias against the original targets.
+- Cache LZW spans compress (0x31ae0 / 558) and uncompress (0x31d0e / 363)
+  remain unregistered. Both entries preserve ECX. C clear/copy loops under
+  six optimization profiles leave large guards (548/284 at best after ABI
+  correction); memset/memcpy intrinsics give 534/284. A minimal REP helper
+  experiment gives 533/296 and does not justify added inline assembly.
+  No experimental inline primitive was integrated. Next hypothesis: make
+  the dictionary-search/expansion cold tails explicit before revisiting
+  spill-slot order. Evidence: work/cache-lzw-probe/*profiles.log,
+  intrinsics.log, primitive-*.log and frozen source/OMF candidates.
+- All 56 tests, 44 preimage and eight target negatives, and the complete
+  exact executable/LE gate pass for the integrated sprite routines. Evidence:
+  work/engine-sprite-lists-probe/*.log and checkpoint.json. Whole assembly
+  upper bound 69.635157%; projected
+  remaining work 45.7 active hours.

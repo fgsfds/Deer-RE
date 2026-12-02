@@ -4397,3 +4397,68 @@ Evidence: work/cache-io-probe/source and OMF probes, profiles.log,
 layouts.log, explicit.log, qualification-final.log, negative-guard-probes.log,
 negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
 Continue compression/cache/engine restoration and reduction of guarded code.
+
+### Build sprite-list management — 2026-12-02T19:52:40+00:00
+
+Restore eight ENGINE object spans using Ken Silverman's ENGINE.C and packed
+44-byte spritetype from the pinned NBlood/Redneck-Rampage-RE reference.
+Keep upstream attribution and BUILDLIC.TXT.
+
+| Routine | Logical address | Bytes | LE sites |
+| --- | --- | --- | --- |
+| insertsprite | 0x40d50 | 21 | 0 |
+| insertspritesect | 0x40d65 | 190 | 13 |
+| insertspritestat | 0x40e23 | 170 | 13 |
+| deletesprite | 0x40ecd | 20 | 0 |
+| deletespritesect | 0x40ee1 | 268 | 21 |
+| deletespritestat | 0x40fed | 268 | 21 |
+| changespritesect | 0x410f9 | 95 | 2 |
+| changespritestat | 0x41158 | 95 | 2 |
+
+Total 1,127 bytes / 72 LE sites. Both top-level insertion/deletion wrappers
+compile directly (41 bytes). Insert helpers contribute 121 compiler bytes
+each; deletion helpers 20 each; change helpers eight each. Total 339
+compiler bytes and 788 conservatively guarded instruction bytes, in 22
+guards with maximum 116. No inline assembly is added.
+
+Preserve 1,024 sector/status lists, 4,096 sprites, signed short links,
+free-list sentinels, mutation order, exact helper calls and public EAX-only
+clobbers. The compiler must retain selected original DWORD loads whose high
+half is the signed short value. Explicit C wide volatile reads preserve
+those loads and their relocation bases; stores and short comparisons remain
+16-bit. Preserve original shared return/error targets across span boundaries.
+A sizeof assertion verifies the 44-byte packed descriptor. Base /4r /s /or
+qualifies both wrappers, /ox is best for insert helpers, /4r /ot for deletion
+helpers with explicit unlink/error tails, /5r /otexan for change helpers.
+Large guarded regions remain, especially in deletion/change helpers; revisit
+register allocation and branch layout rather than counting them as native C.
+
+All 56 regression tests, 44 altered/duplicate preimages and eight shifted
+data/call target negatives pass. Full windowless DOSBox Staging acceptance
+verifies 833,363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and original LE loader/fixups. Compiler exited; gameplay smoke skipped.
+
+Registered object replacements now cover 2238
+bytes; remaining pinned object code 319707.
+Whole denominator 513920, compiler lower bound
+156051, guarded upper bound
+33409, verified inline 2085.
+Whole assembly upper bound including inline:
+69.635157%. The registered/standalone
+upper bound is 19.649560%; registering
+object spans changes that denominator, while whole-image accounting stays
+constant. Excluded C data and assembly-source bounds are unchanged.
+
+Prior checkpoint: 155,712 compiler bytes at active second 70,179, ETA 45.3
+active hours. Current active second 70989; cumulative projection from
+1,993 compiler bytes at active second 134 gives 45.7 active hours
+remaining. This includes probe time and excludes the requested pause.
+Weekly usage at start of batch 35%, outside the requested pause range.
+CI for fe3a618 passed run 46954563189 / attempt 1 / build 143725085697;
+cache-removal ba74633 also passed run 46952622407 / build 143717938087.
+Evidence: work/engine-sprite-lists-probe/original-rows.pkl, *-original.dis,
+C/OMF probes, profiles.log, 386.py, typed-reads.py, layouts.py,
+qualification-final.log, integrated-spans.pkl, negative-guard-probes.log,
+negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
+Continue object restoration and reduction of guarded instruction regions.
