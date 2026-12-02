@@ -4125,3 +4125,47 @@ Evidence: work/memcheck-compat-probe/*-original.asm/.bin/.lst/.dis,
 raw-realloc.dis, .c/.pkl probes, profiles.log, variants.py and variant logs,
 qualification-final.log, integrated-spans.pkl, negative-guard-probes.log,
 negative-targets.log, acceptance.log, attribution.json and checkpoint.json.
+
+## 2026-12-02T18:28:05+00:00 — Configuration filename selection
+
+Restore the complete 773-byte configuration chooser and all 40 LE sites
+as compiler-generated C, with no instruction patches or inline assembly.
+Retain the original three alignment bytes at 0x10325 as config_select_layout.
+The CODE inventory preserves all 776 original bytes. Compiler lower bound
+increases by 773 bytes to 154,805 / 513,948.
+
+Adapt CONFIG_GetSetupFilename from the pinned NBlood/Redneck-Rampage-RE
+CONFIG.C revision 4109fb04260eaaddf9ccfcd5ef42bcd355b5f353. Preserve its
+copyright, source credit and GPL-2.0-or-later notice in config_select.c.
+Deer omits DOS file enumeration; numfiles remains zero, but Watcom retains
+the original menu/countdown/single-file/cleanup paths. Preserve these paths,
+the command-line override, extension preparation, debug line numbers,
+unsigned clock comparisons and the 75-tick final wait. Use the original
+checked copy, keyboard, comparison, clock, stream and free helpers with
+verified ABI declarations. Compiler strlen intrinsic reproduces REPNE SCASB.
+
+Watcom /of+ /5r /otexan reproduces all 773 bytes and LE identities directly.
+The /of+ /os profile needs 315 guarded bytes and base needs 359; neither is
+integrated. Two shifted data/call-target probes reject. Full windowless
+DOSBox Staging acceptance verifies 833,363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+and original LE loader/fixups. All 42 tests pass. Prior and acceptance
+compiler processes exited. Gameplay smoke skipped.
+
+Whole assembly upper bound, including guards, inline and unattributed pinned
+objects: 69.879248%. Standalone upper bound:
+19.373656%. Assembly source upper bound
+is 3,222 bytes. Verified inline remains 2,083 bytes; declared C data excluded
+remains 2,201 bytes.
+
+Previous checkpoint: 154,032 compiler bytes at active second 65,245, projecting
+42.8 active hours. Current acceptance uses active second 65914; cumulative
+measured extrapolation from 1,993 compiler bytes at active second 134 gives
+about 42.9 active hours remaining, excluding the requested pause.
+Weekly usage was 30%, outside the below 1% or above 95% pause range. Next:
+operation-name formatting, stack metrics, frame walking and runtime shutdown;
+small shared tails, guards and pinned objects remain in scope.
+Evidence: work/config-select-probe/config_select-original.asm/.bin/.lst/.dis,
+helper .dis files, config_select.c/.pkl, profiles.log, options.pkl,
+qualification-final.log, integrated-spans.pkl, negative-targets.log,
+acceptance.log, attribution.json and checkpoint.json.

@@ -2422,3 +2422,22 @@ Source and disassembly probes remain under work/level-helpers-probe/.
   qualification-final.log, negative logs, acceptance.log, attribution.json
   and checkpoint.json. Whole assembly upper bound
   70.029653%; ETA 42.8 active hours.
+
+### Configuration chooser — 2026-12-02T18:28:05+00:00
+
+- Restore config_select at 0x10020: 773 direct compiler bytes / 40 LE sites.
+  Keep three alignment bytes separately at 0x10325. No guards or inline.
+- Reuse CONFIG_GetSetupFilename from NBlood/Redneck-Rampage-RE CONFIG.C at
+  pinned revision 4109fb04260eaaddf9ccfcd5ef42bcd355b5f353, preserving copyright,
+  source credit and GPL-2.0-or-later notice. Deer omits DOS enumeration,
+  retains numfiles=0 and the unentered menu/countdown/cleanup branches.
+- /of+ /os yields 743 versus 773 bytes and needs 315 guarded bytes.
+  /of+ /5r /otexan reproduces all bytes and LE targets exactly. Base needs
+  359 guarded bytes. Use strlen intrinsic and verified checked-copy,
+  byte-result command/key helpers, EAX-only printf/clock/free wrappers,
+  and original unsigned timing. Do not discard the retained menu paths.
+- Two shifted-target negative probes reject; pinned executable and all
+  42 tests pass. Evidence: work/config-select-probe/profiles.log,
+  qualification-final.log, negative-targets.log, acceptance.log, attribution.json
+  and checkpoint.json. Whole assembly upper bound
+  69.879248%; ETA 42.9 active hours.

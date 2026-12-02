@@ -5598,23 +5598,50 @@ CODE = (
         (0x307a0, 3, 0xcf65c), (0x307a9, 3, 0xcf64c), (0x307c2, 3, 0xcf64c),
         (0x307e0, 3, 0xcf64c), (0x307e6, 3, 0xcf630),
     )}),
-    ("config_select", 0x10020, 776, {site: (7, 0, obj, target)
-                                   for site, obj, target in (
-        (0x1002e, 3, 0x278), (0x10038, 3, 0x284), (0x1003d, 3, 0x94a0),
-        (0x10042, 3, 0x94a0), (0x1004c, 3, 0x94a0), (0x10071, 3, 0x278),
-        (0x10087, 3, 0x290), (0x100a1, 3, 0xabc8), (0x100a6, 3, 0x278),
-        (0x100b4, 3, 0x94a0), (0x100c7, 3, 0x278), (0x100d3, 3, 0x29c),
-        (0x100e0, 3, 0x278), (0x100ec, 3, 0x2c8), (0x100f9, 3, 0x278),
-        (0x10105, 3, 0x2f4), (0x10112, 3, 0x278), (0x1011e, 3, 0x340),
-        (0x10136, 3, 0x284), (0x10148, 3, 0x278), (0x10162, 3, 0x358),
-        (0x10169, 3, 0x278), (0x10183, 3, 0x360), (0x1019e, 3, 0x278),
-        (0x101ad, 3, 0x374), (0x101ba, 3, 0x278), (0x101c9, 3, 0x284),
-        (0x101ce, 3, 0x378), (0x10217, 3, 0x278), (0x10227, 3, 0x3b8),
-        (0x10234, 3, 0xae9e), (0x1026a, 3, 0x278), (0x10278, 3, 0x94a0),
-        (0x10282, 3, 0x278), (0x10291, 3, 0x3cc), (0x102a8, 3, 0x278),
-        (0x102b5, 3, 0x94a0), (0x102bf, 3, 0x278), (0x102ce, 3, 0x94a0),
-        (0x102d3, 3, 0x3d0),
-    )}),
+    ('config_select', 0x10020, 773, {
+        0x1002e: (7, 0, 3, 632),
+        0x10038: (7, 0, 3, 644),
+        0x1003d: (7, 0, 3, 38048),
+        0x10042: (7, 0, 3, 38048),
+        0x1004c: (7, 0, 3, 38048),
+        0x10071: (7, 0, 3, 632),
+        0x10087: (7, 0, 3, 656),
+        0x100a1: (7, 0, 3, 43976),
+        0x100a6: (7, 0, 3, 632),
+        0x100b4: (7, 0, 3, 38048),
+        0x100c7: (7, 0, 3, 632),
+        0x100d3: (7, 0, 3, 668),
+        0x100e0: (7, 0, 3, 632),
+        0x100ec: (7, 0, 3, 712),
+        0x100f9: (7, 0, 3, 632),
+        0x10105: (7, 0, 3, 756),
+        0x10112: (7, 0, 3, 632),
+        0x1011e: (7, 0, 3, 832),
+        0x10136: (7, 0, 3, 644),
+        0x10148: (7, 0, 3, 632),
+        0x10162: (7, 0, 3, 856),
+        0x10169: (7, 0, 3, 632),
+        0x10183: (7, 0, 3, 864),
+        0x1019e: (7, 0, 3, 632),
+        0x101ad: (7, 0, 3, 884),
+        0x101ba: (7, 0, 3, 632),
+        0x101c9: (7, 0, 3, 644),
+        0x101ce: (7, 0, 3, 888),
+        0x10217: (7, 0, 3, 632),
+        0x10227: (7, 0, 3, 952),
+        0x10234: (7, 0, 3, 44702),
+        0x1026a: (7, 0, 3, 632),
+        0x10278: (7, 0, 3, 38048),
+        0x10282: (7, 0, 3, 632),
+        0x10291: (7, 0, 3, 972),
+        0x102a8: (7, 0, 3, 632),
+        0x102b5: (7, 0, 3, 38048),
+        0x102bf: (7, 0, 3, 632),
+        0x102ce: (7, 0, 3, 38048),
+        0x102d3: (7, 0, 3, 976),
+    }),
+    ('config_select_layout', 0x10325, 3, {
+    }),
     ('draw_player_debug', 0x5103c, 616, {
         0x51045: (7, 16, 3, 849500),
         0x51053: (7, 0, 3, 15796),
@@ -9746,6 +9773,38 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'config_select': {
+        'CONFIG_SET_SOURCE': (1, 305970),
+        '_config_argv': (3, 43976),
+        '_config_default': (3, 644),
+        '_config_pattern': (3, 656),
+        '_config_printf': (1, 306180),
+        '_config_s_29c': (3, 668),
+        '_config_s_2c8': (3, 712),
+        '_config_s_2f4': (3, 756),
+        '_config_s_340': (3, 832),
+        '_config_s_358': (3, 856),
+        '_config_s_360': (3, 864),
+        '_config_s_374': (3, 884),
+        '_config_s_378': (3, 888),
+        '_config_s_3b8': (3, 952),
+        '_config_s_3cc': (3, 972),
+        '_config_s_3d0': (3, 976),
+        '_config_source': (3, 632),
+        '_config_stdout': (3, 44702),
+        '_setupfilename': (3, 38048),
+        'config_check_parameter_': (1, 305120),
+        'config_clear_keys_': (1, 306656),
+        'config_clock_': (1, 306904),
+        'config_compare_': (1, 306214),
+        'config_copy_': (1, 304890),
+        'config_flush_': (1, 306909),
+        'config_flush_keys_': (1, 306636),
+        'config_free_': (1, 305940),
+        'config_get_key_': (1, 306496),
+        'config_key_waiting_': (1, 306476),
+    },
+
     'mc_pascal_allocate': {
         'MC_ADD_ALLOCATION': (1, 341697),
         'MC_ENTER': (1, 336224),
@@ -16530,6 +16589,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'config_select': ('/of+', '/5r', '/otexan'),
+
     'mc_pascal_allocate': ('/of+', '/os', '/zp1'),
     'mc_allocate_compat': ('/of+', '/os', '/zp1'),
     'mc_pascal_free': ('/of+', '/os', '/zp1'),
@@ -17372,6 +17433,7 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+
     # mc_pascal_allocate: complete-instruction allocation, scheduling and stack layout.
     'mc_pascal_allocate': (
         (bytes.fromhex("f60500000000207407ba24000000eb05ba4d0000000fb6c2"),
