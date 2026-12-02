@@ -2851,3 +2851,25 @@ Source and disassembly probes remain under work/level-helpers-probe/.
 - Whole assembly upper bound including inline 69.071062%;
   cumulative whole-goal ETA 52.8 active hours. Next inspect palette/table
   loading or further renderer routines against the pinned reference.
+
+### Table/palette loaders and cross-object renderer calls - 2026-12-02T23:42:47+00:00
+
+- Restore loadtables/loadpalette, 809 bytes / 42 LE sites. Tables use base:
+  122 compiler / 103 guarded (three ranges, max 58). Palette uses /ox:
+  247 compiler / 337 guarded (five, max 221). No new inline assembly.
+- Ordinary C quotient/remainder decomposition models scaled division;
+  bounded palette product models scaled multiplication. Native instruction
+  sequences remain guarded. Speed/frame table candidates change radarang
+  target identity and are rejected. Other palette profiles are worse.
+- Preserve shared initksqrt return entry 0x39993, signed packed palette count,
+  loaded flags, failure behavior, I/O order, malloc/cache fallback, mode-6
+  processing and both renderer object-4 LE calls. Scratch qualification uses
+  native kind-8 identities; production verification stays unchanged.
+- Pass 72 tests, 16 guard negatives, 30 shifted targets, 18 table scenarios,
+  all 2048 reciprocal values, 720 palette state/call traces, all 84183 bounded
+  product inputs and full original-image/LE acceptance. Evidence under
+  work/engine-palette-io-probe: frozen rows, native audits, profiles,
+  host-test.log, negative logs, acceptance.log, attribution and checkpoint.
+- Assembly upper bound including inline 68.999261%; whole-goal
+  cumulative ETA 53.0 active hours. Next inspect tile loading/allocation
+  or additional engine routines against the pinned source.

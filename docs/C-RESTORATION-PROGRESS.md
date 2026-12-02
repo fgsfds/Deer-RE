@@ -5224,3 +5224,61 @@ attempt 1, build job 143867689999. Entire-goal completion remains unproven.
 Evidence: work/engine-color-probe frozen spans/rows/disassemblies, selected
 sources and profile logs, host-test.c/log, negative logs, acceptance.log,
 attribution.json and checkpoint.json.
+
+### Engine table and palette loading in verified C - 2026-12-02T23:42:47+00:00
+
+Restore loadtables at 0x3989c (225 bytes / 11 LE sites) and loadpalette at
+0x3997d (584 / 31), totaling 809 bytes / 42 sites. Adapt pinned Ken Silverman
+ENGINE.C from NBlood/Redneck-Rampage-RE 4109fb04260eaaddf9ccfcd5ef42bcd355b5f353
+with attribution and BUILDLIC.TXT reference. Preserve loaded flags and early
+returns, table initialization before failed open, all original file read
+sizes/order, radar-angle mirroring, malloc/cache fallbacks and permanent lock,
+renderer update calls, palette-count high-half DWORD loads, global palette
+state, color-table initialization and special mode-6 grayscale/translucence.
+Both public entries preserve all general registers except EAX.
+
+Use an ordinary unsigned 32-bit quotient/remainder decomposition for
+(2048<<30)/(i+2048), avoiding a new inline assembly division. The mode-6
+scaled product uses ordinary C: unsigned palette bytes bound dist to 0..2550
+and multiplier to 0..32, so signed 32-bit multiplication is exact. The original
+IDIV/IMUL/SHRD instruction sequences remain conservatively guarded assembly.
+No inline assembly is added. Verify literal path targets in original object-3
+data. Native initksqrt preserves EBX/ECX/EDX/ESI/EDI through shared epilogue
+0x39993 inside loadpalette; preserve that reachable interior entry. Renderer
+setpalookupaddress/fixtransluscence preserve every register and retain their
+two relative LE relocations to object 4 offsets 320/1344. The scratch qualifier
+uses LE kind-8 identities for these calls, rather than interpreting zero disk
+displacements as local calls. Production relocation verification is unchanged.
+
+Select base /4r /s /or for tables: 122 compiler bytes, 103 guarded in three
+ranges (max 58). /os gives 172 guarded; /3r ties base. /ox and speed/frame
+profiles shift the radarang target by two bytes and fail strict qualification.
+Select /ox for palette: 247 compiler bytes, 337 guarded in five ranges
+(max 221). Base/size/speed/frame/386 give 380/356/367/356/395 guarded.
+Net compiler increase 369 bytes.
+
+All 72 regression tests, 16 altered/duplicate guard negatives and 30 shifted
+targets pass. Host tests pass 18 table state/I/O scenarios and all 2048
+reciprocal values against a 64-bit oracle, plus 720 full palette state,
+I/O/allocation/renderer traces: loaded/unloaded, failed/successful handles,
+counts 0/1/32/64/256, all four malloc outcomes, sparse palette slots and video
+modes 1/6/255. Check all 84183 scaled-product inputs against signed 64-bit
+arithmetic. Host storage explicitly models the adjacent short count and uses
+32-bit long, unsigned char and wrapping arithmetic. Full windowless DOSBox
+Staging acceptance passes: 833363 bytes, SHA-256
+6b72d5979d5fb308079f79707ffb3c3a59f43615fd875f6ed8b3bc4b8e462298,
+including loader and LE fixups. Compiler exited; no gameplay smoke run.
+
+Whole denominator 513920; compiler lower bound 159319; guarded upper bound
+39514; verified inline 2150; uncertain inline-containing bytes 56; assembly
+source upper bound 2612; remaining pinned code 310269. Registered pinned
+replacements total 11676. Whole assembly upper bound including inline is
+68.999261%, down from 69.071062%.
+Previous acceptance: 158950 compiler bytes at active second 84148, ETA 52.8
+active hours. Current active second 84752; cumulative projection from 1993
+compiler bytes at active second 134 gives 53.0 active hours remaining for
+the entire goal, excluding explicit pause. Weekly usage 49%, outside pause
+range. Parent 2b86b00 passed CI run 46995644482, attempt 1, job 143874162272.
+Evidence: work/engine-palette-io-probe frozen rows/disassemblies, source and
+profile logs, abi-and-path-audit.json, host-test.c/log, negative logs,
+acceptance.log, attribution.json and checkpoint.json. Goal remains incomplete.
