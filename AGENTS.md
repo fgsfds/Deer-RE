@@ -37,6 +37,12 @@
 - Keep build commands, provenance and license requirements in their canonical
   documents. Link rather than repeat hashes, commands, ABI tables or policies.
   Preserve copyright and license notices.
+- Default to no documentation change. Add the shortest useful finding, not an
+  experiment narrative or a per-routine inventory; put reproducible detail in
+  source, verifier metadata or ignored scratch files and link when needed.
+- Keep total documentation size stable or smaller when updating existing work.
+  Consolidate related findings before adding a section; retain detail only when
+  removing it would lose evidence needed for a future restoration decision.
 - Before committing, remove repetition and stale claims. Every new paragraph
   must answer a future restoration question. Verify retained facts and links;
   if an experiment produced no reusable finding, make no documentation change.
