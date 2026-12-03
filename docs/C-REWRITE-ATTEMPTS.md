@@ -347,3 +347,11 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   variants change targets and are rejected. Preserve bound 9216, signed size
   loads, failed-open continuation, timer callbacks, locks 199/255, short size
   truncation and shared return `0x39992`. `work/engine-tile-probe/`.
+- **Tile view/rotation**: selected B / `/ox` / `/5r /otexan` retain
+  386/300/180 guarded bytes in setviewtotile/setviewback/squarerotatetile;
+  ordinary C swaps preserve the native word snapshot and store order.
+  An instruction-free post-copy clobber boundary reduces view-switch guards
+  403 -> 386; size-type changes, broad profiles and volatile rotation locals
+  do not improve the selections.
+  Next isolate copy setup and rotation stack lifetimes rather than adding
+  inline primitives; evidence: `work/engine-tile-view-probe/`.
