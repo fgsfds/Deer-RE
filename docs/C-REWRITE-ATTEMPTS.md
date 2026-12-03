@@ -13,10 +13,10 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
 
 ## Reusable compiler and verifier findings
 
-- `B` below means Watcom 10.5 `/4r /s /or` (DOS target); `P` adds
-  `/of+ /5r /otexan /zp1`. Read per-function production overrides before probing.
-  `/os` often helps MemCheck; engine routines frequently prefer B. Broad P
-  trials did not remove guards in `code_5d8cc`, `get_inc_angle` or `code_629c5`.
+- `B` means Watcom 10.5 `/4r /s /or`; `P` adds `/of+ /5r /otexan /zp1`.
+  Check production overrides: ENGINE often prefers B; `/os` helps MemCheck
+  and prevents constant hoisting in A's mode setters.
+  P did not remove guards in `code_5d8cc`, `get_inc_angle` or `code_629c5`.
 - Pinned Watcom rejects `long long`, `__int64`, `__inline`, `_inline`, `/ob`,
   `/or-` and `/ol-`. Static helpers can remain out of line even with `/oe=100`.
   Ordinary 32-bit decompositions can model bounded wide arithmetic; qualify
