@@ -33,6 +33,12 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('vlineasm1', 3146976, 39, {}),
+    ('mvlineasm1', 3147024, 39, {}),
+    ('tvlineasm1', 3147408, 60, {3147416: (7, 0, 4, 1711)}),
+    ('prohlineasm4', 3146640, 60, {3146682: (7, 16, 3, 2181012), 3146688: (7, 16, 3, 2181016)}),
+
+    # C replacements inside pinned Build modules.
     ('prosetpalookupaddress', 3146096, 6, {3146097: (7, 0, 4, 915)}),
     ('setupspritevline', 3149104, 46, {3149105: (7, 0, 4, 3440), 3149115: (7, 0, 4, 3426), 3149120: (7, 0, 4, 3465), 3149132: (7, 0, 4, 3434), 3149139: (7, 0, 4, 3473), 3149145: (7, 0, 4, 3454)}),
     ('msetupspritevline', 3149216, 46, {3149217: (7, 0, 4, 3556), 3149227: (7, 0, 4, 3538), 3149232: (7, 0, 4, 3581), 3149244: (7, 0, 4, 3546), 3149251: (7, 0, 4, 3589), 3149257: (7, 0, 4, 3570)}),
@@ -9953,6 +9959,11 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'vlineasm1': {},
+    'mvlineasm1': {},
+    'tvlineasm1': {'_tv_palette_patch': [4, 1711]},
+    'prohlineasm4': {'_renderer_hline_xinc': [3, 2181012], '_renderer_hline_yinc': [3, 2181016]},
+
     'prosetpalookupaddress': {'_a_patch_0393': [4, 915]},
     'setupspritevline': {'_a_patch_0d62': [4, 3426], '_a_patch_0d6a': [4, 3434], '_a_patch_0d70': [4, 3440], '_a_patch_0d7e': [4, 3454], '_a_patch_0d89': [4, 3465], '_a_patch_0d91': [4, 3473]},
     'msetupspritevline': {'_a_patch_0dd2': [4, 3538], '_a_patch_0dda': [4, 3546], '_a_patch_0de4': [4, 3556], '_a_patch_0df2': [4, 3570], '_a_patch_0dfd': [4, 3581], '_a_patch_0e05': [4, 3589]},
@@ -16943,6 +16954,11 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'vlineasm1': ('/5r', '/otexan'),
+    'mvlineasm1': (),
+    'tvlineasm1': ('/5r', '/otexan'),
+    'prohlineasm4': ('/5r', '/otexan'),
+
     'prosetpalookupaddress': (),
     'setupspritevline': (),
     'msetupspritevline': (),
@@ -17933,6 +17949,39 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # vlineasm1: complete-instruction register allocation and branch layout.
+    'vlineasm1': (
+        (bytes.fromhex("83ec0489c5891c2489d0"),
+         bytes.fromhex("89dd"), {}, {}, {}),
+        (bytes.fromhex("31db89c28a1c0630d209da8b1c24"),
+         bytes.fromhex("89d3c1eb20"), {}, {}, {}),
+        (bytes.fromhex("01da4901e88a12881785c975df83c4045dc3"),
+         bytes.fromhex("8a1c1e01c2498a5c1d00881f75e75d89d0c3"), {}, {}, {}),
+    ),
+    # mvlineasm1: complete-instruction register allocation and branch layout.
+    'mvlineasm1': (
+        (bytes.fromhex("5089dd89d031db8a1c0689c230d209da80faff74058a142a88178b1424"),
+         bytes.fromhex("89dd89d3c1eb208a1c1e80fbff74068a5c1d00881f01c2"), {}, {}, {}),
+        (bytes.fromhex("4901d083f9ff75da83c4045dc3"),
+         bytes.fromhex("83e90173e05d89d0c3"), {}, {}, {}),
+    ),
+    # tvlineasm1: complete-instruction register allocation and branch layout.
+    'tvlineasm1': (
+        (bytes.fromhex("83ec0489042489dd89d0"),
+         bytes.fromhex("89c531c0"), {}, {}, {}),
+        (bytes.fromhex("31db8a1c0689c230d209da80faff741c8a142a81e2ff00000031db8a1fc1e30809da81ea787777778a1288178b1424"),
+         bytes.fromhex("eb02000089d3c1eb208a1c1e80fbff74108a83888888888a278a8088888888880701ea"), {}, {}, {}),
+        (bytes.fromhex("01d04975c683c4045dc3"),
+         bytes.fromhex("4975d85d89d0c3"), {}, {}, {}),
+    ),
+    # prohlineasm4: complete-instruction register allocation and branch layout.
+    'prohlineasm4': (
+        (bytes.fromhex("83ec0489c5890c2489d38d68018d918888888829ef8914248d142f89f089d9"),
+         bytes.fromhex("8da98888888889f18d700129f789c8"), {}, {}, {}),
+        (bytes.fromhex("c1e91a258888888801c82d787777778a008b0c2425ff00000001c88a0025ff0000002b35000000008b0d000000004a29cb8842014d39fa75c083c4045dc3"),
+         bytes.fromhex("89d3c1eb1a25888888880fb68418888888888a04282b0d000000002b15000000008804374e75d45dc3"), {36: 23, 42: 29}, {}, {}),
+    ),
+
     # prosetpalookupaddress: complete-instruction register allocation and branch layout.
     'prosetpalookupaddress': (
     ),

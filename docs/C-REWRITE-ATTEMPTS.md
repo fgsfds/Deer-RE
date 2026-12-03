@@ -478,3 +478,8 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   Delayed temporaries and an EDI scratch identity recover most operand stores;
   profiles and packed-byte helpers leave slope guards.
   Next isolate slope mask registers; evidence: `work/asm-init-probe/`.
+- **Drawing operand slots**: column kernels retain index high bits after byte
+  texture loads, draw count+1 pixels, and require paired translucency mode bytes.
+  Ordinary RAM reads reduce opaque-column guards; byte-overlay forms regress.
+  Next isolate palette/index lifetimes while preserving patch offsets; evidence:
+  `work/asm-column-probe/`.
