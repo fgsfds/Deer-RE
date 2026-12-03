@@ -10,7 +10,7 @@ long ksgn(long);
 long klabs(long);
 #pragma aux klabs = "test eax,eax" "jns abs_done" "neg eax" "abs_done:" parm nomemory [eax] value [eax] modify exact [eax]
 void keepaway(long *x,long *y,long w);
-#pragma aux keepaway parm [eax][edx][ebx] modify exact [eax ebx edx]
+#pragma aux keepaway parm [eax][edx][ebx] modify exact [eax ebx]
 void keepaway(long *x,long *y,long w)
 {
     long dx,dy,ox,oy,x1,y1;char first;

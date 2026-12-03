@@ -15,6 +15,25 @@ RENDER_CLEAR_BYTE_SEQUENCE = bytes.fromhex(
     "83f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e9"
     "0289cbc1e902f3abf6c302740266abf6c3017401aa")
 RENDER_INLINE_CONTRACTS = {
+    'lintersect': {
+        'pragma_sha': '7c833ea3823e6a5f452dfbd568fc2367d0926658585fbf92c05ca08cccf2f231',
+        'guard_sha': '579f71cae178874ed7dc88298467e9bcaa42fb99ee98ca1eff1ebaed3edfd136',
+        'payload_sha': '4df6d089af4df63883f9af6cb7078b591dc8fc9661468fe324b1d895bd1933b1',
+        'guards': ((6, 14), (32, 40), (42, 80), (82, 90), (105, 114), (144, 152), (154, 160), (166, 170), (179, 203), (225, 261), (281, 288)),
+        'inline': ((203, b'\x89\xc2\xc1\xfa\x08\xc1\xe0\x18\xf7\xfb'), (219, b'\xf7\xea\x0f\xac\xd0\x18'), (237, b'\xf7\xea\x0f\xac\xd0\x18'), (263, b'\xf7\xea\x0f\xac\xd0\x18')),
+        'helpers': ('divscale24', 'mulscale24'),
+        'calls': (2, 4),
+    },
+    'rintersect': {
+        'pragma_sha': 'a111e05eda9f2457e3fcac0df5385c3b1ca3b8ee95b44998d4c850dd67374552',
+        'guard_sha': '43d542a216df5e049452d4aa49c3d665798fa0966024b10527ecf4dbbbf1a5fb',
+        'payload_sha': '290d1c03709b1dfd0f6115d40c0e9296834e9614b937107c31770860adb8ec26',
+        'guards': ((3, 23), (29, 99), (103, 113), (119, 179), (181, 193), (195, 227), (238, 251)),
+        'inline': ((171, b'\x89\xc2\xc1\xfa\x10\xc1\xe0\x10\xf7\xfb'), (187, b'\xf7\xea\x0f\xac\xd0\x10'), (207, b'\xf7\xea\x0f\xac\xd0\x10'), (227, b'\xf7\xea\x0f\xac\xd0\x10')),
+        'helpers': ('divscale16', 'mulscale16'),
+        'calls': (2, 4),
+    },
+
     'keepaway': {
         'pragma_sha': 'd047b15beefd8dc817c04badede76af1d3666a924d2f5ce723f7711a78973df8',
         'guard_sha': 'b480a88b5e7695f4a07ab8862bb285f18125ecad473bb20e4884aa43c80c0a4c',

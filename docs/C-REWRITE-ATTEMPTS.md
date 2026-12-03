@@ -60,7 +60,7 @@ and ETA in [restoration status](C-RESTORATION-PROGRESS.md).
 | Native open/close/strlen; printer `0x5ac04`; formatter `0x5d8cc` | EAX-only clobber. Preserve stack cdecl for open/variadic calls. Do not apply this to unrelated debug wrappers or stdio helpers. |
 | Native strcpy `0x61e18` | EAX return and EDX clobber; restores destination EAX and saves ECX, leaving other general registers unchanged. |
 | Checked memcpy `0x61e3b` | EAX-only clobber: restores source/size after tracing; raw backend preserves EDX/EBX, trace leave restores other registers. |
-| Engine containment/sector update | inside/updatesector modify EAX/EBX/EDX; setsprite also ECX. kopen4load modifies EAX/EDX. |
+| Engine containment/sector update | inside/updatesector modify EAX/EBX/EDX; setsprite also ECX. kopen4load modifies EAX/EDX; keepaway only EAX/EBX. |
 | Renderer palette setters | setpalookupaddress/fixtransluscence preserve all general registers; object 4 offsets 320/1344. |
 | Deer records | Player 1,571 (`0x623`), sprite 44, sector 40, wall 32, hit state 71, input 10 bytes. Check actual member offsets in production types. |
 | Packed metadata | Sound record 13 bytes (count +9); score slot 15 bytes although copy writes four score bytes plus three initials. |
@@ -381,22 +381,15 @@ and ETA in [restoration status](C-RESTORATION-PROGRESS.md).
   shifts setview array targets and fails relocation identity.
   Next isolate viewport clipping-loop layout and the early return before
   revisiting scalar math; evidence: `work/engine-view-setup-probe/`.
-- **Slope height/alignment**: preserve signed high-half packed-field loads and
-  shared getter returns at `0x4def0` / `0x4557a`; B retains 450 compiler bytes
-  across the five routines.
-  Fully C math yields 88 compiler bytes and C square root alone yields 71;
-  size/speed profiles regress, while the reference primitives retain 313 inline
-  bytes, including 40 already covered by guards that must be counted once.
-  Next isolate getter frames and cold-branch layout before retrying arithmetic;
-  evidence: `work/engine-slope-probe/`.
-- **Math tables/angles**: B retains 179 compiler bytes in getangle/ksqrt/initksqrt;
-  preserve signed high-half radarang reads, unsigned square-root table shifts,
-  native division faults and initksqrt's shared return at `0x39993`.
-  Scalar arithmetic, square-root word stores and size/debug/speed profiles lose
-  compiler credit; an empty EBX return boundary yields 49 compiler bytes in
-  getangle versus 52 with the reference absolute-value contract.
-  Next isolate angle boolean-branch lowering and square-root initializer loop
-  state; evidence: `work/engine-math-probe/`.
+- **Slope height/alignment**: retain signed high-half packed-field loads and
+  shared getter returns at `0x4def0` / `0x4557a`. Full C math, C square root and
+  size/speed profiles regress; count inline/guard overlap once. Retry getter
+  frames and cold branches before arithmetic: `work/engine-slope-probe/`.
+- **Math tables/angles**: retain signed high-half radarang reads, unsigned
+  square-root shifts, native division faults and initksqrt's shared return
+  `0x39993`. Scalar arithmetic, word stores, size/debug/speed profiles and the
+  empty EBX return boundary regress. Retry angle Boolean branches and square-root
+  loop state: `work/engine-math-probe/`.
 - **Tile copying/neighbor lookup**: cache dimensions before loads; preserve
   column-major overlap, transparency byte 255 and strict neighbor-height bounds
   with first-tie selection. Volatile indices/dimensions, factored neighbor
@@ -478,7 +471,10 @@ and ETA in [restoration status](C-RESTORATION-PROGRESS.md).
   clears beat C clear loops and memset in total assembly. Speed shifts both
   voxel-array relocation targets by -4. Retry loop/register lifetimes:
   `work/engine-start-probe/`.
-- **Boundary adjustment**: keepaway compares wrapped signed 32-bit products and
-  alternates coordinates; cached clip-line geometry survives output aliases.
-  Full C sign/abs, cold branches and volatile locals increase total assembly.
-  Retry stack-slot lifetimes: `work/engine-keepaway-probe/`.
+- **Collision geometry**: keepaway and intersections compare wrapped signed
+  32-bit products; preserve cached clip-line geometry across output aliases.
+  Segment/wall bounds are half-open and rays include their origin; ray 16.16
+  division can fault before stores, while clipped segments fit a 24-bit fraction.
+  C sign/abs, wide arithmetic, eager products and extra constraints regress;
+  retry stack/register lifetimes: `work/engine-keepaway-probe/` and
+  `work/engine-intersection-probe/`.

@@ -33,6 +33,10 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('lintersect', 273866, 288, {}),
+    ('rintersect', 274154, 251, {}),
+
+    # C replacements inside pinned Build modules.
     ('keepaway', 280909, 170, {280923: (7, 16, 3, 981904), 280929: (7, 16, 3, 981912), 280941: (7, 16, 3, 981908), 280955: (7, 16, 3, 981916)}),
 
     # C replacements inside pinned Build modules.
@@ -9984,6 +9988,9 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'lintersect': {},
+    'rintersect': {},
+
     'keepaway': {'_clipit': [3, 981904]},
 
     'rotatepoint': {'_sintable': [3, 1824104]},
@@ -16996,6 +17003,9 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'lintersect': ('/5r', '/otexan'),
+    'rintersect': ('/5r', '/otexan'),
+
     'keepaway': ('/5r', '/otexan'),
 
     'rotatepoint': (),
@@ -18008,6 +18018,49 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # lintersect: complete-instruction register allocation and branch layout.
+    'lintersect': (
+        (bytes.fromhex("89c689d7895c2414"),
+         bytes.fromhex("89c789d6895c2414"), {}, {}, {}),
+        (bytes.fromhex("894424188b442440"),
+         bytes.fromhex("8944241c8b442440"), {}, {}, {}),
+        (bytes.fromhex("894424200fafc58b4c243429f98b5c24180fafd929d889c38b44244029f8894424108b44243c"),
+         bytes.fromhex("89c30fafdd8b4c243429f1894424208b44241c0fafc129c38b44244029f0894424108b44243c"), {}, {}, {}),
+        (bytes.fromhex("29f00fafd0891424"),
+         bytes.fromhex("29f80fafd0891424"), {}, {}, {}),
+        (bytes.fromhex("0faf54241889542404"),
+         bytes.fromhex("0faf54241c89542404"), {}, {}, {}),
+        (bytes.fromhex("7c2b750731c0e9a30000008944241c"),
+         bytes.fromhex("7c21741489442418"), {}, {}, {}),
+        (bytes.fromhex("7c0439d87c0731c0e990000000"),
+         bytes.fromhex("7c0c39d87d08"), {}, {}, {}),
+        (bytes.fromhex("7c3131c0e9810000008944241c85c07f0439d87f0b31c0"),
+         bytes.fromhex("7c1f31c0"), {}, {}, {}),
+        (bytes.fromhex("85d27f0439da7f0b31c083c4245d5f5ec224008b44241c"),
+         bytes.fromhex("8944241885c07fed39d87ee985d27fe539da7ee18b442418"), {}, {}, {}),
+        (bytes.fromhex("01c68b44244c89da893089c8f7ea0facd01801c78b4424508b54241489388b44243829d0"),
+         bytes.fromhex("01c78b44244c89da893889c8f7ea0facd01801c68b4424508b54241489308b44243829d0"), {}, {}, {}),
+        (bytes.fromhex("b80100000083c4245d5f5ec22400"),
+         bytes.fromhex("b801000000eb8a"), {}, {}, {}),
+    ),
+    # rintersect: complete-instruction register allocation and branch layout.
+    'rintersect': (
+        (bytes.fromhex("83ec188b7c243489c589d6891c248b5424308b5c243889f829da8b5c243c"),
+         bytes.fromhex("83ec1c89c589d7891c2489ce8b4424388b5c2440"), {}, {}, {}),
+        (bytes.fromhex("0fafc18b5c24280fafda29d889fb8b7c243029ef897c24108b7c24280faf7c241029f3897c240c89cf0faffb0fafda897c24048b7c24148b5424100fafd7"),
+         bytes.fromhex("0fafc68b4c24342b4c243c8b54242c0fafd129d08b54243829fa895424108b5424348b5c242c29ea0fafda895c240c8b5c24100fafde895c24048b5c24100fafd90faf542414"), {}, {}, {}),
+        (bytes.fromhex("8b5c24042b5c240c"),
+         bytes.fromhex("8b5c240c8b4c240429d9"), {}, {}, {}),
+        (bytes.fromhex("7c220f849200000089d785d27d0731c0e98500000085db7c0439c37c2b31c0e97600000089d785d27e0b31c083c4185d5f5ec2240085db7f0439c37f0b31c083c4185d5f5ec2240089c389f889c2c1fa10c1e010"),
+         bytes.fromhex("7c1c74128954241885d27c0885c97c0439c17c1a31c083c41ce9f8feffff8954241885d27fee85c97fea39c17ee689c38b44241889c2c1fa10c1e010"), {}, {}, {}),
+        (bytes.fromhex("89c389c289c8f7ea0facd010"),
+         bytes.fromhex("89c189c289f0f7ea0facd010"), {}, {}, {}),
+        (bytes.fromhex("8b44244089da89288b442428f7ea0facd01001c68b44244489da89308b44242c"),
+         bytes.fromhex("8b44244489ca89288b44242cf7ea0facd01001c78b44244889ca89388b442430"), {}, {}, {}),
+        (bytes.fromhex("8b4424488910b80100000083c4185d5f5ec22400"),
+         bytes.fromhex("8b44244c8910b801000000eb92"), {}, {}, {}),
+    ),
+
     # keepaway: complete-instruction register allocation and branch layout.
     'keepaway': (
         (bytes.fromhex("8944240429c78b83040000008944240c8b6c240c"),
