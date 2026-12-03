@@ -123,6 +123,15 @@ RENDER_INLINE_CONTRACTS = {
         'helpers': ('msqrtasm',),
         'calls': (1,),
     },
+    'drawmasks': {
+        'pragma_sha': '80c89307c568048c875ae96933c129e452e2f94e93a38587924421c32143a437',
+        'guard_sha': '3f4d0977abf6f807b0f000e76720504a5e3d4c1137ab7ee14c3e9a00f9ba2cff',
+        'payload_sha': '581696ad3dc07a27e7deef8973ee7228ff0f9838f1f133ce5704129f7fb2deba',
+        'guards': ((5, 14), (19, 134), (209, 219), (266, 1703)),
+        'inline': ((0xb5, bytes.fromhex("f7ea89c389f089d6f7ef01d811f20facd006")), (0xe9, bytes.fromhex("f7ea89c389f089d6f7ef01d811f20facd006")), (0x106, bytes.fromhex("f7eaf7f9")), (0x3e9, bytes.fromhex("85c07902f7d8")), (0x41a, bytes.fromhex("85c07902f7d8")), (0x435, bytes.fromhex("85c07902f7d8")),),
+        'helpers': ('dmulscale6', 'scale', 'klabs'),
+        'calls': (2, 1, 3),
+    },
 }
 
 

@@ -411,3 +411,11 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   size/speed profiles.
   Next isolate tile-copy stack lifetimes and neighbor cold-branch scheduling;
   evidence: `work/engine-tile-copy-probe/`.
+- **Masked sprite sorting**: preserve equal-depth/status passes and owner-hole
+  compaction; C swaps retain 92 compiler bytes in drawmasks, while a two-word C
+  predicate retains 23 in spritewallfront versus 11 with its multiply primitive.
+  Volatile indices, register-bound swaps and size profiles regress in drawmasks;
+  conservative call clobbers and count promotion do not shrink its 1,437-byte
+  guard, and drawing helpers share the verified restore tail at `0x39992`.
+  Next isolate sorter frame and branch lifetimes;
+  evidence: `work/engine-mask-sort-probe/`.
