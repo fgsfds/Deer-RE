@@ -33,6 +33,19 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('prosetpalookupaddress', 3146096, 6, {3146097: (7, 0, 4, 915)}),
+    ('setupspritevline', 3149104, 46, {3149105: (7, 0, 4, 3440), 3149115: (7, 0, 4, 3426), 3149120: (7, 0, 4, 3465), 3149132: (7, 0, 4, 3434), 3149139: (7, 0, 4, 3473), 3149145: (7, 0, 4, 3454)}),
+    ('msetupspritevline', 3149216, 46, {3149217: (7, 0, 4, 3556), 3149227: (7, 0, 4, 3538), 3149232: (7, 0, 4, 3581), 3149244: (7, 0, 4, 3546), 3149251: (7, 0, 4, 3589), 3149257: (7, 0, 4, 3570)}),
+    ('tsetupspritevline', 3149328, 46, {3149329: (7, 0, 4, 3686), 3149339: (7, 0, 4, 3666), 3149344: (7, 0, 4, 3717), 3149356: (7, 0, 4, 3674), 3149363: (7, 0, 4, 3725), 3149369: (7, 0, 4, 3706)}),
+    ('setuptvlineasm2', 3150176, 35, {3150177: (7, 0, 4, 4650), 3150182: (7, 0, 4, 4655), 3150188: (7, 0, 4, 4701), 3150194: (7, 0, 4, 4707), 3150200: (7, 0, 4, 4600), 3150206: (7, 0, 4, 4748)}),
+    ('setupslopevlin2', 3150528, 71, {3150530: (7, 0, 4, 4908), 3150536: (7, 0, 4, 4937), 3150542: (7, 0, 4, 4916), 3150548: (7, 0, 4, 4949), 3150554: (7, 0, 4, 4893), 3150560: (7, 0, 4, 4928), 3150566: (7, 0, 4, 4960), 3150588: (7, 0, 4, 4887), 3150594: (7, 0, 4, 4922)}),
+    ('setupslopevlin', 3150704, 69, {3150706: (7, 0, 4, 5258), 3150712: (7, 0, 4, 5251), 3150720: (7, 0, 4, 5084), 3150740: (7, 0, 4, 5243), 3150748: (7, 0, 4, 5240), 3150756: (7, 0, 4, 5235), 3150762: (7, 16, 3, 2181012), 3150768: (7, 16, 3, 2181016)}),
+    ('setuprhlineasm4', 3151056, 146, {3151057: (7, 0, 4, 5599), 3151062: (7, 0, 4, 5627), 3151067: (7, 0, 4, 5674), 3151072: (7, 0, 4, 5702), 3151077: (7, 0, 4, 5540), 3151083: (7, 0, 4, 5607), 3151089: (7, 0, 4, 5643), 3151095: (7, 0, 4, 5682), 3151101: (7, 0, 4, 5718), 3151107: (7, 0, 4, 5548), 3151113: (7, 0, 4, 5613), 3151119: (7, 0, 4, 5649), 3151125: (7, 0, 4, 5688), 3151131: (7, 0, 4, 5724), 3151137: (7, 0, 4, 5554), 3151143: (7, 0, 4, 5635), 3151149: (7, 0, 4, 5661), 3151155: (7, 0, 4, 5710), 3151161: (7, 0, 4, 5736), 3151167: (7, 0, 4, 5560), 3151173: (7, 0, 4, 5619), 3151179: (7, 0, 4, 5655), 3151185: (7, 0, 4, 5694), 3151191: (7, 0, 4, 5730), 3151197: (7, 0, 4, 5566)}),
+    ('setuprmhlineasm4', 3151488, 30, {3151489: (7, 0, 4, 5828), 3151495: (7, 0, 4, 5836), 3151501: (7, 0, 4, 5842), 3151507: (7, 0, 4, 5859), 3151513: (7, 0, 4, 5848)}),
+    ('setupqrhlineasm4', 3151616, 87, {3151618: (7, 0, 4, 6021), 3151624: (7, 0, 4, 6028), 3151634: (7, 0, 4, 6066), 3151640: (7, 0, 4, 6104), 3151650: (7, 0, 4, 6072), 3151656: (7, 0, 4, 6110), 3151662: (7, 0, 4, 6078), 3151668: (7, 0, 4, 6116), 3151674: (7, 0, 4, 6084), 3151680: (7, 0, 4, 6090), 3151686: (7, 0, 4, 6122), 3151692: (7, 0, 4, 6128), 3151698: (7, 0, 4, 6034)}),
+    ('setupdrawslab', 3151871, 89, {3151872: (7, 0, 4, 6271), 3151877: (7, 0, 4, 6305), 3151882: (7, 0, 4, 6354), 3151887: (7, 0, 4, 6403), 3151892: (7, 0, 4, 6457), 3151897: (7, 0, 4, 6517), 3151902: (7, 0, 4, 6576), 3151907: (7, 0, 4, 6616), 3151913: (7, 0, 4, 6263), 3151919: (7, 0, 4, 6294), 3151925: (7, 0, 4, 6334), 3151931: (7, 0, 4, 6395), 3151937: (7, 0, 4, 6446), 3151943: (7, 0, 4, 6497), 3151949: (7, 0, 4, 6565), 3151955: (7, 0, 4, 6608)}),
+
+    # C replacements inside pinned Build modules.
     ('sethlinesizes', 3145728, 174, {3145729: (7, 0, 4, 594), 3145734: (7, 0, 4, 614), 3145739: (7, 0, 4, 386), 3145746: (7, 0, 4, 473), 3145751: (7, 0, 4, 518), 3145756: (7, 0, 4, 551), 3145761: (7, 0, 4, 868), 3145766: (7, 0, 4, 597), 3145772: (7, 0, 4, 477), 3145778: (7, 0, 4, 522), 3145784: (7, 0, 4, 555), 3145790: (7, 0, 4, 872), 3145796: (7, 0, 4, 676), 3145802: (7, 0, 4, 707), 3145808: (7, 0, 4, 741), 3145814: (7, 0, 4, 778), 3145820: (7, 0, 4, 480), 3145826: (7, 0, 4, 525), 3145832: (7, 0, 4, 558), 3145838: (7, 0, 4, 699), 3145844: (7, 0, 4, 733), 3145850: (7, 0, 4, 770), 3145856: (7, 0, 4, 804), 3145862: (7, 0, 4, 875), 3145879: (7, 0, 4, 678), 3145885: (7, 0, 4, 709), 3145891: (7, 0, 4, 749), 3145897: (7, 0, 4, 780)}),
     ('prosethlinesizes', 3145904, 42, {3145906: (7, 0, 4, 945), 3145917: (7, 0, 4, 930), 3145933: (7, 0, 4, 937), 3145941: (7, 0, 4, 935)}),
     ('setupvlineasm', 3146704, 91, {3146705: (7, 0, 4, 1224), 3146710: (7, 0, 4, 1262), 3146716: (7, 0, 4, 2053), 3146721: (7, 0, 4, 2090), 3146726: (7, 0, 4, 2180), 3146731: (7, 0, 4, 2185), 3146742: (7, 0, 4, 2199), 3146749: (7, 0, 4, 2194), 3146754: (7, 0, 4, 1890), 3146759: (7, 0, 4, 1893), 3146764: (7, 0, 4, 1997), 3146769: (7, 0, 4, 2000), 3146784: (7, 0, 4, 2058), 3146789: (7, 0, 4, 2110)}),
@@ -9940,6 +9953,18 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'prosetpalookupaddress': {'_a_patch_0393': [4, 915]},
+    'setupspritevline': {'_a_patch_0d62': [4, 3426], '_a_patch_0d6a': [4, 3434], '_a_patch_0d70': [4, 3440], '_a_patch_0d7e': [4, 3454], '_a_patch_0d89': [4, 3465], '_a_patch_0d91': [4, 3473]},
+    'msetupspritevline': {'_a_patch_0dd2': [4, 3538], '_a_patch_0dda': [4, 3546], '_a_patch_0de4': [4, 3556], '_a_patch_0df2': [4, 3570], '_a_patch_0dfd': [4, 3581], '_a_patch_0e05': [4, 3589]},
+    'tsetupspritevline': {'_a_patch_0e52': [4, 3666], '_a_patch_0e5a': [4, 3674], '_a_patch_0e66': [4, 3686], '_a_patch_0e7a': [4, 3706], '_a_patch_0e85': [4, 3717], '_a_patch_0e8d': [4, 3725]},
+    'setuptvlineasm2': {'_a_patch_11f8': [4, 4600], '_a_patch_122a': [4, 4650], '_a_patch_122f': [4, 4655], '_a_patch_125d': [4, 4701], '_a_patch_1263': [4, 4707], '_a_patch_128c': [4, 4748]},
+    'setupslopevlin2': {'_a_patch_1317': [4, 4887], '_a_patch_131d': [4, 4893], '_a_patch_132c': [4, 4908], '_a_patch_1334': [4, 4916], '_a_patch_133a': [4, 4922], '_a_patch_1340': [4, 4928], '_a_patch_1349': [4, 4937], '_a_patch_1355': [4, 4949], '_a_patch_1360': [4, 4960]},
+    'setupslopevlin': {'_a_patch_13dc': [4, 5084], '_a_patch_1473': [4, 5235], '_a_patch_1478': [4, 5240], '_a_patch_147b': [4, 5243], '_a_patch_1483': [4, 5251], '_a_patch_148a': [4, 5258], '_renderer_slope_float': [3, 2181016], '_renderer_slope_input': [3, 2181012]},
+    'setuprhlineasm4': {'_a_patch_15a4': [4, 5540], '_a_patch_15ac': [4, 5548], '_a_patch_15b2': [4, 5554], '_a_patch_15b8': [4, 5560], '_a_patch_15be': [4, 5566], '_a_patch_15df': [4, 5599], '_a_patch_15e7': [4, 5607], '_a_patch_15ed': [4, 5613], '_a_patch_15f3': [4, 5619], '_a_patch_15fb': [4, 5627], '_a_patch_1603': [4, 5635], '_a_patch_160b': [4, 5643], '_a_patch_1611': [4, 5649], '_a_patch_1617': [4, 5655], '_a_patch_161d': [4, 5661], '_a_patch_162a': [4, 5674], '_a_patch_1632': [4, 5682], '_a_patch_1638': [4, 5688], '_a_patch_163e': [4, 5694], '_a_patch_1646': [4, 5702], '_a_patch_164e': [4, 5710], '_a_patch_1656': [4, 5718], '_a_patch_165c': [4, 5724], '_a_patch_1662': [4, 5730], '_a_patch_1668': [4, 5736]},
+    'setuprmhlineasm4': {'_a_patch_16c4': [4, 5828], '_a_patch_16cc': [4, 5836], '_a_patch_16d2': [4, 5842], '_a_patch_16d8': [4, 5848], '_a_patch_16e3': [4, 5859]},
+    'setupqrhlineasm4': {'_a_patch_1785': [4, 6021], '_a_patch_178c': [4, 6028], '_a_patch_1792': [4, 6034], '_a_patch_17b2': [4, 6066], '_a_patch_17b8': [4, 6072], '_a_patch_17be': [4, 6078], '_a_patch_17c4': [4, 6084], '_a_patch_17ca': [4, 6090], '_a_patch_17d8': [4, 6104], '_a_patch_17de': [4, 6110], '_a_patch_17e4': [4, 6116], '_a_patch_17ea': [4, 6122], '_a_patch_17f0': [4, 6128]},
+    'setupdrawslab': {'_a_patch_1877': [4, 6263], '_a_patch_187f': [4, 6271], '_a_patch_1896': [4, 6294], '_a_patch_18a1': [4, 6305], '_a_patch_18be': [4, 6334], '_a_patch_18d2': [4, 6354], '_a_patch_18fb': [4, 6395], '_a_patch_1903': [4, 6403], '_a_patch_192e': [4, 6446], '_a_patch_1939': [4, 6457], '_a_patch_1961': [4, 6497], '_a_patch_1975': [4, 6517], '_a_patch_19a5': [4, 6565], '_a_patch_19b0': [4, 6576], '_a_patch_19d0': [4, 6608], '_a_patch_19d8': [4, 6616]},
+
     'sethlinesizes': {'_a_patch_0182': [4, 386], '_a_patch_01d9': [4, 473], '_a_patch_01dd': [4, 477], '_a_patch_01e0': [4, 480], '_a_patch_0206': [4, 518], '_a_patch_020a': [4, 522], '_a_patch_020d': [4, 525], '_a_patch_0227': [4, 551], '_a_patch_022b': [4, 555], '_a_patch_022e': [4, 558], '_a_patch_0252': [4, 594], '_a_patch_0255': [4, 597], '_a_patch_0266': [4, 614], '_a_patch_02a4': [4, 676], '_a_patch_02a6': [4, 678], '_a_patch_02bb': [4, 699], '_a_patch_02c3': [4, 707], '_a_patch_02c5': [4, 709], '_a_patch_02dd': [4, 733], '_a_patch_02e5': [4, 741], '_a_patch_02ed': [4, 749], '_a_patch_0302': [4, 770], '_a_patch_030a': [4, 778], '_a_patch_030c': [4, 780], '_a_patch_0324': [4, 804], '_a_patch_0364': [4, 868], '_a_patch_0368': [4, 872], '_a_patch_036b': [4, 875]},
     'prosethlinesizes': {'_a_patch_03a2': [4, 930], '_a_patch_03a7': [4, 935], '_a_patch_03a9': [4, 937], '_a_patch_03b1': [4, 945]},
     'setupvlineasm': {'_a_patch_04c8': [4, 1224], '_a_patch_04ee': [4, 1262], '_a_patch_0762': [4, 1890], '_a_patch_0765': [4, 1893], '_a_patch_07cd': [4, 1997], '_a_patch_07d0': [4, 2000], '_a_patch_0805': [4, 2053], '_a_patch_080a': [4, 2058], '_a_patch_082a': [4, 2090], '_a_patch_083e': [4, 2110], '_a_patch_0884': [4, 2180], '_a_patch_0889': [4, 2185], '_a_patch_0892': [4, 2194], '_a_patch_0897': [4, 2199]},
@@ -16918,6 +16943,18 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'prosetpalookupaddress': (),
+    'setupspritevline': (),
+    'msetupspritevline': (),
+    'tsetupspritevline': (),
+    'setuptvlineasm2': (),
+    'setupslopevlin2': (),
+    'setupslopevlin': (),
+    'setuprhlineasm4': (),
+    'setuprmhlineasm4': (),
+    'setupqrhlineasm4': (),
+    'setupdrawslab': (),
+
     'sethlinesizes': (),
     'prosethlinesizes': (),
     'setupvlineasm': (),
@@ -17896,6 +17933,58 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # prosetpalookupaddress: complete-instruction register allocation and branch layout.
+    'prosetpalookupaddress': (
+    ),
+    # setupspritevline: complete-instruction register allocation and branch layout.
+    'setupspritevline': (
+    ),
+    # msetupspritevline: complete-instruction register allocation and branch layout.
+    'msetupspritevline': (
+    ),
+    # tsetupspritevline: complete-instruction register allocation and branch layout.
+    'tsetupspritevline': (
+    ),
+    # setuptvlineasm2: complete-instruction register allocation and branch layout.
+    'setuptvlineasm2': (
+    ),
+    # setupslopevlin2: complete-instruction register allocation and branch layout.
+    'setupslopevlin2': (
+        (bytes.fromhex("5650891500000000"),
+         bytes.fromhex("891500000000"), {4: 2}, {}, {}),
+        (bytes.fromhex("c1e808a200000000a200000000"),
+         bytes.fromhex("882500000000882500000000"), {4: 2, 9: 8}, {}, {}),
+        (bytes.fromhex("88c20fb6f031c08a042401f0"),
+         bytes.fromhex("ba01000000"), {}, {}, {}),
+        (bytes.fromhex("b80100000080e11fd3e0b92000000029f14883e11f89c6d3e688d180e11fd3e809f0a300000000a30000000083c4045e"),
+         bytes.fromhex("00e1d3e24a88e1d3ca891500000000891500000000"), {35: 11, 40: 17}, {}, {}),
+    ),
+    # setupslopevlin: complete-instruction register allocation and branch layout.
+    'setupslopevlin': (
+        (bytes.fromhex("5389c2891d00000000"),
+         bytes.fromhex("891d00000000"), {5: 2}, {}, {}),
+        (bytes.fromhex("88d1bb0100000080e11fc1e808d3e3"),
+         bytes.fromhex("ba01000000"), {}, {}, {}),
+        (bytes.fromhex("4b80e11fd3e3891d00000000f6d8a20000000028d0a200000000"),
+         bytes.fromhex("d3e24a88e1d3e2891500000000f6dc88250000000028c4882500000000"), {8: 9, 15: 17, 22: 25}, {}, {}),
+        (bytes.fromhex("d91d000000005bc3"),
+         bytes.fromhex("d91d00000000c3"), {2: 2}, {}, {}),
+    ),
+    # setuprhlineasm4: complete-instruction register allocation and branch layout.
+    'setuprhlineasm4': (
+    ),
+    # setuprmhlineasm4: complete-instruction register allocation and branch layout.
+    'setuprmhlineasm4': (
+    ),
+    # setupqrhlineasm4: complete-instruction register allocation and branch layout.
+    'setupqrhlineasm4': (
+        (bytes.fromhex("89df01db39fb0f92c001c90fb6f801f9"),
+         bytes.fromhex("01db11c9"), {}, {}, {}),
+    ),
+    # setupdrawslab: complete-instruction register allocation and branch layout.
+    'setupdrawslab': (
+    ),
+
     # sethlinesizes: complete-instruction register allocation and branch layout.
     'sethlinesizes': (
         (bytes.fromhex("88c1baffffffff28d9d3ea891500000000"),

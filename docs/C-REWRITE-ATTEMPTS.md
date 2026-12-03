@@ -472,3 +472,9 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   Delayed calculations, byte formals and an EDX mask identity reduce guards;
   profiles and union/bitfield byte merges do not improve them.
   Next isolate count/frame encoding; evidence: `work/asm-shift-setup-probe/`.
+- **Renderer initializer boundaries**: sprite setup RETs precede live pre-entry
+  raster code; keep those fragments, and preserve slope's signed-integer-to-float
+  conversion under the current FPU rounding mode.
+  Delayed temporaries and an EDI scratch identity recover most operand stores;
+  profiles and packed-byte helpers leave slope guards.
+  Next isolate slope mask registers; evidence: `work/asm-init-probe/`.

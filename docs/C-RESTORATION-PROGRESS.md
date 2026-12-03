@@ -1,24 +1,24 @@
 # Restoration status
 
-Current checkpoint: renderer shift/rotate setup
+Current checkpoint: sprite/slope renderer initialization
 (2026-12-03, Europe/Belgrade). Restoration is active.
 
 ## Measured coverage
 
 | Category | Code-bearing bytes |
 | --- | ---: |
-| Compiler-generated C, lower bound | 162,791 |
-| Guarded instruction replacements, upper bound | 53,251 |
+| Compiler-generated C, lower bound | 163,367 |
+| Guarded instruction replacements, upper bound | 53,346 |
 | Verified inline assembly | 3,430 |
 | Inline-containing code not yet classified | 56 |
 | Assembly source, upper bound | 2,612 |
-| Pinned engine/library code not yet attributed | 291,780 |
+| Pinned engine/library code not yet attributed | 291,109 |
 | Whole denominator | 513,920 |
 
-Remaining assembly **<=68.3237%**, including inline, guards and unattributed
+Remaining assembly **<=68.2116%**, including inline, guards and unattributed
 objects. The denominator excludes 2,229 verified C data bytes but can still
 include embedded data/alignment. Registered pinned-object replacements total
-30,165 bytes; registration as C does not make guarded bytes compiler-generated.
+30,836 bytes; registration as C does not make guarded bytes compiler-generated.
 
 Acceptance commands and attribution definitions are in [EXACT-BUILD.md](EXACT-BUILD.md);
 image layout and hashes are in [RDH.md](RDH.md).
@@ -32,11 +32,11 @@ image layout and hashes are in [RDH.md](RDH.md).
   movement, handle-tree deletion, cache transfers and allocation.
 - Small shared-frame remnants need context-aware compilation, not independent
   function replacements: `mc_log_detail`, `mc_slow_active`, `mc_tree_first`.
-- Latest sources restore A-module shift, mask and rotated-step setup. Preserve
-  the live rotate-count field and x86 count masking; remaining guards are indexed
-  in [C-REWRITE-ATTEMPTS.md](C-REWRITE-ATTEMPTS.md).
+- Latest sources restore sprite, slope, rotated-line and slab initialization.
+  Preserve sprite pre-entry fragments and slope rounding; remaining guards are
+  indexed in [C-REWRITE-ATTEMPTS.md](C-REWRITE-ATTEMPTS.md).
 
-Scratch evidence is local and ignored: `work/asm-shift-setup-probe/` contains the
+Scratch evidence is local and ignored: `work/asm-init-probe/` contains the
 latest frozen rows, host checks, acceptance, attribution and CI receipt.
 Earlier scratch directories are indexed in the research notes. Git history
 before this documentation cleanup retains the full chronological logs.
@@ -50,8 +50,8 @@ current elapsed wall time.
 | Checkpoint | Active seconds | Compiler bytes | Projected hours remaining |
 | --- | ---: | ---: | ---: |
 | Reaudited baseline | 134 | 1,993 | - |
-| `a9024e1` renderer operand setup | 99,196 | 162,413 | 60.3 |
-| Renderer shift/rotate setup | 100,128 | 162,791 | 60.7 |
+| `749e1c5` renderer shift/rotate setup | 100,128 | 162,791 | 60.7 |
+| Sprite/slope renderer initialization | 101,034 | 163,367 | 60.9 |
 
 Projection: `(513920 - C) * (seconds - 134) / (C - 1993) / 3600`.
 It extrapolates the cumulative measured rate through the entire remaining scope;
