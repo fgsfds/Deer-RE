@@ -447,3 +447,10 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   text cursor constraints, fixed font extents and cold foreground blocks do not
   improve the selected speed profile.
   Next isolate frame/branch lifetimes; evidence: `work/engine-2d-draw-probe/`.
+- **Polygon scan conversion**: vertices must already be vertically clipped;
+  preserve the two 21-node halves, paired minimum extraction, decremented right
+  edge and texture-coordinate advance after every row, including empty rows.
+  Full C arithmetic, individual C multiply/divide replacements and size profiles
+  increase assembly; a speed profile changes the dotp2 operand to a wide view
+  and fails strict target identity.
+  Next isolate node-loop register lifetimes; evidence: `work/engine-polygon-probe/`.

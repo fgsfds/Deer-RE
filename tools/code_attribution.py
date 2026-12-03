@@ -168,6 +168,15 @@ RENDER_INLINE_CONTRACTS = {
         'helpers': ('scale', 'divscale12', 'mulscale12', 'klabs', 'drawpixel'),
         'calls': (8, 2, 2, 2, 2),
     },
+    'fillpolygon': {
+        'pragma_sha': 'e18aabdec7efd5230b9fe3f4219da96ed70f8b7367c5cc240a838b98b35ac614',
+        'guard_sha': 'd4bbfaecf41147d81832c1b85ae25bbeff33ae2e6472803d963e38aa1a69a015',
+        'payload_sha': 'a826c00986c12f59e3f19d7948949afda2aa33c1d48dfa99fe61664da4597c7f',
+        'guards': ((11, 21), (22, 30), (34, 49), (63, 69), (79, 85), (89, 99), (123, 144), (156, 252), (255, 274), (277, 309), (311, 325), (329, 503), (507, 509), (542, 552), (558, 570), (573, 582), (588, 631), (635, 661), (668, 684), (686, 788), (793, 820), (826, 830), (835, 994), (997, 1053), (1059, 1064), (1068, 1127), (1132, 1140)),
+        'inline': ((0x13d, bytes.fromhex("89c2c1fa14c1e00cf7fb")), (0x162, bytes.fromhex("f7ea0facd00c")), (0x1c1, bytes.fromhex("f7ea0facd00c")), (0x208, bytes.fromhex("f7ea0facd010")), (0x222, bytes.fromhex("f7ea0facd010")),),
+        'helpers': ('divscale12', 'mulscale12', 'mulscale16'),
+        'calls': (1, 2, 2),
+    },
 }
 
 
