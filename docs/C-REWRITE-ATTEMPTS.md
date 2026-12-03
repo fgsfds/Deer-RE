@@ -447,13 +447,13 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   text cursor constraints, fixed font extents and cold foreground blocks do not
   improve the selected speed profile.
   Next isolate frame/branch lifetimes; evidence: `work/engine-2d-draw-probe/`.
-- **Polygon scan conversion**: vertices must already be vertically clipped;
-  preserve the two 21-node halves, paired minimum extraction, decremented right
-  edge and texture-coordinate advance after every row, including empty rows.
-  Full C arithmetic, individual C multiply/divide replacements and size profiles
-  increase assembly; a speed profile changes the dotp2 operand to a wide view
-  and fails strict target identity.
-  Next isolate node-loop register lifetimes; evidence: `work/engine-polygon-probe/`.
+- **Polygon scan conversion**: preserve preclipped vertices, 21-node halves,
+  paired minima, decremented right edges and texture steps on empty rows.
+  C arithmetic, profiles and broader clobbers do not help; min/max functions
+  stay external with `/oi`, while declaration order/extents leave CODE/fixups
+  unchanged.
+  Speed shifts dotp2's target by four bytes; next isolate node-loop lifetimes,
+  using `work/engine-polygon-probe/` and `work/engine-polygon-intrinsic-probe/`.
 - **Overhead-map grid**: preserve the VGA latch read, low-length-byte stores
   and unconditional first four-row group (counts below four underflow);
   horizontal Y multiplication wraps at 32 bits, unlike the six mulscale14 sites.
