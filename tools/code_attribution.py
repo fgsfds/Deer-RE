@@ -15,6 +15,15 @@ RENDER_CLEAR_BYTE_SEQUENCE = bytes.fromhex(
     "83f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e9"
     "0289cbc1e902f3abf6c302740266abf6c3017401aa")
 RENDER_INLINE_CONTRACTS = {
+    'raytrace': {
+        'pragma_sha': 'c0ff28abb560173ec0cdca61f815515c57292347b1c96bffa9e867b4a6697724',
+        'guard_sha': '1c536bc8cdb1bbba1456d848224eedbd5ee243bc07be5d2de1677664a11b9bbd',
+        'payload_sha': '4bc1cc38823288de23c1fae461313f2e4b818cde12c5bd66c84c0519e93400ba',
+        'guards': ((3, 15), (24, 46), (55, 139), (141, 161), (165, 243), (245, 249), (256, 265), (267, 296), (299, 309), (323, 331), (341, 377), (380, 394), (404, 432), (454, 524)),
+        'inline': ((313, b'\xf7\xea\xf7\xf9'), (331, b'\xf7\xea\xf7\xf9'), (390, b'\x85\xc0y\x02\xf7\xd8'), (408, b'\x85\xc0y\x02\xf7\xd8'), (428, b'\x85\xc0y\x02\xf7\xd8'), (444, b'\x85\xc0y\x02\xf7\xd8')),
+        'helpers': ('scale', 'klabs'),
+        'calls': (3, 5),
+    },
     'lintersect': {
         'pragma_sha': '7c833ea3823e6a5f452dfbd568fc2367d0926658585fbf92c05ca08cccf2f231',
         'guard_sha': '579f71cae178874ed7dc88298467e9bcaa42fb99ee98ca1eff1ebaed3edfd136',

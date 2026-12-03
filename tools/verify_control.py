@@ -33,6 +33,9 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('raytrace', 281079, 524, {281090: (7, 16, 3, 2195376), 281130: (7, 16, 3, 981904), 281140: (7, 16, 3, 981912), 281158: (7, 16, 3, 981908), 281168: (7, 16, 3, 981916)}),
+
+    # C replacements inside pinned Build modules.
     ('lintersect', 273866, 288, {}),
     ('rintersect', 274154, 251, {}),
 
@@ -9988,6 +9991,8 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'raytrace': {'_clipit': [3, 981904], '_clipnum': [3, 2195378]},
+
     'lintersect': {},
     'rintersect': {},
 
@@ -17003,6 +17008,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'raytrace': (),
+
     'lintersect': ('/5r', '/otexan'),
     'rintersect': ('/5r', '/otexan'),
 
@@ -18018,6 +18025,38 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # raytrace: complete-instruction register allocation and branch layout.
+    'raytrace': (
+        (bytes.fromhex("83ec2050525351a1feffffff"),
+         bytes.fromhex("83ec2450525351a1feffffff"), {8: 8}, {}, {}),
+        (bytes.fromhex("8954241089442414e9c301000089d8"),
+         bytes.fromhex("89542414894424188b4c241885c90f8cda01000089c8"), {}, {}, {}),
+        (bytes.fromhex("895424248b90080000008b4c242489d329cb895c24208b9804000000895c24288b800c0000008b74242889c329f3895c241c8b5c240829f38b7424200faff38b5c240c29cb0faf5c241c29de89f3"),
+         bytes.fromhex("895424288b90080000008b74242889d329f3895c24208b9804000000895c242c8b800c0000008b7c242c89c329fb895c241c8b5c24088b74242029fb0faff38b4c24288b5c240c8b7c241c29cb0fafdf29de89f3"), {6: 6, 24: 24, 34: 34}, {}, {}),
+        (bytes.fromhex("0f8e5e0100008b34248b7c24288b368b6c242029fe0faff5"),
+         bytes.fromhex("7e258b34248b6c242c8b368b4c242029ee0faff1"), {}, {}, {}),
+        (bytes.fromhex("8b4c24248b3f29cf0faf7c241c39fe0f8f330100008b7424048b4c240c8b368b2c2429ce8b6d00897424188b7424088b7c240829f58b74242829fe8b7c24180faffe8b74242429ce0faff5"),
+         bytes.fromhex("8b3f2b7c24280faf7c241c39fe7e09ff4c2418e963ffffff8b7424048b7c240c8b3629fe8b4c2408897424248b74242c8b7c242429ce0faffe8b2c248b6d0029cd8b4c240c8b74242829ce0faff5"), {}, {}, {}),
+        (bytes.fromhex("0f8ff500000029ca"),
+         bytes.fromhex("7fbd29ca"), {}, {}, {}),
+        (bytes.fromhex("8b7c241829f00fafc7"),
+         bytes.fromhex("8b7c242429f00fafc7"), {}, {}, {}),
+        (bytes.fromhex("0f8edb0000008b4424200fafc589fe0faf74241c29c60f84c5000000bf00010000"),
+         bytes.fromhex("7ea78b74241c89f80fafc68b7424200faff529f089c67491bf00010000"), {}, {}, {}),
+        (bytes.fromhex("7d1c8b5424048b44240c89028b14248b44240889028b442414e9b30000008b442418"),
+         bytes.fromhex("0f8cb70000008b442424"), {}, {}, {}),
+        (bytes.fromhex("8954242c89e889da"),
+         bytes.fromhex("8954243089e889da"), {}, {}, {}),
+        (bytes.fromhex("8b4c242889d029c80faf4424208b4c242c2b4c24240faf4c241c"),
+         bytes.fromhex("8b4c242c89d029c88b4c24200fafc88b442430894c24102b4424280faf44241c8b4c2410"), {}, {}, {}),
+        (bytes.fromhex("7e9c8b44240c2b44242c85c07902"),
+         bytes.fromhex("7daa8b44240c2b44243085c07902"), {}, {}, {}),
+        (bytes.fromhex("85c07902f7d88d34038b5c24048b44240c2b038b0c2485c07902"),
+         bytes.fromhex("8b4c240485c07902f7d88b398d34038b44240c29f88b0c2485c07902"), {}, {}, {}),
+        (bytes.fromhex("7d148b5c24048b44242c89038b442414891189442410ff4c24148b5c241485db0f8d31feffff8b44241083c4305d5f5ec3"),
+         bytes.fromhex("0f8de8feffff8b4c24048b44243089018b042489108b44241889442414e9ccfeffff8b5424048b44240c89028b14248b44240889028b44241883c4345d5f5ec38b442414ebf3"), {}, {}, {}),
+    ),
+
     # lintersect: complete-instruction register allocation and branch layout.
     'lintersect': (
         (bytes.fromhex("89c689d7895c2414"),

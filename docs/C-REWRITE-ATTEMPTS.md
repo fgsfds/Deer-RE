@@ -471,10 +471,11 @@ and ETA in [restoration status](C-RESTORATION-PROGRESS.md).
   clears beat C clear loops and memset in total assembly. Speed shifts both
   voxel-array relocation targets by -4. Retry loop/register lifetimes:
   `work/engine-start-probe/`.
-- **Collision geometry**: keepaway and intersections compare wrapped signed
-  32-bit products; preserve cached clip-line geometry across output aliases.
-  Segment/wall bounds are half-open and rays include their origin; ray 16.16
-  division can fault before stores, while clipped segments fit a 24-bit fraction.
+- **Collision geometry**: preserve wrapped signed products and cached wall
+  geometry across output aliases. Segment bounds are half-open; rays include
+  their origin and can divide-fault before stores. Raytrace scans backward,
+  retries at most 256 times, then restores the origin; its strict Manhattan
+  comparison wraps even for INT_MIN absolute values.
   C sign/abs, wide arithmetic, eager products and extra constraints regress;
-  retry stack/register lifetimes: `work/engine-keepaway-probe/` and
-  `work/engine-intersection-probe/`.
+  retry stack/register lifetimes. Evidence: `work/engine-keepaway-probe/`,
+  `work/engine-intersection-probe/`, `work/engine-raytrace-probe/`.

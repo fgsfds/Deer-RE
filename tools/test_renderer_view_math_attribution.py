@@ -17,7 +17,7 @@ class RendererViewMathAttributionTests(unittest.TestCase):
         module = e.MODULES[1]
         code, fixups, _, _ = e.link(ROOT / 'tools/inputs/rides-again/enginera', module, bindings)
         cls.rows = {}
-        for name in ('setview', 'setaspect', 'drawmasks', 'cansee', 'wallfront', 'drawline256', 'fillpolygon', 'draw2dgrid', 'clippoly', 'initengine', 'rotatepoint', 'keepaway', 'lintersect', 'rintersect'):
+        for name in ('setview', 'setaspect', 'drawmasks', 'cansee', 'wallfront', 'drawline256', 'fillpolygon', 'draw2dgrid', 'clippoly', 'initengine', 'rotatepoint', 'keepaway', 'lintersect', 'rintersect', 'raytrace'):
             _, address, size, _ = next(row for row in v.CODE if row[0] == name)
             cls.rows[name] = ((ROOT / 'src' / (name + '.c')).read_text(),
                               code[address-module.base:address-module.base+size],
@@ -29,7 +29,7 @@ class RendererViewMathAttributionTests(unittest.TestCase):
     def test_math_bytes_counted_as_assembly(self):
         for name, total, overlap in [('setview', 28, 0), ('setaspect', 16, 0),
                                      ('drawmasks', 58, 18), ('cansee', 28, 28),
-                                     ('wallfront', 108, 0), ('drawline256', 80, 80), ('fillpolygon', 34, 26), ('draw2dgrid', 41, 35), ('clippoly', 224, 224), ('initengine', 8, 2), ('rotatepoint', 36, 0), ('keepaway', 28, 4), ('lintersect', 28, 6), ('rintersect', 28, 20)]:
+                                     ('wallfront', 108, 0), ('drawline256', 80, 80), ('fillpolygon', 34, 26), ('draw2dgrid', 41, 35), ('clippoly', 224, 224), ('initengine', 8, 2), ('rotatepoint', 36, 0), ('keepaway', 28, 4), ('lintersect', 28, 6), ('rintersect', 28, 20), ('raytrace', 32, 14)]:
             self.assertEqual(a.renderer_inline_bytes(name, *self.rows[name]), (total, overlap))
 
     def test_changed_opcode_or_abi_rejects(self):
@@ -68,6 +68,9 @@ class RendererViewMathAttributionTests(unittest.TestCase):
             if name == 'initengine':
                 changes = [('rep stosd', 'rep stosw'),
                            ('parm [edi][ecx][eax]', 'parm [eax][ecx][edi]')]
+            if name == 'raytrace':
+                changes = [('idiv ecx', 'idiv ebx'),
+                           ('parm nomemory [eax][edx][ecx]', 'parm nomemory [eax][edx][ebx]')]
             if name == 'clippoly':
                 changes = [('idiv ecx', 'idiv ebx'),
                            ('parm nomemory [eax][edx][ecx]', 'parm nomemory [eax][edx][ebx]')]
