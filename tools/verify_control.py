@@ -33,6 +33,9 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('rmhlineasm4', 3151520, 84, {3151533: (7, 0, 4, 5865)}),
+
+    # C replacements inside pinned Build modules.
     ('vlineasm1', 3146976, 39, {}),
     ('mvlineasm1', 3147024, 39, {}),
     ('tvlineasm1', 3147408, 60, {3147416: (7, 0, 4, 1711)}),
@@ -9959,6 +9962,8 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'rmhlineasm4': {'_rm_dest_patch': [4, 5865]},
+
     'vlineasm1': {},
     'mvlineasm1': {},
     'tvlineasm1': {'_tv_palette_patch': [4, 1711]},
@@ -16954,6 +16959,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'rmhlineasm4': (),
+
     'vlineasm1': ('/5r', '/otexan'),
     'mvlineasm1': (),
     'tvlineasm1': ('/5r', '/otexan'),
@@ -17949,6 +17956,16 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # rmhlineasm4: complete-instruction register allocation and branch layout.
+    'rmhlineasm4': (
+        (bytes.fromhex("83ec0c89d58944240885c00f8e840000004f29c7893c24893d00000000"),
+         bytes.fromhex("83f8007e4c8d6fff29c5892d00000000"), {25: 12}, {}, {}),
+        (bytes.fromhex("0fb63b30c909f981fd888888880f92c281e2ff00000081c5787777778954240481fe888888880f92c281e2ff00000081ea7877777781c67877777729d3"),
+         bytes.fromhex("eb0b00000000000000000000008a0b81ea8888888819ed81ee8888888881db8888888881e588888888"), {}, {}, {}),
+        (bytes.fromhex("741f8db9888888880fb63f8b54240830d209fa895424088b3c248a5424088814078b542404f7da81e28888888829d348758e8b44240883c40c5d"),
+         bytes.fromhex("740c8a818888888888878888888829eb4f75ce5d"), {}, {}, {}),
+    ),
+
     # vlineasm1: complete-instruction register allocation and branch layout.
     'vlineasm1': (
         (bytes.fromhex("83ec0489c5891c2489d0"),
