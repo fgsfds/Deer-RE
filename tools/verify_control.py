@@ -33,6 +33,9 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('stretchhline', 3152353, 121, {3152393: (7, 0, 4, 6692), 3152398: (7, 0, 4, 6702), 3152403: (7, 0, 4, 6716), 3152408: (7, 0, 4, 6728)}),
+
+    # C replacements inside pinned Build modules.
     ('drawslab', 3151968, 385, {}),
 
     # C replacements inside pinned Build modules.
@@ -9965,6 +9968,8 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'stretchhline': {'_stretch_low_1': [4, 6692], '_stretch_low_2': [4, 6702], '_stretch_low_3': [4, 6716], '_stretch_low_4': [4, 6728]},
+
     'drawslab': {},
 
     'rmhlineasm4': {'_rm_dest_patch': [4, 5865]},
@@ -16964,6 +16969,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'stretchhline': (),
+
     'drawslab': ('/5r', '/otexan'),
 
     'rmhlineasm4': (),
@@ -17963,6 +17970,20 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # stretchhline: complete-instruction register allocation and branch layout.
+    'stretchhline': (
+        (bytes.fromhex("83ec2089dd894c2414897c241089d389ea8a642414c1fa10c1e51001f289ee84e4740431c0eb05b8000100008b4c241481e1ffff000001c189d8c1fb10c1e010895c241889f3"),
+         bytes.fromhex("89d8c1e310c1f81081e1ffff000009d9"), {}, {}, {}),
+        (bytes.fromhex("894c241439de0f92c38b4c241881e3ff00000001d101d989c3"),
+         bytes.fromhex("89d089f289c5c1e010c1fd1001c111ee"), {}, {}, {}),
+        (bytes.fromhex("39d80f92c38b7c241881e3ff00000001fb01df897c2418"),
+         bytes.fromhex("11ed"), {}, {}, {}),
+        (bytes.fromhex("31db8a1a39c50f92c70fb6ff897c24048b7c2418037c240429c529fa8a3939c60f9244241c0fb67c241c897c240c8b7c2418037c240c29f98b7c2410c1e310"),
+         bytes.fromhex("fec5eb008a0281eb8888888819ea8a2681e98888888819ee"), {}, {}, {}),
+        (bytes.fromhex("29c6897c241039c50f92c30fb6fb29c5897c24088a1a8b7c2418037c240829fa8a3939c60f9244241c0fb67c241c893c248b7c2418033c2429f98b7c241029c6891f8b7c24144f897c24140f856dffffff89d883c4205dc3"),
+         bytes.fromhex("c1e01081eb888888888a0219ea8a2681e98888888819ee8907fec975ccfecd75c85dc3"), {}, {}, {}),
+    ),
+
     # drawslab: complete-instruction register allocation and branch layout.
     'drawslab': (
         (bytes.fromhex("52565583ec18895c2408894c240c8954241489f5897c241083f8027347b98888888831db8b5424088b4424148b7424088b7c240cc1ea1001c64f8974240889d8897c240c8a042a8d90888888888a028b542410880201ca8954241039fb75c5e92e020000754dbb8888888831c98b5424088b4424148b7c24088b74240cc1ea1001c74e897c240889c88974240c8a042a8d90888888888a028b54241088c46689028d3c1a897c241039f175c183c4185d5e5ac383f8047556bb8888888831c98b4424148b7424088b54240801c6c1ea108974240889c88a042a8d90888888888a02"),

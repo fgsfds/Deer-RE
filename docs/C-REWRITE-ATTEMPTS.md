@@ -462,24 +462,23 @@ and ETA in [restoration status](C-RESTORATION-PROGRESS.md).
   Full C arithmetic, size/speed profiles and a cold rejection tail do not reduce
   total assembly.
   Next isolate pass-local lifetimes; evidence: `work/engine-clip-probe/`.
-- **Renderer shift setup**: keep the rotate-count field at `setuphlineasm4+2`
-  writable by sethlinesizes, and retain DOS/x86's five-bit shift counts.
-  Delayed calculations, byte formals and an EDX mask identity reduce guards;
-  profiles and union/bitfield byte merges do not improve them.
-  Next isolate count/frame encoding; evidence: `work/asm-shift-setup-probe/`.
-- **Renderer initializer boundaries**: sprite setup RETs precede live pre-entry
-  raster code; keep those fragments, and preserve slope's signed-integer-to-float
-  conversion under the current FPU rounding mode.
-  Delayed temporaries and an EDI scratch identity recover most operand stores;
-  profiles and packed-byte helpers leave slope guards.
-  Next isolate slope mask registers; evidence: `work/asm-init-probe/`.
-- **Drawing operand slots**: column kernels retain index high bits after byte
-  texture loads, draw count+1 pixels, and require paired translucency mode bytes.
-  Ordinary RAM reads reduce opaque-column guards; byte-overlay forms regress.
-  Next isolate palette/index lifetimes while preserving patch offsets; evidence:
-  `work/asm-column-probe/`.
+- **Renderer shift setup**: keep `setuphlineasm4+2` writable by sethlinesizes
+  and retain x86 five-bit shifts. Byte formals, delayed calculations and an EDX
+  identity reduce guards; profiles and union/bitfield merges do not.
+  Retry count/frame encoding: `work/asm-shift-setup-probe/`.
+- **Sprite/slope setup**: retain live raster fragments after sprite setup RETs
+  and slope's signed-integer-to-float FPU rounding. Delayed temporaries and an
+  EDI identity recover stores; profiles and packed-byte helpers leave slope
+  guards. Retry mask registers: `work/asm-init-probe/`.
+- **Drawing operand slots**: column byte loads retain index high bits, counts
+  draw count+1 pixels, and translucency mode bytes must be paired. RAM reads
+  help opaque guards; byte overlays regress. Retry palette/index lifetimes
+  and preserve patch offsets: `work/asm-column-probe/`.
 - **Slab grouping**: aligned column groups include a width-zero byte path;
-  exact group boundaries return the end pointer, otherwise the last packed color.
-  Low-byte packing reduces guards; RAM reads tie, register bindings regress,
-  and an EBP result binding fails E1122.
-  Next isolate saved phase/row lifetimes; evidence: `work/asm-slab-probe/`.
+  exact boundaries return the end pointer, otherwise the last packed color.
+  Low-byte packing helps; RAM reads tie, register bindings regress and an EBP
+  result fails E1122. Retry saved phase/row lifetimes: `work/asm-slab-probe/`.
+- **Stretch counters**: a zero low counter byte adds 256 groups; fractional steps
+  have zero low bits, so a separate counter preserves borrows. Separate counting
+  plus byte packing beats packed-phase counters and profiles.
+  Retry pointer/borrow lifetimes: `work/asm-stretch-probe/`.
