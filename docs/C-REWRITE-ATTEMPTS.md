@@ -467,3 +467,8 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   Full C arithmetic, size/speed profiles and a cold rejection tail do not reduce
   total assembly.
   Next isolate pass-local lifetimes; evidence: `work/engine-clip-probe/`.
+- **Renderer shift setup**: keep the rotate-count field at `setuphlineasm4+2`
+  writable by sethlinesizes, and retain DOS/x86's five-bit shift counts.
+  Delayed calculations, byte formals and an EDX mask identity reduce guards;
+  profiles and union/bitfield byte merges do not improve them.
+  Next isolate count/frame encoding; evidence: `work/asm-shift-setup-probe/`.

@@ -33,6 +33,15 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('sethlinesizes', 3145728, 174, {3145729: (7, 0, 4, 594), 3145734: (7, 0, 4, 614), 3145739: (7, 0, 4, 386), 3145746: (7, 0, 4, 473), 3145751: (7, 0, 4, 518), 3145756: (7, 0, 4, 551), 3145761: (7, 0, 4, 868), 3145766: (7, 0, 4, 597), 3145772: (7, 0, 4, 477), 3145778: (7, 0, 4, 522), 3145784: (7, 0, 4, 555), 3145790: (7, 0, 4, 872), 3145796: (7, 0, 4, 676), 3145802: (7, 0, 4, 707), 3145808: (7, 0, 4, 741), 3145814: (7, 0, 4, 778), 3145820: (7, 0, 4, 480), 3145826: (7, 0, 4, 525), 3145832: (7, 0, 4, 558), 3145838: (7, 0, 4, 699), 3145844: (7, 0, 4, 733), 3145850: (7, 0, 4, 770), 3145856: (7, 0, 4, 804), 3145862: (7, 0, 4, 875), 3145879: (7, 0, 4, 678), 3145885: (7, 0, 4, 709), 3145891: (7, 0, 4, 749), 3145897: (7, 0, 4, 780)}),
+    ('prosethlinesizes', 3145904, 42, {3145906: (7, 0, 4, 945), 3145917: (7, 0, 4, 930), 3145933: (7, 0, 4, 937), 3145941: (7, 0, 4, 935)}),
+    ('setupvlineasm', 3146704, 91, {3146705: (7, 0, 4, 1224), 3146710: (7, 0, 4, 1262), 3146716: (7, 0, 4, 2053), 3146721: (7, 0, 4, 2090), 3146726: (7, 0, 4, 2180), 3146731: (7, 0, 4, 2185), 3146742: (7, 0, 4, 2199), 3146749: (7, 0, 4, 2194), 3146754: (7, 0, 4, 1890), 3146759: (7, 0, 4, 1893), 3146764: (7, 0, 4, 1997), 3146769: (7, 0, 4, 2000), 3146784: (7, 0, 4, 2058), 3146789: (7, 0, 4, 2110)}),
+    ('prosetupvlineasm', 3146800, 91, {3146801: (7, 0, 4, 1224), 3146806: (7, 0, 4, 1262), 3146812: (7, 0, 4, 2549), 3146817: (7, 0, 4, 2600), 3146822: (7, 0, 4, 2699), 3146827: (7, 0, 4, 2704), 3146838: (7, 0, 4, 2718), 3146845: (7, 0, 4, 2713), 3146850: (7, 0, 4, 2391), 3146855: (7, 0, 4, 2394), 3146860: (7, 0, 4, 2495), 3146865: (7, 0, 4, 2498), 3146880: (7, 0, 4, 2554), 3146885: (7, 0, 4, 2617)}),
+    ('msethlineshift', 3149472, 36, {3149475: (7, 0, 4, 3887), 3149481: (7, 0, 4, 3891), 3149486: (7, 0, 4, 3981), 3149492: (7, 0, 4, 3985), 3149497: (7, 0, 4, 4006), 3149503: (7, 0, 4, 4010)}),
+    ('tsethlineshift', 3149824, 36, {3149827: (7, 0, 4, 4241), 3149833: (7, 0, 4, 4245), 3149838: (7, 0, 4, 4323), 3149844: (7, 0, 4, 4327), 3149849: (7, 0, 4, 4348), 3149855: (7, 0, 4, 4352)}),
+    ('setuphlineasm4', 3146112, 50, {3146116: (7, 0, 4, 684), 3146121: (7, 0, 4, 715), 3146128: (7, 0, 4, 758), 3146133: (7, 0, 4, 786), 3146139: (7, 0, 4, 690), 3146145: (7, 0, 4, 721), 3146151: (7, 0, 4, 764), 3146157: (7, 0, 4, 792)}),
+
+    # C replacements inside pinned Build modules.
     ('setvlinebpl', 3145952, 81, {3145953: (7, 0, 4, 1254), 3145958: (7, 0, 4, 1265), 3145963: (7, 0, 4, 1322), 3145968: (7, 0, 4, 1729), 3145973: (7, 0, 4, 3448), 3145978: (7, 0, 4, 3564), 3145983: (7, 0, 4, 3700), 3145988: (7, 0, 4, 2158), 3145993: (7, 0, 4, 2673), 3145998: (7, 0, 4, 2913), 3146003: (7, 0, 4, 3055), 3146008: (7, 0, 4, 4551), 3146013: (7, 0, 4, 4636), 3146018: (7, 0, 4, 4713), 3146023: (7, 0, 4, 4606), 3146028: (7, 0, 4, 4754)}),
     ('setpalookupaddress', 3146048, 41, {3146049: (7, 0, 4, 486), 3146054: (7, 0, 4, 531), 3146059: (7, 0, 4, 564), 3146064: (7, 0, 4, 727), 3146069: (7, 0, 4, 744), 3146074: (7, 0, 4, 798), 3146079: (7, 0, 4, 816), 3146084: (7, 0, 4, 881)}),
     ('fixtransluscence', 3147072, 46, {3147073: (7, 0, 4, 1719), 3147078: (7, 0, 4, 4278), 3147083: (7, 0, 4, 4392), 3147088: (7, 0, 4, 4415), 3147093: (7, 0, 4, 3692), 3147098: (7, 0, 4, 4719), 3147103: (7, 0, 4, 4725), 3147108: (7, 0, 4, 4612), 3147113: (7, 0, 4, 4760)}),
@@ -9931,6 +9940,14 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'sethlinesizes': {'_a_patch_0182': [4, 386], '_a_patch_01d9': [4, 473], '_a_patch_01dd': [4, 477], '_a_patch_01e0': [4, 480], '_a_patch_0206': [4, 518], '_a_patch_020a': [4, 522], '_a_patch_020d': [4, 525], '_a_patch_0227': [4, 551], '_a_patch_022b': [4, 555], '_a_patch_022e': [4, 558], '_a_patch_0252': [4, 594], '_a_patch_0255': [4, 597], '_a_patch_0266': [4, 614], '_a_patch_02a4': [4, 676], '_a_patch_02a6': [4, 678], '_a_patch_02bb': [4, 699], '_a_patch_02c3': [4, 707], '_a_patch_02c5': [4, 709], '_a_patch_02dd': [4, 733], '_a_patch_02e5': [4, 741], '_a_patch_02ed': [4, 749], '_a_patch_0302': [4, 770], '_a_patch_030a': [4, 778], '_a_patch_030c': [4, 780], '_a_patch_0324': [4, 804], '_a_patch_0364': [4, 868], '_a_patch_0368': [4, 872], '_a_patch_036b': [4, 875]},
+    'prosethlinesizes': {'_a_patch_03a2': [4, 930], '_a_patch_03a7': [4, 935], '_a_patch_03a9': [4, 937], '_a_patch_03b1': [4, 945]},
+    'setupvlineasm': {'_a_patch_04c8': [4, 1224], '_a_patch_04ee': [4, 1262], '_a_patch_0762': [4, 1890], '_a_patch_0765': [4, 1893], '_a_patch_07cd': [4, 1997], '_a_patch_07d0': [4, 2000], '_a_patch_0805': [4, 2053], '_a_patch_080a': [4, 2058], '_a_patch_082a': [4, 2090], '_a_patch_083e': [4, 2110], '_a_patch_0884': [4, 2180], '_a_patch_0889': [4, 2185], '_a_patch_0892': [4, 2194], '_a_patch_0897': [4, 2199]},
+    'prosetupvlineasm': {'_a_patch_04c8': [4, 1224], '_a_patch_04ee': [4, 1262], '_a_patch_0957': [4, 2391], '_a_patch_095a': [4, 2394], '_a_patch_09bf': [4, 2495], '_a_patch_09c2': [4, 2498], '_a_patch_09f5': [4, 2549], '_a_patch_09fa': [4, 2554], '_a_patch_0a28': [4, 2600], '_a_patch_0a39': [4, 2617], '_a_patch_0a8b': [4, 2699], '_a_patch_0a90': [4, 2704], '_a_patch_0a99': [4, 2713], '_a_patch_0a9e': [4, 2718]},
+    'msethlineshift': {'_a_patch_0f2f': [4, 3887], '_a_patch_0f33': [4, 3891], '_a_patch_0f8d': [4, 3981], '_a_patch_0f91': [4, 3985], '_a_patch_0fa6': [4, 4006], '_a_patch_0faa': [4, 4010]},
+    'tsethlineshift': {'_a_patch_1091': [4, 4241], '_a_patch_1095': [4, 4245], '_a_patch_10e3': [4, 4323], '_a_patch_10e7': [4, 4327], '_a_patch_10fc': [4, 4348], '_a_patch_1100': [4, 4352]},
+    'setuphlineasm4': {'_a_patch_02ac': [4, 684], '_a_patch_02b2': [4, 690], '_a_patch_02cb': [4, 715], '_a_patch_02d1': [4, 721], '_a_patch_02f6': [4, 758], '_a_patch_02fc': [4, 764], '_a_patch_0312': [4, 786], '_a_patch_0318': [4, 792]},
+
     'setvlinebpl': {'_a_patch_04e6': [4, 1254], '_a_patch_04f1': [4, 1265], '_a_patch_052a': [4, 1322], '_a_patch_06c1': [4, 1729], '_a_patch_086e': [4, 2158], '_a_patch_0a71': [4, 2673], '_a_patch_0b61': [4, 2913], '_a_patch_0bef': [4, 3055], '_a_patch_0d78': [4, 3448], '_a_patch_0dec': [4, 3564], '_a_patch_0e74': [4, 3700], '_a_patch_11c7': [4, 4551], '_a_patch_11fe': [4, 4606], '_a_patch_121c': [4, 4636], '_a_patch_1269': [4, 4713], '_a_patch_1292': [4, 4754]},
     'setpalookupaddress': {'_a_patch_01e6': [4, 486], '_a_patch_0213': [4, 531], '_a_patch_0234': [4, 564], '_a_patch_02d7': [4, 727], '_a_patch_02e8': [4, 744], '_a_patch_031e': [4, 798], '_a_patch_0330': [4, 816], '_a_patch_0371': [4, 881]},
     'fixtransluscence': {'_a_patch_06b7': [4, 1719], '_a_patch_0e6c': [4, 3692], '_a_patch_10b6': [4, 4278], '_a_patch_1128': [4, 4392], '_a_patch_113f': [4, 4415], '_a_patch_1204': [4, 4612], '_a_patch_126f': [4, 4719], '_a_patch_1275': [4, 4725], '_a_patch_1298': [4, 4760]},
@@ -16901,6 +16918,14 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'sethlinesizes': (),
+    'prosethlinesizes': (),
+    'setupvlineasm': (),
+    'prosetupvlineasm': (),
+    'msethlineshift': (),
+    'tsethlineshift': (),
+    'setuphlineasm4': (),
+
     'setvlinebpl': (),
     'setpalookupaddress': (),
     'fixtransluscence': (),
@@ -17871,6 +17896,48 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # sethlinesizes: complete-instruction register allocation and branch layout.
+    'sethlinesizes': (
+        (bytes.fromhex("88c1baffffffff28d9d3ea891500000000"),
+         bytes.fromhex("baffffffff88c128d9d3ea891500000000"), {13: 13}, {}, {}),
+    ),
+    # prosethlinesizes: complete-instruction register allocation and branch layout.
+    'prosethlinesizes': (
+        (bytes.fromhex("88c128d9880d0000000083e01f88c1"),
+         bytes.fromhex("89c129d8a200000000"), {6: 5}, {}, {}),
+        (bytes.fromhex("83e11fd3e0a300000000881d00000000f61d00000000c3"),
+         bytes.fromhex("d3e0a300000000f7db881d00000000c3"), {6: 3, 12: 11}, {18: 12}, {}),
+    ),
+    # setupvlineasm: complete-instruction register allocation and branch layout.
+    'setupvlineasm': (
+        (bytes.fromhex("a200000000a200000000a200000000a20000000088c180e910880d00000000"),
+         bytes.fromhex("51a200000000a200000000a200000000a20000000088c480ec10882500000000"), {1: 2, 6: 7, 11: 12, 16: 17, 27: 28}, {}, {}),
+        (bytes.fromhex("8d48ff890d00000000890d00000000"),
+         bytes.fromhex("48a300000000a30000000059"), {5: 2, 11: 7}, {}, {}),
+    ),
+    # prosetupvlineasm: complete-instruction register allocation and branch layout.
+    'prosetupvlineasm': (
+        (bytes.fromhex("a200000000a200000000a200000000a20000000088c180e910880d00000000"),
+         bytes.fromhex("51a200000000a200000000a200000000a20000000088c480ec10882500000000"), {1: 2, 6: 7, 11: 12, 16: 17, 27: 28}, {}, {}),
+        (bytes.fromhex("8d48ff890d00000000890d00000000"),
+         bytes.fromhex("48a300000000a30000000059"), {5: 2, 11: 7}, {}, {}),
+    ),
+    # msethlineshift: complete-instruction register allocation and branch layout.
+    'msethlineshift': (
+    ),
+    # tsethlineshift: complete-instruction register allocation and branch layout.
+    'tsethlineshift': (
+    ),
+    # setuphlineasm4: complete-instruction register allocation and branch layout.
+    'setuphlineasm4': (
+        (bytes.fromhex("5289c2c1e206c1e81a09d0"),
+         bytes.fromhex("c1c006"), {}, {}, {}),
+        (bytes.fromhex("89c230db81e2ff00000009d3"),
+         bytes.fromhex("88c3"), {}, {}, {}),
+        (bytes.fromhex("891d000000005ac3"),
+         bytes.fromhex("891d00000000c3"), {2: 2}, {}, {}),
+    ),
+
     # setvlinebpl: complete-instruction register allocation and branch layout.
     'setvlinebpl': (
     ),
