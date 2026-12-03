@@ -26,7 +26,7 @@ class RendererClearAttributionTests(unittest.TestCase):
 
     def test_inline_is_not_counted_twice(self):
         for name, expected in [('clearview', 183), ('clearallviews', 63)]:
-            self.assertEqual(a.renderer_clear_inline_bytes(name, *self.rows[name]),
+            self.assertEqual(a.renderer_inline_bytes(name, *self.rows[name]),
                              (expected, expected))
 
     def test_changed_opcode_or_abi_rejects(self):
@@ -34,17 +34,17 @@ class RendererClearAttributionTests(unittest.TestCase):
             for old, new in [('stosb', 'nop'), ('parm [edi][ecx][eax]', 'parm [eax][ecx][edi]')]:
                 self.assertIn(old, text)
                 with self.assertRaises(ValueError):
-                    a.renderer_clear_inline_bytes(name, text.replace(old, new, 1), code, patches)
-            start = a.RENDER_CLEAR_INLINE[name]['inline'][0][0]
+                    a.renderer_inline_bytes(name, text.replace(old, new, 1), code, patches)
+            start = a.RENDER_INLINE_CONTRACTS[name]['inline'][0][0]
             bad = bytearray(code)
             bad[start] ^= 1
             with self.assertRaises(ValueError):
-                a.renderer_clear_inline_bytes(name, text, bytes(bad), patches)
+                a.renderer_inline_bytes(name, text, bytes(bad), patches)
 
     def test_extra_primitive_call_rejects(self):
         for name, (text, code, patches) in self.rows.items():
             with self.assertRaises(ValueError):
-                a.renderer_clear_inline_bytes(name, text + '\nclearbufbyte(0,0,0);', code, patches)
+                a.renderer_inline_bytes(name, text + '\nclearbufbyte(0,0,0);', code, patches)
 
     def test_changed_guard_mapping_rejects(self):
         for name, (text, code, patches) in self.rows.items():
@@ -54,7 +54,7 @@ class RendererClearAttributionTests(unittest.TestCase):
             first[2][10000] = 10000
             bad[0] = tuple(first)
             with self.assertRaises(ValueError):
-                a.renderer_clear_inline_bytes(name, text, code, tuple(bad))
+                a.renderer_inline_bytes(name, text, code, tuple(bad))
 
 
 if __name__ == '__main__':

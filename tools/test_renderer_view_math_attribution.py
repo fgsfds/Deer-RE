@@ -1,0 +1,58 @@
+"""Verify inline math contracts without crediting their instructions as C."""
+import json
+from pathlib import Path
+import unittest
+
+import code_attribution as a
+import link_enginera as e
+import verify_control as v
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class RendererViewMathAttributionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        bindings = json.loads((ROOT / 'tools/data/enginera-bindings.json').read_text())['ENGINE']
+        module = e.MODULES[1]
+        code, fixups, _, _ = e.link(ROOT / 'tools/inputs/rides-again/enginera', module, bindings)
+        cls.rows = {}
+        for name in ('setview', 'setaspect'):
+            _, address, size, _ = next(row for row in v.CODE if row[0] == name)
+            cls.rows[name] = ((ROOT / 'src' / (name + '.c')).read_text(),
+                              code[address-module.base:address-module.base+size],
+                              v.C_CODE_PATCHES[name])
+            for start, sequence in a.RENDER_INLINE_CONTRACTS[name]['inline']:
+                assert not any(address+start < site+4 and site < address+start+len(sequence)
+                               for site in fixups)
+
+    def test_math_bytes_counted_as_assembly(self):
+        for name, total in [('setview', 28), ('setaspect', 16)]:
+            self.assertEqual(a.renderer_inline_bytes(name, *self.rows[name]), (total, 0))
+
+    def test_changed_opcode_or_abi_rejects(self):
+        for name, (text, code, patches) in self.rows.items():
+            for old, new in [('idiv ebx', 'idiv ecx'),
+                             ('parm nomemory [edx] [ebx]', 'parm nomemory [eax] [ebx]')]:
+                self.assertIn(old, text)
+                with self.assertRaises(ValueError):
+                    a.renderer_inline_bytes(name, text.replace(old, new, 1), code, patches)
+            start = a.RENDER_INLINE_CONTRACTS[name]['inline'][0][0]
+            bad = bytearray(code)
+            bad[start] ^= 1
+            with self.assertRaises(ValueError):
+                a.renderer_inline_bytes(name, text, bytes(bad), patches)
+
+    def test_extra_math_call_rejects(self):
+        for name, (text, code, patches) in self.rows.items():
+            with self.assertRaises(ValueError):
+                a.renderer_inline_bytes(name, text + '\ndivscale32(1,3);', code, patches)
+
+    def test_changed_guard_contract_rejects(self):
+        for name, (text, code, patches) in self.rows.items():
+            with self.assertRaises(ValueError):
+                a.renderer_inline_bytes(name, text, code, patches + ((b'12345678', b'12345678', {}, {}, {}),))
+
+
+if __name__ == '__main__':
+    unittest.main()

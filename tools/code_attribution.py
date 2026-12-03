@@ -14,7 +14,7 @@ from verify_control import CODE, C_CODE_PATCHES, C_FRAME_SLOT_PATCHES, C_PADDING
 RENDER_CLEAR_BYTE_SEQUENCE = bytes.fromhex(
     "83f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e9"
     "0289cbc1e902f3abf6c302740266abf6c3017401aa")
-RENDER_CLEAR_INLINE = {
+RENDER_INLINE_CONTRACTS = {
     'clearview': {
         'pragma_sha': '8cddd42e9ab303c5984da1f446b93d91b971f717970589e534998e42c9b05543',
         'guard_sha': '425136ffa13310b4ab0051f6f6d9ebd74070220e6dbd6d527b435f3336fce263',
@@ -22,6 +22,7 @@ RENDER_CLEAR_INLINE = {
         'guards': ((5, 11), (21, 41), (78, 90), (102, 385)),
         'inline': ((0x7b, RENDER_CLEAR_BYTE_SEQUENCE), (0xc3, RENDER_CLEAR_BYTE_SEQUENCE), (0x139, RENDER_CLEAR_BYTE_SEQUENCE),),
         'calls': (3, 0),
+        'helpers': ('clearbufbyte', 'clearbuf'),
     },
     'clearallviews': {
         'pragma_sha': '8cddd42e9ab303c5984da1f446b93d91b971f717970589e534998e42c9b05543',
@@ -30,32 +31,51 @@ RENDER_CLEAR_INLINE = {
         'guards': ((4, 22), (43, 45), (48, 221)),
         'inline': ((0x59, RENDER_CLEAR_BYTE_SEQUENCE), (0xb3, bytes.fromhex("f3ab")),),
         'calls': (1, 2),
+        'helpers': ('clearbufbyte', 'clearbuf'),
+    },
+    'setview': {
+        'pragma_sha': 'f58431770de94e52497c17b5c3ed017807b49738be0bbb61a363fc24870a4bcb',
+        'guard_sha': 'e0e19b56ad5068993962d1b12c4f7030c427c23deae2b8801ac62b3c86fbfe38',
+        'payload_sha': '31cecb62218688f72404e9aa2fb04ed1a36f5fca9241d9245b6d082372ea8523',
+        'guards': ((187, 303), (317, 356)),
+        'inline': ((0x61, bytes.fromhex("31c0f7fb")), (0x192, bytes.fromhex("31c0f7fb")), (0x98, bytes.fromhex("89c2c1fa10c1e010f7fb")), (0x1b6, bytes.fromhex("89c2c1fa10c1e010f7fb")),),
+        'helpers': ('divscale32', 'divscale16'),
+        'calls': (2, 2),
+    },
+    'setaspect': {
+        'pragma_sha': '1c765a5b24e6b0d81027a3332c987932b7732ca7bc17eaa1516871573e03e2c7',
+        'guard_sha': '2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d',
+        'payload_sha': 'd864a3fc6a869633dcd1bc990f2a188695242d452fe75af001216e7271ebcaf2',
+        'guards': (),
+        'inline': ((0x10, bytes.fromhex("31c0f7fb")), (0x26, bytes.fromhex("31c0f7fb")), (0x3f, bytes.fromhex("f7eaf7f9")), (0x59, bytes.fromhex("f7eaf7f9")),),
+        'helpers': ('divscale32', 'scale'),
+        'calls': (2, 2),
     },
 }
 
 
-def renderer_clear_inline_bytes(name, text, payload, patches):
+def renderer_inline_bytes(name, text, payload, patches):
     """Pin primitive contracts and reclassify guarded inline bytes once."""
-    spec = RENDER_CLEAR_INLINE[name]
+    spec = RENDER_INLINE_CONTRACTS[name]
     lines = re.findall(r'^#pragma\s+aux\s+[^\n]*',
                        text.replace("\\\n", " "), re.M)
     pragmas = [" ".join(line.split()) for line in lines if '"' in line]
     canonical = tuple((a, b, tuple(sorted(c.items())), tuple(sorted(d.items())),
                        tuple(sorted(e.items()))) for a, b, c, d, e in patches)
     calls = tuple(len(re.findall(r"\b" + helper + r"\s*\(", text))
-                  for helper in ("clearbufbyte", "clearbuf"))
+                  for helper in spec["helpers"])
     if (sha256("\n".join(pragmas).encode()).hexdigest() != spec["pragma_sha"]
             or sha256(repr(canonical).encode()).hexdigest() != spec["guard_sha"]
             or sha256(payload).hexdigest() != spec["payload_sha"]
             or calls != spec["calls"]
             or re.search(r"\b(?:__asm|_asm)\b", text)
             or sum(b-a for a,b in spec["guards"]) != sum(len(p[1]) for p in patches)):
-        raise ValueError("Renderer clear inline attribution no longer matches")
+        raise ValueError("Renderer inline attribution no longer matches")
     total = overlap = 0
     for start, sequence in spec["inline"]:
         stop = start + len(sequence)
         if payload[start:stop] != sequence:
-            raise ValueError("Renderer clear inline instructions changed")
+            raise ValueError("Renderer inline instructions changed")
         total += len(sequence)
         overlap += sum(max(0, min(stop, b)-max(start, a)) for a,b in spec["guards"])
     return total, overlap
@@ -445,9 +465,9 @@ def report(executable):
         if re.search(r"\b(?:__asm|_asm)\b", text):
             instruction_body = True
         inline_bytes = 0
-        if name in RENDER_CLEAR_INLINE and instruction_body:
+        if name in RENDER_INLINE_CONTRACTS and instruction_body:
             start = image.file_offset(address)
-            inline_bytes, overlap = renderer_clear_inline_bytes(
+            inline_bytes, overlap = renderer_inline_bytes(
                 name, text, blob[start:start + size], C_CODE_PATCHES[name])
             replacement_bytes -= overlap
             instruction_body = False

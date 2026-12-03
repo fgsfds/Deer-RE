@@ -379,3 +379,11 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   point2 addresses by one 32-byte record and fails target identity.
   Next isolate the cold copy-loop layout and stack slots; evidence including
   the checked-copy ABI audit: `work/engine-wall-order-probe/`.
+- **View setup/aspect**: B with reference divscale32/divscale16/scale primitives
+  qualifies setview with 155 guarded bytes and setaspect without guards;
+  the 44 inline math bytes are disjoint from guards and remain assembly.
+  Software two-word C division/product models preserve valid signed results
+  but need 371/91 guarded bytes (size profiles 364/90), while the speed profile
+  shifts setview array targets and fails relocation identity.
+  Next isolate viewport clipping-loop layout and the early return before
+  revisiting scalar math; evidence: `work/engine-view-setup-probe/`.
