@@ -65,6 +65,7 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
 | --- | --- |
 | Native read/lseek/write | Modify EAX/EBX/EDX; preserve ECX/ESI/EDI/EBP. Narrow declarations can reuse stale outgoing arguments (two-call probe: 25 vs correct 29 bytes). |
 | Native open/close/strlen; printer `0x5ac04`; formatter `0x5d8cc` | EAX-only clobber. Preserve stack cdecl for open/variadic calls. Do not apply this to unrelated debug wrappers or stdio helpers. |
+| Checked memcpy `0x61e3b` | EAX-only clobber: restores source/size after tracing; raw backend preserves EDX/EBX, trace leave restores other registers. |
 | Engine containment/sector update | inside/updatesector modify EAX/EBX/EDX; setsprite also ECX. kopen4load modifies EAX/EDX. |
 | Renderer palette setters | setpalookupaddress/fixtransluscence preserve all general registers; object 4 offsets 320/1344. |
 | Deer records | Player 1,571 (`0x623`), sprite 44, sector 40, wall 32, hit state 71, input 10 bytes. Check actual member offsets in production types. |
@@ -371,3 +372,10 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   reclassified once, with pinned primitive/guard contracts.
   Next target scalar fill register lifetimes and plotpixel's remaining
   24-byte setup guard; evidence: `work/engine-clear-probe/`.
+- **Wall reordering**: B retains 144 compiler bytes and 542 guarded in
+  setfirstwall, preserving checked copy calls, scratch-wall staging and paired
+  nextwall repairs.
+  Volatile loop locals and widened parameter reads regress; `/ox` reassociates
+  point2 addresses by one 32-byte record and fails target identity.
+  Next isolate the cold copy-loop layout and stack slots; evidence including
+  the checked-copy ABI audit: `work/engine-wall-order-probe/`.
