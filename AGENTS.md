@@ -20,10 +20,12 @@
   constraint. Do not update docs merely because a batch finished.
 - Update the relevant existing note in place. Merge duplicates and remove
   superseded conclusions; do not append dated progress reports or changelogs.
+  Do not create recap, handoff or summary documents for completed batches.
 - Keep [research notes](docs/C-REWRITE-ATTEMPTS.md) to one entry per unresolved
   question or reusable finding. Failed attempts get at most three sentences:
   routine and hypothesis/flags; meaningful byte/fixup mismatch and outcome;
-  next distinct hypothesis or a scratch path. Merge repeated failed variants.
+  next distinct hypothesis or a scratch path. Merge repeated failed variants;
+  retain only what rules out a plausible approach or guides a different retry.
 - For accepted work, document only a non-obvious invariant, retained workaround,
   or useful retry clue. Source, verifier metadata and Git history already record
   implementation details; link to them instead of restating them.
@@ -43,9 +45,11 @@
 - Keep total documentation size stable or smaller when updating existing work.
   Consolidate related findings before adding a section; retain detail only when
   removing it would lose evidence needed for a future restoration decision.
-- Before committing, remove repetition and stale claims. Every new paragraph
-  must answer a future restoration question. Verify retained facts and links;
-  if an experiment produced no reusable finding, make no documentation change.
+- Before committing, review the documentation diff as a pruning pass: remove
+  repetition, stale claims and details already recoverable from code or Git.
+  Every new paragraph must answer a specific future restoration question.
+  Verify retained facts and links; if an experiment produced no reusable
+  finding, make no documentation change.
 
 ## Source code references
 
