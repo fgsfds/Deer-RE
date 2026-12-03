@@ -401,22 +401,18 @@ and ETA in [restoration status](C-RESTORATION-PROGRESS.md).
   register-bound swaps, size profiles, broader clobbers, count promotion and
   packed-field views do not reduce guarding; drawing helpers share tail
   `0x39992`. Retry sorter frame/branch lifetimes: `work/engine-mask-sort-probe/`.
-- **ART initialization**: a wide short-counter view and cold ART-read block
-  retain 116 compiler bytes with two inline clear bytes; preserve first-missing
-  file termination, bad-version return without close, allocation retries and
-  16-byte cache alignment.
-  The straight-line body and intrinsic memset retain only 53/26 compiler bytes;
-  native strcpy advances EDX (see ABI reference), and ENGINE/CACHE1D cache-size
+- **ART initialization**: retain wide short-counter loads, the cold ART-read
+  block, first-missing-file termination, bad-version return without close,
+  allocation retries and 16-byte cache alignment; ENGINE/CACHE1D cache-size
   globals are distinct.
-  Next isolate file/cache stack lifetimes;
-  evidence: `work/engine-art-init-probe/`.
+  Straight-line control flow and intrinsic memset regress; retry file/cache
+  stack lifetimes: `work/engine-art-init-probe/`.
 - **Visibility/wall ordering**: preserve cansee's same-position sector test and
   strict portal-height bounds, wallfront's collinear/straddling `-1`/`-2` cases,
   and bunchfront's first-overlap selection.
-  Native math plus a cold same-position return retain 44/192/74 compiler bytes;
-  full C arithmetic retains only 16/56 in the first two, while forced casts,
-  volatile counters and bunch size/speed profiles regress.
-  Next isolate cansee's 561-byte frame/branch guard and wallfront allocation;
+  Native math and a cold same-position return help; full C arithmetic, forced
+  casts, volatile counters and bunch size/speed profiles regress.
+  Next isolate cansee's frame/branch guard and wallfront allocation;
   evidence: `work/engine-visibility-probe/`.
 - **2D line/text rendering**: preserve palette-mapped line colors, clipped
   exclusive endpoints, wide clip-limit loads, fontsize-dependent glyph shifts
@@ -479,3 +475,6 @@ and ETA in [restoration status](C-RESTORATION-PROGRESS.md).
   C sign/abs, wide arithmetic, eager products and extra constraints regress;
   retry stack/register lifetimes. Evidence: `work/engine-keepaway-probe/`,
   `work/engine-intersection-probe/`, `work/engine-raytrace-probe/`.
+- **Mirror preparation**: short-angle formals, explicit cached wall indices
+  and size/speed profiles increase guarding. Retry stack lifetimes rather than
+  changing the scale primitive: `work/engine-mirror-probe/`.

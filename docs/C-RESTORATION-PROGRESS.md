@@ -1,24 +1,24 @@
 # Restoration status
 
-Current checkpoint: ray tracing
+Current checkpoint: mirror preparation
 (2026-12-03, Europe/Belgrade). Restoration is active.
 
 ## Measured coverage
 
 | Category | Code-bearing bytes |
 | --- | ---: |
-| Compiler-generated C, lower bound | 164,071 |
-| Guarded instruction replacements, upper bound | 55,436 |
-| Verified inline assembly | 3,590 |
+| Compiler-generated C, lower bound | 164,186 |
+| Guarded instruction replacements, upper bound | 55,534 |
+| Verified inline assembly | 3,598 |
 | Inline-containing code not yet classified | 56 |
 | Assembly source, upper bound | 2,612 |
-| Pinned engine/library code not yet attributed | 288,155 |
+| Pinned engine/library code not yet attributed | 287,934 |
 | Whole denominator | 513,920 |
 
-Remaining assembly **<=68.0747%**, including inline, guards and unattributed
+Remaining assembly **<=68.0523%**, including inline, guards and unattributed
 objects. The denominator excludes 2,229 verified C data bytes but can still
 include embedded data/alignment. Registered pinned-object replacements total
-33,790 bytes; registration as C does not make guarded bytes compiler-generated.
+34,011 bytes; registration as C does not make guarded bytes compiler-generated.
 
 Acceptance commands and attribution definitions are in [EXACT-BUILD.md](EXACT-BUILD.md);
 image layout and hashes are in [RDH.md](RDH.md).
@@ -42,8 +42,8 @@ Time is active goal seconds, excluding requested pauses.
 | Checkpoint | Active seconds | Compiler bytes | Projected hours remaining |
 | --- | ---: | ---: | ---: |
 | Reaudited baseline | 134 | 1,993 | - |
-| `df6051f` intersections | 110,026 | 163,989 | 65.9 |
-| Ray tracing | 110,903 | 164,071 | 66.4 |
+| `38257c5` ray tracing | 110,903 | 164,071 | 66.4 |
+| Mirror preparation | 111,678 | 164,186 | 66.8 |
 
 Projection: `(513920 - C) * (seconds - 134) / (C - 1993) / 3600`.
 It extrapolates the cumulative measured rate through the entire remaining scope;

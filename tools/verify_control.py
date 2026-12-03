@@ -33,6 +33,9 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('preparemirror', 318114, 221, {318138: (7, 16, 3, 1828206), 318150: (7, 16, 3, 1828200), 318156: (7, 16, 3, 1828200), 318162: (7, 16, 3, 1828204), 318170: (7, 16, 3, 1828204), 318325: (7, 0, 3, 41526)}),
+
+    # C replacements inside pinned Build modules.
     ('raytrace', 281079, 524, {281090: (7, 16, 3, 2195376), 281130: (7, 16, 3, 981904), 281140: (7, 16, 3, 981912), 281158: (7, 16, 3, 981908), 281168: (7, 16, 3, 981916)}),
 
     # C replacements inside pinned Build modules.
@@ -9991,6 +9994,8 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'preparemirror': {'_inpreparemirror': [3, 41526], '_wall': [3, 1828200], 'getangle_': [1, 177404]},
+
     'raytrace': {'_clipit': [3, 981904], '_clipnum': [3, 2195378]},
 
     'lintersect': {},
@@ -17008,6 +17013,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'preparemirror': (),
+
     'raytrace': (),
 
     'lintersect': ('/5r', '/otexan'),
@@ -18025,6 +18032,30 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # preparemirror: complete-instruction register allocation and branch layout.
+    'preparemirror': (
+        (bytes.fromhex("83ec085052518b5c2426c1fb10"),
+         bytes.fromhex("83ec0c5052894c24108b5c2426c1fb10"), {}, {}, {}),
+        (bytes.fromhex("8954241089da0fafd3"),
+         bytes.fromhex("8954240c89da0fafd3"), {}, {}, {}),
+        (bytes.fromhex("0f84810000008b542408"),
+         bytes.fromhex("750883c414e9616dffff8b542404"), {}, {}, {}),
+        (bytes.fromhex("8b6c24042b6c2410"),
+         bytes.fromhex("8b2c242b6c240c"), {}, {}, {}),
+        (bytes.fromhex("8944240c01ed89f0"),
+         bytes.fromhex("8944240801ed89f0"), {}, {}, {}),
+        (bytes.fromhex("8b54240c8b4c2408"),
+         bytes.fromhex("8b5424088b4c2404"), {}, {}, {}),
+        (bytes.fromhex("8b44241089ea01c08b6c24048944240c"),
+         bytes.fromhex("8b44240c89ea01c08b2c2489442408"), {}, {}, {}),
+        (bytes.fromhex("8b7c240cf7eaf7f9"),
+         bytes.fromhex("8b7c2408f7eaf7f9"), {}, {}, {}),
+        (bytes.fromhex("8b142401c029d08b542438"),
+         bytes.fromhex("8b54241001c029d08b542438"), {}, {}, {}),
+        (bytes.fromhex("83c4145d5f5ec21800"),
+         bytes.fromhex("e973ffffff"), {}, {}, {}),
+    ),
+
     # raytrace: complete-instruction register allocation and branch layout.
     'raytrace': (
         (bytes.fromhex("83ec2050525351a1feffffff"),

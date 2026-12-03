@@ -15,6 +15,15 @@ RENDER_CLEAR_BYTE_SEQUENCE = bytes.fromhex(
     "83f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e9"
     "0289cbc1e902f3abf6c302740266abf6c3017401aa")
 RENDER_INLINE_CONTRACTS = {
+    'preparemirror': {
+        'pragma_sha': '4b305c0a4c00f96dae0199028683e8a11584274bf224b8c7e2195cab7e1689e0',
+        'guard_sha': 'ccde32d34a2e83e090da25fb4b3f91c1b6bfe239cad0900cc65df1da783ed5ac',
+        'payload_sha': '1d65e84f11099662975fdc892ed5827bec3e558a437234aa90cd5912bc8038dc',
+        'guards': ((3, 19), (67, 76), (78, 92), (97, 104), (113, 121), (127, 135), (147, 162), (164, 172), (191, 203), (216, 221)),
+        'inline': ((123, b'\xf7\xea\xf7\xf9'), (168, b'\xf7\xea\xf7\xf9')),
+        'helpers': ('scale',),
+        'calls': (3,),
+    },
     'raytrace': {
         'pragma_sha': 'c0ff28abb560173ec0cdca61f815515c57292347b1c96bffa9e867b4a6697724',
         'guard_sha': '1c536bc8cdb1bbba1456d848224eedbd5ee243bc07be5d2de1677664a11b9bbd',
