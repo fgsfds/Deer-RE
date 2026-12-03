@@ -50,7 +50,8 @@ current elapsed wall time.
 | Checkpoint | Active seconds | Compiler bytes | Projected hours remaining |
 | --- | ---: | ---: | ---: |
 | Reaudited baseline | 134 | 1,993 | - |
-| visibility/wall ordering | 93,228 | 161,636 | 57.2 |
+| `41f0d86` ART initialization/sorter guards | 93,228 | 161,326 | 57.2 |
+| Visibility/wall ordering | 94,115 | 161,636 | 57.6 |
 
 Projection: `(513920 - C) * (seconds - 134) / (C - 1993) / 3600`.
 It extrapolates the cumulative measured rate through the entire remaining scope;
