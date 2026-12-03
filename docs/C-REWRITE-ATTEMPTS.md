@@ -397,23 +397,17 @@ and ETA in [restoration status](C-RESTORATION-PROGRESS.md).
   getangle versus 52 with the reference absolute-value contract.
   Next isolate angle boolean-branch lowering and square-root initializer loop
   state; evidence: `work/engine-math-probe/`.
-- **Tile copying/neighbor lookup**: B retains 42/80 compiler bytes and 322/121
-  guarded bytes in copytilepiece/nextsectorneighborz without inline assembly;
-  preserve dimensions cached before loads, column-major overlap order,
-  transparent byte 255 and strict neighbor-height bounds with first-tie selection.
-  Volatile copy indices/dimensions and a factored neighbor branch regress, as do
-  size/speed profiles.
-  Next isolate tile-copy stack lifetimes and neighbor cold-branch scheduling;
-  evidence: `work/engine-tile-copy-probe/`.
-- **Masked sprite sorting**: preserve equal-depth/status passes and owner-hole
-  compaction; C swaps and word mask-count tests retain 96 compiler bytes in drawmasks, while a two-word C
-  predicate retains 23 in spritewallfront versus 11 with its multiply primitive.
-  Volatile indices, register-bound swaps and size profiles regress in drawmasks;
-  conservative call clobbers, count promotion and broader packed-field views do
-  not shrink its 1,437-byte guard, and drawing helpers share the verified restore
-  tail at `0x39992`.
-  Next isolate sorter frame and branch lifetimes;
-  evidence: `work/engine-mask-sort-probe/`.
+- **Tile copying/neighbor lookup**: cache dimensions before loads; preserve
+  column-major overlap, transparency byte 255 and strict neighbor-height bounds
+  with first-tie selection. Volatile indices/dimensions, factored neighbor
+  branches and profiles regress. Retry copy-stack lifetimes and neighbor cold
+  branches: `work/engine-tile-copy-probe/`.
+- **Masked sprite sorting**: retain equal-depth/status passes, owner-hole
+  compaction, C swaps and word mask-count tests in drawmasks; a two-word C
+  predicate beats spritewallfront's multiply primitive. Volatile indices,
+  register-bound swaps, size profiles, broader clobbers, count promotion and
+  packed-field views do not reduce guarding; drawing helpers share tail
+  `0x39992`. Retry sorter frame/branch lifetimes: `work/engine-mask-sort-probe/`.
 - **ART initialization**: a wide short-counter view and cold ART-read block
   retain 116 compiler bytes with two inline clear bytes; preserve first-missing
   file termination, bad-version return without close, allocation retries and
@@ -484,3 +478,7 @@ and ETA in [restoration status](C-RESTORATION-PROGRESS.md).
   clears beat C clear loops and memset in total assembly. Speed shifts both
   voxel-array relocation targets by -4. Retry loop/register lifetimes:
   `work/engine-start-probe/`.
+- **Boundary adjustment**: keepaway compares wrapped signed 32-bit products and
+  alternates coordinates; cached clip-line geometry survives output aliases.
+  Full C sign/abs, cold branches and volatile locals increase total assembly.
+  Retry stack-slot lifetimes: `work/engine-keepaway-probe/`.

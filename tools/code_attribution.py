@@ -15,6 +15,16 @@ RENDER_CLEAR_BYTE_SEQUENCE = bytes.fromhex(
     "83f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e9"
     "0289cbc1e902f3abf6c302740266abf6c3017401aa")
 RENDER_INLINE_CONTRACTS = {
+    'keepaway': {
+        'pragma_sha': 'd047b15beefd8dc817c04badede76af1d3666a924d2f5ce723f7711a78973df8',
+        'guard_sha': 'b480a88b5e7695f4a07ab8862bb285f18125ecad473bb20e4884aa43c80c0a4c',
+        'payload_sha': 'ffbbe1de670d20d7a6ad8ccd6d6331922918b149b7b6a11a93a15df7e6bebc20',
+        'guards': ((24, 44), (70, 78), (107, 117), (124, 132), (139, 170)),
+        'inline': ((60, b'\x01\xdb\x19\xc09\xd8\x14\x00'), (74, b'\x01\xdb\x19\xc09\xd8\x14\x00'), (87, b'\x85\xc0y\x02\xf7\xd8'), (99, b'\x85\xc0y\x02\xf7\xd8')),
+        'helpers': ('ksgn', 'klabs'),
+        'calls': (3, 3),
+    },
+
     'rotatepoint': {
         'pragma_sha': 'd45d408722c042f4918d6e9540047005ad45751e64c6dc72d5f32aaf85054387',
         'guard_sha': '1e4ced7f1bd3800addbf322f7f8a4f5e9e936f1d89834c2e234d3847fcd11820',

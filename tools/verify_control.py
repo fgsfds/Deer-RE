@@ -33,6 +33,9 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('keepaway', 280909, 170, {280923: (7, 16, 3, 981904), 280929: (7, 16, 3, 981912), 280941: (7, 16, 3, 981908), 280955: (7, 16, 3, 981916)}),
+
+    # C replacements inside pinned Build modules.
     ('rotatepoint', 282841, 161, {282872: (7, 16, 3, 1824102), 282912: (7, 16, 3, 1824102)}),
 
     # C replacements inside pinned Build modules.
@@ -9981,6 +9984,8 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'keepaway': {'_clipit': [3, 981904]},
+
     'rotatepoint': {'_sintable': [3, 1824104]},
 
     'initengine': {'_automapping': [3, 2195546], '_dommxoverlay': [3, 41528], '_highlightcnt': [3, 2195370], '_linehighlight': [3, 2195372], '_lowrecip': [3, 1383464], '_paletteloaded': [3, 41313], '_palookup': [3, 1642344], '_parallaxtype': [3, 2195548], '_parallaxvisibility': [3, 2186388], '_parallaxyoffs': [3, 2186364], '_parallaxyscale': [3, 2186368], '_pointhighlight': [3, 2195380], '_pskybits': [3, 2195402], '_pskyoff': [3, 1519720], '_searchit': [3, 2195366], '_searchstat': [3, 2195354], '_show2dsector': [3, 1479912], '_show2dsprite': [3, 1519208], '_show2dwall': [3, 1480040], '_showinvisibility': [3, 2195549], '_totalclock': [3, 2191228], '_validmodecnt': [3, 2191216], '_visibility': [3, 2186396], '_voxlock': [3, 1453096], '_voxoff': [3, 1463336], '_waloff': [3, 1482344], '_xyaspect': [3, 2180976], 'loadpalette_': [1, 170365], 'loadtables_': [1, 170140], 'mmxoverlay_': [4, 6746]},
@@ -16991,6 +16996,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'keepaway': ('/5r', '/otexan'),
+
     'rotatepoint': (),
 
     'initengine': (),
@@ -18001,6 +18008,20 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # keepaway: complete-instruction register allocation and branch layout.
+    'keepaway': (
+        (bytes.fromhex("8944240429c78b83040000008944240c8b6c240c"),
+         bytes.fromhex("8944240c29c78b8304000000894424088b6c2408"), {8: 8}, {}, {}),
+        (bytes.fromhex("8944240801db19c0"),
+         bytes.fromhex("8944240401db19c0"), {}, {}, {}),
+        (bytes.fromhex("0f9ec08b74240c8b1a"),
+         bytes.fromhex("7f32b0018b7424088b1a"), {}, {}, {}),
+        (bytes.fromhex("8b6c24048b1929eb"),
+         bytes.fromhex("8b6c240c8b1929eb"), {}, {}, {}),
+        (bytes.fromhex("7f1584c075088b5c24080119eb058b1c24011a3401ebcd83c4145d5f5e59c3"),
+         bytes.fromhex("0f8f7819ffff84c0750e8b5c240401193401ebd030c0ebcc8b1c24011aebf1"), {}, {}, {}),
+    ),
+
     # rotatepoint: complete-instruction register allocation and branch layout.
     'rotatepoint': (
         (bytes.fromhex("83c40c5d5f5ec20c00"),

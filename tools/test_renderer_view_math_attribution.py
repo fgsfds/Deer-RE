@@ -17,7 +17,7 @@ class RendererViewMathAttributionTests(unittest.TestCase):
         module = e.MODULES[1]
         code, fixups, _, _ = e.link(ROOT / 'tools/inputs/rides-again/enginera', module, bindings)
         cls.rows = {}
-        for name in ('setview', 'setaspect', 'drawmasks', 'cansee', 'wallfront', 'drawline256', 'fillpolygon', 'draw2dgrid', 'clippoly', 'initengine', 'rotatepoint'):
+        for name in ('setview', 'setaspect', 'drawmasks', 'cansee', 'wallfront', 'drawline256', 'fillpolygon', 'draw2dgrid', 'clippoly', 'initengine', 'rotatepoint', 'keepaway'):
             _, address, size, _ = next(row for row in v.CODE if row[0] == name)
             cls.rows[name] = ((ROOT / 'src' / (name + '.c')).read_text(),
                               code[address-module.base:address-module.base+size],
@@ -29,7 +29,7 @@ class RendererViewMathAttributionTests(unittest.TestCase):
     def test_math_bytes_counted_as_assembly(self):
         for name, total, overlap in [('setview', 28, 0), ('setaspect', 16, 0),
                                      ('drawmasks', 58, 18), ('cansee', 28, 28),
-                                     ('wallfront', 108, 0), ('drawline256', 80, 80), ('fillpolygon', 34, 26), ('draw2dgrid', 41, 35), ('clippoly', 224, 224), ('initengine', 8, 2), ('rotatepoint', 36, 0)]:
+                                     ('wallfront', 108, 0), ('drawline256', 80, 80), ('fillpolygon', 34, 26), ('draw2dgrid', 41, 35), ('clippoly', 224, 224), ('initengine', 8, 2), ('rotatepoint', 36, 0), ('keepaway', 28, 4)]:
             self.assertEqual(a.renderer_inline_bytes(name, *self.rows[name]), (total, overlap))
 
     def test_changed_opcode_or_abi_rejects(self):
@@ -56,6 +56,9 @@ class RendererViewMathAttributionTests(unittest.TestCase):
             if name == 'draw2dgrid':
                 changes = [('out dx, ax', 'out dx, al'),
                            ('parm [edx][eax]', 'parm [eax][edx]')]
+            if name == 'keepaway':
+                changes = [('adc al,0', 'adc al,1'),
+                           ('parm nomemory [ebx]', 'parm nomemory [ecx]')]
             if name == 'rotatepoint':
                 changes = [('shrd eax,edx,14', 'shrd eax,edx,15'),
                            ('parm nomemory [eax][edx][esi][edi]', 'parm nomemory [eax][ebx][esi][edi]')]
