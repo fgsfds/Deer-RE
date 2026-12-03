@@ -33,6 +33,9 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('rhlineasm4', 3151216, 271, {3151233: (7, 0, 4, 5744), 3151242: (7, 0, 4, 5572)}),
+
+    # C replacements inside pinned Build modules.
     ('slopevlin2', 3150608, 90, {3150624: (7, 16, 3, 2181012), 3150630: (7, 16, 3, 2181016), 3150659: (7, 16, 3, 2181020), 3150671: (7, 16, 3, 2181024)}),
 
     # C replacements inside pinned Build modules.
@@ -9971,6 +9974,8 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'rhlineasm4': {'_rotate_quad_patch': [4, 5744], '_rotate_tail_patch': [4, 5572]},
+
     'slopevlin2': {'_renderer_slope_x1': [3, 2181012], '_renderer_slope_x2': [3, 2181020], '_renderer_slope_y1': [3, 2181016], '_renderer_slope_y2': [3, 2181024]},
 
     'stretchhline': {'_stretch_low_1': [4, 6692], '_stretch_low_2': [4, 6702], '_stretch_low_3': [4, 6716], '_stretch_low_4': [4, 6728]},
@@ -16974,6 +16979,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'rhlineasm4': ('/5r', '/otexan'),
+
     'slopevlin2': ('/4r', '/s', '/or', '/os'),
 
     'stretchhline': (),
@@ -17977,6 +17984,22 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # rhlineasm4: complete-instruction register allocation and branch layout.
+    'rhlineasm4': (
+        (bytes.fromhex("83ec1c894424148944241885c07f0789c3e97d02000083ef0429c7897c2408893d0000000083c703893d00000000f6442414030f847e000000037c241431c08a0330c909c181fa888888880f92c025ff00000081c2787777778944240481fe888888880f92c025ff0000002d7877777729c38d818888888881c6787777778a0025ff0000008904248b442404f7d8258888888829c38b4424188b2c2430c009c5896c24188a4424188807ff4c24148a4424144fa80375868b44241485c00f84cc010000"),
+         bytes.fromhex("83f8000f8e030100008d6ffc29c5892d0000000083c503892d00000000"), {33: 16, 42: 25}, {}, {}),
+        (bytes.fromhex("8b4424088944240c01c731c08a0330c909c181fa888888880f92c025ff00000081c2787777778944240481fe888888880f92c025ff00000081c6787777772d787777778da98888888829c331c08a45008b6c2404f7dd"),
+         bytes.fromhex("f7c7030000007443eb060000000000008a0b81ea8888888819ed81ee8888888881db888888888a818888888881e58888888888878888888829eb4ff7c70300000075cd85ff0f84a20000008a0b81ea8888888819ed81ee8888888881db88888888"), {}, {}, {}),
+        (bytes.fromhex("8b6c241881e5ff00ffffc1e00809c5896c241831c08a0330c909c181fa888888880f92c025ff00000081c2787777778944240481fe888888880f92c025ff0000002d7877777729c38d818888888881c6787777778a008b6c2404f7dd"),
+         bytes.fromhex("81ea8888888819ed8aa1888888888a0b81ee8888888881db8888888881e5888888888a818888888829ebc1e0108a0b81ea8888888819ed81ee8888888881db88888888"), {}, {}, {}),
+        (bytes.fromhex("8b6c241881e500ffffff25ff00000009c589e8896c2418c1e0108944241831c08a0330c909c181fa888888880f92c025ff00000081c2787777778944240481fe888888880f92c025ff0000002d7877777729c38d818888888881c6787777778a008b6c2404f7dd"),
+         bytes.fromhex("81ea8888888819ed8aa1888888888a0b81ee8888888881db88888888"), {}, {}, {}),
+        (bytes.fromhex("29eb8b6c241825ff00000081e5ff00ffffc1e00809c5896c241831c08a0330c909c181fa888888880f92c025ff0000008944241081c27877777781fe888888880f92c025ff0000002d7877777729c38d818888888881c6787777778a0025ff0000008904248b442410f7d8258888888829c389e88b2c2430c009c5896c2418892f8b442414"),
+         bytes.fromhex("8a818888888829eb898788888888"), {}, {}, {}),
+        (bytes.fromhex("83e8048b6c240c8944241439ef0f8540feffff8b5c241889d883c41c5d"),
+         bytes.fromhex("0f855effffff5d"), {}, {}, {}),
+    ),
+
     # slopevlin2: complete-instruction register allocation and branch layout.
     'slopevlin2': (
         (bytes.fromhex("c8100000528b55ec81e28800008889d18945f0c1e106c1ea1a09ca"),
