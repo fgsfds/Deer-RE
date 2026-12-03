@@ -40,21 +40,17 @@ and ETA in [restoration status](C-RESTORATION-PROGRESS.md).
   verified discarded context with frozen hashes/public placements/fixups.
   Never move reachable interior entries or label the whole source span pure C
   merely because its remaining assembly is held in guards.
-- Match complete instructions and full fixup identities/addends. Guards must
-  stay unique after earlier replacements; detect overlapping occurrences with
-  `find(pattern, first+1)`, not `bytes.count`. Frame permutations need exact
-  instruction occurrence counts. Explicit operand copies/folds require the
-  original complete identity, not just the same eventual address.
-- Object-1 offsets are relative to `0x10000`; distinguish them from logical
-  addresses. Cross-object E8 calls have zero disk displacements and kind-8 LE
-  targets: do not classify them as local calls. Verify table bases, every case
-  target and original alignment before splitting; NASM listing fixup bytes can
-  confuse label extraction. CODE is a tuple: confirm imported registration and
-  pinned-byte transfer, since a hash pass can still be using the old object.
-- Guard qualification does not validate semantic names or a transplanted
-  algorithm. Audit Deer behavior independently. Preserve original oddities,
-  debug metadata, callback order and continuations after fatal helpers that
-  can return. Do not run a generic whitespace formatter over C literals/comments.
+- Guard preimages must remain unique after replacements: use
+  `find(pattern, first+1)`, not `bytes.count`. Count frame permutations exactly
+  and retain full operand-copy/fold identities; follow the
+  [exact restoration skill](../.agents/skills/deer-exact-restoration/SKILL.md).
+- Object-1 offsets use base `0x10000`; cross-object E8 has a zero disk
+  displacement and kind-8 LE target. NASM fixup bytes can look like labels:
+  verify jump-table targets/alignment. Confirm imported CODE registration and
+  pinned-byte transfer; a hash pass can still use an old object.
+- Guards do not validate algorithms or names: audit Deer behavior, debug
+  metadata, callback order and fatal-helper continuations independently.
+  Avoid generic whitespace formatting over C literals/comments.
 
 ## ABI and layout reference
 
@@ -484,3 +480,7 @@ and ETA in [restoration status](C-RESTORATION-PROGRESS.md).
   have zero low bits, so a separate counter preserves borrows. Separate counting
   plus byte packing beats packed-phase counters and profiles.
   Retry pointer/borrow lifetimes: `work/asm-stretch-probe/`.
+- **Engine startup**: cold paths and bottom-tested loops improve B; four REP
+  clears beat C clear loops and memset in total assembly. Speed shifts both
+  voxel-array relocation targets by -4. Retry loop/register lifetimes:
+  `work/engine-start-probe/`.

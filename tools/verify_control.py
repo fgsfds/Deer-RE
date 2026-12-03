@@ -33,6 +33,10 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('initengine', 237706, 358, {237714: (7, 0, 3, 41528), 237748: (7, 16, 3, 2180976), 237755: (7, 16, 3, 1519720), 237762: (7, 16, 3, 2195402), 237768: (7, 16, 3, 2195548), 237774: (7, 16, 3, 2186364), 237780: (7, 16, 3, 2186368), 237793: (7, 16, 3, 2195549), 237813: (7, 16, 3, 1383460), 237853: (7, 16, 3, 1463336), 237860: (7, 16, 3, 1453096), 237891: (7, 0, 3, 41313), 237898: (7, 16, 3, 2195366), 237905: (7, 16, 3, 2195354), 237915: (7, 16, 3, 1642340), 237933: (7, 16, 3, 1482344), 237947: (7, 16, 3, 1479912), 237959: (7, 16, 3, 1519208), 237971: (7, 16, 3, 1480040), 237986: (7, 16, 3, 2195546), 237992: (7, 16, 3, 2191216), 237999: (7, 16, 3, 2195380), 238006: (7, 16, 3, 2195372), 238017: (7, 16, 3, 2195370), 238023: (7, 16, 3, 2191228), 238034: (7, 16, 3, 2186396), 238040: (7, 16, 3, 2186388), 238055: (8, 0, 4, 6746)}),
+    ('getpalookup', 327266, 53, {327281: (7, 16, 3, 2195406)}),
+
+    # C replacements inside pinned Build modules.
     ('rhlineasm4', 3151216, 271, {3151233: (7, 0, 4, 5744), 3151242: (7, 0, 4, 5572)}),
 
     # C replacements inside pinned Build modules.
@@ -9974,6 +9978,9 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'initengine': {'_automapping': [3, 2195546], '_dommxoverlay': [3, 41528], '_highlightcnt': [3, 2195370], '_linehighlight': [3, 2195372], '_lowrecip': [3, 1383464], '_paletteloaded': [3, 41313], '_palookup': [3, 1642344], '_parallaxtype': [3, 2195548], '_parallaxvisibility': [3, 2186388], '_parallaxyoffs': [3, 2186364], '_parallaxyscale': [3, 2186368], '_pointhighlight': [3, 2195380], '_pskybits': [3, 2195402], '_pskyoff': [3, 1519720], '_searchit': [3, 2195366], '_searchstat': [3, 2195354], '_show2dsector': [3, 1479912], '_show2dsprite': [3, 1519208], '_show2dwall': [3, 1480040], '_showinvisibility': [3, 2195549], '_totalclock': [3, 2191228], '_validmodecnt': [3, 2191216], '_visibility': [3, 2186396], '_voxlock': [3, 1453096], '_voxoff': [3, 1463336], '_waloff': [3, 1482344], '_xyaspect': [3, 2180976], 'loadpalette_': [1, 170365], 'loadtables_': [1, 170140], 'mmxoverlay_': [4, 6746]},
+    'getpalookup': {'_numpalookups': [3, 2195408]},
+
     'rhlineasm4': {'_rotate_quad_patch': [4, 5744], '_rotate_tail_patch': [4, 5572]},
 
     'slopevlin2': {'_renderer_slope_x1': [3, 2181012], '_renderer_slope_x2': [3, 2181020], '_renderer_slope_y1': [3, 2181016], '_renderer_slope_y2': [3, 2181024]},
@@ -16979,6 +16986,9 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'initengine': (),
+    'getpalookup': ('/5r', '/otexan'),
+
     'rhlineasm4': ('/5r', '/otexan'),
 
     'slopevlin2': ('/4r', '/s', '/or', '/os'),
@@ -17984,6 +17994,39 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # initengine: complete-instruction register allocation and branch layout.
+    'initengine': (
+        (bytes.fromhex("0f854b010000e800000000bbffffffffb402be00000100"),
+         bytes.fromhex("0f8549010000e800000000b9ffffffffb402be00000100"), {7: 7}, {}, {}),
+        (bytes.fromhex("31c9891d00000000"),
+         bytes.fromhex("31db890d00000000"), {4: 4}, {}, {}),
+        (bytes.fromhex("890d00000000893500000000"),
+         bytes.fromhex("891d00000000893500000000"), {2: 2, 8: 8}, {}, {}),
+        (bytes.fromhex("b901000000881500000000"),
+         bytes.fromhex("bb01000000881500000000"), {7: 7}, {}, {}),
+        (bytes.fromhex("f7f94189048dfcffffff81f900040000"),
+         bytes.fromhex("f7fb4389049dfcffffff81fb00040000"), {6: 6}, {}, {}),
+        (bytes.fromhex("31c931d289c8c1e00231ff8d1c0189d0c1e3024289bc830000000089ac8300000000"),
+         bytes.fromhex("31db31d289d8c1e00231ff8d0c0389d0c1e1024289bc810000000089ac8100000000"), {23: 23, 30: 30}, {}, {}),
+        (bytes.fromhex("4181f9000200007cd2"),
+         bytes.fromhex("4381fb000200007cd2"), {}, {}, {}),
+        (bytes.fromhex("88350000000066890d00000000"),
+         bytes.fromhex("31db88350000000066890d00000000"), {2: 4, 9: 11}, {}, {}),
+        (bytes.fromhex("31c94131d289148dfcffffff81f900010000"),
+         bytes.fromhex("4331d289149dfcffffff81fb00010000"), {8: 6}, {}, {}),
+        (bytes.fromhex("be00020000f3abb900010000"),
+         bytes.fromhex("f3abb900010000"), {}, {}, {}),
+        (bytes.fromhex("89350000000089350000000031c966893d0000000066893d0000000031d2890d0000000066891500000000e8000000005d5f5e5a595bc3e800000000e9abfeffff"),
+         bytes.fromhex("66893d0000000066893d0000000031d231db66891500000000891d00000000be00020000893500000000893500000000e800000000e9acf7ffffe800000000e9adfeffff"), {2: 38, 8: 44, 17: 3, 24: 10, 32: 27, 39: 21, 44: 49, 56: 59}, {}, {}),
+    ),
+    # getpalookup: complete-instruction register allocation and branch layout.
+    'getpalookup': (
+        (bytes.fromhex("7f0231c98b1dfeffffff"),
+         bytes.fromhex("7e1a8b1dfeffffff"), {6: 4}, {}, {}),
+        (bytes.fromhex("7d0ec1f80801d085c07f0731c0595bc389d8"),
+         bytes.fromhex("7d15c1f80801d085c07e07595bc331c9ebe231c0595bc389d8"), {}, {}, {}),
+    ),
+
     # rhlineasm4: complete-instruction register allocation and branch layout.
     'rhlineasm4': (
         (bytes.fromhex("83ec1c894424148944241885c07f0789c3e97d02000083ef0429c7897c2408893d0000000083c703893d00000000f6442414030f847e000000037c241431c08a0330c909c181fa888888880f92c025ff00000081c2787777778944240481fe888888880f92c025ff0000002d7877777729c38d818888888881c6787777778a0025ff0000008904248b442404f7d8258888888829c38b4424188b2c2430c009c5896c24188a4424188807ff4c24148a4424144fa80375868b44241485c00f84cc010000"),
