@@ -387,3 +387,11 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   shifts setview array targets and fails relocation identity.
   Next isolate viewport clipping-loop layout and the early return before
   revisiting scalar math; evidence: `work/engine-view-setup-probe/`.
+- **Slope height/alignment**: preserve signed high-half packed-field loads and
+  shared getter returns at `0x4def0` / `0x4557a`; B retains 450 compiler bytes
+  across the five routines.
+  Fully C math yields 88 compiler bytes and C square root alone yields 71;
+  size/speed profiles regress, while the reference primitives retain 313 inline
+  bytes, including 40 already covered by guards that must be counted once.
+  Next isolate getter frames and cold-branch layout before retrying arithmetic;
+  evidence: `work/engine-slope-probe/`.

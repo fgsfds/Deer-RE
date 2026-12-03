@@ -33,6 +33,13 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('getceilzofslope', 318953, 227, {318976: (7, 16, 3, 2138228), 318985: (7, 16, 3, 2138220), 318996: (7, 16, 3, 2138214), 319008: (7, 16, 3, 1828200), 319025: (7, 16, 3, 1828200), 319043: (7, 16, 3, 1828204), 319072: (7, 16, 3, 1279528), 319085: (7, 16, 3, 1287720), 319097: (7, 16, 3, 1299624), 319159: (7, 16, 3, 2138234), 319174: (7, 16, 3, 2138220)}),
+    ('getflorzofslope', 319180, 233, {319203: (7, 16, 3, 2138230), 319212: (7, 16, 3, 2138224), 319226: (7, 16, 3, 2138214), 319238: (7, 16, 3, 1828200), 319255: (7, 16, 3, 1828200), 319273: (7, 16, 3, 1828204), 319302: (7, 16, 3, 1279528), 319315: (7, 16, 3, 1287720), 319327: (7, 16, 3, 1299624), 319389: (7, 16, 3, 2138242), 319404: (7, 16, 3, 2138224)}),
+    ('getzsofslope', 319413, 294, {319437: (7, 16, 3, 2138216), 319487: (7, 16, 3, 1828200), 319506: (7, 16, 3, 1828200), 319554: (7, 16, 3, 1279528), 319567: (7, 16, 3, 1287720), 319579: (7, 16, 3, 1299624)}),
+    ('alignceilslope', 319707, 216, {319734: (7, 16, 3, 2138214), 319745: (7, 16, 3, 1828200), 319762: (7, 16, 3, 1828200), 319770: (7, 16, 3, 1828204), 319841: (7, 16, 3, 1279528), 319854: (7, 16, 3, 1287720), 319866: (7, 16, 3, 1299624), 319876: (7, 16, 3, 2138220), 319896: (7, 16, 3, 2138234), 319907: (7, 16, 3, 2138228), 319916: (7, 16, 3, 2138228)}),
+    ('alignflorslope', 319923, 219, {319950: (7, 16, 3, 2138214), 319961: (7, 16, 3, 1828200), 319978: (7, 16, 3, 1828200), 319986: (7, 16, 3, 1828204), 320054: (7, 16, 3, 1279528), 320067: (7, 16, 3, 1287720), 320079: (7, 16, 3, 1299624), 320089: (7, 16, 3, 2138224), 320109: (7, 16, 3, 2138242), 320120: (7, 16, 3, 2138230), 320132: (7, 16, 3, 2138230)}),
+
+    # C replacements inside pinned Build modules.
     ('setview', 293778, 459, {293789: (7, 16, 3, 2186384), 293795: (7, 16, 3, 2185216), 293803: (7, 16, 3, 2186376), 293812: (7, 16, 3, 2186380), 293818: (7, 16, 3, 2185224), 293827: (7, 16, 3, 2186372), 293838: (7, 16, 3, 2181080), 293848: (7, 0, 3, 41300), 293861: (7, 16, 3, 2181084), 293871: (7, 16, 3, 2185212), 293881: (7, 16, 3, 2191240), 293899: (7, 16, 3, 2191236), 293904: (7, 16, 3, 2185208), 293926: (7, 16, 3, 2181096), 293959: (7, 16, 3, 2186384), 293971: (7, 16, 3, 2186380), 293984: (7, 16, 3, 2186376), 293992: (7, 16, 3, 1557096), 293999: (7, 16, 3, 2186372), 294009: (7, 16, 3, 1605350), 294022: (7, 16, 3, 1557094), 294030: (7, 16, 3, 1605350), 294043: (7, 16, 3, 2191240), 294061: (7, 16, 3, 1557094), 294069: (7, 16, 3, 1605350), 294077: (7, 16, 3, 2186376), 294084: (7, 16, 3, 2186300), 294089: (7, 16, 3, 2186384), 294097: (7, 16, 3, 2181076), 294103: (7, 0, 3, 41084), 294112: (7, 16, 3, 2195550), 294124: (7, 0, 3, 41076), 294130: (7, 16, 3, 2186384), 294135: (7, 0, 3, 41080), 294140: (7, 16, 3, 2186380), 294146: (7, 0, 3, 41076), 294163: (7, 0, 3, 41300), 294171: (7, 0, 3, 41300), 294176: (7, 16, 3, 2185212), 294186: (7, 16, 3, 2186384), 294191: (7, 16, 3, 2185208), 294196: (7, 16, 3, 2186380), 294206: (7, 0, 3, 41300), 294212: (7, 16, 3, 2191212)}),
     ('setaspect', 294237, 101, {294249: (7, 16, 3, 2191232), 294263: (7, 16, 3, 2181008), 294271: (7, 16, 3, 2191212), 294286: (7, 16, 3, 2191212), 294291: (7, 16, 3, 2180976), 294296: (7, 0, 3, 41300), 294306: (7, 0, 3, 41300), 294312: (7, 16, 3, 2180976), 294317: (7, 16, 3, 2181104), 294331: (7, 16, 3, 2185220)}),
 
@@ -9881,6 +9888,12 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'getceilzofslope': {'_sector': [3, 2138216], '_shlookup': [3, 1279528], '_sqrtable': [3, 1299624], '_wall': [3, 1828200]},
+    'getflorzofslope': {'_sector': [3, 2138216], '_shlookup': [3, 1279528], '_sqrtable': [3, 1299624], '_wall': [3, 1828200]},
+    'getzsofslope': {'_sector': [3, 2138216], '_shlookup': [3, 1279528], '_sqrtable': [3, 1299624], '_wall': [3, 1828200]},
+    'alignceilslope': {'_sector': [3, 2138216], '_shlookup': [3, 1279528], '_sqrtable': [3, 1299624], '_wall': [3, 1828200]},
+    'alignflorslope': {'_sector': [3, 2138216], '_shlookup': [3, 1279528], '_sqrtable': [3, 1299624], '_wall': [3, 1828200]},
+
     'setview': {'_bytesperline': [3, 2186300], '_halfxdimen': [3, 2185212], '_ostereopixelwidth': [3, 41080], '_startdmost': [3, 1605352], '_startumost': [3, 1557096], '_stereomode': [3, 41084], '_stereopixelwidth': [3, 41076], '_vidoption': [3, 2195550], '_viewoffset': [3, 2181076], '_windowx1': [3, 2186384], '_windowx2': [3, 2186380], '_windowy1': [3, 2186376], '_windowy2': [3, 2186372], '_wx1': [3, 2185216], '_wx2': [3, 2181080], '_wy1': [3, 2185224], '_wy2': [3, 2181084], '_xdim': [3, 2191240], '_xdimen': [3, 41300], '_xdimenrecip': [3, 2185208], '_ydim': [3, 2191236], '_ydimen': [3, 2181096], '_yxaspect': [3, 2191212], 'setaspect_': [1, 228701]},
     'setaspect': {'_viewingrange': [3, 2191232], '_viewingrangerecip': [3, 2181008], '_xdimen': [3, 41300], '_xdimenscale': [3, 2181104], '_xdimscale': [3, 2185220], '_xyaspect': [3, 2180976], '_yxaspect': [3, 2191212]},
 
@@ -16812,6 +16825,12 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'getceilzofslope': (),
+    'getflorzofslope': (),
+    'getzsofslope': (),
+    'alignceilslope': (),
+    'alignflorslope': (),
+
     'setview': (),
     'setaspect': (),
 
@@ -17743,6 +17762,74 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # getceilzofslope: complete-instruction register allocation and branch layout.
+    'getceilzofslope': (
+        (bytes.fromhex("e9b80000008b95feffffff"),
+         bytes.fromhex("e9de0000008b95feffffff"), {7: 7}, {}, {}),
+        (bytes.fromhex("8b0a8b980000000029cb895c24040fafdb"),
+         bytes.fromhex("8b1a8b880000000029d9894c24040fafc9"), {4: 4}, {}, {}),
+        (bytes.fromhex("01d8a9000000ff89c3"),
+         bytes.fromhex("01c8a9000000ff89c3"), {}, {}, {}),
+        (bytes.fromhex("668b9d1200000089c20fbfc3f7eaf7f903850400000083c4085d5f5e59c3"),
+         bytes.fromhex("668bb51200000089c20fbfc6f7eaf7f9038504000000eb24"), {3: 3, 18: 18}, {}, {}),
+    ),
+    # getflorzofslope: complete-instruction register allocation and branch layout.
+    'getflorzofslope': (
+        (bytes.fromhex("750b8b8508000000e9b80000008b95feffffff"),
+         bytes.fromhex("750e8b850800000083c4085d5f5e59c38b95feffffff"), {4: 4, 15: 18}, {}, {}),
+        (bytes.fromhex("8b0a8b980000000029cb895c24040fafdb"),
+         bytes.fromhex("8b1a8b880000000029d9894c24040fafc9"), {4: 4}, {}, {}),
+        (bytes.fromhex("01d8a9000000ff89c3"),
+         bytes.fromhex("01c8a9000000ff89c3"), {}, {}, {}),
+        (bytes.fromhex("0f847bffffff8b0424"),
+         bytes.fromhex("0f8478ffffff8b0424"), {}, {}, {}),
+        (bytes.fromhex("668b9d1a00000089c20fbfc3f7eaf7f903850800000083c4085d5f5e59c3"),
+         bytes.fromhex("668bb51a00000089c20fbfc6f7eaf7f9038508000000e93bffffff"), {3: 3, 18: 18}, {}, {}),
+    ),
+    # getzsofslope: complete-instruction register allocation and branch layout.
+    'getzsofslope': (
+        (bytes.fromhex("894c24049889c2c1e202"),
+         bytes.fromhex("894c24089889c2c1e202"), {}, {}, {}),
+        (bytes.fromhex("0f84d80000000fbf4500"),
+         bytes.fromhex("0f848075ffff0fbf4500"), {}, {}, {}),
+        (bytes.fromhex("8b3029de8974240c8b5c240c0fafdb8b4a048b700429ce89f00fafc601d8"),
+         bytes.fromhex("8b0829d9894c240c0fafc98b72048b400429f089c60fafc001c8"), {}, {}, {}),
+        (bytes.fromhex("8944240885c074628b0424f7de8b0a8b5a0489c229cf8b44240c29daf7ea89c389f0"),
+         bytes.fromhex("8944240485c00f840a75ffff8b0424f7de8b1a8b4a0489c229df8b44240c29caf7ea89c389f0"), {}, {}, {}),
+        (bytes.fromhex("89c7f6c20274178b4c2408668b7512"),
+         bytes.fromhex("89c3f6c20274178b4c2404668b7512"), {}, {}, {}),
+        (bytes.fromhex("8b5424040102f6450e0274158b4c2408668b451a89fa98f7eaf7f98b542420"),
+         bytes.fromhex("8b5424080102f6450e020f84b974ffff8b4c2404668b451a89da98f7eaf7f98b542420"), {}, {}, {}),
+        (bytes.fromhex("83c4105d5f5ec20400"),
+         bytes.fromhex("e99f74ffff"), {}, {}, {}),
+    ),
+    # alignceilslope: complete-instruction register allocation and branch layout.
+    'alignceilslope': (
+        (bytes.fromhex("8b088b9a000000008b920400000029cb"),
+         bytes.fromhex("8b188b8a0000000029d98b9a040000002b58048b542404"), {4: 4, 10: 12}, {}, {}),
+        (bytes.fromhex("8b4c24042b48040fafcb890c242b380faffa"),
+         bytes.fromhex("0fafd18914248b1029d789fa0fafd3"), {}, {}, {}),
+        (bytes.fromhex("29f889c7746a0fafd289d80fafc301d0"),
+         bytes.fromhex("29d089c2750783c4085d5f5ec30fafdb89c80fafc101d8"), {}, {}, {}),
+        (bytes.fromhex("89f9c1e30889c289d8f7eaf7f9"),
+         bytes.fromhex("c1e30889d189c289d8f7eaf7f9"), {}, {}, {}),
+        (bytes.fromhex("eb07808e0c0000000283c4085d5f5ec3"),
+         bytes.fromhex("eb96808e0c00000002eb8d"), {4: 4}, {}, {}),
+    ),
+    # alignflorslope: complete-instruction register allocation and branch layout.
+    'alignflorslope': (
+        (bytes.fromhex("8b088b9a000000008b920400000029cb"),
+         bytes.fromhex("8b188b8a0000000029d98b9a040000002b58048b542404"), {4: 4, 10: 12}, {}, {}),
+        (bytes.fromhex("8b4c24042b48040fafcb890c242b380faffa"),
+         bytes.fromhex("0fafd18914248b1029d789fa0fafd3"), {}, {}, {}),
+        (bytes.fromhex("29f889c7746a0fafd289d80fafc301d0"),
+         bytes.fromhex("29d089c20f8424ffffff0fafdb89c80fafc101d8"), {}, {}, {}),
+        (bytes.fromhex("89f9c1e30889c289d8f7eaf7f9"),
+         bytes.fromhex("c1e30889d189c289d8f7eaf7f9"), {}, {}, {}),
+        (bytes.fromhex("750980a60e000000fdeb07808e0e0000000283c4085d5f5ec3"),
+         bytes.fromhex("750c80a60e000000fde9befeffff808e0e00000002e9b2feffff"), {4: 4, 13: 16}, {}, {}),
+    ),
+
     # setview: complete-instruction register allocation and branch layout.
     'setview': (
         (bytes.fromhex("eb134031c966891c45feffffff66890c45feffffff39d07ce989d0eb20668b1d0000000066891c4500000000668b1d00000000404366891c45feffffff8b1d0000000039d87ed6be010000008b0d000000008d4301eb134031ff66893445feffffff66893c45feffffff39c87ce98b1500000000"),
