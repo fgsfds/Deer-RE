@@ -8,7 +8,7 @@ import link_enginera as e
 import verify_control as v
 
 ROOT = Path(__file__).resolve().parents[1]
-COUNTS = {'getangle': 20, 'ksqrt': 47, 'initksqrt': 35}
+COUNTS = {'getangle': 20, 'ksqrt': 47, 'initksqrt': 35, 'loadpics': 2}
 
 
 class EngineMathAttributionTests(unittest.TestCase):
@@ -30,10 +30,19 @@ class EngineMathAttributionTests(unittest.TestCase):
 
     def test_changed_primitive_or_abi_rejects(self):
         for name, (text, code, patches) in self.rows.items():
-            old, new = ('imul edx', 'imul ecx') if name == 'getangle' else ('shr eax, cl', 'sar eax, cl') if name == 'ksqrt' else ('shr eax, 1', 'sar eax, 1')
-            self.assertIn(old, text)
-            for changed in (text.replace(old, new, 1),
-                            text.replace('parm nomemory [eax]', 'parm nomemory [edx]', 1) if name != 'initksqrt' else text.replace('parm nomemory [ecx]', 'parm nomemory [edx]', 1)):
+            changes = {
+                'getangle': [('imul edx', 'imul ecx'),
+                             ('parm nomemory [eax]', 'parm nomemory [edx]')],
+                'ksqrt': [('shr eax, cl', 'sar eax, cl'),
+                          ('parm nomemory [eax]', 'parm nomemory [edx]')],
+                'initksqrt': [('shr eax, 1', 'sar eax, 1'),
+                             ('parm nomemory [ecx]', 'parm nomemory [edx]')],
+                'loadpics': [('rep stosd', 'rep stosb'),
+                            ('parm [edi][ecx][eax]', 'parm [eax][ecx][edi]')],
+            }
+            for old, new in changes[name]:
+                self.assertIn(old, text)
+                changed = text.replace(old, new, 1)
                 self.assertNotEqual(changed, text)
                 with self.assertRaises(ValueError):
                     a.renderer_inline_bytes(name, changed, code, patches)

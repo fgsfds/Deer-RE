@@ -65,6 +65,7 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
 | --- | --- |
 | Native read/lseek/write | Modify EAX/EBX/EDX; preserve ECX/ESI/EDI/EBP. Narrow declarations can reuse stale outgoing arguments (two-call probe: 25 vs correct 29 bytes). |
 | Native open/close/strlen; printer `0x5ac04`; formatter `0x5d8cc` | EAX-only clobber. Preserve stack cdecl for open/variadic calls. Do not apply this to unrelated debug wrappers or stdio helpers. |
+| Native strcpy `0x61e18` | EAX return and EDX clobber; restores destination EAX and saves ECX, leaving other general registers unchanged. |
 | Checked memcpy `0x61e3b` | EAX-only clobber: restores source/size after tracing; raw backend preserves EDX/EBX, trace leave restores other registers. |
 | Engine containment/sector update | inside/updatesector modify EAX/EBX/EDX; setsprite also ECX. kopen4load modifies EAX/EDX. |
 | Renderer palette setters | setpalookupaddress/fixtransluscence preserve all general registers; object 4 offsets 320/1344. |
@@ -412,10 +413,20 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   Next isolate tile-copy stack lifetimes and neighbor cold-branch scheduling;
   evidence: `work/engine-tile-copy-probe/`.
 - **Masked sprite sorting**: preserve equal-depth/status passes and owner-hole
-  compaction; C swaps retain 92 compiler bytes in drawmasks, while a two-word C
+  compaction; C swaps and word mask-count tests retain 96 compiler bytes in drawmasks, while a two-word C
   predicate retains 23 in spritewallfront versus 11 with its multiply primitive.
   Volatile indices, register-bound swaps and size profiles regress in drawmasks;
-  conservative call clobbers and count promotion do not shrink its 1,437-byte
-  guard, and drawing helpers share the verified restore tail at `0x39992`.
+  conservative call clobbers, count promotion and broader packed-field views do
+  not shrink its 1,437-byte guard, and drawing helpers share the verified restore
+  tail at `0x39992`.
   Next isolate sorter frame and branch lifetimes;
   evidence: `work/engine-mask-sort-probe/`.
+- **ART initialization**: a wide short-counter view and cold ART-read block
+  retain 116 compiler bytes with two inline clear bytes; preserve first-missing
+  file termination, bad-version return without close, allocation retries and
+  16-byte cache alignment.
+  The straight-line body and intrinsic memset retain only 53/26 compiler bytes;
+  native strcpy advances EDX (see ABI reference), and ENGINE/CACHE1D cache-size
+  globals are distinct.
+  Next test original implicit-int return declarations and isolate file/cache
+  stack lifetimes; evidence: `work/engine-art-init-probe/`.

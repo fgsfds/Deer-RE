@@ -125,12 +125,21 @@ RENDER_INLINE_CONTRACTS = {
     },
     'drawmasks': {
         'pragma_sha': '80c89307c568048c875ae96933c129e452e2f94e93a38587924421c32143a437',
-        'guard_sha': '3f4d0977abf6f807b0f000e76720504a5e3d4c1137ab7ee14c3e9a00f9ba2cff',
+        'guard_sha': '135e8ac90c79b29e8443fcd33833dc67f0a2f4adcee51e5fbfad2ebc1fdb5272',
         'payload_sha': '581696ad3dc07a27e7deef8973ee7228ff0f9838f1f133ce5704129f7fb2deba',
-        'guards': ((5, 14), (19, 134), (209, 219), (266, 1703)),
+        'guards': ((5, 14), (19, 63), (67, 134), (209, 219), (266, 1703)),
         'inline': ((0xb5, bytes.fromhex("f7ea89c389f089d6f7ef01d811f20facd006")), (0xe9, bytes.fromhex("f7ea89c389f089d6f7ef01d811f20facd006")), (0x106, bytes.fromhex("f7eaf7f9")), (0x3e9, bytes.fromhex("85c07902f7d8")), (0x41a, bytes.fromhex("85c07902f7d8")), (0x435, bytes.fromhex("85c07902f7d8")),),
         'helpers': ('dmulscale6', 'scale', 'klabs'),
         'calls': (2, 1, 3),
+    },
+    'loadpics': {
+        'pragma_sha': '591aed9c689da9c1728fa3953f9eea345a64519d3a65bf32c7ff7eeaaf9d2559',
+        'guard_sha': '83a8ca0c74a264878bc361b5c59f5385babdc13be16a03ebe173bd2c40d15997',
+        'payload_sha': '072e03e60776cd2a782225892a1341bebef9c4944f65c3630be555e2ee51e6b8',
+        'guards': ((23, 46), (49, 75), (86, 175), (196, 206), (249, 262), (279, 807)),
+        'inline': ((0xeb, bytes.fromhex("f3ab")),),
+        'helpers': ('clearbuf',),
+        'calls': (1,),
     },
 }
 

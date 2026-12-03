@@ -55,6 +55,18 @@ class NativeIoAbiTests(unittest.TestCase):
                     with self.subTest(source=source.name, helper=alias):
                         self.assertEqual(clobbers(text, alias), {'eax', 'ebx', 'edx'})
 
+    def test_strcpy_callers_declare_source_pointer_change(self):
+        bindings = json.loads((ROOT / 'tools/data/enginera-bindings.json').read_text())
+        target = tuple(bindings['ENGINE']['strcpy_'])
+        callers = [(name, symbol[:-1]) for name, entries in C_SYMBOL_BINDINGS.items()
+                   for symbol, address in entries.items() if tuple(address) == target]
+        self.assertTrue(callers)
+        for name, alias in callers:
+            with self.subTest(source=name, helper=alias):
+                text = (ROOT / 'src' / (name + '.c')).read_text()
+                # Native 0x61e18 saves ECX and destination EAX, but advances EDX.
+                self.assertEqual(clobbers(text, alias), {'eax', 'edx'})
+
 
 if __name__ == '__main__':
     unittest.main()

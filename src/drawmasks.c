@@ -166,7 +166,7 @@ void drawmasks()
 
 	
 
-	while ((spritesortcnt > 0) && (mask_short(maskwallcnt) > 0))  //While BOTH > 0
+	while ((spritesortcnt > 0) && (maskwallcnt > 0))  //While BOTH > 0
 	{
 		j = mask_short(maskwall[mask_short(maskwallcnt)-1]);
 		if (spritewallfront(tspriteptr[spritesortcnt-1],(long)mask_short(thewall[j])) == 0)
@@ -206,5 +206,5 @@ void drawmasks()
 		}
 	}
 	while (spritesortcnt > 0) drawsprite(--spritesortcnt);
-	while (mask_short(maskwallcnt) > 0) drawmaskwall(--maskwallcnt);
+	while (maskwallcnt > 0) drawmaskwall(--maskwallcnt);
 }
