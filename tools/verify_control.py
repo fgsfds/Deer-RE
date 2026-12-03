@@ -33,6 +33,9 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('rotatepoint', 282841, 161, {282872: (7, 16, 3, 1824102), 282912: (7, 16, 3, 1824102)}),
+
+    # C replacements inside pinned Build modules.
     ('initengine', 237706, 358, {237714: (7, 0, 3, 41528), 237748: (7, 16, 3, 2180976), 237755: (7, 16, 3, 1519720), 237762: (7, 16, 3, 2195402), 237768: (7, 16, 3, 2195548), 237774: (7, 16, 3, 2186364), 237780: (7, 16, 3, 2186368), 237793: (7, 16, 3, 2195549), 237813: (7, 16, 3, 1383460), 237853: (7, 16, 3, 1463336), 237860: (7, 16, 3, 1453096), 237891: (7, 0, 3, 41313), 237898: (7, 16, 3, 2195366), 237905: (7, 16, 3, 2195354), 237915: (7, 16, 3, 1642340), 237933: (7, 16, 3, 1482344), 237947: (7, 16, 3, 1479912), 237959: (7, 16, 3, 1519208), 237971: (7, 16, 3, 1480040), 237986: (7, 16, 3, 2195546), 237992: (7, 16, 3, 2191216), 237999: (7, 16, 3, 2195380), 238006: (7, 16, 3, 2195372), 238017: (7, 16, 3, 2195370), 238023: (7, 16, 3, 2191228), 238034: (7, 16, 3, 2186396), 238040: (7, 16, 3, 2186388), 238055: (8, 0, 4, 6746)}),
     ('getpalookup', 327266, 53, {327281: (7, 16, 3, 2195406)}),
 
@@ -9978,6 +9981,8 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'rotatepoint': {'_sintable': [3, 1824104]},
+
     'initengine': {'_automapping': [3, 2195546], '_dommxoverlay': [3, 41528], '_highlightcnt': [3, 2195370], '_linehighlight': [3, 2195372], '_lowrecip': [3, 1383464], '_paletteloaded': [3, 41313], '_palookup': [3, 1642344], '_parallaxtype': [3, 2195548], '_parallaxvisibility': [3, 2186388], '_parallaxyoffs': [3, 2186364], '_parallaxyscale': [3, 2186368], '_pointhighlight': [3, 2195380], '_pskybits': [3, 2195402], '_pskyoff': [3, 1519720], '_searchit': [3, 2195366], '_searchstat': [3, 2195354], '_show2dsector': [3, 1479912], '_show2dsprite': [3, 1519208], '_show2dwall': [3, 1480040], '_showinvisibility': [3, 2195549], '_totalclock': [3, 2191228], '_validmodecnt': [3, 2191216], '_visibility': [3, 2186396], '_voxlock': [3, 1453096], '_voxoff': [3, 1463336], '_waloff': [3, 1482344], '_xyaspect': [3, 2180976], 'loadpalette_': [1, 170365], 'loadtables_': [1, 170140], 'mmxoverlay_': [4, 6746]},
     'getpalookup': {'_numpalookups': [3, 2195408]},
 
@@ -16986,6 +16991,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'rotatepoint': (),
+
     'initengine': (),
     'getpalookup': ('/5r', '/otexan'),
 
@@ -17994,6 +18001,12 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # rotatepoint: complete-instruction register allocation and branch layout.
+    'rotatepoint': (
+        (bytes.fromhex("83c40c5d5f5ec20c00"),
+         bytes.fromhex("83c40ce92f5cffff"), {}, {}, {}),
+    ),
+
     # initengine: complete-instruction register allocation and branch layout.
     'initengine': (
         (bytes.fromhex("0f854b010000e800000000bbffffffffb402be00000100"),

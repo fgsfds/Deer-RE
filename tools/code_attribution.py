@@ -15,6 +15,16 @@ RENDER_CLEAR_BYTE_SEQUENCE = bytes.fromhex(
     "83f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e9"
     "0289cbc1e902f3abf6c302740266abf6c3017401aa")
 RENDER_INLINE_CONTRACTS = {
+    'rotatepoint': {
+        'pragma_sha': 'd45d408722c042f4918d6e9540047005ad45751e64c6dc72d5f32aaf85054387',
+        'guard_sha': '1e4ced7f1bd3800addbf322f7f8a4f5e9e936f1d89834c2e234d3847fcd11820',
+        'payload_sha': '41ba3cb65bc51fc1dc0acc984829b3ae403837d1a41ec8ab92e55ea7b6775906',
+        'guards': ((153, 161),),
+        'inline': ((86, b'\xf7\xea\x89\xc3\x89\xf0\x89\xd6\xf7\xef\x01\xd8\x11\xf2\x0f\xac\xd0\x0e'), (127, b'\xf7\xea\x89\xc3\x89\xf0\x89\xd6\xf7\xef\x01\xd8\x11\xf2\x0f\xac\xd0\x0e')),
+        'helpers': ('dmulscale14',),
+        'calls': (3,),
+    },
+
     'initengine': {
         'pragma_sha': '591aed9c689da9c1728fa3953f9eea345a64519d3a65bf32c7ff7eeaaf9d2559',
         'guard_sha': 'c124eb433fbd78eefc465d370236f7dfa1dcc15c702c7fa53d9edda9a0b62d53',

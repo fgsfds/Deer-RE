@@ -27,10 +27,10 @@ and ETA in [restoration status](C-RESTORATION-PROGRESS.md).
   Do not infer them from argument count. Empty register identities emit no
   instructions but still need accurate widths/clobbers. Extra constraints or
   blanket volatility often worsen allocation; retain only measured benefits.
-- Optimized short reads commonly load a DWORD at `field-2`, then SAR 16.
-  A clean short load changes the LE target. Explicit wide views can retain it;
-  test ordinary and volatile forms in the whole routine. Small load probes do
-  not predict full-function allocation. Preserve native short stores elsewhere.
+- Short reads can use DWORD `field-2` plus SAR 16; a narrow load changes LE
+  targets. Wide views also recover stack parameters (`rotatepoint`); compare
+  ordinary/volatile forms in the full routine, since tiny probes do not predict
+  allocation. Preserve native short stores.
 - Intrinsic memset/memcpy can emit shorter word/byte templates than reference
   clear/copy pragmas. CPU and `/oi` variants did not recover FIFO clears;
   `__STOSD` and `.stosd` aliases stayed external calls. A C loop may be scalar.
