@@ -177,6 +177,15 @@ RENDER_INLINE_CONTRACTS = {
         'helpers': ('divscale12', 'mulscale12', 'mulscale16'),
         'calls': (1, 2, 2),
     },
+    'draw2dgrid': {
+        'pragma_sha': '71ee4339ced2dba8c2b94de2aaf2ebeddcea3bf3131df07082e5ddd3918b532f',
+        'guard_sha': '6d089759f2b3ad2e702bf9cab69675abe15132c9cabab1c0b6a7237127a9380e',
+        'payload_sha': 'e5a021f4870dfb5d26320f2aa30c9db825af5169289cb4167e5c364f3891412f',
+        'guards': ((2, 8), (9, 25), (51, 61), (69, 80), (86, 712)),
+        'inline': ((0x29, bytes.fromhex("f7ea0facd00e")), (0x4a, bytes.fromhex("f7ea0facd00e")), (0x81, bytes.fromhex("f7ea0facd00e")), (0x99, bytes.fromhex("f7ea0facd00e")), (0x182, bytes.fromhex("f7ea0facd00e")), (0x19c, bytes.fromhex("f7ea0facd00e")), (0x138, bytes.fromhex("66ef")), (0x144, bytes.fromhex("ee")), (0x1f7, bytes.fromhex("ee")), (0x24d, bytes.fromhex("ee")),),
+        'helpers': ('mulscale14', 'grid_out16', 'koutp'),
+        'calls': (6, 1, 3),
+    },
 }
 
 

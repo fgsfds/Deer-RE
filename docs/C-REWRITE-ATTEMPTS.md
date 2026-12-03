@@ -454,3 +454,10 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   increase assembly; a speed profile changes the dotp2 operand to a wide view
   and fails strict target identity.
   Next isolate node-loop register lifetimes; evidence: `work/engine-polygon-probe/`.
+- **Overhead-map grid**: preserve the VGA latch read, low-length-byte stores
+  and unconditional first four-row group (counts below four underflow);
+  horizontal Y multiplication wraps at 32 bits, unlike the six mulscale14 sites.
+  Register-bound C writes and C color setup replace two assembly primitives;
+  full C arithmetic, size/speed profiles and wide grid-level views do not improve
+  total assembly attribution.
+  Next isolate grid-level and stack lifetimes; evidence: `work/engine-grid-probe/`.
