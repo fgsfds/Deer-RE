@@ -440,3 +440,10 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   volatile counters and bunch size/speed profiles regress.
   Next isolate cansee's 561-byte frame/branch guard and wallfront allocation;
   evidence: `work/engine-visibility-probe/`.
+- **2D line/text rendering**: preserve palette-mapped line colors, clipped
+  exclusive endpoints, wide clip-limit loads, fontsize-dependent glyph shifts
+  and negative-background transparency.
+  Full C line arithmetic/stores and alternative register lifetimes regress;
+  text cursor constraints, fixed font extents and cold foreground blocks do not
+  improve the selected speed profile.
+  Next isolate frame/branch lifetimes; evidence: `work/engine-2d-draw-probe/`.

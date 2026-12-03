@@ -159,6 +159,15 @@ RENDER_INLINE_CONTRACTS = {
         'helpers': ('dmulscale2',),
         'calls': (6,),
     },
+    'drawline256': {
+        'pragma_sha': 'd8233e5a857f35570faf8689daf81a6008f6984d6c5165420ffbaf30f4ef61eb',
+        'guard_sha': '486a860d2e21c61579944b89dd31206117b32430a576a172099d2573d45d5dfd',
+        'payload_sha': 'e134d1f0381f250217d6646a5da5881dcc0a79cd789ff6352feac8c70168f166',
+        'guards': ((2, 19), (25, 50), (52, 722), (733, 759), (763, 827), (839, 851), (862, 931), (934, 940)),
+        'inline': ((0x76, bytes.fromhex("f7eaf7f9")), (0xc8, bytes.fromhex("f7eaf7f9")), (0xf4, bytes.fromhex("f7eaf7f9")), (0x1a4, bytes.fromhex("f7eaf7f9")), (0x1ef, bytes.fromhex("f7eaf7f9")), (0x217, bytes.fromhex("f7eaf7f9")), (0x262, bytes.fromhex("f7eaf7f9")), (0x292, bytes.fromhex("f7eaf7f9")), (0x137, bytes.fromhex("89c2c1fa14c1e00cf7fb")), (0x2ff, bytes.fromhex("89c2c1fa14c1e00cf7fb")), (0x151, bytes.fromhex("f7ea0facd00c")), (0x319, bytes.fromhex("f7ea0facd00c")), (0x108, bytes.fromhex("85c07902f7d8")), (0x112, bytes.fromhex("85c07902f7d8")), (0x2e3, bytes.fromhex("8807")), (0x39f, bytes.fromhex("8807")),),
+        'helpers': ('scale', 'divscale12', 'mulscale12', 'klabs', 'drawpixel'),
+        'calls': (8, 2, 2, 2, 2),
+    },
 }
 
 
