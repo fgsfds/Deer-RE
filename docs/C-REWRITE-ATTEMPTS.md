@@ -1,15 +1,10 @@
 # Restoration research notes
 
-This is a retry index, not a changelog. Accepted source and
-[verify_control.py](../tools/verify_control.py) are authoritative for current
-flags, bindings and guards. Scratch paths below are ignored local evidence;
-full older logs remain in Git history before this cleanup.
-
-For a new attempt, keep only: routine, hypothesis/profile, first meaningful
-byte or relocation mismatch, outcome, and next useful experiment. Replace
-superseded conclusions. Keep raw compiler output, exhaustive variant lists,
-test counts and CI IDs in scratch. Maintain one current coverage/ETA checkpoint
-in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
+This retry index records reusable findings and unresolved constraints.
+Source and [verifier metadata](../tools/verify_control.py) define current flags,
+bindings and guards; scratch paths refer to ignored local evidence. Follow the
+[documentation rules](../AGENTS.md#documentation-rules) and keep current coverage
+and ETA in [restoration status](C-RESTORATION-PROGRESS.md).
 
 ## Reusable compiler and verifier findings
 
@@ -483,3 +478,8 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   Ordinary RAM reads reduce opaque-column guards; byte-overlay forms regress.
   Next isolate palette/index lifetimes while preserving patch offsets; evidence:
   `work/asm-column-probe/`.
+- **Slab grouping**: aligned column groups include a width-zero byte path;
+  exact group boundaries return the end pointer, otherwise the last packed color.
+  Low-byte packing reduces guards; RAM reads tie, register bindings regress,
+  and an EBP result binding fails E1122.
+  Next isolate saved phase/row lifetimes; evidence: `work/asm-slab-probe/`.

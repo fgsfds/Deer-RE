@@ -1,24 +1,24 @@
 # Restoration status
 
-Current checkpoint: masked rotated-line drawing
+Current checkpoint: voxel slab drawing
 (2026-12-03, Europe/Belgrade). Restoration is active.
 
 ## Measured coverage
 
 | Category | Code-bearing bytes |
 | --- | ---: |
-| Compiler-generated C, lower bound | 163,413 |
-| Guarded instruction replacements, upper bound | 53,582 |
+| Compiler-generated C, lower bound | 163,442 |
+| Guarded instruction replacements, upper bound | 53,938 |
 | Verified inline assembly | 3,430 |
 | Inline-containing code not yet classified | 56 |
 | Assembly source, upper bound | 2,612 |
-| Pinned engine/library code not yet attributed | 290,827 |
+| Pinned engine/library code not yet attributed | 290,442 |
 | Whole denominator | 513,920 |
 
-Remaining assembly **<=68.2027%**, including inline, guards and unattributed
+Remaining assembly **<=68.1970%**, including inline, guards and unattributed
 objects. The denominator excludes 2,229 verified C data bytes but can still
 include embedded data/alignment. Registered pinned-object replacements total
-31,118 bytes; registration as C does not make guarded bytes compiler-generated.
+31,503 bytes; registration as C does not make guarded bytes compiler-generated.
 
 Acceptance commands and attribution definitions are in [EXACT-BUILD.md](EXACT-BUILD.md);
 image layout and hashes are in [RDH.md](RDH.md).
@@ -32,14 +32,11 @@ image layout and hashes are in [RDH.md](RDH.md).
   movement, handle-tree deletion, cache transfers and allocation.
 - Small shared-frame remnants need context-aware compilation, not independent
   function replacements: `mc_log_detail`, `mc_slow_active`, `mc_tree_first`.
-- Masked rotated lines retain both borrow chains and the writable destination
-  operand. Other guard-reduction clues are in
-  [C-REWRITE-ATTEMPTS.md](C-REWRITE-ATTEMPTS.md).
+- Slab drawing preserves aligned column-group order and path-dependent returns;
+  retry clues are in [C-REWRITE-ATTEMPTS.md](C-REWRITE-ATTEMPTS.md).
 
-Scratch evidence is local and ignored: `work/asm-masked-rotate-probe/` contains the
+Scratch evidence is local and ignored: `work/asm-slab-probe/` contains the
 latest frozen rows, host checks, acceptance, attribution and CI receipt.
-Earlier scratch directories are indexed in the research notes. Git history
-before this documentation cleanup retains the full chronological logs.
 
 ## Estimate checkpoints
 
@@ -50,8 +47,8 @@ current elapsed wall time.
 | Checkpoint | Active seconds | Compiler bytes | Projected hours remaining |
 | --- | ---: | ---: | ---: |
 | Reaudited baseline | 134 | 1,993 | - |
-| `2577b0f` column/horizontal kernels | 102,619 | 163,406 | 61.8 |
-| Masked rotated-line drawing | 103,179 | 163,413 | 62.2 |
+| `48e9e3e` masked rotated lines | 103,179 | 163,413 | 62.2 |
+| Voxel slab drawing | 103,743 | 163,442 | 62.5 |
 
 Projection: `(513920 - C) * (seconds - 134) / (C - 1993) / 3600`.
 It extrapolates the cumulative measured rate through the entire remaining scope;
