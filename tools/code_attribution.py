@@ -10,6 +10,57 @@ from rdh import Image, ROOT, TARGET
 from verify_control import CODE, C_CODE_PATCHES, C_FRAME_SLOT_PATCHES, C_PADDING_SYMBOLS
 
 
+# Native clear primitives and their overlap with already-guarded instructions.
+RENDER_CLEAR_BYTE_SEQUENCE = bytes.fromhex(
+    "83f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e9"
+    "0289cbc1e902f3abf6c302740266abf6c3017401aa")
+RENDER_CLEAR_INLINE = {
+    'clearview': {
+        'pragma_sha': '8cddd42e9ab303c5984da1f446b93d91b971f717970589e534998e42c9b05543',
+        'guard_sha': '425136ffa13310b4ab0051f6f6d9ebd74070220e6dbd6d527b435f3336fce263',
+        'payload_sha': 'aa246c1e3056cdb603f5b02e57e2443835a125c15de22a5faf4698581391ccf4',
+        'guards': ((5, 11), (21, 41), (78, 90), (102, 385)),
+        'inline': ((0x7b, RENDER_CLEAR_BYTE_SEQUENCE), (0xc3, RENDER_CLEAR_BYTE_SEQUENCE), (0x139, RENDER_CLEAR_BYTE_SEQUENCE),),
+        'calls': (3, 0),
+    },
+    'clearallviews': {
+        'pragma_sha': '8cddd42e9ab303c5984da1f446b93d91b971f717970589e534998e42c9b05543',
+        'guard_sha': '23c7a40908cd339426d18dd97e83066f3c7de23173688071c90a09c0dc0c281b',
+        'payload_sha': '9c589b947b11e498a20f1c50b40f5a3dfcb0f713123d652b0cd67c504efbefc5',
+        'guards': ((4, 22), (43, 45), (48, 221)),
+        'inline': ((0x59, RENDER_CLEAR_BYTE_SEQUENCE), (0xb3, bytes.fromhex("f3ab")),),
+        'calls': (1, 2),
+    },
+}
+
+
+def renderer_clear_inline_bytes(name, text, payload, patches):
+    """Pin primitive contracts and reclassify guarded inline bytes once."""
+    spec = RENDER_CLEAR_INLINE[name]
+    lines = re.findall(r'^#pragma\s+aux\s+[^\n]*',
+                       text.replace("\\\n", " "), re.M)
+    pragmas = [" ".join(line.split()) for line in lines if '"' in line]
+    canonical = tuple((a, b, tuple(sorted(c.items())), tuple(sorted(d.items())),
+                       tuple(sorted(e.items()))) for a, b, c, d, e in patches)
+    calls = tuple(len(re.findall(r"\b" + helper + r"\s*\(", text))
+                  for helper in ("clearbufbyte", "clearbuf"))
+    if (sha256("\n".join(pragmas).encode()).hexdigest() != spec["pragma_sha"]
+            or sha256(repr(canonical).encode()).hexdigest() != spec["guard_sha"]
+            or sha256(payload).hexdigest() != spec["payload_sha"]
+            or calls != spec["calls"]
+            or re.search(r"\b(?:__asm|_asm)\b", text)
+            or sum(b-a for a,b in spec["guards"]) != sum(len(p[1]) for p in patches)):
+        raise ValueError("Renderer clear inline attribution no longer matches")
+    total = overlap = 0
+    for start, sequence in spec["inline"]:
+        stop = start + len(sequence)
+        if payload[start:stop] != sequence:
+            raise ValueError("Renderer clear inline instructions changed")
+        total += len(sequence)
+        overlap += sum(max(0, min(stop, b)-max(start, a)) for a,b in spec["guards"])
+    return total, overlap
+
+
 def cache_copy_inline_bytes(text, payload, patches):
     """Verify the shared REP MOVSD and its existing guarded coverage."""
     pragmas = re.findall(r"#pragma\s+aux\s+[^;]*;", text)
@@ -394,6 +445,12 @@ def report(executable):
         if re.search(r"\b(?:__asm|_asm)\b", text):
             instruction_body = True
         inline_bytes = 0
+        if name in RENDER_CLEAR_INLINE and instruction_body:
+            start = image.file_offset(address)
+            inline_bytes, overlap = renderer_clear_inline_bytes(
+                name, text, blob[start:start + size], C_CODE_PATCHES[name])
+            replacement_bytes -= overlap
+            instruction_body = False
         if name == "reportandexit" and instruction_body:
             start = image.file_offset(address)
             inline_bytes = cache_report_inline_bytes(

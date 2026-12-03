@@ -363,3 +363,11 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   scale primitives add inline bytes without a net gain.
   Next isolate palette loop/frame lifetimes and brightness output-address
   scheduling; evidence: `work/engine-palette-build-probe/`.
+- **Renderer clears/pixels**: preserve alignment-dependent byte/word/DWORD
+  fill patterns for arbitrary colors, mode-1 fallthrough to mode 2, and
+  page/timer order; getpixel matches directly with an empty EDI address identity.
+  Scalar loops guard 379/194 bytes versus reference primitives at 321/193;
+  the selected 246 inline bytes are already inside those guards and must be
+  reclassified once, with pinned primitive/guard contracts.
+  Next target scalar fill register lifetimes and plotpixel's remaining
+  24-byte setup guard; evidence: `work/engine-clear-probe/`.
