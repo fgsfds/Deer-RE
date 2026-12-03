@@ -141,6 +141,24 @@ RENDER_INLINE_CONTRACTS = {
         'helpers': ('clearbuf',),
         'calls': (1,),
     },
+    'cansee': {
+        'pragma_sha': '939ad696e10b458d85cfad4118a5484ffb6d478b0da4414a34d7cbd92fd4b413',
+        'guard_sha': '535de0978d22cf5367b0c2d3d74614d38cf09ad229e54be836a425d05a0ec8dc',
+        'payload_sha': 'e93b4ad87f4602058f9d03aead693ed7d010f248d07caec5eb9b45a82d0dfcf5',
+        'guards': ((23, 33), (41, 49), (62, 623)),
+        'inline': ((0x15f, bytes.fromhex("89c2c1fa08c1e018f7fb")), (0x171, bytes.fromhex("f7ea0facd018")), (0x18b, bytes.fromhex("f7ea0facd018")), (0x19d, bytes.fromhex("f7ea0facd018")),),
+        'helpers': ('divscale24', 'mulscale24'),
+        'calls': (1, 3),
+    },
+    'wallfront': {
+        'pragma_sha': '9ea1a6f083289bc37a9e40191df7be502c99c6084ebc1ce04dd47d8d1ea43fd2',
+        'guard_sha': '8051cc32ea87183703ad25d8b64565a44f813045398958633bfe17ec43c19cb5',
+        'payload_sha': 'b4b6b5a7ec523b2624921242b7a27ebe39105619bbd35376b564f3a8651bd71e',
+        'guards': ((28, 38), (49, 69), (82, 92), (98, 115), (117, 125), (128, 136), (142, 150), (159, 167), (190, 202), (241, 249), (259, 273), (314, 366), (370, 378), (383, 391), (412, 426), (428, 437), (469, 477), (485, 505), (520, 528), (550, 561)),
+        'inline': ((0xac, bytes.fromhex("f7ea89c389f089d6f7ef01d811f20facd002")), (0xd9, bytes.fromhex("f7ea89c389f089d6f7ef01d811f20facd002")), (0x124, bytes.fromhex("f7ea89c389f089d6f7ef01d811f20facd002")), (0x18a, bytes.fromhex("f7ea89c389f089d6f7ef01d811f20facd002")), (0x1b7, bytes.fromhex("f7ea89c389f089d6f7ef01d811f20facd002")), (0x210, bytes.fromhex("f7ea89c389f089d6f7ef01d811f20facd002")),),
+        'helpers': ('dmulscale2',),
+        'calls': (6,),
+    },
 }
 
 

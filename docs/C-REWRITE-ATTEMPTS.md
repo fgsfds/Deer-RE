@@ -22,7 +22,9 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   Ordinary 32-bit decompositions can model bounded wide arithmetic; qualify
   their generated code separately.
 - Plain `char` is unsigned; `long`/`int` are 32-bit, but swapping their source
-  declarations can still change output. Match narrow formals/results: AX-only
+  declarations can still change output. B return-only int variants in getangle,
+  drawmasks and loadpics leave CODE/fixups/externals identical
+  (`work/engine-return-type-probe/`). Match narrow formals/results: AX-only
   results must not become full-EAX Boolean values. E1121 can indicate a result
   type/register mismatch. Bare `#pragma aux` can reset cdecl/Pascal conventions;
   preserve them explicitly. ES in the attempted clobber list was rejected.
@@ -428,5 +430,13 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   The straight-line body and intrinsic memset retain only 53/26 compiler bytes;
   native strcpy advances EDX (see ABI reference), and ENGINE/CACHE1D cache-size
   globals are distinct.
-  Next test original implicit-int return declarations and isolate file/cache
-  stack lifetimes; evidence: `work/engine-art-init-probe/`.
+  Next isolate file/cache stack lifetimes;
+  evidence: `work/engine-art-init-probe/`.
+- **Visibility/wall ordering**: preserve cansee's same-position sector test and
+  strict portal-height bounds, wallfront's collinear/straddling `-1`/`-2` cases,
+  and bunchfront's first-overlap selection.
+  Native math plus a cold same-position return retain 44/192/74 compiler bytes;
+  full C arithmetic retains only 16/56 in the first two, while forced casts,
+  volatile counters and bunch size/speed profiles regress.
+  Next isolate cansee's 561-byte frame/branch guard and wallfront allocation;
+  evidence: `work/engine-visibility-probe/`.

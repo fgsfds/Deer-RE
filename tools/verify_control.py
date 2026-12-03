@@ -33,6 +33,11 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('cansee', 266880, 623, {266945: (7, 16, 3, 990104), 266989: (7, 16, 3, 990102), 267011: (7, 16, 3, 2138216), 267016: (7, 16, 3, 1828200), 267073: (7, 16, 3, 1828200), 267414: (7, 16, 3, 990102), 267442: (7, 16, 3, 990102), 267478: (7, 16, 3, 990102)}),
+    ('wallfront', 215044, 561, {215055: (7, 16, 3, 1169830), 215066: (7, 16, 3, 1828200), 215089: (7, 16, 3, 1828200), 215109: (7, 16, 3, 1169830), 215120: (7, 16, 3, 1828200), 215147: (7, 16, 3, 1828200), 215319: (7, 16, 3, 2181056), 215324: (7, 16, 3, 2181052), 215551: (7, 16, 3, 2181056), 215556: (7, 16, 3, 2181052)}),
+    ('bunchfront', 215697, 166, {215711: (7, 16, 3, 1265062), 215722: (7, 16, 3, 1256870), 215729: (7, 16, 3, 1173928), 215740: (7, 16, 3, 1182120), 215750: (7, 16, 3, 1256870), 215756: (7, 16, 3, 1265062), 215769: (7, 16, 3, 1173928), 215776: (7, 16, 3, 1182120), 215794: (7, 16, 3, 1173928), 215803: (7, 16, 3, 1260966), 215841: (7, 16, 3, 1173928), 215850: (7, 16, 3, 1260966)}),
+
+    # C replacements inside pinned Build modules.
     ('loadpics', 239675, 807, {239687: (7, 16, 3, 2179204), 239709: (7, 16, 3, 1560296), 239717: (7, 16, 3, 1578728), 239727: (7, 16, 3, 1520232), 239740: (7, 0, 3, 41152), 239746: (7, 16, 3, 2179224), 239752: (7, 16, 3, 2179224), 239787: (7, 16, 3, 2179211), 239817: (7, 16, 3, 2179210), 239846: (7, 16, 3, 2179204), 239852: (7, 16, 3, 2179209), 239883: (7, 16, 3, 2179224), 239904: (7, 16, 3, 1481192), 239914: (7, 0, 3, 41152), 239933: (7, 0, 3, 41156), 239938: (7, 0, 3, 41156), 239948: (7, 0, 3, 41148), 239966: (7, 0, 3, 41156), 240003: (7, 16, 3, 1560294), 240016: (7, 0, 3, 41168), 240031: (7, 16, 3, 1337384), 240046: (7, 16, 3, 1578726), 240059: (7, 0, 3, 41168), 240080: (7, 16, 3, 1337384), 240089: (7, 16, 3, 1337384), 240109: (7, 0, 3, 41522), 240117: (7, 16, 3, 2179228), 240123: (7, 16, 3, 2179200), 240140: (7, 16, 3, 2185240), 240153: (7, 16, 3, 2185240), 240170: (7, 16, 3, 2186392), 240231: (7, 16, 3, 1560296), 240260: (7, 16, 3, 1578728), 240292: (7, 16, 3, 1520232), 240337: (7, 16, 3, 1346600), 240343: (7, 16, 3, 1323368), 240350: (7, 16, 3, 1560294), 240357: (7, 16, 3, 1578726), 240377: (7, 0, 3, 41152), 240388: (7, 0, 3, 41152), 240404: (7, 16, 3, 2179224), 240425: (7, 0, 3, 41156), 240437: (7, 0, 3, 41156)}),
 
     # C replacements inside pinned Build modules.
@@ -9904,6 +9909,10 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'cansee': {'_clipsectorlist': [3, 990104], '_sector': [3, 2138216], '_wall': [3, 1828200], 'getzsofslope_': [1, 253877]},
+    'wallfront': {'_globalposx': [3, 2181052], '_globalposy': [3, 2181056], '_thewall': [3, 1169832], '_wall': [3, 1828200]},
+    'bunchfront': {'_bunchfirst': [3, 1256872], '_bunchlast': [3, 1265064], '_p2': [3, 1260968], '_xb1': [3, 1182120], '_xb2': [3, 1173928], 'wallfront_': [1, 149508]},
+
     'loadpics': {'_artfil': [3, 41522], '_artfilename': [3, 2179204], '_artfilnum': [3, 2179228], '_artfilplc': [3, 2179200], '_artsize': [3, 41152], '_artversion': [3, 2185240], '_cachesize': [3, 41156], '_gotpic': [3, 1481192], '_numtilefiles': [3, 2179224], '_numtiles': [3, 2186392], '_pic': [3, 41148], '_picanm': [3, 1520232], '_picsiz': [3, 1337384], '_pow2long': [3, 41168], '_tilefilenum': [3, 1323368], '_tilefileoffs': [3, 1346600], '_tilesizx': [3, 1560296], '_tilesizy': [3, 1578728], 'art_copy_name_': [1, 335384], 'initcache_': [1, 133119], 'kclose_': [1, 136132], 'kmalloc_': [1, 145064], 'kopen4load_': [1, 135359], 'kread_': [1, 135681]},
 
     'drawmasks': {'_cosglobalang': [3, 2181048], '_cosviewingrangeglobalang': [3, 2181000], '_globalposx': [3, 2181052], '_globalposy': [3, 2181056], '_globalposz': [3, 2181060], '_maskwall': [3, 1007400], '_maskwallcnt': [3, 2195392], '_picanm': [3, 1520232], '_singlobalang': [3, 2181100], '_sinviewingrangeglobalang': [3, 2180988], '_spritesortcnt': [3, 2191224], '_spritesx': [3, 1015592], '_spritesy': [3, 2181108], '_spritesz': [3, 1011496], '_thewall': [3, 1169832], '_tilesizy': [3, 1578728], '_tsprite': [3, 2090344], '_tspriteptr': [3, 1058088], '_xb1': [3, 1182120], '_xb2': [3, 1173928], '_xdimen': [3, 41300], 'drawmaskwall_': [1, 180028], 'drawsprite_': [1, 181530], 'spritewallfront_': [1, 150069]},
@@ -16853,6 +16862,10 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'cansee': (),
+    'wallfront': (),
+    'bunchfront': (),
+
     'loadpics': (),
 
     'drawmasks': (),
@@ -17802,6 +17815,70 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # cansee: complete-instruction register allocation and branch layout.
+    'cansee': (
+        (bytes.fromhex("0f84330200008b442450"),
+         bytes.fromhex("0f84000100008b442450"), {}, {}, {}),
+        (bytes.fromhex("894424348b442454"),
+         bytes.fromhex("8944242c8b442454"), {}, {}, {}),
+        (bytes.fromhex("66890d0000000029e831d289442420b8010000008954241c8944243ce9b80100008b0445feffffffc1f8108944242489c2c1e00201d0c1e0030500000000be000000008b100fbf00c1fa10c1e0058954243801c6e9710100008b4606c1f810c1e00505000000008b168b288b580429ea8b44243089d50fafc58b7c24088b0e29f98b7e042b7c24048b560429da8b5c24340fafda29d889c385c00f8e1e0100008b4424300fafc1894424148b4424340fafc7894424188b4424142b44241839d80f83f80000000faffd89c80fafc229c789f839df0f83e40000008b7e0ac1ff1085ff7c06f6460e20740731d2e92d01000089c2c1fa08c1e018f7fb89c389c28b442434f7ea0facd0188b54240801c28b4424308954242889daf7ea0facd0188b5424048b2c2401c28b4424208954242c89da8d4c2410f7ea0facd0188b5c242c01c58d44240c8b542428500fbf442428e8000000003b6c24107e8f3b6c240c7d898d44240c8d4c24108b5c242c8b542428500fbfc7e8000000003b6c24100f8e66ffffff3b6c240c0f8d5cffffff8b44243ceb0e8b1445feffffffc1fa1039fa74054885c07ded85c07d138b44243c8d480166893c4500000000894c243c8b7c24384f83c620897c2438837c2438000f8f84feffffff44241c8b44241c8b5c243c39d80f8c38feffff8d43ff0fbf5c245ceb168b1445feffffffc1fa1039da7507ba01000000eb164885c07de6e9d8feffff663b4c245c0f94c031d288c289d083c4405d5f5ec21000"),
+         bytes.fromhex("66890d0000000029e831d289442420b8010000008954241c894424388b44241c8b4c243839c80f8dde0100008b0445feffffffc1f8108944242489c2c1e00201d0c1e0030500000000be000000008b100fbf00c1fa10c1e0058954243401c6837c2434000f8e970100008b7c24088b5c24048b46068b2ec1f81029fdc1e0058b7e0405000000008b1629df8b088b580429ca8b44243089d10fafc18b560429da8b5c242c0fafda29d889c385c07e228b4424300fafc5894424148b44242c0fafc7894424188b4424142b44241839d872308b5424344a83c62089542434eb808b44245a0fbfd1c1f81039c27507ba01000000eb0231d289d083c4405d5f5ec210000fafcf89e80fafc229c189c839d973c08b7e0ac1ff1085ff7cd9f6460e2075d389c2c1fa08c1e018f7fb89c189c28b44242cf7ea0facd0188b54240801c28b4424308954242889ca8b6c2404f7ea0facd01889ca01c58b4424208d4c240cf7ea0facd0188b142489eb01c28d4424108954243c508b4424268b54242cc1f810e8000000008b44243c3b44240c0f8e61ffffff3b4424100f8d57ffffff8d4424108d4c240c8b54242889eb500fbfc7e8000000008b44243c3b44240c0f8e32ffffff3b4424100f8d28ffffff8b4424384885c07c0e8b1445feffffffc1fa1039fa75ed85c00f8de6feffff8b4424384066893c45feffffff89442438e9d0feffffff44241ce912feffff8d41ff85c00f8cdffeffff8b1445feffffff8b4c245ac1fa10c1f91039ca0f84bffeffff48ebdc"), {3: 3, 36: 47, 58: 69, 63: 74, 99: 131, 337: 385, 374: 432, 407: 472, 502: 500}, {438: 3}, {536: 502}),
+    ),
+    # wallfront: complete-instruction register allocation and branch layout.
+    'wallfront': (
+        (bytes.fromhex("894c24148b48048b4006"),
+         bytes.fromhex("894c241c8b48048b4006"), {}, {}, {}),
+        (bytes.fromhex("894c24248b088b4004894424108b0455feffffff"),
+         bytes.fromhex("894c24188b088b40048944240c8b0455feffffff"), {16: 16}, {}, {}),
+        (bytes.fromhex("895424188b50048b4006"),
+         bytes.fromhex("895424148b50048b4006"), {}, {}, {}),
+        (bytes.fromhex("8b5c24240500000000894c240c89542420"),
+         bytes.fromhex("8b5c24180500000000894c240889542424"), {5: 5}, {}, {}),
+        (bytes.fromhex("8b7c242089542404"),
+         bytes.fromhex("8b7c242489542404"), {}, {}, {}),
+        (bytes.fromhex("8b54241489442408"),
+         bytes.fromhex("8b54241c89442410"), {}, {}, {}),
+        (bytes.fromhex("8b4c24108944241c"),
+         bytes.fromhex("8b4c240c89442420"), {}, {}, {}),
+        (bytes.fromhex("8b44241889ee29d0"),
+         bytes.fromhex("8b44241489ee29d0"), {}, {}, {}),
+        (bytes.fromhex("8b7c24088b5c24248b742414"),
+         bytes.fromhex("8b7c24108b5c24188b74241c"), {}, {}, {}),
+        (bytes.fromhex("751089c585c0750ab8ffffffffe923010000"),
+         bytes.fromhex("750689c585c07450"), {}, {}, {}),
+        (bytes.fromhex("7c428b5c24248b74241c8b542414"),
+         bytes.fromhex("7c4f8b5c24188b7424208b54241c"), {}, {}, {}),
+        (bytes.fromhex("0f9dc025ff000000e9d50000008b4424048b6c241829e88b4c24088944241c8b4424208b7c2424"),
+         bytes.fromhex("7c14b80100000083c428e904570000b8ffffffffebf131c0ebed8b4424048b6c241429e88b4c2410894424208b4424248b7c2418"), {}, {}, {}),
+        (bytes.fromhex("8b44241c89ca89c3"),
+         bytes.fromhex("8b44242089ca89c3"), {}, {}, {}),
+        (bytes.fromhex("8b44241489de29e8"),
+         bytes.fromhex("8b44241c89de29e8"), {}, {}, {}),
+        (bytes.fromhex("8b7c241089c58b4424208b542418"),
+         bytes.fromhex("8b7c240c89c58b4424248b542414"), {}, {}, {}),
+        (bytes.fromhex("8b44240c8b342429d0"),
+         bytes.fromhex("8b4424088b342429d0"), {}, {}, {}),
+        (bytes.fromhex("0f8421ffffff85c0"),
+         bytes.fromhex("0f846effffff85c0"), {}, {}, {}),
+        (bytes.fromhex("7c3d8b7424208b542418"),
+         bytes.fromhex("7d0ab8feffffffe950ffffff8b7424248b542414"), {}, {}, {}),
+        (bytes.fromhex("8b74241c89caf7de"),
+         bytes.fromhex("8b74242089caf7de"), {}, {}, {}),
+        (bytes.fromhex("0f9cc0e926ffffffb8feffffff83c4285d5f5e595bc3"),
+         bytes.fromhex("0f8d24ffffffe90bffffff"), {}, {}, {}),
+    ),
+    # bunchfront: complete-instruction register allocation and branch layout.
+    'bunchfront': (
+        (bytes.fromhex("89c389d001c089da8b98feffffff"),
+         bytes.fromhex("89c189d001c089ca8b98feffffff"), {10: 10}, {}, {}),
+        (bytes.fromhex("7c0ab8ffffffff5f5e595bc3"),
+         bytes.fromhex("7d40"), {}, {}, {}),
+        (bytes.fromhex("7dd139d97c1d89f0eb0a8b0445feffffffc1f8103b0c85000000007fed"),
+         bytes.fromhex("7d1b39d97c2f89f03b0c85000000007e168b0445feffffffc1f810ebebb8ffffffff5f5e595bc3"), {13: 20, 23: 11}, {}, {}),
+        (bytes.fromhex("eb1989f8eb0a8b0445feffffffc1f8103b1c85000000007fed89f2e8000000005f5e595bc3"),
+         bytes.fromhex("e8000000005f5e595bc389f83b1c85000000007e0c8b0445feffffffc1f810ebeb89f2ebdb"), {9: 24, 19: 15, 28: 1}, {}, {}),
+    ),
+
     # loadpics: complete-instruction register allocation and branch layout.
     'loadpics': (
         (bytes.fromhex("eb1f0fbfda31c966890c5d0000000066890c5d00000000"),
