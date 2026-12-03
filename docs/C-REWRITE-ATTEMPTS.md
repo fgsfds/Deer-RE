@@ -355,3 +355,11 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   do not improve the selections.
   Next isolate copy setup and rotation stack lifetimes rather than adding
   inline primitives; evidence: `work/engine-tile-view-probe/`.
+- **Palette generation/brightness**: B with explicit signed-byte views and
+  a word divisor qualifies makepalookup at 709 guarded bytes; brightness B
+  retains 219, with ordinary bounded C scale arithmetic in both.
+  Treating every count read as wide loses the divisor target; phase/clamp,
+  volatility and speed profiles do not improve compiler credit, and reference
+  scale primitives add inline bytes without a net gain.
+  Next isolate palette loop/frame lifetimes and brightness output-address
+  scheduling; evidence: `work/engine-palette-build-probe/`.
