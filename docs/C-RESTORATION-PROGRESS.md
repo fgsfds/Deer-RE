@@ -1,24 +1,24 @@
 # Restoration status
 
-Current checkpoint: engine math tables/angles
+Current checkpoint: tile copying/neighbor lookup
 (2026-12-03, Europe/Belgrade). Restoration is active.
 
 ## Measured coverage
 
 | Category | Code-bearing bytes |
 | --- | ---: |
-| Compiler-generated C, lower bound | 160,969 |
-| Guarded instruction replacements, upper bound | 43,317 |
+| Compiler-generated C, lower bound | 161,091 |
+| Guarded instruction replacements, upper bound | 43,760 |
 | Verified inline assembly | 2,855 |
 | Inline-containing code not yet classified | 56 |
 | Assembly source, upper bound | 2,612 |
-| Pinned engine/library code not yet attributed | 304,111 |
+| Pinned engine/library code not yet attributed | 303,546 |
 | Whole denominator | 513,920 |
 
-Remaining assembly **<=68.6782%**, including inline, guards and unattributed
+Remaining assembly **<=68.6545%**, including inline, guards and unattributed
 objects. The denominator excludes 2,229 verified C data bytes but can still
 include embedded data/alignment. Registered pinned-object replacements total
-17,834 bytes; registration as C does not make guarded bytes compiler-generated.
+18,399 bytes; registration as C does not make guarded bytes compiler-generated.
 
 Acceptance commands and attribution definitions are in [EXACT-BUILD.md](EXACT-BUILD.md);
 image layout and hashes are in [RDH.md](RDH.md).
@@ -32,11 +32,11 @@ image layout and hashes are in [RDH.md](RDH.md).
   movement, handle-tree deletion, cache transfers and allocation.
 - Small shared-frame remnants need context-aware compilation, not independent
   function replacements: `mc_log_detail`, `mc_slow_active`, `mc_tree_first`.
-- Latest sources: `getangle`, `ksqrt` and `initksqrt`. Packed angle-table reads,
-  shared initialization return and retained math primitives are indexed in
+- Latest sources: `copytilepiece` and `nextsectorneighborz`. Cached dimensions,
+  overlapping copy order and strict neighbor-height selection are indexed in
   [C-REWRITE-ATTEMPTS.md](C-REWRITE-ATTEMPTS.md).
 
-Scratch evidence is local and ignored: `work/engine-math-probe/` contains the
+Scratch evidence is local and ignored: `work/engine-tile-copy-probe/` contains the
 latest frozen rows, host checks, acceptance, attribution and CI receipt.
 Earlier scratch directories are indexed in the research notes. Git history
 before this documentation cleanup retains the full chronological logs.
@@ -50,8 +50,8 @@ current elapsed wall time.
 | Checkpoint | Active seconds | Compiler bytes | Projected hours remaining |
 | --- | ---: | ---: | ---: |
 | Reaudited baseline | 134 | 1,993 | - |
-| `1229268` slope height/alignment | 89,976 | 160,790 | 55.5 |
-| Math tables/angles | 90,647 | 160,969 | 55.8 |
+| `7bc9d64` math tables/angles | 90,647 | 160,969 | 55.8 |
+| Tile copying/neighbor lookup | 91,238 | 161,091 | 56.1 |
 
 Projection: `(513920 - C) * (seconds - 134) / (C - 1993) / 3600`.
 It extrapolates the cumulative measured rate through the entire remaining scope;

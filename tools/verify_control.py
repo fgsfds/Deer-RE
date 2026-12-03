@@ -33,6 +33,10 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('copytilepiece', 243497, 364, {243509: (7, 16, 3, 1560294), 243516: (7, 16, 3, 1578726), 243541: (7, 16, 3, 1560294), 243551: (7, 16, 3, 1578726), 243615: (7, 16, 3, 1482344), 243633: (7, 16, 3, 1482344), 243740: (7, 16, 3, 1482344), 243753: (7, 16, 3, 1482344)}),
+    ('nextsectorneighborz', 266679, 201, {266725: (7, 16, 3, 2138214), 266739: (7, 16, 3, 2138216), 266750: (7, 16, 3, 1828200), 266789: (7, 16, 3, 2138224), 266866: (7, 16, 3, 2138220)}),
+
+    # C replacements inside pinned Build modules.
     ('getangle', 242940, 276, {243115: (7, 16, 3, 1309094), 243178: (7, 16, 3, 1307814)}),
     ('ksqrt', 243216, 52, {243234: (7, 16, 3, 1279528), 243247: (7, 16, 3, 1287720), 243259: (7, 16, 3, 1299624)}),
     ('initksqrt', 243328, 169, {243409: (7, 16, 3, 1299624), 243438: (7, 16, 3, 1279528), 243472: (7, 16, 3, 1287720)}),
@@ -9893,6 +9897,9 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'copytilepiece': {'_tilesizx': [3, 1560296], '_tilesizy': [3, 1578728], '_waloff': [3, 1482344], 'loadtile_': [1, 173555]},
+    'nextsectorneighborz': {'_sector': [3, 2138216], '_wall': [3, 1828200]},
+
     'getangle': {'_radarang': [3, 1307816]},
     'ksqrt': {'_shlookup': [3, 1279528], '_sqrtable': [3, 1299624]},
     'initksqrt': {'_shlookup': [3, 1279528], '_sqrtable': [3, 1299624]},
@@ -16834,6 +16841,9 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'copytilepiece': (),
+    'nextsectorneighborz': (),
+
     'getangle': (),
     'ksqrt': (),
     'initksqrt': (),
@@ -17775,6 +17785,37 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # copytilepiece: complete-instruction register allocation and branch layout.
+    'copytilepiece': (
+        (bytes.fromhex("8b1c45feffffff8b0445feffffff"),
+         bytes.fromhex("8b0c45feffffff8b0445feffffff"), {3: 3, 10: 10}, {}, {}),
+        (bytes.fromhex("c1fb10894424208b442438895c240c8b1c45feffffffc1fb10"),
+         bytes.fromhex("c1f910894424208b442438894c240c8b0c45feffffffc1f910"), {18: 18}, {}, {}),
+        (bytes.fromhex("895c2410c1f8108b5c240c8944241c85db0f8eeb000000837c2420000f8ee0000000837c2410000f8ed500000085c00f8ecd0000008b442408"),
+         bytes.fromhex("894c2410c1f8108b4c240c8944241c85c90f8e13010000837c2420000f8e08010000837c2410000f8efd00000085c00f8ef50000008b442408"), {}, {}, {}),
+        (bytes.fromhex("7505e8000000008b442438833c8500000000007505e80000000031c989542418894c2414e98b0000008b44240431d2eb628b5c243c8b7424148b4c244001f301d185db7c4285c97c3e3b5c24107d383b4c241c7d328b7c24180faf7c24200faf5c241c8b7424088b34b50000000001fe8b7c2438031cbd0000000001d98a1c0680fbff740288198b5c24204039d87c0231c0423b5424347c988b6c2418"),
+         bytes.fromhex("0f849b0000008b442438833c8500000000000f849a00000031db89542418895c24148b4424143b04240f8dba0000008b44240431d23b5424340f8d880000008b5c243c8b7424148b4c244001f301d185db7c4285c97c3e3b5c24107d383b4c241c7d328b7c24180faf7c24200faf5c241c8b7424088b34b50000000001fe8b7c2438031cbd0000000001d98a1c0680fbff740288198b4c24204039c87d2542eb948b442406c1f810e800000000e954ffffff8b442436c1f810e800000000e955ffffff31c0ebd78b6c2418"), {3: 169, 14: 13, 22: 186, 106: 120, 119: 133}, {}, {}),
+        (bytes.fromhex("7c0631db895c2418"),
+         bytes.fromhex("7d09"), {}, {}, {}),
+        (bytes.fromhex("8b4424143b04240f8c68ffffff83c4245d5f5ec21000"),
+         bytes.fromhex("e941ffffff31c9894c2418ebef83c424e9245b0000"), {}, {}, {}),
+    ),
+    # nextsectorneighborz: complete-instruction register allocation and branch layout.
+    'nextsectorneighborz': (
+        (bytes.fromhex("895c2404894c2408"),
+         bytes.fromhex("895c2408894c2404"), {}, {}, {}),
+        (bytes.fromhex("0f95c231db88d30fbfd0"),
+         bytes.fromhex("0f856a000000b9ffffff7f0fbfd0"), {}, {}, {}),
+        (bytes.fromhex("b9ffffffff8b87feffffff81c3ffffff7fc1f810"),
+         bytes.fromhex("8b87feffffffbbffffffffc1f810"), {7: 2}, {}, {}),
+        (bytes.fromhex("0f8c6a00000066837c24040175348b500ac1fa10"),
+         bytes.fromhex("7c4766837c240801754d8b500ac1fa10"), {}, {}, {}),
+        (bytes.fromhex("66837c240801750a39f27e3e39da7d3aeb3239f27d3439da7e30eb288b500ac1fa10"),
+         bytes.fromhex("66837c240401751139f27e1b39ca7d17eb0fb900000080eb9439f27d0a39ca7e0689d1668b580c83c0204f75ac0fbfc3e9659affff8b500ac1fa10"), {}, {}, {}),
+        (bytes.fromhex("66837c24080174cc39f27d0a39da7e0689d3668b480c83c0204f75850fbfc183c40c5d5f5ec3"),
+         bytes.fromhex("66837c24040174b3ebc2"), {}, {}, {}),
+    ),
+
     # getangle: complete-instruction register allocation and branch layout.
     'getangle': (
         (bytes.fromhex("0f84d000000085db751685d20f9cc025ff000000c1e00a05000200005e595bc3"),

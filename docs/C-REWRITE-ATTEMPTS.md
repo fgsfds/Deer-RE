@@ -403,3 +403,11 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   getangle versus 52 with the reference absolute-value contract.
   Next isolate angle boolean-branch lowering and square-root initializer loop
   state; evidence: `work/engine-math-probe/`.
+- **Tile copying/neighbor lookup**: B retains 42/80 compiler bytes and 322/121
+  guarded bytes in copytilepiece/nextsectorneighborz without inline assembly;
+  preserve dimensions cached before loads, column-major overlap order,
+  transparent byte 255 and strict neighbor-height bounds with first-tie selection.
+  Volatile copy indices/dimensions and a factored neighbor branch regress, as do
+  size/speed profiles.
+  Next isolate tile-copy stack lifetimes and neighbor cold-branch scheduling;
+  evidence: `work/engine-tile-copy-probe/`.
