@@ -461,3 +461,9 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   full C arithmetic, size/speed profiles and wide grid-level views do not improve
   total assembly attribution.
   Next isolate grid-level and stack lifetimes; evidence: `work/engine-grid-probe/`.
+- **Polygon clipping**: each clipstat mask group clips both axes, and p2 stores
+  as well as loads use a `p2-2` relocation; preserve that alias with the
+  pre-incremented store and instruction-free counter identity.
+  Full C arithmetic, size/speed profiles and a cold rejection tail do not reduce
+  total assembly.
+  Next isolate pass-local lifetimes; evidence: `work/engine-clip-probe/`.

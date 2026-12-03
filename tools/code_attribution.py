@@ -186,6 +186,15 @@ RENDER_INLINE_CONTRACTS = {
         'helpers': ('mulscale14', 'grid_out16', 'koutp'),
         'calls': (6, 1, 3),
     },
+    'clippoly': {
+        'pragma_sha': '205d1fa10b5283f7f0f8ff10c37eb3232840c6106162f964c40f08a3e84176a7',
+        'guard_sha': 'a53dececc3aeaf4d7c99b8ab6c7052e0fc61b9717ceb9510fbc0422f6a34e693',
+        'payload_sha': '014bade00fc909bbbcd0a301685fbab750ebfadef8fa126b865d1e8b8c896bf4',
+        'guards': ((4, 15), (28, 44), (49, 89), (96, 3773)),
+        'inline': ((0x283, bytes.fromhex("f7eaf7f9")), (0x2c2, bytes.fromhex("f7eaf7f9")), (0x61f, bytes.fromhex("f7eaf7f9")), (0x65e, bytes.fromhex("f7eaf7f9")), (0x8e0, bytes.fromhex("f7eaf7f9")), (0x91f, bytes.fromhex("f7eaf7f9")), (0xc6c, bytes.fromhex("f7eaf7f9")), (0xcab, bytes.fromhex("f7eaf7f9")), (0x379, bytes.fromhex("85c07902f7d8")), (0x394, bytes.fromhex("85c07902f7d8")), (0x3c8, bytes.fromhex("85c07902f7d8")), (0x3f6, bytes.fromhex("85c07902f7d8")), (0x41d, bytes.fromhex("85c07902f7d8")), (0x438, bytes.fromhex("85c07902f7d8")), (0x461, bytes.fromhex("85c07902f7d8")), (0x48f, bytes.fromhex("85c07902f7d8")), (0x709, bytes.fromhex("85c07902f7d8")), (0x724, bytes.fromhex("85c07902f7d8")), (0x758, bytes.fromhex("85c07902f7d8")), (0x786, bytes.fromhex("85c07902f7d8")), (0x7ad, bytes.fromhex("85c07902f7d8")), (0x7c8, bytes.fromhex("85c07902f7d8")), (0x7f1, bytes.fromhex("85c07902f7d8")), (0x81f, bytes.fromhex("85c07902f7d8")), (0x9c4, bytes.fromhex("85c07902f7d8")), (0x9df, bytes.fromhex("85c07902f7d8")), (0xa13, bytes.fromhex("85c07902f7d8")), (0xa41, bytes.fromhex("85c07902f7d8")), (0xa68, bytes.fromhex("85c07902f7d8")), (0xa83, bytes.fromhex("85c07902f7d8")), (0xaac, bytes.fromhex("85c07902f7d8")), (0xada, bytes.fromhex("85c07902f7d8")), (0xd50, bytes.fromhex("85c07902f7d8")), (0xd6b, bytes.fromhex("85c07902f7d8")), (0xd9f, bytes.fromhex("85c07902f7d8")), (0xdcd, bytes.fromhex("85c07902f7d8")), (0xdf4, bytes.fromhex("85c07902f7d8")), (0xe0f, bytes.fromhex("85c07902f7d8")), (0xe38, bytes.fromhex("85c07902f7d8")), (0xe66, bytes.fromhex("85c07902f7d8")),),
+        'helpers': ('scale', 'klabs'),
+        'calls': (8, 32),
+    },
 }
 
 

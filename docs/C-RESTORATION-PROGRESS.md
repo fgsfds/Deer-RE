@@ -1,24 +1,24 @@
 # Restoration status
 
-Current checkpoint: overhead-map grid rendering
+Current checkpoint: polygon clipping
 (2026-12-03, Europe/Belgrade). Restoration is active.
 
 ## Measured coverage
 
 | Category | Code-bearing bytes |
 | --- | ---: |
-| Compiler-generated C, lower bound | 161,918 |
-| Guarded instruction replacements, upper bound | 49,589 |
-| Verified inline assembly | 3,206 |
+| Compiler-generated C, lower bound | 161,947 |
+| Guarded instruction replacements, upper bound | 53,109 |
+| Verified inline assembly | 3,430 |
 | Inline-containing code not yet classified | 56 |
 | Assembly source, upper bound | 2,612 |
-| Pinned engine/library code not yet attributed | 296,539 |
+| Pinned engine/library code not yet attributed | 292,766 |
 | Whole denominator | 513,920 |
 
-Remaining assembly **<=68.4936%**, including inline, guards and unattributed
+Remaining assembly **<=68.4879%**, including inline, guards and unattributed
 objects. The denominator excludes 2,229 verified C data bytes but can still
 include embedded data/alignment. Registered pinned-object replacements total
-25,406 bytes; registration as C does not make guarded bytes compiler-generated.
+29,179 bytes; registration as C does not make guarded bytes compiler-generated.
 
 Acceptance commands and attribution definitions are in [EXACT-BUILD.md](EXACT-BUILD.md);
 image layout and hashes are in [RDH.md](RDH.md).
@@ -32,11 +32,11 @@ image layout and hashes are in [RDH.md](RDH.md).
   movement, handle-tree deletion, cache transfers and allocation.
 - Small shared-frame remnants need context-aware compilation, not independent
   function replacements: `mc_log_detail`, `mc_slow_active`, `mc_tree_first`.
-- Latest source: `draw2dgrid`. VGA latch access, write loops, arithmetic
+- Latest source: `clippoly`. Link-index aliasing, arithmetic alternatives
   and remaining guards are indexed in
   [C-REWRITE-ATTEMPTS.md](C-REWRITE-ATTEMPTS.md).
 
-Scratch evidence is local and ignored: `work/engine-grid-probe/` contains the
+Scratch evidence is local and ignored: `work/engine-clip-probe/` contains the
 latest frozen rows, host checks, acceptance, attribution and CI receipt.
 Earlier scratch directories are indexed in the research notes. Git history
 before this documentation cleanup retains the full chronological logs.
@@ -50,8 +50,8 @@ current elapsed wall time.
 | Checkpoint | Active seconds | Compiler bytes | Projected hours remaining |
 | --- | ---: | ---: | ---: |
 | Reaudited baseline | 134 | 1,993 | - |
-| `0ee4596` polygon scan conversion | 96,600 | 161,881 | 59.0 |
-| Overhead-map grid rendering | 97,330 | 161,918 | 59.4 |
+| `4649f53` overhead-map grid rendering | 97,330 | 161,918 | 59.4 |
+| Polygon clipping | 98,079 | 161,947 | 59.9 |
 
 Projection: `(513920 - C) * (seconds - 134) / (C - 1993) / 3600`.
 It extrapolates the cumulative measured rate through the entire remaining scope;
