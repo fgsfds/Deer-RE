@@ -395,3 +395,11 @@ in [C-RESTORATION-PROGRESS.md](C-RESTORATION-PROGRESS.md).
   bytes, including 40 already covered by guards that must be counted once.
   Next isolate getter frames and cold-branch layout before retrying arithmetic;
   evidence: `work/engine-slope-probe/`.
+- **Math tables/angles**: B retains 179 compiler bytes in getangle/ksqrt/initksqrt;
+  preserve signed high-half radarang reads, unsigned square-root table shifts,
+  native division faults and initksqrt's shared return at `0x39993`.
+  Scalar arithmetic, square-root word stores and size/debug/speed profiles lose
+  compiler credit; an empty EBX return boundary yields 49 compiler bytes in
+  getangle versus 52 with the reference absolute-value contract.
+  Next isolate angle boolean-branch lowering and square-root initializer loop
+  state; evidence: `work/engine-math-probe/`.

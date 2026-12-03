@@ -96,6 +96,33 @@ RENDER_INLINE_CONTRACTS = {
         'helpers': ('nsqrtasm', 'scale'),
         'calls': (1, 1),
     },
+    'getangle': {
+        'pragma_sha': 'b122c6795f3a92def3b67b73a23fc08cc87dc94dd607388ee5c079f56545db74',
+        'guard_sha': '760f74cbb1317c43833e3b8868dd60d2e2260a9b770deed7bbf6b41dd7e6a4c9',
+        'payload_sha': 'cd6610c69687f4a9f1015519a4a9d2514e6855820569da318edf39d52ef02863',
+        'guards': ((9, 49), (51, 74), (76, 105), (111, 122), (125, 137), (157, 166), (172, 185), (187, 222), (242, 254), (256, 276)),
+        'inline': ((0x8b, bytes.fromhex("85c07902f7d8")), (0x95, bytes.fromhex("85c07902f7d8")), (0xa8, bytes.fromhex("f7eaf7f9")), (0xe0, bytes.fromhex("f7eaf7f9")),),
+        'helpers': ('klabs', 'scale'),
+        'calls': (2, 2),
+    },
+    'ksqrt': {
+        'pragma_sha': '9adea68595c223e02f87e0ca29826b53ea0e3c712153478d57f8c5545601b0a5',
+        'guard_sha': '2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d',
+        'payload_sha': 'c70668c47cd7d045169812e6a7da75c81ce8404130370a0691279f8e2fe21a15',
+        'guards': (),
+        'inline': ((0x2, bytes.fromhex("a9000000ff89c3750dc1eb0c668b0c5d28861300eb0bc1eb18668b0c5d28a61300d3e888e9668b0445a8d41300d3e8")),),
+        'helpers': ('nsqrtasm',),
+        'calls': (1,),
+    },
+    'initksqrt': {
+        'pragma_sha': '791b489e210aac01c922ab5eea2c52f7e2b27ee5b7597a3ac0682f9b6ec2690b',
+        'guard_sha': '2ce6464cdbe9c71a1e8dd9bb0e8308f70e132760a04d794d41f585d7bd32a90f',
+        'payload_sha': 'bd6d437a11498feb49118aef5b4a1cb2c11413633737fcafad010e8cd587fb95',
+        'guards': ((17, 21), (161, 169)),
+        'inline': ((0x24, bytes.fromhex("b800000040bb0000002039c17c0529c18d049829d8d1e8c1eb0275ee39c183d8ffd1e8")),),
+        'helpers': ('msqrtasm',),
+        'calls': (1,),
+    },
 }
 
 

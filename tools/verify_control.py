@@ -33,6 +33,11 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('getangle', 242940, 276, {243115: (7, 16, 3, 1309094), 243178: (7, 16, 3, 1307814)}),
+    ('ksqrt', 243216, 52, {243234: (7, 16, 3, 1279528), 243247: (7, 16, 3, 1287720), 243259: (7, 16, 3, 1299624)}),
+    ('initksqrt', 243328, 169, {243409: (7, 16, 3, 1299624), 243438: (7, 16, 3, 1279528), 243472: (7, 16, 3, 1287720)}),
+
+    # C replacements inside pinned Build modules.
     ('getceilzofslope', 318953, 227, {318976: (7, 16, 3, 2138228), 318985: (7, 16, 3, 2138220), 318996: (7, 16, 3, 2138214), 319008: (7, 16, 3, 1828200), 319025: (7, 16, 3, 1828200), 319043: (7, 16, 3, 1828204), 319072: (7, 16, 3, 1279528), 319085: (7, 16, 3, 1287720), 319097: (7, 16, 3, 1299624), 319159: (7, 16, 3, 2138234), 319174: (7, 16, 3, 2138220)}),
     ('getflorzofslope', 319180, 233, {319203: (7, 16, 3, 2138230), 319212: (7, 16, 3, 2138224), 319226: (7, 16, 3, 2138214), 319238: (7, 16, 3, 1828200), 319255: (7, 16, 3, 1828200), 319273: (7, 16, 3, 1828204), 319302: (7, 16, 3, 1279528), 319315: (7, 16, 3, 1287720), 319327: (7, 16, 3, 1299624), 319389: (7, 16, 3, 2138242), 319404: (7, 16, 3, 2138224)}),
     ('getzsofslope', 319413, 294, {319437: (7, 16, 3, 2138216), 319487: (7, 16, 3, 1828200), 319506: (7, 16, 3, 1828200), 319554: (7, 16, 3, 1279528), 319567: (7, 16, 3, 1287720), 319579: (7, 16, 3, 1299624)}),
@@ -9888,6 +9893,10 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'getangle': {'_radarang': [3, 1307816]},
+    'ksqrt': {'_shlookup': [3, 1279528], '_sqrtable': [3, 1299624]},
+    'initksqrt': {'_shlookup': [3, 1279528], '_sqrtable': [3, 1299624]},
+
     'getceilzofslope': {'_sector': [3, 2138216], '_shlookup': [3, 1279528], '_sqrtable': [3, 1299624], '_wall': [3, 1828200]},
     'getflorzofslope': {'_sector': [3, 2138216], '_shlookup': [3, 1279528], '_sqrtable': [3, 1299624], '_wall': [3, 1828200]},
     'getzsofslope': {'_sector': [3, 2138216], '_shlookup': [3, 1279528], '_sqrtable': [3, 1299624], '_wall': [3, 1828200]},
@@ -16825,6 +16834,10 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'getangle': (),
+    'ksqrt': (),
+    'initksqrt': (),
+
     'getceilzofslope': (),
     'getflorzofslope': (),
     'getzsofslope': (),
@@ -17762,6 +17775,40 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # getangle: complete-instruction register allocation and branch layout.
+    'getangle': (
+        (bytes.fromhex("0f84d000000085db751685d20f9cc025ff000000c1e00a05000200005e595bc3"),
+         bytes.fromhex("741885db752285d27c1731c0c1e00a8d9800020000e9a700000031dbe9a0000000b801000000ebe4"), {}, {}, {}),
+        (bytes.fromhex("751185db0f9cc025ff000000c1e00a5e595bc3"),
+         bytes.fromhex("751585db7c0a31dbc1e30ae987000000bb01000000ebf1"), {}, {}, {}),
+        (bytes.fromhex("751685d20f9cc025ff000000c1e00a05000100005e595bc3"),
+         bytes.fromhex("751b85d27c1031c0c1e00a8d9800010000e968000000b801000000ebeb"), {}, {}, {}),
+        (bytes.fromhex("751685c00f9fc025ff000000"),
+         bytes.fromhex("751885c07e10b801000000"), {}, {}, {}),
+        (bytes.fromhex("05000300005e595bc3"),
+         bytes.fromhex("8d9800030000eb4531c0ebf1"), {}, {}, {}),
+        (bytes.fromhex("7e1bb8a000000089d9"),
+         bytes.fromhex("7e38b8a000000089d9"), {}, {}, {}),
+        (bytes.fromhex("8b1445fe040000c1fa16"),
+         bytes.fromhex("8b0445fe040000c1f810c1f806"), {3: 3}, {}, {}),
+        (bytes.fromhex("eb26b8a000000089f1"),
+         bytes.fromhex("7c1331dbc1e30a01c381e3ff07000089d85e595bc3bb01000000ebe8b8a000000089f1"), {}, {}, {}),
+        (bytes.fromhex("c1f8168d9000020000"),
+         bytes.fromhex("c1f810c1f8068d9000020000"), {}, {}, {}),
+        (bytes.fromhex("0f9cc025ff000000c1e00a01d025ff0700005e595bc3"),
+         bytes.fromhex("7c0b31c089c3c1e30a01d3ebb7b801000000ebf0"), {}, {}, {}),
+    ),
+    # ksqrt: complete-instruction register allocation and branch layout.
+    'ksqrt': (
+    ),
+    # initksqrt: complete-instruction register allocation and branch layout.
+    'initksqrt': (
+        (bytes.fromhex("e98400000039fa7c04"),
+         bytes.fromhex("39fa7c04"), {}, {}, {}),
+        (bytes.fromhex("83c4045f5e5a595bc3"),
+         bytes.fromhex("83c404e96ae2ffff"), {}, {}, {}),
+    ),
+
     # getceilzofslope: complete-instruction register allocation and branch layout.
     'getceilzofslope': (
         (bytes.fromhex("e9b80000008b95feffffff"),
