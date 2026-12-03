@@ -112,16 +112,53 @@ def verify_span(image, name, address, payload, expected):
         raise ValueError(f"{name} linked bytes differ at {address:#x}")
 
 
-def verify(image, directory, bindings, output, generated_fixups=None, *, collect=None):
+def split_registered_code(module, code, fixups, replacements):
+    """Keep pinned code outside registered replacements, with disjoint LE sites."""
+    end = module.base + module.size
+    selected = []
+    for name, address, size, declared in replacements:
+        stop = address + size
+        if stop <= module.base or address >= end:
+            continue
+        if size <= 0 or not module.base <= address < stop <= end:
+            raise ValueError(f"Replacement crosses pinned module boundary: {name}")
+        expected = {site: value for site, value in fixups.items()
+                    if address <= site < stop}
+        if expected != declared:
+            raise ValueError(f"Replacement LE identities differ from pinned module: {name}")
+        if any(site < stop and address < site + 4
+               and not address <= site < site + 4 <= stop for site in fixups):
+            raise ValueError(f"Replacement splits a pinned relocation operand: {name}")
+        selected.append((address, stop, name))
+    selected.sort()
+    cursor = module.base
+    pieces = []
+    for address, stop, name in selected:
+        if address < cursor:
+            raise ValueError(f"Overlapping pinned module replacements: {name}")
+        if cursor < address:
+            pieces.append((cursor, code[cursor - module.base:address - module.base]))
+        cursor = stop
+    if cursor < end:
+        pieces.append((cursor, code[cursor - module.base:]))
+    retained = {site: value for site, value in fixups.items()
+                if not any(address <= site < stop for address, stop, _ in selected)}
+    return pieces, retained
+
+
+def verify(image, directory, bindings, output, generated_fixups=None, *, collect=None,
+           replacements=()):
     output.mkdir(parents=True, exist_ok=True)
     reports = []
     for module in MODULES:
         code, expected, count, data = link(directory, module, bindings[module.name])
         verify_span(image, module.name, module.base, code, expected)
+        pieces, retained = split_registered_code(module, code, expected, replacements)
         if collect is not None:
-            collect(module.base, code)
+            for address, payload in pieces:
+                collect(address, payload)
         if generated_fixups is not None:
-            generated_fixups.update(expected)
+            generated_fixups.update(retained)
         (output / f"{module.name}.bin").write_bytes(code)
         for offset, payload in data:
             address = OBJECTS[2].base + offset

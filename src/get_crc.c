@@ -1,0 +1,44 @@
+// "Build Engine & Tools" Copyright (c) 1993-1997 Ken Silverman
+// Ken Silverman's official web site: "http://www.advsys.net/ken"
+// See the included license file "BUILDLIC.TXT" for license info.
+// This file has been modified from Ken Silverman's original release.
+// Adapted from NBlood/Redneck-Rampage-RE enginera/MMULTI.C for Deer.
+// Reference: https://github.com/NBlood/Redneck-Rampage-RE/blob/main/enginera/MMULTI.C
+
+#define MAXPLAYERS 16
+#define BAKSIZ 16384
+extern long incnt[16],outcntplc[16],outcntend[16],crctable[256];
+extern char errorgotnum[16],errorfixnum[16],errorresendnum[16];
+extern char lastpacket[576],inlastpacket;
+extern short lastpacketfrom,lastpacketleng;
+extern long totalclock,timeoutcount,resendagaincount,lastsendtime[16],bakpacketplc;
+extern short bakpacketptr[16][256],bakpacketlen[16][256];
+extern char bakpacketbuf[16384];
+extern short myconnectindex,numplayers,connecthead,connectpoint2[16];
+struct gcomtype {
+    short intnum,command,other,numbytes,myconnectindex,numplayers,gametype,filler;
+    char buffer[2048];
+};
+extern struct gcomtype *gcom;
+struct registers { unsigned eax,ebx,ecx,edx,esi,edi,cflag; };
+extern struct registers regs;
+void init_crc(void);
+#pragma aux init_crc modify exact [eax]
+int get_crc(char *,short);
+#pragma aux get_crc modify exact [eax edx]
+void send_packet(long,char *,long);
+#pragma aux send_packet modify exact [eax ebx edx]
+void do_send_packets(long);
+#pragma aux do_send_packets modify exact [eax]
+int int386(int,struct registers *,struct registers *);
+#pragma aux int386 modify exact [eax ebx ecx edx]
+void *debug_copy(void *,const void *,unsigned,const char *,int,int);
+#pragma aux debug_copy modify exact [eax ebx ecx edx]
+extern const char multi_source_name[];
+int get_crc(char *buffer,short length)
+{
+    long i,j;j=0;
+    for(i=length-1;i>=0;i--)
+        j=((j<<8)&65535)^crctable[((((unsigned short)j)>>8)&65535)^buffer[i]];
+    return j&65535;
+}

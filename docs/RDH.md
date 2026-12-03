@@ -29,7 +29,7 @@ stored spans and verify the loader prefix against a supplied original.
 
 ## Standalone reconstruction
 
-The NASM sources cover game startup, input and configuration, the CON
+The C and NASM sources cover game startup, input and configuration, the CON
 interpreter, gameplay, rendering, and routines from MemCheck and the DOS
 runtime. The initialized data includes game tables and defaults, diagnostic
 strings, relocated pointer tables, and Watcom startup and exit callbacks.

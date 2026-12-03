@@ -1,0 +1,4 @@
+bits 32
+org 0x5534b
+
+db 0x90
