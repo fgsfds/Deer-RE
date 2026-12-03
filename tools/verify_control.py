@@ -33,6 +33,9 @@ ACTION_NAMES = (
 )
 CODE = (
     # C replacements inside pinned Build modules.
+    ('slopevlin2', 3150608, 90, {3150624: (7, 16, 3, 2181012), 3150630: (7, 16, 3, 2181016), 3150659: (7, 16, 3, 2181020), 3150671: (7, 16, 3, 2181024)}),
+
+    # C replacements inside pinned Build modules.
     ('stretchhline', 3152353, 121, {3152393: (7, 0, 4, 6692), 3152398: (7, 0, 4, 6702), 3152403: (7, 0, 4, 6716), 3152408: (7, 0, 4, 6728)}),
 
     # C replacements inside pinned Build modules.
@@ -9968,6 +9971,8 @@ CODE = (
 # Watcom OMF external names mapped to the original LE object address.  The
 # linker still checks every relocation site against the per-span fixup table.
 C_SYMBOL_BINDINGS = {
+    'slopevlin2': {'_renderer_slope_x1': [3, 2181012], '_renderer_slope_x2': [3, 2181020], '_renderer_slope_y1': [3, 2181016], '_renderer_slope_y2': [3, 2181024]},
+
     'stretchhline': {'_stretch_low_1': [4, 6692], '_stretch_low_2': [4, 6702], '_stretch_low_3': [4, 6716], '_stretch_low_4': [4, 6728]},
 
     'drawslab': {},
@@ -16969,6 +16974,8 @@ C_PADDING_SYMBOLS = {
     "audio_init_flags": {"_audio_init_flags_tail": 2},
 }
 C_COMPILE_OPTIONS = {
+    'slopevlin2': ('/4r', '/s', '/or', '/os'),
+
     'stretchhline': (),
 
     'drawslab': ('/5r', '/otexan'),
@@ -17970,6 +17977,18 @@ C_FRAME_SLOT_PATCHES = {
 
 
 C_CODE_PATCHES = {
+    # slopevlin2: complete-instruction register allocation and branch layout.
+    'slopevlin2': (
+        (bytes.fromhex("c8100000528b55ec81e28800008889d18945f0c1e106c1ea1a09ca"),
+         bytes.fromhex("5531c989d581e588000088c1c506"), {}, {}, {}),
+        (bytes.fromhex("3b45f00f9245fc0fb64dfc894df88b0d00000000034df881ea78777777014dec0fb61281ea787777770fb61230c009d089f281e28800008889d1895df0c1e106c1ea1a09ca"),
+         bytes.fromhex("1315000000008a8d8888888889f58a818888888881e588000088c1c506"), {16: 2}, {}, {}),
+        (bytes.fromhex("3b5df00f9245fc0fb64dfc81ea78777777894df40fb6128b0d00000000034df481ea7877777701ce0fb612c1e20830e409d08d53ff81e2ff00000030db09d3"),
+         bytes.fromhex("8a8d888888881335000000008aa188888888fecb"), {25: 8}, {}, {}),
+        (bytes.fromhex("81ef7877777784db0f8549ffffff89f8c9c3"),
+         bytes.fromhex("8dbf8888888875ad5d89f8c3"), {}, {}, {}),
+    ),
+
     # stretchhline: complete-instruction register allocation and branch layout.
     'stretchhline': (
         (bytes.fromhex("83ec2089dd894c2414897c241089d389ea8a642414c1fa10c1e51001f289ee84e4740431c0eb05b8000100008b4c241481e1ffff000001c189d8c1fb10c1e010895c241889f3"),

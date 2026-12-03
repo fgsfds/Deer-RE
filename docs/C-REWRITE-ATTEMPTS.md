@@ -470,10 +470,12 @@ and ETA in [restoration status](C-RESTORATION-PROGRESS.md).
   and slope's signed-integer-to-float FPU rounding. Delayed temporaries and an
   EDI identity recover stores; profiles and packed-byte helpers leave slope
   guards. Retry mask registers: `work/asm-init-probe/`.
-- **Drawing operand slots**: column byte loads retain index high bits, counts
-  draw count+1 pixels, and translucency mode bytes must be paired. RAM reads
-  help opaque guards; byte overlays regress. Retry palette/index lifetimes
-  and preserve patch offsets: `work/asm-column-probe/`.
+- **Packed drawing state**: columns retain index high bits after byte loads,
+  draw count+1 pixels and require paired translucency mode bytes; slope palette
+  and counter bytes feed later phase carries. RAM reads help opaque columns and
+  `/os` helps paired slopes; byte overlays/rotate intrinsics regress or tie.
+  Retry palette/index/carry lifetimes: `work/asm-column-probe/` and
+  `work/asm-paired-slope-probe/`.
 - **Slab grouping**: aligned column groups include a width-zero byte path;
   exact boundaries return the end pointer, otherwise the last packed color.
   Low-byte packing helps; RAM reads tie, register bindings regress and an EBP
